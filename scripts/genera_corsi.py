@@ -845,6 +845,7 @@ def leggi_corsi():
         if not val('nome'):
             continue
         c = {campo: val(campo) for campo in COLONNE}
+        _url_nei_campi(c)
         # Una riga SENZA stagione non si scarta: c'e' chi non ragiona per
         # stagioni (un doposcuola tutto l'anno). Si scartano solo le stagioni
         # dichiarate e passate.
@@ -1027,6 +1028,28 @@ def _a_openday(od, testo):
 # lo stesso, con quello che si ricava dai corsi (comuni, discipline, sede, sito,
 # contatto): meno ricca, mai vuota, mai rotta. E' la regola di link_luoghi() —
 # quello che manca non si stampa, non si inventa.
+
+def _url_assoluto(v):
+    """Un indirizzo scritto nel foglio senza schema («www.sito.it») diventa
+    https://. Senza, nell'HTML era un link relativo (daop.it/corsi/www.sito.it,
+    un 404) e nei dati strutturati un sameAs non valido: Search Console lo ha
+    segnalato come «Tipo di valore non corretto» il 28/11/2026. Stessa regola
+    di url_sito() in genera_luoghi.py. Un testo che non sembra un indirizzo
+    (spazi, niente punto) resta com'e'."""
+    v = (v or '').strip()
+    if not v or v.startswith(('http://', 'https://', 'mailto:', '/')):
+        return v
+    if ' ' in v or '.' not in v:
+        return v
+    return 'https://' + v
+
+
+def _url_nei_campi(d):
+    for campo in ('sito', 'instagram', 'facebook'):
+        if d.get(campo):
+            d[campo] = _url_assoluto(d[campo])
+    return d
+
 COLONNE_REALTA = {
     # 'nome' NON accetta la parola secca "Nome", ed e' apposta: vedi il commento
     # su gviz sopra. Se la tab non esiste, gviz risponde col PRIMO foglio del
@@ -1196,7 +1219,7 @@ def leggi_realta(orgs):
             k = G.slugify(val('nome'))
             if not k or k not in chiavi:
                 continue
-            out[k] = {campo: val(campo) for campo in COLONNE_REALTA}
+            out[k] = _url_nei_campi({campo: val(campo) for campo in COLONNE_REALTA})
         print(f"[genera_corsi] tab '{tab}': {len(out)} realta' riconosciute "
               f"su {len(chiavi)} in pagina")
         return out

@@ -218,7 +218,10 @@ def render(c, oggi, nav, foot, css_sito):
         "audience": {"@type": "PeopleAudience", "suggestedMinAge": 3, "suggestedMaxAge": 12},
         "organizer": {"@type": "Organization", "name": "DAOP · Dove Andiamo Oggi Papi", "url": G.SITE_URL},
         "offers": {"@type": "Offer", "price": 0, "priceCurrency": "EUR",
-                   "availability": "https://schema.org/InStock", "url": url},
+                   "availability": "https://schema.org/InStock", "url": url,
+                   # Come event_jsonld() in genera_eventi.py: senza, Search
+                   # Console segnala «validFrom mancante» (28/11/2026).
+                   "validFrom": (c["dal"] or c["al"]).isoformat()},
     }
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "@id": url, "url": url, "name": titolo, "description": descr,

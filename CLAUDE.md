@@ -7900,6 +7900,16 @@ strutturato falso, cioè un rischio per il dominio invece di un suggerimento.
 Il rich result non cambia: `offers` è consigliato, non obbligatorio. Si chiude
 solo dal foglio, scrivendo il prezzo quando la locandina lo dice.
 
+**Le email di Search Console del 28/11/2026** erano due, e tutte e due nuove
+pagine: «validFrom mancante» veniva dalla caccia di Natale (`caccia_ginetto.py`,
+nata il 27/11, l'unica `Offer` senza `validFrom`), e l'errore critico «Tipo di
+valore non corretto» dal `sameAs` di una società dei corsi scritto nel foglio
+senza schema («www.bramultisport.com»), che in pagina era anche un link relativo
+verso un 404. Ora `_url_assoluto()` in `genera_corsi.py` aggiunge `https://` a
+sito, Instagram e Facebook appena letti, come `url_sito()` dei luoghi.
+**«Indicizzata ma bloccata da robots.txt» (26/11) è voluta**: sono i PDF di
+`/guide/` (vedi «Le guide stagionali»).
+
 `valida_jsonld.py` legge l'HTML: vede i dati strutturati, non il JavaScript.
 Riferimento all'11/08/2026: 289 pagine, 532 Event, 8 avvisi noti, 0 errori.
 
