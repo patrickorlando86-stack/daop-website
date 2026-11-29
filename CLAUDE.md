@@ -7459,8 +7459,19 @@ Pixel 6, CPU 4x), da non smontare per distrazione:
   riempiono all'apertura della riga, leggendo dal DOM. Senza JS il link apre
   Calendar col modulo vuoto invece di essere rotto.
 
-Il JSON-LD in fondo (~405 KB) **si lascia**: toglierlo vale ~50 ms misurati e
-costa i rich result eventi sulla pagina più forte del sito.
+Il JSON-LD in fondo **si lascia, ma solo per le prossime due settimane** (29/11/2026).
+Toglierlo del tutto vale ~50 ms misurati e costa i rich result eventi sulla
+pagina più forte del sito. Con tutti gli eventi però era arrivato a **~700 KB
+(529 Event)**, e il 28-29/11 Search Console ha dato eventi.html «Dati
+strutturati non analizzabili» («Nome membro oggetto o "}" mancante»). Il file
+era valido, e il test in tempo reale leggeva 529 elementi validi: Google aveva
+ricevuto una copia tagliata. Ora `eventi_per_jsonld()` dichiara solo gli eventi
+che cominciano entro `JSONLD_GIORNI` (14), o almeno i primi `JSONLD_MIN` (40).
+Quelli più lontani hanno già il loro Event completo sulla propria scheda, che è
+la pagina che Google mostra per quell'evento: qui erano un doppione. A fine
+novembre 30 giorni erano ancora ~520 KB (dicembre è pieno), 14 sono ~390 KB,
+la taglia che il blocco aveva per mesi senza errori. La lista a schermo non
+cambia.
 
 ### Quanto si scorre prima di vedere un evento, e dov'è davvero il grasso
 
