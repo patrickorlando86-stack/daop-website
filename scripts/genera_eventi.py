@@ -1702,15 +1702,42 @@ def event_jsonld(e, url_override=None):
     return obj
 
 
+# Quanti giorni avanti l'agenda dichiara i suoi Event a Google (29/11/2026).
+# Con tutti gli eventi il blocco era arrivato a ~700 KB (529 Event) e il 28-29/11
+# Search Console ha segnalato eventi.html come «non analizzabile» («Nome membro
+# oggetto o "}" mancante»): il test in tempo reale lo leggeva intero, quindi era
+# una copia arrivata tagliata. Gli eventi oltre la finestra hanno gia' il loro
+# Event completo sulla propria scheda, che e' la pagina che Google mostra per
+# quell'evento: qui erano un doppione. Sotto JSONLD_MIN eventi in finestra
+# (inverno) si prendono comunque i primi JSONLD_MIN per data.
+JSONLD_GIORNI = 14
+JSONLD_MIN = 40
+
+
+def eventi_per_jsonld(events, oggi=None):
+    """Gli eventi che l'agenda dichiara nel suo JSON-LD: quelli che cominciano
+    entro JSONLD_GIORNI (compresi i gia' in corso), o almeno i primi JSONLD_MIN
+    per data. L'ordine resta quello dell'agenda."""
+    oggi = oggi or datetime.date.today()
+    limite = oggi + datetime.timedelta(days=JSONLD_GIORNI)
+    vicini = [e for e in events if e['d_start'] <= limite]
+    if len(vicini) >= JSONLD_MIN:
+        return vicini
+    tenuti = {id(e) for e in sorted(events, key=lambda e: e['d_start'])[:JSONLD_MIN]}
+    return [e for e in events if id(e) in tenuti]
+
+
 def render_jsonld(events):
-    """Blocco <script> JSON-LD con tutti gli eventi (schema.org/Event).
+    """Blocco <script> JSON-LD con gli eventi dei prossimi JSONLD_GIORNI
+    (schema.org/Event): vedi eventi_per_jsonld().
 
     Compatto, non indentato: con 280 eventi l'indentazione a due spazi vale da
     sola ~150 KB di HTML, e nessuno legge questo blocco a occhio - chi vuole
     controllarlo usa il Rich Results Test, che formatta da se'. inject() lo
     scrive in fondo al body, non nel <head>: e' il blocco piu' pesante della
     pagina e non ha niente da dire al browser prima del contenuto."""
-    graph = [event_jsonld(e, pagina_url(e) if merita_indice(e) else None) for e in events]
+    graph = [event_jsonld(e, pagina_url(e) if merita_indice(e) else None)
+             for e in eventi_per_jsonld(events)]
     payload = json.dumps({"@context": "https://schema.org", "@graph": graph},
                          ensure_ascii=False, separators=(',', ':'))
     return ('<script type="application/ld+json" id="eventi-jsonld">'
