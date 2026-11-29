@@ -508,7 +508,7 @@ def _saluto(v):
     if not esiste("assets/ginetto/ginetto-legge-360.webp"):
         return ""
     return ('<div class="gn-saluto">'
-            '<img src="/assets/ginetto/ginetto-legge-360.webp" alt="Ginetto" '
+            '<img src="/assets/ginetto/ginetto-legge-360.webp" alt="Ginetto, il lupetto esploratore di DAOP" '
             'width="96" height="97" decoding="async">'
             + (f'<p>{e(v["saluto"])}</p>' if v.get("saluto") else
                f'<p>Ciao! A {e(paese)} ci sono stato davvero. Segui le mie scoperte, e poi '
@@ -578,7 +578,8 @@ def render_tappe(v, volumi, oggi, ctx=None):
     # che Ginetto e Briciola girano il paese insieme.
     c_e_briciola = not v.get("storia_propria")
     chi = "Ginetto e Briciola" if c_e_briciola else "Ginetto"
-    chi_lungo = "Ginetto e la topolina Briciola" if c_e_briciola else "Ginetto"
+    chi_lungo = ("Ginetto, il lupetto esploratore, e la topolina Briciola" if c_e_briciola
+                 else "Ginetto, il lupetto esploratore,")
     briciola = ('<p class="gn-briciola"><b>Hai trovato Briciola?</b> Nel libro la topolina si '
                 'nasconde in ogni illustrazione. <a href="#libro">Guarda il libro &darr;</a></p>'
                 )
@@ -773,7 +774,7 @@ def render_libri(volumi):
     vol = [v for v in volumi if v.get("paese")]
     usciti = [v["paese"] for v in vol if v.get("stato") != "in-arrivo"]
     in_arrivo = [v["paese"] for v in vol if v.get("stato") == "in-arrivo"]
-    frase = ("I paesi del territorio raccontati ai bambini, un volume alla volta: "
+    frase = ("Ginetto, il lupetto esploratore, racconta ai bambini i paesi del territorio, un volume alla volta: "
              + _elenco(usciti) + ".")
     if in_arrivo:
         frase += " In arrivo: " + _elenco(in_arrivo) + "."
