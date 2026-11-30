@@ -13032,7 +13032,7 @@
   "anchor": "ev-2026-12-01-dove-andiamo-oggi-papi-e-cosa-mettiamo-nel-piatto",
   "categoria": "Cultura",
   "citta": "Novi Ligure",
-  "consigliato": "No",
+  "consigliato": "si",
   "d_end": "2026-12-01",
   "d_start": "2026-12-01",
   "descr": "Un pomeriggio per mamme, papà e bambini alla scoperta dei due progetti di DAOP: Ginetto, l'AI del territorio che suggerisce luoghi ed eventi per famiglie tra Alessandria, Asti e Cuneo (presentato da Patrick Orlando, fondatore di DAOP), e Il Piatto Sano, il gioco per imparare a comporre un piatto equilibrato parlando anche di allergie alimentari (con la dott.ssa Serafina Cardaci, biologa nutrizionista). Per i bambini, letture a cura di Giada della Bottega del San Coniglio. Durata: un'ora e mezza.",
@@ -35351,6 +35351,7 @@
   "riga": 353,
   "ritirata": "2026-11-10",
   "slug": "mercatini-di-natale-magico-paese-di-natale-asti",
+  "spostata": "il-magico-paese-di-natale-asti",
   "updated": "2026-11-30"
  },
  "mercatini-di-natale-margarita": {
@@ -44276,7 +44277,7 @@
   "anchor": "ev-2026-12-08-presentazione-del-libro-ginetto-alla-scoperta-di-c",
   "categoria": "Cultura",
   "citta": "Castelnuovo Scrivia",
-  "consigliato": "No",
+  "consigliato": "si",
   "d_end": "2026-12-08",
   "d_start": "2026-12-08",
   "descr": "Alle ore 15 in Sala Pessini viene presentato il libro per bambini \"Ginetto alla scoperta di Castelnuovo\", dedicato al dolce dell'amicizia. Per tutti i presenti è prevista cioccolata calda.",

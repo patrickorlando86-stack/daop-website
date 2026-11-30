@@ -135,6 +135,23 @@
    "brand_clic": 34,
    "daop_clic": 28,
    "bambini_impr": 672
+  },
+  {
+   "ultimo": "2026-11-28",
+   "finestra": "Ultimi 28 giorni",
+   "giorni": 28,
+   "clic": 14252,
+   "impressioni": 278319,
+   "ctr_schede": 4.8,
+   "quota_schede": 67.42,
+   "pavimento": 326.2,
+   "pavimento_sett": "2026-11-16",
+   "ctr_aggregato": 5.12,
+   "ctr_pulito": 5.77,
+   "gonfie_quota_impr": 19.9,
+   "brand_clic": 42,
+   "daop_clic": 24,
+   "bambini_impr": 199
   }
  ]
 }
