@@ -79,7 +79,8 @@ PROVINCE_IG = {
            'curatore': 'Patrick Orlando'},
     'AT': {'ig': 'daop_asti', 'nostra': True,
            'fb': 'https://www.facebook.com/daopasti',
-           'curatore': 'Alessandra Zaccone'},
+           'curatore': 'Patrick Orlando'},
+    # Dal 30/11/2026 Asti la cura Patrick (prima Alessandra Zaccone).
     # Dal 26/08/2026 e' una pagina DAOP come le altre due: era
     # @eventi_bambini_provincia_cuneo, una pagina esterna che ospitavamo, ed e'
     # diventata @daop_cuneo con Giovanni curatore. Il flag 'nostra' non e' un
@@ -6107,8 +6108,8 @@ METODO_CSS = """
 
 METODO_FAQ = [
     ("Chi inserisce gli eventi su DAOP?",
-     "Le schede le compilano a mano Patrick Orlando per la provincia di Alessandria e "
-     "Alessandra Zaccone per la provincia di Asti, soci fondatori di DAOP. DAOP non "
+     "Le schede le compilano a mano le persone di DAOP: Patrick Orlando, fondatore, per "
+     "le province di Alessandria e Asti, e Giovanni per la provincia di Cuneo. DAOP non "
      "aggrega in automatico da altri siti: ogni scheda passa da una persona prima di "
      "essere pubblicata."),
     ("Da dove arrivano gli eventi?",
@@ -6175,8 +6176,7 @@ def scrivi_metodo(events):
                          "verifica a mano gli eventi per famiglie del territorio."),
          "areaServed": [PROVINCE_NOMI[c] for c in PROVINCE_PUBBLICATE] + ["Piemonte"],
          "founder": {"@type": "Person", "name": "Patrick Orlando"},
-         "member": [{"@type": "Person", "name": "Patrick Orlando"},
-                    {"@type": "Person", "name": "Alessandra Zaccone"}],
+         "member": [{"@type": "Person", "name": "Patrick Orlando"}],
          "email": "info@daop.it",
          "sameAs": ["https://www.instagram.com/daop_alessandria/",
                     "https://www.instagram.com/daop_asti/",
@@ -6257,11 +6257,10 @@ def scrivi_metodo(events):
   Ha fondato DAOP nel 2023, ha costruito <a href="/ginetto.html">Ginetto AI</a> e
   <a href="/piattosano.html">Il Piatto Sano</a> e ha scritto i
   <a href="/libri.html">libri per famiglie</a> della collana. Cura la provincia di
-  Alessandria.</p>
-  <p><strong>Alessandra Zaccone</strong> — socia fondatrice e curatrice per la provincia
-  di Asti. Seleziona e verifica le proposte della community, aggiorna le pagine DAOP Asti
-  e tiene il dialogo con le famiglie del territorio.</p>
-  <p>Sono due persone, non una redazione: è il motivo per cui copriamo bene due province
+  Alessandria e quella di Asti.</p>
+  <p><strong>Giovanni</strong> — curatore per la provincia di Cuneo. Seleziona e verifica
+  le proposte della community e aggiorna la pagina DAOP Cuneo.</p>
+  <p>Sono persone, non una redazione: è il motivo per cui copriamo bene poche province
   invece che male mezza regione.</p>
 
   <h2>Come nasce una scheda</h2>
@@ -6406,8 +6405,9 @@ def scrivi_zone(events, hub=None):
             badge = ''
             testo = (f"La pagina DAOP della provincia di {esc(f['provincia'])}. "
                      f"Gli eventi che trovi qui sul sito nascono da lì: li seleziona e "
-                     f"li verifica <strong>{esc(f['curatore'])}</strong>, che vive in questo "
-                     f"territorio.")
+                     + (f"li verifica <strong>{esc(f['curatore'])}</strong>, che vive in questo "
+                        f"territorio." if f.get('curatore') else
+                        "li verifica il team DAOP."))
         else:
             badge = '<span class="zon-part">In collaborazione</span>'
             # Il nome proprio al posto del solo handle: e' la differenza fra
