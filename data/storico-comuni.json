@@ -156,6 +156,17 @@
     "pagina": true,
     "ultima": "2026-09-19"
    },
+   "concerto-di-natale-freedom-sisters-gospel-choir-acqui-terme": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Chiesa Madonna Pellegrina",
+    "manifest": "Concerti di Natale - Freedom Sisters Gospel Choir",
+    "nome": "Concerto di Natale - Freedom Sisters Gospel Choir",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-20"
+   },
    "ex-caserma-piazza-don-dolermo-fiera-di-santa-cater-acqui-terme": {
     "anni": [
      2026
@@ -1666,6 +1677,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-10-08"
+   },
+   "merry-grinchmas-anima-azione-alessandria": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Centro Turistico Valmilana",
+    "manifest": "",
+    "nome": "Merry Grinchmas - Anima&Azione",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-06"
    },
    "michael-alessandria": {
     "anni": [
@@ -4027,6 +4049,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-08-29"
+   },
+   "open-day-scuola-dell-infanzia-bosco-m-go-bosco-marengo": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Scuola dell'Infanzia di Bosco Marengo",
+    "manifest": "",
+    "nome": "Open Day - Scuola dell'Infanzia Bosco M.go",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-18"
    },
    "sagra-del-pollo-alla-marengo-e-del-galletto-alla-g-bosco-marengo": {
     "anni": [
@@ -6407,6 +6440,23 @@
    }
   },
   "nome": "Casal Cermelli",
+  "prov": "AL"
+ },
+ "casaleggioboiro": {
+  "eventi": {
+   "concerto-di-natale-freedom-sisters-gospel-choir-casaleggio-boiro": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Chiesa S. Martino",
+    "manifest": "Concerti di Natale - Freedom Sisters Gospel Choir",
+    "nome": "Concerto di Natale - Freedom Sisters Gospel Choir",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-27"
+   }
+  },
+  "nome": "Casaleggio Boiro",
   "prov": "AL"
  },
  "casalemonferrato": {
@@ -12386,6 +12436,17 @@
     "pagina": true,
     "ultima": "2026-12-08"
    },
+   "concerto-di-natale-freedom-sisters-gospel-choir-gavi": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Chiesa San Giacomo Maggiore",
+    "manifest": "Concerti di Natale - Freedom Sisters Gospel Choir",
+    "nome": "Concerto di Natale - Freedom Sisters Gospel Choir",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-19"
+   },
    "falesia-in-festa-prova-gratuita-di-arrampicata-pro-gavi": {
     "anni": [
      2026
@@ -13734,6 +13795,17 @@
     "organizza": "Pro Loco San Luca di Molare",
     "pagina": true,
     "ultima": "2026-10-18"
+   },
+   "l-albero-di-natale-dell-oratorio-molare": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Oratorio Giovanni XXIII",
+    "manifest": "",
+    "nome": "L'Albero di Natale dell'Oratorio",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-19"
    },
    "mercatini-di-natale-molare": {
     "anni": [
@@ -17415,6 +17487,17 @@
     "pagina": true,
     "ultima": "2027-01-16"
    },
+   "concerto-di-natale-freedom-sisters-gospel-choir-ovada": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Assunta",
+    "manifest": "Concerti di Natale - Freedom Sisters Gospel Choir",
+    "nome": "Concerto di Natale - Freedom Sisters Gospel Choir",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-19"
+   },
    "fiera-di-sant-andrea-ovada": {
     "anni": [
      2026
@@ -18799,6 +18882,23 @@
    }
   },
   "nome": "Pontecurone",
+  "prov": "AL"
+ },
+ "pontestura": {
+  "eventi": {
+   "open-day-scuola-primaria-di-pontestura": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Scuola Primaria di Pontestura",
+    "manifest": "",
+    "nome": "Open Day - Scuola Primaria di Pontestura",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-17"
+   }
+  },
+  "nome": "Pontestura",
   "prov": "AL"
  },
  "ponti": {
@@ -23305,6 +23405,23 @@
   "nome": "Silvano d'Orba",
   "prov": "AL"
  },
+ "soglio": {
+  "eventi": {
+   "mercatino-di-natale-a-soglio": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Soglio",
+    "manifest": "Mercatino di Natale a Soglio",
+    "nome": "Mercatino di Natale a Soglio",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-06"
+   }
+  },
+  "nome": "Soglio",
+  "prov": "AT"
+ },
  "sommarivadelbosco": {
   "eventi": {
    "notte-dei-peluches-sommariva-del-bosco": {
@@ -24874,6 +24991,17 @@
     "pagina": true,
     "ultima": "2026-12-20"
    },
+   "il-piccolo-principe-open-day-valenza": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Mercatino di Natale Interno",
+    "manifest": "",
+    "nome": "Il Piccolo Principe - Open Day",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-12"
+   },
    "it-s-the-most-wonderful-time-of-the-year-valenza": {
     "anni": [
      2026
@@ -25165,6 +25293,23 @@
    }
   },
   "nome": "Valmadonna",
+  "prov": "AL"
+ },
+ "varazze": {
+  "eventi": {
+   "concerto-di-natale-freedom-sisters-gospel-choir-varazze": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Oratorio San Giuseppe",
+    "manifest": "Concerti di Natale - Freedom Sisters Gospel Choir",
+    "nome": "Concerto di Natale - Freedom Sisters Gospel Choir",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-13"
+   }
+  },
+  "nome": "Varazze",
   "prov": "AL"
  },
  "venasca": {
@@ -26021,6 +26166,17 @@
     "pagina": true,
     "ultima": "2026-08-30"
    },
+   "concerto-di-natale-freedom-sisters-gospel-choir-villaromagnano": {
+    "anni": [
+     2026
+    ],
+    "luogo": "SMS",
+    "manifest": "Concerti di Natale - Freedom Sisters Gospel Choir",
+    "nome": "Concerto di Natale - Freedom Sisters Gospel Choir",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-12"
+   },
    "festa-patronale-san-michele-arcangelo-in-villaroma-villaromagnano": {
     "anni": [
      2026
@@ -26320,6 +26476,17 @@
     "organizza": "Pro Loco Volpedo",
     "pagina": true,
     "ultima": "2026-10-18"
+   },
+   "costruisci-la-tua-casetta-di-natale-marty-s-home-l-volpedo": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Hub Volpedo",
+    "manifest": "Costruisci la tua casetta di Natale",
+    "nome": "Costruisci la tua casetta di Natale - Marty's Home Lab",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-19"
    },
    "festa-patronale-volpedo": {
     "anni": [

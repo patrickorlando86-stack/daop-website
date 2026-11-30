@@ -1,7 +1,7 @@
 {
- "generato": "2026-11-30T09:50:56+00:00",
- "quante": 1434,
- "pagine_lette": 4949,
+ "generato": "2026-11-30T10:01:01+00:00",
+ "quante": 1442,
+ "pagine_lette": 4963,
  "nomi": [
   "1_Mondovi_20260903-115140_02.webp",
   "2_Carru_20260903-115140_03.webp",
@@ -121,6 +121,7 @@
   "WhatsApp_Image_2026-11-18_at_09_32_30_20261120-101851_01.webp",
   "Yogabimbiingioco-Crome_20260905-092223_01.webp",
   "alessandria_cristo_aspettando_natale_2026.webp",
+  "casetta_volpedo.webp",
   "corsi_crome_coro.webp",
   "corsi_crome_musicagioco.webp",
   "corsi_crome_orchestra.webp",
@@ -588,6 +589,8 @@
   "daop_alessandria_4039091317796518260.webp",
   "daop_alessandria_4039111744644398133.webp",
   "daop_alessandria_4039687663310158502.webp",
+  "daop_alessandria_4039703064098114990.webp",
+  "daop_alessandria_4039752028520591659.webp",
   "daop_alessandria_4039754282975679393.webp",
   "daop_alessandria_4040134408469041953.webp",
   "daop_alessandria_4040184718029879759.webp",
@@ -601,6 +604,7 @@
   "daop_alessandria_4040591329796120582.webp",
   "daop_alessandria_4040591329997523668.webp",
   "daop_alessandria_4040622669367269875.webp",
+  "daop_alessandria_4041053032885213107.webp",
   "daop_alessandria_4041249067615949563.webp",
   "daop_alessandria_4041249188143669246.webp",
   "daop_alessandria_4041721714590235446.webp",
@@ -1431,11 +1435,15 @@
   "evento_Locandine_20260828_073630_0000_20260828-090616_01_p8.webp",
   "evento_Pratica_Psicomotoria_20261026-114230_01.webp",
   "fiera_del_rapule_calosso_2026.webp",
+  "freedom_sisters_concerti.webp",
   "locandina_corso-bambini_20261006-110012_01.webp",
   "manifestino_riapertura_corsi_2026_20260925-153753_01.webp",
   "mercante-per-un-giorno-manta-2026-10-25.webp",
+  "mercatino_soglio.webp",
   "openday_FARE_TEATRO_2627_caraglio_24_2_x_17_2_cm_20260905-202148_01.webp",
   "openday_crome_vezza.webp",
-  "ovada_xmas_mercatini_2026.webp"
+  "openday_pontestura.webp",
+  "ovada_xmas_mercatini_2026.webp",
+  "piccolo_principe_valenza.webp"
  ]
 }
