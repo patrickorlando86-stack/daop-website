@@ -1022,6 +1022,22 @@ IMG_SVG = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="c
 HL_LIMIT = 12  # quante schede al massimo nelle corsie "Oggi" / "Questo weekend"
 
 
+def dove_testo(e):
+    """La riga «Dove» della scheda: luogo e indirizzo, senza dire due volte
+    la stessa cosa. Nel foglio l'indirizzo comincia spesso col nome del
+    luogo («Biblioteca Arpino - Bra (CN)»), e metterli in fila dava
+    «Biblioteca Arpino · Biblioteca Arpino - Bra (CN)» su 327 schede su 509
+    (30/11/2026). Se uno dei due contiene l'altro, si tiene il piu' lungo."""
+    l = (e.get('luogo') or '').strip()
+    i = (e.get('indirizzo') or '').strip()
+    if l and i:
+        if l.casefold() in i.casefold():
+            return i
+        if i.casefold() in l.casefold():
+            return l
+    return ' · '.join(x for x in (l, i) if x)
+
+
 def _luogo_query(e):
     """Stringa luogo migliore disponibile per Maps/calendario."""
     q = (e.get('indirizzo') or '').strip()
@@ -5421,8 +5437,7 @@ def render_pagina(rec, css, nav, foot, oggi, orfano=False, vicini=(), hub=None):
     facts = []
     if e.get('ora'):
         facts.append(f'<li>{CLOCK_SVG}<span><strong>Orario:</strong> {esc(e["ora"])}</span></li>')
-    luogo = " · ".join(x for x in [(e.get('luogo') or '').strip(),
-                                   (e.get('indirizzo') or '').strip()] if x)
+    luogo = dove_testo(e)
     if luogo:
         facts.append(f'<li>{PIN_SVG}<span><strong>Dove:</strong> {esc(luogo)}</span></li>')
     if e.get('prezzo'):
