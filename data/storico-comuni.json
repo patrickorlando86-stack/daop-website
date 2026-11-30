@@ -939,6 +939,17 @@
     "organizza": "",
     "pagina": false,
     "ultima": "2026-08-08"
+   },
+   "laboratorio-decorazioni-natalizie-e-accensione-luc-albera-ligure": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Albera Ligure",
+    "manifest": "Natale in Val Borbera e Spinti",
+    "nome": "Laboratorio decorazioni natalizie e accensione luci dell'Albero Natalizio",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-08"
    }
   },
   "nome": "Albera Ligure",
@@ -985,6 +996,17 @@
     "pagina": true,
     "ultima": "2026-08-24"
    },
+   "accensione-dell-albero-di-natale-alessandria": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Marconi",
+    "manifest": "Alessandria città 1-6 dicembre 2026",
+    "nome": "Accensione dell'albero di Natale",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-01"
+   },
    "accensione-delle-luminarie-quartiere-cristo-alessandria": {
     "anni": [
      2026
@@ -1006,6 +1028,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-09-05"
+   },
+   "alessandria-citta-1-6-dicembre": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Via Palermo 6",
+    "manifest": "Alessandria città 1-6 dicembre 2026",
+    "nome": "Alessandria città 1-6 dicembre 2026",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-05"
    },
    "alessandria-veg-festival": {
     "anni": [
@@ -1050,6 +1083,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-10-30"
+   },
+   "aspettando-l-immacolata-corso-acqui-alessandria": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Corso Acqui",
+    "manifest": "",
+    "nome": "Aspettando l'Immacolata - Corso Acqui",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-06"
    },
    "aspettando-l-immacolata-in-corso-acqui-quartiere-c-alessandria": {
     "anni": [
@@ -1634,6 +1678,17 @@
     "pagina": false,
     "ultima": "2026-08-12"
    },
+   "morning-christmas-magia-di-natale-in-via-bissati-alessandria": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Andando e Stando - Via Bissati",
+    "manifest": "",
+    "nome": "Morning Christmas - Magia di Natale in Via Bissati",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-08"
+   },
    "musei-aperti-ad-agosto-complesso-conventuale-di-sa-alessandria": {
     "anni": [
      2026
@@ -1842,6 +1897,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-10-01"
+   },
+   "sfilata-delle-moto-con-i-babbi-natale-alessandria": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Scuola di Primo Grado V. Alfieri di Spinetta Marengo",
+    "manifest": "",
+    "nome": "Sfilata delle Moto con i Babbi Natale",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-06"
    },
    "spettacolo-di-capodanno-e-festa-di-capodanno-alessandria": {
     "anni": [
@@ -2678,6 +2744,17 @@
     "pagina": true,
     "ultima": "2026-09-03"
    },
+   "laboratorio-di-arti-manuali-bottega-altromercato-asti": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Bottega Altromercato",
+    "manifest": "",
+    "nome": "Laboratorio di Arti Manuali - Bottega Altromercato",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-05"
+   },
    "letture-ad-alta-voce-nati-per-leggere-ed-attivita-asti": {
     "anni": [
      2026
@@ -3030,6 +3107,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-10-31"
+   },
+   "viatostombola-xx-edizione-comitato-palio-borgo-via-asti": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Pro Loco Valmanera",
+    "manifest": "Dicembre Viatostino",
+    "nome": "ViatosTOMBOLA XX Edizione - Comitato Palio Borgo Viatosto",
+    "organizza": "Comitato Palio Borgo Viatosto",
+    "pagina": true,
+    "ultima": "2026-12-19"
    },
    "weekend-sul-ghiaccio-il-regno-di-ghiaccio-asti": {
     "anni": [
@@ -3640,6 +3728,28 @@
  },
  "bistagno": {
   "eventi": {
+   "accensione-dell-albero-con-cioccolata-calda-per-i-bistagno": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Cortile della Gipsoteca",
+    "manifest": "Aspettando il Natale - Bistagno",
+    "nome": "Accensione dell'Albero con Cioccolata Calda per i Bambini",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-04"
+   },
+   "accensione-delle-luminarie-del-paese-bistagno": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Bistagno",
+    "manifest": "Aspettando il Natale - Bistagno",
+    "nome": "Accensione delle Luminarie del Paese",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-05"
+   },
    "castelli-aperti-a-ferragosto-gipsoteca-giulio-mont-bistagno": {
     "anni": [
      2026
@@ -3650,6 +3760,61 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-08-15"
+   },
+   "concerto-di-natale-corale-bistagnese-bistagno": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Salone S.M.S.",
+    "manifest": "Aspettando il Natale - Bistagno",
+    "nome": "Concerto di Natale - Corale Bistagnese",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-18"
+   },
+   "il-natale-e-coro-diretto-da-gheltrito-bistagno": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Salone S.M.S.",
+    "manifest": "Aspettando il Natale - Bistagno",
+    "nome": "Il Natale E'... - Coro diretto da Gheltrito",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-20"
+   },
+   "inaugurazione-presepe-bistagno": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Largo San Giovanni",
+    "manifest": "Aspettando il Natale - Bistagno",
+    "nome": "Inaugurazione Presepe",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-04"
+   },
+   "mercatino-dell-antiquariato-bistagno": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Caduti Civile (Piazzetta delle Scuole)",
+    "manifest": "Aspettando il Natale - Bistagno",
+    "nome": "Mercatino dell'Antiquariato",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-06"
+   },
+   "natale-per-i-bambini-pomeriggio-di-sorprese-e-mere-bistagno": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Salone S.M.S.",
+    "manifest": "Aspettando il Natale - Bistagno",
+    "nome": "Natale per i Bambini - Pomeriggio di Sorprese e Merenda",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-20"
    }
   },
   "nome": "Bistagno",
@@ -3684,6 +3849,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-10-25"
+   },
+   "festa-natalizia-con-mercatino-e-animazione-per-bam-borghetto-di-borbera": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Borghetto di Borbera",
+    "manifest": "Natale in Val Borbera e Spinti",
+    "nome": "Festa Natalizia con mercatino e animazione per bambini al Borghetto di Borbera",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-20"
    },
    "laboratorio-di-pittura-per-bambini-e-ragazzi-assoc-borghetto-di-borbera": {
     "anni": [
@@ -5127,6 +5303,17 @@
     "pagina": true,
     "ultima": "2026-08-23"
    },
+   "mercatini-di-natale-buttigliera-d-asti": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Centro storico",
+    "manifest": "Mercatini di Natale - Buttigliera d'Asti 2026",
+    "nome": "Mercatini di Natale - Buttigliera d'Asti 2026",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-06"
+   },
    "pompieropoli-associazione-nazionale-vigili-del-fuo-buttigliera-d-asti": {
     "anni": [
      2026
@@ -5199,6 +5386,28 @@
     "pagina": true,
     "ultima": "2026-08-10"
    },
+   "concerto-di-natale-del-maestro-carlo-gizzi-cabella-ligure": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Via Cosola 17",
+    "manifest": "Natale in Val Borbera e Spinti",
+    "nome": "Concerto di Natale del maestro Carlo Gizzi",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-20"
+   },
+   "concerto-natalizio-della-corale-alta-val-borbera-e-cabella-ligure": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Chiesa di San Lorenzo",
+    "manifest": "Natale in Val Borbera e Spinti",
+    "nome": "Concerto natalizio della Corale Alta Val Borbera e del Coro Alpini Val Tanaro ANA",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-13"
+   },
    "festa-d-autunno-cabella-ligure": {
     "anni": [
      2026
@@ -5220,6 +5429,17 @@
     "organizza": "Pro Loco Cabella Ligure",
     "pagina": true,
     "ultima": "2026-08-17"
+   },
+   "laboratorio-di-preparazione-decorazioni-floreali-a-cabella-ligure": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Via Cosola 17",
+    "manifest": "Natale in Val Borbera e Spinti",
+    "nome": "Laboratorio di preparazione decorazioni floreali - Associazione Casa Madre",
+    "organizza": "Associazione Casa Madre",
+    "pagina": true,
+    "ultima": "2026-12-06"
    }
   },
   "nome": "Cabella Ligure",
@@ -6235,6 +6455,17 @@
     "pagina": true,
     "ultima": "2026-09-12"
    },
+   "christmas-polar-magic-vivi-la-magia-del-natale-casale-monferrato": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Centro Commerciale La Cittadella",
+    "manifest": "",
+    "nome": "Christmas Polar Magic - Vivi la magia del Natale",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-11-28"
+   },
    "festa-del-tartufo-bianco-del-monferrato-casale-monferrato": {
     "anni": [
      2026
@@ -7097,6 +7328,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-11-23"
+   },
+   "mercatini-di-natale-pro-loco-castagnole-delle-lanz-castagnole-delle-lanze": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Centro Storico",
+    "manifest": "",
+    "nome": "Mercatini di Natale - Pro Loco Castagnole delle Lanze",
+    "organizza": "Pro Loco Castagnole delle Lanze",
+    "pagina": true,
+    "ultima": "2026-12-20"
    }
   },
   "nome": "Castagnole delle Lanze",
@@ -7159,6 +7401,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-08-12"
+   },
+   "mercatini-di-natale-castel-boglione": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza del Pallone",
+    "manifest": "Mercatini di Natale Castel Boglione 2026",
+    "nome": "Mercatini di Natale Castel Boglione 2026",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-08"
    },
    "mercatino-di-natale-castel-boglione": {
     "anni": [
@@ -7554,6 +7807,17 @@
  },
  "castellazzobormida": {
   "eventi": {
+   "aspettando-il-natale-castellazzo-bormida": {
+    "anni": [
+     2026
+    ],
+    "luogo": "",
+    "manifest": "Aspettando il Natale",
+    "nome": "Aspettando il Natale",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-08"
+   },
    "babbo-natale-arriva-in-vespa-vespa-club-castellazz-castellazzo-bormida": {
     "anni": [
      2026
@@ -8527,6 +8791,23 @@
    }
   },
   "nome": "Cerreto d'Asti",
+  "prov": "AT"
+ },
+ "cerrotanaro": {
+  "eventi": {
+   "pregustando-il-natale-cerro-tanaro": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza del paese",
+    "manifest": "Pregustando il Natale",
+    "nome": "Pregustando il Natale",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-20"
+   }
+  },
+  "nome": "Cerro Tanaro",
   "prov": "AT"
  },
  "cervasca": {
@@ -11758,6 +12039,17 @@
     "pagina": true,
     "ultima": "2026-10-31"
    },
+   "open-day-scuola-dell-infanzia-giriodi-francavilla-bisio": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Scuola dell'infanzia Giriodi",
+    "manifest": "",
+    "nome": "Open Day - Scuola dell'infanzia Giriodi",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-12"
+   },
    "pronti-ad-essere-intortati-scuola-primaria-di-fran-francavilla-bisio": {
     "anni": [
      2026
@@ -11779,6 +12071,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-10-03"
+   },
+   "scuole-aperte-i-c-de-simoni-gavi-francavilla-bisio": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Scuola Primaria Francavilla Bisio",
+    "manifest": "",
+    "nome": "Scuole Aperte - I.C. De Simoni Gavi",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-12"
    }
   },
   "nome": "Francavilla Bisio",
@@ -12361,6 +12664,17 @@
     "pagina": true,
     "ultima": "2026-10-11"
    },
+   "mercatino-di-natale-nel-borgo-di-grondona": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Borgo di Grondona",
+    "manifest": "Natale in Val Borbera e Spinti",
+    "nome": "Mercatino di Natale nel borgo di Grondona",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-12"
+   },
    "natale-in-piazza-grondona": {
     "anni": [
      2026
@@ -12540,6 +12854,17 @@
  },
  "isolasantantonio": {
   "eventi": {
+   "laboratorio-di-natale-pro-loco-isolana-isola-sant-antonio": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Biblioteca di Isola Sant'Antonio",
+    "manifest": "",
+    "nome": "Laboratorio di Natale - Pro Loco Isolana",
+    "organizza": "Pro Loco Isolana",
+    "pagina": true,
+    "ultima": "2026-12-13"
+   },
    "sagra-della-zucca-isola-sant-antonio": {
     "anni": [
      2026
@@ -13112,6 +13437,23 @@
   },
   "nome": "Mantovana",
   "prov": "AL"
+ },
+ "maranzana": {
+  "eventi": {
+   "accendiamo-l-albero-maranzana": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Marconi",
+    "manifest": "",
+    "nome": "Accendiamo l'Albero",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-08"
+   }
+  },
+  "nome": "Maranzana",
+  "prov": "AT"
  },
  "marene": {
   "eventi": {
@@ -15777,6 +16119,17 @@
     "pagina": true,
     "ultima": "2026-11-21"
    },
+   "c-era-una-volta-sui-pattini-novi-ligure": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Pattinodromo Novi Ligure",
+    "manifest": "",
+    "nome": "C'era una volta... sui pattini",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-19"
+   },
    "caffe-e-laboratori-creativi-popcornkids-novi-ligure": {
     "anni": [
      2026
@@ -16525,6 +16878,17 @@
     "pagina": true,
     "ultima": "2027-02-28"
    },
+   "scuola-aperta-il-mondo-dei-bambini-scuola-dell-inf-novi-ligure": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Scuola dell'Infanzia Solferino",
+    "manifest": "",
+    "nome": "Scuola Aperta - Il Mondo dei Bambini, Scuola dell'Infanzia Solferino",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-10"
+   },
    "sfilata-babbo-natale-a-modo-mio-pro-loco-novi-ligu-novi-ligure": {
     "anni": [
      2026
@@ -17029,6 +17393,17 @@
     "pagina": true,
     "ultima": "2027-02-21"
    },
+   "christmas-gospel-freedom-sisters-gospel-choir-ovada": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Assunta",
+    "manifest": "La Magia del Natale a Ovada",
+    "nome": "Christmas Gospel - Freedom Sisters Gospel Choir",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-19"
+   },
    "con-mappa-e-bussola-orientamento-con-uscita-guidat-ovada": {
     "anni": [
      2027
@@ -17265,6 +17640,17 @@
     "organizza": "Pro Loco Oviglio",
     "pagina": true,
     "ultima": "2026-08-29"
+   },
+   "oviglio-accendiamo-il-natale": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Milite Ignoto",
+    "manifest": "Oviglio Accendiamo il Natale",
+    "nome": "Oviglio Accendiamo il Natale",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-08"
    },
    "oviglio-da-paura": {
     "anni": [
@@ -18345,6 +18731,39 @@
  },
  "pontecurone": {
   "eventi": {
+   "concerto-gospel-di-natale-pontecurone": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Sala SOAMS",
+    "manifest": "Aspettando Natale",
+    "nome": "Concerto Gospel di Natale",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-23"
+   },
+   "giornata-della-riconoscenza-pontecurone": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Sala Polifunzionale",
+    "manifest": "Aspettando Natale",
+    "nome": "Giornata della Riconoscenza",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-12"
+   },
+   "natale-in-piazza-pontecurone": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Matteotti",
+    "manifest": "Aspettando Natale",
+    "nome": "Natale in Piazza",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-12"
+   },
    "ponte-in-ballo-ritmo-sapori-e-siamo-in-festa-comit-pontecurone": {
     "anni": [
      2026
@@ -18355,6 +18774,28 @@
     "organizza": "Comitato Autunniamo",
     "pagina": true,
     "ultima": "2026-10-03"
+   },
+   "sanremo-vs-hit-parade-pro-loco-pontecurone": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Sala SOAMS",
+    "manifest": "Aspettando Natale",
+    "nome": "Sanremo vs Hit Parade - Pro Loco Pontecurone",
+    "organizza": "Pro Loco Pontecurone",
+    "pagina": true,
+    "ultima": "2026-12-04"
+   },
+   "summer-jam-boiler-room-pontecurone": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Sala SOAMS",
+    "manifest": "Aspettando Natale",
+    "nome": "Summer Jam Boiler Room",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-19"
    }
   },
   "nome": "Pontecurone",
@@ -20342,6 +20783,17 @@
     "pagina": true,
     "ultima": "2026-10-31"
    },
+   "mercatini-di-natale-comitato-palio-borgo-viatosto-rocchetta-tanaro": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Rocchetta Tanaro",
+    "manifest": "Dicembre Viatostino",
+    "nome": "Mercatini di Natale - Comitato Palio Borgo Viatosto",
+    "organizza": "Comitato Palio Borgo Viatosto",
+    "pagina": true,
+    "ultima": "2026-12-08"
+   },
    "open-day-scuola-dell-infanzia-di-rocchetta-tanaro": {
     "anni": [
      2026
@@ -21603,6 +22055,17 @@
     "pagina": true,
     "ultima": "2026-08-12"
    },
+   "emozioni-di-natale-pro-loco-sanse-san-sebastiano-curone": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Roma",
+    "manifest": "",
+    "nome": "Emozioni di Natale - Pro Loco Sanse",
+    "organizza": "Pro Loco Sanse",
+    "pagina": true,
+    "ultima": "2026-12-13"
+   },
    "halloween-san-sebastiano-curone": {
     "anni": [
      2026
@@ -22545,6 +23008,17 @@
     "pagina": true,
     "ultima": "2026-11-14"
    },
+   "concerto-gospel-saint-nicholas-gospel-choir-serravalle-scrivia": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Salone della Chiesa Maria Regina - Ca' del Sole",
+    "manifest": "Chiamata alle Arti! Suoni, Colori e Natura... aspettando il Natale",
+    "nome": "Concerto Gospel - Saint Nicholas Gospel Choir",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-20"
+   },
    "dance-show-punteacapo-studio-danza-serravalle-scrivia": {
     "anni": [
      2026
@@ -22600,6 +23074,17 @@
     "pagina": true,
     "ultima": "2026-10-31"
    },
+   "la-banda-di-tutti-consulta-pari-opportunita-lumina-serravalle-scrivia": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Biblioteca Roberto Allegri",
+    "manifest": "Chiamata alle Arti! Suoni, Colori e Natura... aspettando il Natale",
+    "nome": "La Banda di Tutti - Consulta Pari Opportunità / Luminas APS",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-05"
+   },
    "la-casa-di-babbo-natale-serravalle-outlet-serravalle-scrivia": {
     "anni": [
      2026
@@ -22610,6 +23095,50 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-11-14"
+   },
+   "la-nostra-mostra-consulta-pari-opportunita-luminas-serravalle-scrivia": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Salone della Chiesa Maria Regina - Ca' del Sole",
+    "manifest": "Chiamata alle Arti! Suoni, Colori e Natura... aspettando il Natale",
+    "nome": "La Nostra Mostra - Consulta Pari Opportunità / Luminas APS",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-20"
+   },
+   "laboratorio-bambini-la-ghirlanda-di-natale-cnos-fa-serravalle-scrivia": {
+    "anni": [
+     2026
+    ],
+    "luogo": "CNOS FAP Serravalle",
+    "manifest": "",
+    "nome": "Laboratorio Bambini - La Ghirlanda di Natale - CNOS FAP Serravalle",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-21"
+   },
+   "laboratorio-di-cioccolatini-con-gerry-serravalle-scrivia": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Locali Parco Ragazzi della Benedicta",
+    "manifest": "Laboratorio di cioccolatini con Gerry",
+    "nome": "Laboratorio di cioccolatini con Gerry",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-08"
+   },
+   "mandala-di-natale-con-la-natura-consulta-pari-oppo-serravalle-scrivia": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Biblioteca Roberto Allegri",
+    "manifest": "Chiamata alle Arti! Suoni, Colori e Natura... aspettando il Natale",
+    "nome": "Mandala di Natale con la Natura - Consulta Pari Opportunità / Luminas APS",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-12"
    },
    "play-land-kids-summer-events-ass-animatamente-serravalle-scrivia": {
     "anni": [
@@ -22888,6 +23417,17 @@
     "organizza": "Pro Loco Spigno Monferrato",
     "pagina": false,
     "ultima": "2026-08-29"
+   },
+   "concerto-gospel-del-coro-p-voices-pro-loco-spigno-spigno-monferrato": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Chiesa Parrocchiale di Sant'Ambrogio",
+    "manifest": "",
+    "nome": "Concerto Gospel del Coro P. Voices - Pro Loco Spigno Monferrato",
+    "organizza": "Pro Loco Spigno Monferrato",
+    "pagina": true,
+    "ultima": "2026-12-07"
    },
    "halloween-truccabimbi-e-merenda-pro-loco-spigno-mo-spigno-monferrato": {
     "anni": [
@@ -24136,6 +24676,17 @@
  },
  "valenza": {
   "eventi": {
+   "accensione-albero-con-musica-e-intrattenimento-valenza": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Brillo Bistrot",
+    "manifest": "Un Natale Brillante",
+    "nome": "Accensione Albero con Musica e Intrattenimento",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-08"
+   },
    "accensione-dell-albero-di-sognacolori-valenza": {
     "anni": [
      2026
@@ -24157,6 +24708,28 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-12"
+   },
+   "babbo-natale-street-band-amici-della-musica-valenza": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Verdi",
+    "manifest": "Un Natale Brillante 2026/2027",
+    "nome": "Babbo Natale Street Band - Amici della Musica",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-19"
+   },
+   "c-era-una-volta-il-natale-musiche-e-canti-popolari-valenza": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Chiesa di Sant'Agata - Fraz. Villabella",
+    "manifest": "Un Natale Brillante 2026/2027",
+    "nome": "C'era una Volta il Natale – Musiche e Canti Popolari",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-18"
    },
    "canzoni-sotto-l-albero-valenza": {
     "anni": [
@@ -24191,6 +24764,17 @@
     "pagina": true,
     "ultima": "2026-12-08"
    },
+   "christmas-night-party-valenza": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Brillo Bistrot",
+    "manifest": "Un Natale Brillante",
+    "nome": "Christmas Night Party",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-19"
+   },
    "colazione-con-babbo-natale-brillo-bistrot-valenza": {
     "anni": [
      2026
@@ -24202,6 +24786,28 @@
     "pagina": true,
     "ultima": "2026-12-13"
    },
+   "concerto-di-natale-amici-della-musica-e-the-joy-go-valenza": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Santa Maria Maggiore - Piazza XXXI Martiri",
+    "manifest": "Un Natale Brillante 2026/2027",
+    "nome": "Concerto di Natale - Amici della Musica e The Joy Gospel Singers",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-20"
+   },
+   "extravaganza-spettacolo-di-luca-regina-a-n-c-valenza": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Corso Garibaldi N.58",
+    "manifest": "Un Natale Brillante 2026/2027",
+    "nome": "Extravaganza - Spettacolo di Luca Regina - A.N.C.",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-19"
+   },
    "festa-dell-oratorio-valenza": {
     "anni": [
      2026
@@ -24212,6 +24818,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-09-04"
+   },
+   "gioie-natalizie-mercatino-di-natale-pro-loco-di-va-valenza": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Corso Garibaldi - Via Cairoli",
+    "manifest": "Un Natale Brillante 2026/2027",
+    "nome": "Gioie Natalizie - Mercatino di Natale - Pro Loco di Valenza",
+    "organizza": "Pro Loco di Valenza",
+    "pagina": true,
+    "ultima": "2026-12-13"
    },
    "gioie-natalizie-valenza": {
     "anni": [
@@ -24235,6 +24852,17 @@
     "pagina": true,
     "ultima": "2026-10-31"
    },
+   "happy-christmas-happy-hour-babbo-natale-street-ban-valenza": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Corso Garibaldi - Viale Dante - Spazio 750",
+    "manifest": "Un Natale Brillante 2026/2027",
+    "nome": "Happy Christmas, Happy Hour! - Babbo Natale Street Band e Mercatino",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-20"
+   },
    "happy-christmas-happy-hour-valenza": {
     "anni": [
      2026
@@ -24256,6 +24884,28 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-11-28"
+   },
+   "karaoke-di-natale-con-dress-code-natalizio-valenza": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Brillo Bistrot",
+    "manifest": "Un Natale Brillante",
+    "nome": "Karaoke di Natale – con Dress Code Natalizio",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-18"
+   },
+   "la-befana-tutte-le-feste-porta-via-anima-azione-valenza": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Spazio 750 - Via Pellizzari N.9/13",
+    "manifest": "Un Natale Brillante 2026/2027",
+    "nome": "La Befana tutte le Feste Porta Via... - Anima&Azione",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-06"
    },
    "la-befana-tutte-le-feste-porta-via-valenza": {
     "anni": [
@@ -24290,6 +24940,28 @@
     "pagina": true,
     "ultima": "2026-12-10"
    },
+   "modelli-per-un-giorno-r-a-f-e-borra-valenza": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Spazio 750",
+    "manifest": "Un Natale Brillante",
+    "nome": "Modelli per un Giorno – R.A.F. \"E. Borra\"",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-04"
+   },
+   "natale-in-marcia-a-2-e-4-zampe-le-oche-dog-park-valenza": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Corso Garibaldi",
+    "manifest": "Un Natale Brillante 2026/2027",
+    "nome": "Natale in marcia... a 2 e 4 zampe! - Le Oche Dog Park",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-13"
+   },
    "nel-laboratorio-degli-elfi-valenza": {
     "anni": [
      2026
@@ -24300,6 +24972,50 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-05"
+   },
+   "piccoli-suoni-lab-laboratori-musicali-per-bambini-valenza": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Spazio 750 - Via Pellizzari N.9/13",
+    "manifest": "Un Natale Brillante 2026/2027",
+    "nome": "Piccoli Suoni Lab - Laboratori Musicali per Bambini",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-19"
+   },
+   "presentazione-libro-prima-di-dimenticare-di-gian-l-valenza": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Spazio 750",
+    "manifest": "Un Natale Brillante",
+    "nome": "Presentazione Libro \"Prima di Dimenticare\" di Gian Luigi Ceva (Alpini)",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-11"
+   },
+   "primo-concerto-di-natale-della-fondazione-cral-beg-valenza": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Teatro Sociale",
+    "manifest": "Un Natale Brillante",
+    "nome": "Primo Concerto di Natale della Fondazione CRAL – Beggar's Farm",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-12"
+   },
+   "quattro-salti-in-teatro-musical-di-natale-gaiamusi-valenza": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Teatro Sociale",
+    "manifest": "Un Natale Brillante 2026/2027",
+    "nome": "Quattro Salti in Teatro - Musical di Natale - Gaiamusica",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-19"
    },
    "un-natale-spettacolare-valenza": {
     "anni": [
@@ -24489,6 +25205,23 @@
   },
   "nome": "Venasca",
   "prov": "CN"
+ },
+ "vendersi": {
+  "eventi": {
+   "casa-di-babbo-natale-e-nativita-degli-spaventapass-vendersi": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Borgo di Vendersi",
+    "manifest": "Natale in Val Borbera e Spinti",
+    "nome": "Casa di Babbo Natale e Natività degli spaventapasseri nel borgo di Vendersi",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-08"
+   }
+  },
+  "nome": "Vendersi",
+  "prov": "AL"
  },
  "vernante": {
   "eventi": {
@@ -24762,6 +25495,45 @@
   "nome": "Viarigi",
   "prov": "AT"
  },
+ "viatosto": {
+  "eventi": {
+   "natale-in-bancarella-comitato-palio-borgo-viatosto": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Sagrato di Viatosto",
+    "manifest": "Dicembre Viatostino",
+    "nome": "Natale in Bancarella - Comitato Palio Borgo Viatosto",
+    "organizza": "Comitato Palio Borgo Viatosto",
+    "pagina": true,
+    "ultima": "2026-12-20"
+   },
+   "presepe-vivente-comitato-palio-borgo-viatosto": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Giardino Parrocchiale",
+    "manifest": "Dicembre Viatostino",
+    "nome": "Presepe Vivente - Comitato Palio Borgo Viatosto",
+    "organizza": "Comitato Palio Borgo Viatosto",
+    "pagina": true,
+    "ultima": "2026-12-13"
+   },
+   "vigilia-sul-sagrato-comitato-palio-borgo-viatosto": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Sagrato di Viatosto",
+    "manifest": "Dicembre Viatostino",
+    "nome": "Vigilia sul Sagrato - Comitato Palio Borgo Viatosto",
+    "organizza": "Comitato Palio Borgo Viatosto",
+    "pagina": true,
+    "ultima": "2026-12-24"
+   }
+  },
+  "nome": "Viatosto",
+  "prov": "AT"
+ },
  "vicoforte": {
   "eventi": {
    "aspettando-la-fatina-dei-libri-operazione-200-anni-vicoforte": {
@@ -24836,6 +25608,17 @@
     "organizza": "Comune di Vignole Borbera",
     "pagina": true,
     "ultima": "2026-09-18"
+   },
+   "festa-di-natale-a-vignole-borbera-con-la-junior-ba": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Vignole Borbera",
+    "manifest": "Natale in Val Borbera e Spinti",
+    "nome": "Festa di Natale a Vignole Borbera con la Junior Band",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-19"
    },
    "io-ci-rigioco-raccolta-di-giocattoli-presso-area-s-vignole-borbera": {
     "anni": [
@@ -25559,6 +26342,17 @@
     "organizza": "",
     "pagina": false,
     "ultima": "2026-08-23"
+   },
+   "inaugurazione-del-presepe-monumentale-del-maestro-volpedo": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazzetta dei Migranti",
+    "manifest": "",
+    "nome": "Inaugurazione del Presepe Monumentale del Maestro Natale Panaro",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-06"
    },
    "swappy-halloween-volpedo": {
     "anni": [
