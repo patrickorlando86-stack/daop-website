@@ -716,7 +716,7 @@
   "ora": "18:00",
   "prezzo": "Ingresso libero",
   "prov": "AT",
-  "riga": 608,
+  "riga": 604,
   "slug": "accendiamo-l-albero-maranzana",
   "updated": "2026-11-30"
  },
@@ -772,7 +772,7 @@
   "ora": "20:00",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 549,
+  "riga": 546,
   "slug": "accensione-albero-con-musica-e-intrattenimento-valenza",
   "updated": "2026-11-30"
  },
@@ -885,7 +885,7 @@
   "ora": "16:40",
   "prezzo": "Ingresso libero",
   "prov": "AL",
-  "riga": 560,
+  "riga": 557,
   "slug": "accensione-dell-albero-con-cioccolata-calda-per-i-bistagno",
   "updated": "2026-11-30"
  },
@@ -913,7 +913,7 @@
   "ora": "17:00",
   "prezzo": "Ingresso libero",
   "prov": "AL",
-  "riga": 585,
+  "riga": 581,
   "slug": "accensione-dell-albero-di-natale-alessandria",
   "updated": "2026-11-30"
  },
@@ -1111,7 +1111,7 @@
   "ora": "da verificare",
   "prezzo": "Ingresso libero",
   "prov": "AL",
-  "riga": 561,
+  "riga": 558,
   "slug": "accensione-delle-luminarie-del-paese-bistagno",
   "updated": "2026-11-30"
  },
@@ -1729,7 +1729,7 @@
   "ora": "vari",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 586,
+  "riga": 582,
   "slug": "alessandria-citta-1-6-dicembre",
   "updated": "2026-11-30"
  },
@@ -3872,7 +3872,7 @@
   "ora": "vari",
   "prezzo": "Ingresso libero",
   "prov": "AL",
-  "riga": 589,
+  "riga": 585,
   "slug": "aspettando-il-natale-castellazzo-bormida",
   "updated": "2026-11-30"
  },
@@ -3958,6 +3958,7 @@
   "prezzo": "Ingresso libero",
   "prov": "AL",
   "riga": 583,
+  "ritirata": "2026-11-30",
   "slug": "aspettando-l-immacolata-corso-acqui-alessandria",
   "updated": "2026-11-30"
  },
@@ -3977,7 +3978,7 @@
   "indirizzo": "Corso Acqui - Alessandria (AL)",
   "last_seen": "2026-11-30",
   "lat": "44.9013806",
-  "loc": "",
+  "loc": "daop_alessandria_4038799350718021403.webp",
   "lon": "8.6013817",
   "luogo": "Corso Acqui",
   "manifest": "",
@@ -4749,7 +4750,7 @@
   "ora": "16:00",
   "prezzo": "Ingresso libero",
   "prov": "AL",
-  "riga": 542,
+  "riga": 541,
   "slug": "babbo-natale-street-band-amici-della-musica-valenza",
   "updated": "2026-11-30"
  },
@@ -6408,7 +6409,7 @@
   "ora": "21:15",
   "prezzo": "Ingresso libero",
   "prov": "AL",
-  "riga": 540,
+  "riga": 539,
   "slug": "c-era-una-volta-il-natale-musiche-e-canti-popolari-valenza",
   "updated": "2026-11-30"
  },
@@ -6436,7 +6437,7 @@
   "ora": "da verificare",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 597,
+  "riga": 593,
   "slug": "c-era-una-volta-sui-pattini-novi-ligure",
   "updated": "2026-11-30"
  },
@@ -7506,7 +7507,7 @@
   "ora": "14:00",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 570,
+  "riga": 567,
   "slug": "casa-di-babbo-natale-e-nativita-degli-spaventapass-vendersi",
   "updated": "2026-11-30"
  },
@@ -9340,7 +9341,7 @@
   "ora": "15:30",
   "prezzo": "Ingresso libero",
   "prov": "AL",
-  "riga": 566,
+  "riga": 563,
   "slug": "christmas-gospel-freedom-sisters-gospel-choir-ovada",
   "updated": "2026-11-30"
  },
@@ -9368,7 +9369,7 @@
   "ora": "22:00",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 553,
+  "riga": 550,
   "slug": "christmas-night-party-valenza",
   "updated": "2026-11-30"
  },
@@ -9396,7 +9397,7 @@
   "ora": "vari",
   "prezzo": "Ingresso libero",
   "prov": "AL",
-  "riga": 576,
+  "riga": 573,
   "slug": "christmas-polar-magic-vivi-la-magia-del-natale-casale-monferrato",
   "updated": "2026-11-30"
  },
@@ -10323,7 +10324,7 @@
   "ora": "21:00",
   "prezzo": "Ingresso libero",
   "prov": "AL",
-  "riga": 546,
+  "riga": 544,
   "slug": "concerto-di-natale-amici-della-musica-e-the-joy-go-valenza",
   "updated": "2026-11-30"
  },
@@ -10437,7 +10438,7 @@
   "ora": "20:45",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 563,
+  "riga": 560,
   "slug": "concerto-di-natale-corale-bistagnese-bistagno",
   "updated": "2026-11-30"
  },
@@ -10465,7 +10466,7 @@
   "ora": "18:00",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 568,
+  "riga": 565,
   "slug": "concerto-di-natale-del-maestro-carlo-gizzi-cabella-ligure",
   "updated": "2026-11-30"
  },
@@ -10493,7 +10494,7 @@
   "ora": "18:00",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 619,
+  "riga": 613,
   "slug": "concerto-di-natale-freedom-sisters-gospel-choir-acqui-terme",
   "updated": "2026-11-30"
  },
@@ -10521,12 +10522,12 @@
   "ora": "21:00",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 620,
+  "riga": 614,
   "slug": "concerto-di-natale-freedom-sisters-gospel-choir-casaleggio-boiro",
   "updated": "2026-11-30"
  },
  "concerto-di-natale-freedom-sisters-gospel-choir-gavi": {
-  "anchor": "ev-2026-12-19-concerto-di-natale-freedom-sisters-gospel-choir-2",
+  "anchor": "ev-2026-12-19-concerto-di-natale-freedom-sisters-gospel-choir",
   "categoria": "Musica",
   "citta": "Gavi",
   "consigliato": "No",
@@ -10549,7 +10550,7 @@
   "ora": "21:00",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 618,
+  "riga": 612,
   "slug": "concerto-di-natale-freedom-sisters-gospel-choir-gavi",
   "updated": "2026-11-30"
  },
@@ -10579,6 +10580,7 @@
   "prov": "AL",
   "riga": 617,
   "slug": "concerto-di-natale-freedom-sisters-gospel-choir-ovada",
+  "spostata": "concerto-di-natale-freedom-sisters-gospel-choir-gavi",
   "updated": "2026-11-30"
  },
  "concerto-di-natale-freedom-sisters-gospel-choir-varazze": {
@@ -10606,6 +10608,7 @@
   "prezzo": "Non indicato",
   "prov": "AL",
   "riga": 616,
+  "ritirata": "2026-11-30",
   "slug": "concerto-di-natale-freedom-sisters-gospel-choir-varazze",
   "updated": "2026-11-30"
  },
@@ -10633,7 +10636,7 @@
   "ora": "21:00",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 615,
+  "riga": 611,
   "slug": "concerto-di-natale-freedom-sisters-gospel-choir-villaromagnano",
   "updated": "2026-11-30"
  },
@@ -10689,7 +10692,7 @@
   "ora": "21:00",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 588,
+  "riga": 584,
   "slug": "concerto-gospel-del-coro-p-voices-pro-loco-spigno-spigno-monferrato",
   "updated": "2026-11-30"
  },
@@ -10717,7 +10720,7 @@
   "ora": "21:00",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 558,
+  "riga": 555,
   "slug": "concerto-gospel-di-natale-pontecurone",
   "updated": "2026-11-30"
  },
@@ -10746,7 +10749,7 @@
   "ora": "20:30",
   "prezzo": "Ingresso a offerta libera per finanziare i progetti di Luminas APS",
   "prov": "AL",
-  "riga": 580,
+  "riga": 577,
   "slug": "concerto-gospel-saint-nicholas-gospel-choir-serravalle-scrivia",
   "updated": "2026-11-30"
  },
@@ -10774,7 +10777,7 @@
   "ora": "17:30",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 572,
+  "riga": 569,
   "slug": "concerto-natalizio-della-corale-alta-val-borbera-e-cabella-ligure",
   "updated": "2026-11-30"
  },
@@ -11504,7 +11507,7 @@
   "ora": "10:00",
   "prezzo": "Gratuito",
   "prov": "AL",
-  "riga": 613,
+  "riga": 609,
   "slug": "costruisci-la-tua-casetta-di-natale-marty-s-home-l-volpedo",
   "updated": "2026-11-30"
  },
@@ -13159,7 +13162,7 @@
   "ora": "16:00",
   "prezzo": "Ingresso libero",
   "prov": "AL",
-  "riga": 596,
+  "riga": 592,
   "slug": "emozioni-di-natale-pro-loco-sanse-san-sebastiano-curone",
   "updated": "2026-11-30"
  },
@@ -14192,7 +14195,7 @@
   "ora": "18:00",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 543,
+  "riga": 542,
   "slug": "extravaganza-spettacolo-di-luca-regina-a-n-c-valenza",
   "updated": "2026-11-30"
  },
@@ -17223,7 +17226,7 @@
   "ora": "16:00",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 573,
+  "riga": 570,
   "slug": "festa-di-natale-a-vignole-borbera-con-la-junior-ba",
   "updated": "2026-11-30"
  },
@@ -17619,7 +17622,7 @@
   "ora": "11:00-18:00",
   "prezzo": "Ingresso libero",
   "prov": "AL",
-  "riga": 575,
+  "riga": 572,
   "slug": "festa-natalizia-con-mercatino-e-animazione-per-bam-borghetto-di-borbera",
   "updated": "2026-11-30"
  },
@@ -21503,6 +21506,7 @@
   "prov": "AL",
   "riga": 538,
   "slug": "gioie-natalizie-mercatino-di-natale-pro-loco-di-va-valenza",
+  "spostata": "natale-in-marcia-a-2-e-4-zampe-le-oche-dog-park-valenza",
   "updated": "2026-11-30"
  },
  "gioie-natalizie-valenza": {
@@ -21726,7 +21730,7 @@
   "ora": "15:00",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 556,
+  "riga": 553,
   "slug": "giornata-della-riconoscenza-pontecurone",
   "updated": "2026-11-30"
  },
@@ -24338,6 +24342,7 @@
   "prezzo": "Ingresso libero",
   "prov": "AL",
   "riga": 545,
+  "ritirata": "2026-11-30",
   "slug": "happy-christmas-happy-hour-babbo-natale-street-ban-valenza",
   "updated": "2026-11-30"
  },
@@ -26018,7 +26023,7 @@
   "ora": "21:00",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 565,
+  "riga": 562,
   "slug": "il-natale-e-coro-diretto-da-gheltrito-bistagno",
   "updated": "2026-11-30"
  },
@@ -26214,7 +26219,7 @@
   "ora": "9:30-18:00",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 622,
+  "riga": 616,
   "slug": "il-piccolo-principe-open-day-valenza",
   "updated": "2026-11-30"
  },
@@ -26965,7 +26970,7 @@
   "ora": "12:00",
   "prezzo": "Ingresso libero",
   "prov": "AL",
-  "riga": 587,
+  "riga": 583,
   "slug": "inaugurazione-del-presepe-monumentale-del-maestro-volpedo",
   "updated": "2026-11-30"
  },
@@ -27078,7 +27083,7 @@
   "ora": "16:15",
   "prezzo": "Ingresso libero",
   "prov": "AL",
-  "riga": 559,
+  "riga": 556,
   "slug": "inaugurazione-presepe-bistagno",
   "updated": "2026-11-30"
  },
@@ -27670,7 +27675,7 @@
   "ora": "20:00",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 552,
+  "riga": 549,
   "slug": "karaoke-di-natale-con-dress-code-natalizio-valenza",
   "updated": "2026-11-30"
  },
@@ -27896,7 +27901,7 @@
   "ora": "da verificare",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 609,
+  "riga": 605,
   "slug": "l-albero-di-natale-dell-oratorio-molare",
   "updated": "2026-11-30"
  },
@@ -28210,7 +28215,7 @@
   "ora": "16:30-18:00",
   "prezzo": "Ingresso a offerta libera per finanziare i progetti di Luminas APS",
   "prov": "AL",
-  "riga": 577,
+  "riga": 574,
   "slug": "la-banda-di-tutti-consulta-pari-opportunita-lumina-serravalle-scrivia",
   "updated": "2026-11-30"
  },
@@ -28239,6 +28244,7 @@
   "prezzo": "Non indicato",
   "prov": "AL",
   "riga": 547,
+  "ritirata": "2026-11-30",
   "slug": "la-befana-tutte-le-feste-porta-via-anima-azione-valenza",
   "updated": "2026-11-30"
  },
@@ -29223,7 +29229,7 @@
   "ora": "16:30-18:00",
   "prezzo": "Ingresso a offerta libera per finanziare i progetti di Luminas APS",
   "prov": "AL",
-  "riga": 579,
+  "riga": 576,
   "slug": "la-nostra-mostra-consulta-pari-opportunita-luminas-serravalle-scrivia",
   "updated": "2026-11-30"
  },
@@ -30343,7 +30349,7 @@
   "ora": "17:30-18:30",
   "prezzo": "Gratuito",
   "prov": "AL",
-  "riga": 582,
+  "riga": 579,
   "slug": "laboratorio-bambini-la-ghirlanda-di-natale-cnos-fa-serravalle-scrivia",
   "updated": "2026-11-30"
  },
@@ -30761,7 +30767,7 @@
   "ora": "15:00",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 569,
+  "riga": 566,
   "slug": "laboratorio-decorazioni-natalizie-e-accensione-luc-albera-ligure",
   "updated": "2026-11-30"
  },
@@ -30790,7 +30796,7 @@
   "ora": "16:30",
   "prezzo": "Gratuito",
   "prov": "AT",
-  "riga": 607,
+  "riga": 603,
   "slug": "laboratorio-di-arti-manuali-bottega-altromercato-asti",
   "updated": "2026-11-30"
  },
@@ -30903,7 +30909,7 @@
   "ora": "vari",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 595,
+  "riga": 591,
   "slug": "laboratorio-di-cioccolatini-con-gerry-serravalle-scrivia",
   "updated": "2026-11-30"
  },
@@ -31243,7 +31249,7 @@
   "ora": "15:00",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 581,
+  "riga": 578,
   "slug": "laboratorio-di-natale-pro-loco-isolana-isola-sant-antonio",
   "updated": "2026-11-30"
  },
@@ -31359,7 +31365,7 @@
   "ora": "9:30-12:30",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 567,
+  "riga": 564,
   "slug": "laboratorio-di-preparazione-decorazioni-floreali-a-cabella-ligure",
   "updated": "2026-11-30"
  },
@@ -34354,7 +34360,7 @@
   "ora": "16:30-18:00",
   "prezzo": "Ingresso a offerta libera per finanziare i progetti di Luminas APS",
   "prov": "AL",
-  "riga": 578,
+  "riga": 575,
   "slug": "mandala-di-natale-con-la-natura-consulta-pari-oppo-serravalle-scrivia",
   "updated": "2026-11-30"
  },
@@ -35027,7 +35033,7 @@
   "ora": "vari",
   "prezzo": "Ingresso libero",
   "prov": "AT",
-  "riga": 606,
+  "riga": 602,
   "slug": "mercatini-di-natale-buttigliera-d-asti",
   "updated": "2026-11-30"
  },
@@ -35055,7 +35061,7 @@
   "ora": "vari",
   "prezzo": "Ingresso libero",
   "prov": "AT",
-  "riga": 604,
+  "riga": 600,
   "slug": "mercatini-di-natale-castel-boglione",
   "updated": "2026-11-30"
  },
@@ -35113,7 +35119,7 @@
   "ora": "10:00",
   "prezzo": "Ingresso libero",
   "prov": "AT",
-  "riga": 598,
+  "riga": 594,
   "slug": "mercatini-di-natale-comitato-palio-borgo-viatosto-rocchetta-tanaro",
   "updated": "2026-11-30"
  },
@@ -35570,7 +35576,7 @@
   "ora": "10:00-17:00",
   "prezzo": "Ingresso libero",
   "prov": "AT",
-  "riga": 603,
+  "riga": 599,
   "slug": "mercatini-di-natale-pro-loco-castagnole-delle-lanz-castagnole-delle-lanze",
   "updated": "2026-11-30"
  },
@@ -35969,7 +35975,7 @@
   "ora": "08:00-18:00",
   "prezzo": "Ingresso libero",
   "prov": "AL",
-  "riga": 562,
+  "riga": 559,
   "slug": "mercatino-dell-antiquariato-bistagno",
   "updated": "2026-11-30"
  },
@@ -36054,7 +36060,7 @@
   "ora": "vari",
   "prezzo": "Ingresso libero",
   "prov": "AT",
-  "riga": 623,
+  "riga": 617,
   "slug": "mercatino-di-natale-a-soglio",
   "updated": "2026-11-30"
  },
@@ -36310,7 +36316,7 @@
   "ora": "da verificare",
   "prezzo": "Ingresso libero",
   "prov": "AL",
-  "riga": 571,
+  "riga": 568,
   "slug": "mercatino-di-natale-nel-borgo-di-grondona",
   "updated": "2026-11-30"
  },
@@ -36623,7 +36629,7 @@
   "ora": "15:30",
   "prezzo": "5 euro",
   "prov": "AL",
-  "riga": 612,
+  "riga": 608,
   "slug": "merry-grinchmas-anima-azione-alessandria",
   "updated": "2026-11-30"
  },
@@ -37044,7 +37050,7 @@
   "ora": "20:30",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 548,
+  "riga": 545,
   "slug": "modelli-per-un-giorno-r-a-f-e-borra-valenza",
   "updated": "2026-11-30"
  },
@@ -37267,7 +37273,7 @@
   "ora": "10:10",
   "prezzo": "Ingresso libero",
   "prov": "AL",
-  "riga": 590,
+  "riga": 586,
   "slug": "morning-christmas-magia-di-natale-in-via-bissati-alessandria",
   "updated": "2026-11-30"
  },
@@ -38580,7 +38586,7 @@
   "ora": "11:00",
   "prezzo": "Ingresso libero",
   "prov": "AT",
-  "riga": 601,
+  "riga": 597,
   "slug": "natale-in-bancarella-comitato-palio-borgo-viatosto",
   "updated": "2026-11-30"
  },
@@ -38608,7 +38614,7 @@
   "ora": "15:00",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 539,
+  "riga": 538,
   "slug": "natale-in-marcia-a-2-e-4-zampe-le-oche-dog-park-valenza",
   "updated": "2026-11-30"
  },
@@ -38664,7 +38670,7 @@
   "ora": "10:00-17:00",
   "prezzo": "Ingresso libero",
   "prov": "AL",
-  "riga": 555,
+  "riga": 552,
   "slug": "natale-in-piazza-pontecurone",
   "updated": "2026-11-30"
  },
@@ -38720,7 +38726,7 @@
   "ora": "15:30",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 564,
+  "riga": 561,
   "slug": "natale-per-i-bambini-pomeriggio-di-sorprese-e-mere-bistagno",
   "updated": "2026-11-30"
  },
@@ -40352,7 +40358,7 @@
   "ora": "17:30-19:30",
   "prezzo": "Gratuito",
   "prov": "AL",
-  "riga": 611,
+  "riga": 607,
   "slug": "open-day-scuola-dell-infanzia-bosco-m-go-bosco-marengo",
   "updated": "2026-11-30"
  },
@@ -40551,7 +40557,7 @@
   "ora": "10:00-12:00",
   "prezzo": "Gratuito",
   "prov": "AL",
-  "riga": 593,
+  "riga": 589,
   "slug": "open-day-scuola-dell-infanzia-giriodi-francavilla-bisio",
   "updated": "2026-11-30"
  },
@@ -40608,7 +40614,7 @@
   "ora": "17:00",
   "prezzo": "Gratuito",
   "prov": "AL",
-  "riga": 621,
+  "riga": 615,
   "slug": "open-day-scuola-primaria-di-pontestura",
   "updated": "2026-11-30"
  },
@@ -41505,7 +41511,7 @@
   "ora": "vari",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 594,
+  "riga": 590,
   "slug": "oviglio-accendiamo-il-natale",
   "updated": "2026-11-30"
  },
@@ -42908,7 +42914,7 @@
   "ora": "15:00",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 541,
+  "riga": 540,
   "slug": "piccoli-suoni-lab-laboratori-musicali-per-bambini-valenza",
   "updated": "2026-11-30"
  },
@@ -44148,7 +44154,7 @@
   "ora": "vari",
   "prezzo": "Ingresso libero",
   "prov": "AT",
-  "riga": 605,
+  "riga": 601,
   "slug": "pregustando-il-natale-cerro-tanaro",
   "updated": "2026-11-30"
  },
@@ -44346,7 +44352,7 @@
   "ora": "21:00",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 550,
+  "riga": 547,
   "slug": "presentazione-libro-prima-di-dimenticare-di-gian-l-valenza",
   "updated": "2026-11-30"
  },
@@ -44431,7 +44437,7 @@
   "ora": "16:00",
   "prezzo": "Ingresso libero",
   "prov": "AT",
-  "riga": 599,
+  "riga": 595,
   "slug": "presepe-vivente-comitato-palio-borgo-viatosto",
   "updated": "2026-11-30"
  },
@@ -44829,7 +44835,7 @@
   "ora": "21:00",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 551,
+  "riga": 548,
   "slug": "primo-concerto-di-natale-della-fondazione-cral-beg-valenza",
   "updated": "2026-11-30"
  },
@@ -45271,7 +45277,7 @@
   "ora": "21:00",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 544,
+  "riga": 543,
   "slug": "quattro-salti-in-teatro-musical-di-natale-gaiamusi-valenza",
   "updated": "2026-11-30"
  },
@@ -48256,7 +48262,7 @@
   "ora": "20:30",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 554,
+  "riga": 551,
   "slug": "sanremo-vs-hit-parade-pro-loco-pontecurone",
   "updated": "2026-11-30"
  },
@@ -48764,7 +48770,7 @@
   "ora": "16:45-18:45",
   "prezzo": "Gratuito",
   "prov": "AL",
-  "riga": 591,
+  "riga": 587,
   "slug": "scuola-aperta-il-mondo-dei-bambini-scuola-dell-inf-novi-ligure",
   "updated": "2026-11-30"
  },
@@ -48821,7 +48827,7 @@
   "ora": "10:00-12:00",
   "prezzo": "Gratuito",
   "prov": "AL",
-  "riga": 592,
+  "riga": 588,
   "slug": "scuole-aperte-i-c-de-simoni-gavi-francavilla-bisio",
   "updated": "2026-11-30"
  },
@@ -49491,7 +49497,7 @@
   "ora": "14:30",
   "prezzo": "Ingresso libero",
   "prov": "AL",
-  "riga": 584,
+  "riga": 580,
   "slug": "sfilata-delle-moto-con-i-babbi-natale-alessandria",
   "updated": "2026-11-30"
  },
@@ -51371,7 +51377,7 @@
   "ora": "22:00",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 557,
+  "riga": 554,
   "slug": "summer-jam-boiler-room-pontecurone",
   "updated": "2026-11-30"
  },
@@ -55070,7 +55076,7 @@
   "ora": "20:00",
   "prezzo": "Non indicato",
   "prov": "AT",
-  "riga": 600,
+  "riga": 596,
   "slug": "viatostombola-xx-edizione-comitato-palio-borgo-via-asti",
   "updated": "2026-11-30"
  },
@@ -55325,7 +55331,7 @@
   "ora": "23:30",
   "prezzo": "Ingresso libero",
   "prov": "AT",
-  "riga": 602,
+  "riga": 598,
   "slug": "vigilia-sul-sagrato-comitato-palio-borgo-viatosto",
   "updated": "2026-11-30"
  },
