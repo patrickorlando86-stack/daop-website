@@ -632,6 +632,18 @@ def render_tappe(v, volumi, oggi, ctx=None):
             {"@type": "ListItem", "position": 2, "name": "Ginetto l'Esploratore", "item": PAGE_URL},
             {"@type": "ListItem", "position": 3, "name": paese, "item": url}]},
     ]}
+    # La fascia illustrata del paese (01/12/2026, prima Novi Ligure): chiave
+    # "fascia" del volume = base del nome in assets/ginetto/fasce/, con
+    # <base>-1600.webp e <base>-800.webp (il taglio per il telefono, coi
+    # personaggi). E' la .ev-hero--img di PAGINA_CSS, la stessa di Halloween:
+    # testo a sinistra sul velo, disegno a destra. Senza i due file la fascia
+    # resta quella blu di sempre.
+    hero_cls, hero_style = "", ""
+    base = v.get("fascia", "")
+    if base and esiste(f"{base}-1600.webp") and esiste(f"{base}-800.webp"):
+        hero_cls = " ev-hero--img gn-hero"
+        hero_style = (f' style="--fascia:url(/{base}-1600.webp);'
+                      f'--fascia-m:url(/{base}-800.webp)"')
     immagine = (f"{G.SITE_URL}/{v['copertina']}" if esiste(v.get("copertina", ""))
                 else f"{G.SITE_URL}/assets/ginetto/og-esploratore.jpg")
 
@@ -674,7 +686,7 @@ def render_tappe(v, volumi, oggi, ctx=None):
 <body>
 {nav}
 <main id="contenuto">
-<header class="page-hero ev-hero">
+<header class="page-hero ev-hero{hero_cls}"{hero_style}>
   <div class="page-hero-inner">
     <div class="ev-crumb" role="navigation" aria-label="Percorso">
       <a href="/">Home</a> › <a href="/esploratore.html">Ginetto l'Esploratore</a> › <span>{e(paese)}</span>
