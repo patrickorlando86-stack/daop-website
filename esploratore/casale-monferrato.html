@@ -1232,6 +1232,11 @@ html{scroll-behavior:auto}
 .cat-divertimento-avventura{--cat-color:#c9a227;--cat-tint:rgba(201,162,39,0.16);--cat-ink:#846a1a}
 .cat-ristorazione{--cat-color:#8a7f9b;--cat-tint:rgba(138,127,155,0.16);--cat-ink:#6f6580}
 
+/* La fascia di un paese ha il cielo a sinistra apposta per il titolo: su
+   schermo largo il blocco centrato del titolo finiva sopra i palazzi e
+   lasciava vuoto il cielo. Qui il testo va a sinistra, largo al massimo il
+   40% (01/12/2026). Sul telefono non cambia niente: il disegno sta sotto. */
+@media(min-width:901px){.gn-hero .page-hero-inner{margin:0 0 0 clamp(24px,6vw,120px);max-width:min(40%,560px)}}
 .gn-wrap h2{margin:34px 0 10px;font-size:1.3rem;line-height:1.32}
 .gn-wrap>p{margin:0 0 12px;line-height:1.7;max-width:66ch}
 .gn-wrap>p a{color:var(--navy,#2d4a5c);text-decoration:underline;text-underline-offset:2px}
