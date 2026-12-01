@@ -230,7 +230,7 @@
    "paese": "Novi Ligure",
    "saluto": "Si parte da Piazza Dellepiane: sulla facciata di Palazzo Negroni cerca le due meridiane! Poi sali al Parco Castello e guarda Novi dall'alto. In mezzo, una fetta di focaccia ci sta sempre.",
    "provincia": "Alessandria",
-   "descrizione": "Novi è in Piemonte: perché allora si chiama Ligure? Ginetto lo scopre tappa dopo tappa, tra le meridiane di Piazza Dellepiane, il Teatro Marenco, le biciclette dei Campionissimi, il cioccolato e la focaccia. In ogni illustrazione si nasconde Briciola, la topolina: trovarla è il gioco che accompagna la lettura.",
+   "descrizione": "Novi è in Piemonte: perché allora si chiama Ligure? Ginetto lo scopre tappa dopo tappa, tra le meridiane di Piazza Dellepiane, la palla di cannone di via Roma, il Teatro Marenco, le biciclette dei Campionissimi, il cioccolato e la focaccia. In ogni illustrazione si nasconde Briciola, la topolina: trovarla è il gioco che accompagna la lettura.",
    "copertina": "assets/ginetto/copertine/vol-5-novi-ligure.webp",
    "copertina_alt": "Copertina del volume 5 di Ginetto l'Esploratore, dedicato a Novi Ligure",
    "amazon": "https://amzn.eu/d/0ahQ73RS",
@@ -239,6 +239,10 @@
     {
      "nome": "Piazza Dellepiane",
      "testo": "Davanti c'è la Collegiata di Santa Maria Assunta, al centro la Fontana del Sale. Sulla facciata dipinta di Palazzo Negroni si cercano due meridiane di epoca napoleonica: una segnava l'ora, l'altra quanto mancava al tramonto."
+    },
+    {
+     "nome": "La palla di cannone di via Roma",
+     "testo": "Accanto alla chiesa di San Pietro, al numero 79 di via Roma, una piccola targa e una vera palla di cannone nel muro. Ricorda la battaglia di Novi del 15 agosto 1799, fra francesi, austriaci e russi. In cima alla collina la chiesa del Carmine fu distrutta quel giorno; la sua Madonna si salvò ed è in San Pietro."
     },
     {
      "nome": "Il Teatro Marenco",
