@@ -796,7 +796,10 @@ module.exports = async function corsi(browser) {
       resto = resto.replace(re, ' ');
     }
   }
-  const senzaCorsi = nominati.filter((n) => !testiDati.citta.includes(slug(n)));
+  // Il comune del foglio puo' portare la localita' dietro ("Frabosa Sottana -
+  // Prato Nevoso", 01/12/2026): il nome del comune c'e', e i corsi pure.
+  const senzaCorsi = nominati.filter((n) => !testiDati.citta
+    .some((c) => c === slug(n) || c.startsWith(`${slug(n)}-`)));
   r.ok(noti.length > 0 && senzaCorsi.length === 0, !noti.length
     ? 'data/luoghi-comuni.json manca: non so quali nomi di comune cercare'
     : senzaCorsi.length
