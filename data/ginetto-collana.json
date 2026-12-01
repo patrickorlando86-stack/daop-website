@@ -81,6 +81,7 @@
    "provincia": "Alessandria",
    "descrizione": "Lungo la Scrivia, Ginetto arriva al paese di Matteo Bandello e ne gira le vie, il castello e le cascine intorno, sulle tracce dell'oro blu. Come nel primo volume, in ogni illustrazione si nasconde Briciola: trovarla è il gioco che accompagna la lettura.",
    "copertina": "assets/ginetto/copertine/vol-2-castelnuovo-scrivia.webp",
+   "fascia": "assets/ginetto/fasce/castelnuovo-scrivia",
    "copertina_alt": "Copertina del volume 2 di Ginetto l'Esploratore, dedicato a Castelnuovo Scrivia",
    "amazon": "https://www.amazon.it/dp/B0HCBRNTVV",
    "materiali": [
@@ -324,6 +325,7 @@
    "provincia": "Alessandria",
    "descrizione": "Mancano tre giorni al compleanno di Fresonara e Giulia e i suoi amici devono preparare una recita, ma il palco è vuoto. Ginetto li accompagna dal castello all'Orba, dal campanile a cipolla al vecchio gelso, a caccia delle storie da mettere in scena. In fondo al libro c'è il copione per rifare la recita a scuola, e in ogni tappa si nasconde Briciola.",
    "copertina": "assets/ginetto/copertine/vol-7-fresonara.webp",
+   "fascia": "assets/ginetto/fasce/fresonara",
    "copertina_alt": "Copertina del volume 7 di Ginetto l'Esploratore, dedicato a Fresonara",
    "amazon": "https://amzn.eu/d/011dYLWL",
    "materiali": [],
