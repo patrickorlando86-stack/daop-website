@@ -2359,6 +2359,17 @@
     "pagina": true,
     "ultima": "2026-10-31"
    },
+   "addobba-il-paleoalbero-di-natale-asti": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Museo Paleontologico",
+    "manifest": "Dicembre al Museo - Le Giornate delle Famiglie",
+    "nome": "Addobba il Paleoalbero di Natale",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-08"
+   },
    "al-mercato-di-natale-eo-arte-asti": {
     "anni": [
      2026
@@ -2402,6 +2413,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-09-27"
+   },
+   "babbo-natale-esiste-compagnia-teatrali-asti": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Polisala Torretta",
+    "manifest": "",
+    "nome": "Babbo Natale Esiste? - Compagnia TeatrAli",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-06"
    },
    "benvenuti-al-centro-per-le-famiglie-centro-per-le-asti": {
     "anni": [
@@ -2722,6 +2744,17 @@
     "pagina": true,
     "ultima": "2026-10-11"
    },
+   "i-coralli-fossili-del-monferrato-e-il-mare-tropica-asti": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Museo Paleontologico",
+    "manifest": "Dicembre al Museo - Le Giornate delle Famiglie",
+    "nome": "I coralli fossili del Monferrato e il Mare tropicale che non c'è più...",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-19"
+   },
    "il-magico-paese-di-natale-asti": {
     "anni": [
      2026
@@ -2837,11 +2870,11 @@
      2026
     ],
     "luogo": "Museo Paleontologico",
-    "manifest": "Novembre al Museo - Le Giornate delle Famiglie",
+    "manifest": "Dicembre al Museo - Le Giornate delle Famiglie",
     "nome": "Megalodonte: il mare del Monferrato e i suoi abitanti",
     "organizza": "",
     "pagina": true,
-    "ultima": "2026-11-15"
+    "ultima": "2026-12-13"
    },
    "mercatini-di-natale-magico-paese-di-natale-asti": {
     "anni": [
@@ -3598,6 +3631,17 @@
     "pagina": true,
     "ultima": "2026-10-29"
    },
+   "la-magia-del-natale-pro-loco-basaluzzo": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazzale della Scuola",
+    "manifest": "",
+    "nome": "La Magia del Natale - Pro Loco Basaluzzo",
+    "organizza": "Pro Loco Basaluzzo",
+    "pagina": true,
+    "ultima": "2026-12-17"
+   },
    "passeggiata-cicloturistica-per-bambini-e-bambine-c-basaluzzo": {
     "anni": [
      2026
@@ -3944,6 +3988,39 @@
     "pagina": true,
     "ultima": "2026-10-25"
    },
+   "concerto-del-coro-gospel-di-pozzolo-associazione-a-borghetto-di-borbera": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Chiesa Parrocchiale di San Vittore",
+    "manifest": "Natale a Borghetto",
+    "nome": "Concerto del Coro Gospel di Pozzolo - Associazione AQ Luoghi d'Incontri",
+    "organizza": "Associazione AQ Luoghi d'Incontri",
+    "pagina": true,
+    "ultima": "2026-12-08"
+   },
+   "concerto-del-corpo-musicale-andrea-ed-ennio-mongia-borghetto-di-borbera": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Chiesa di San Vittore",
+    "manifest": "Natale a Borghetto",
+    "nome": "Concerto del Corpo Musicale Andrea ed Ennio Mongiardini",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-21"
+   },
+   "concerto-della-junior-orchestra-giovanile-di-fiati-borghetto-di-borbera": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Chiesa di San Vittore",
+    "manifest": "Natale a Borghetto",
+    "nome": "Concerto della Junior - Orchestra Giovanile di Fiati",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-28"
+   },
    "festa-natalizia-con-mercatino-e-animazione-per-bam-borghetto-di-borbera": {
     "anni": [
      2026
@@ -3955,6 +4032,17 @@
     "pagina": true,
     "ultima": "2026-12-20"
    },
+   "fiaccolata-al-santuario-della-madonna-della-neve-borghetto-di-borbera": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Bar Walter",
+    "manifest": "Natale a Borghetto",
+    "nome": "Fiaccolata al Santuario della Madonna della Neve",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-19"
+   },
    "laboratorio-di-pittura-per-bambini-e-ragazzi-assoc-borghetto-di-borbera": {
     "anni": [
      2026
@@ -3965,6 +4053,28 @@
     "organizza": "Associazione Amici dell'Arte di Serravalle Scrivia",
     "pagina": true,
     "ultima": "2026-08-30"
+   },
+   "mercatino-artigianale-pro-loco-di-persi-borghetto-di-borbera": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Via Roma",
+    "manifest": "Natale a Borghetto",
+    "nome": "Mercatino Artigianale - Pro Loco di Persi",
+    "organizza": "Pro Loco di Persi",
+    "pagina": true,
+    "ultima": "2026-12-20"
+   },
+   "pranzo-e-merenda-con-babbo-natale-borghetto-di-borbera": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Europa",
+    "manifest": "Natale a Borghetto",
+    "nome": "Pranzo e Merenda con Babbo Natale",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-20"
    }
   },
   "nome": "Borghetto di Borbera",
@@ -4140,6 +4250,17 @@
     "luogo": "Scuola dell'Infanzia di Bosco Marengo",
     "manifest": "",
     "nome": "Open Day - Scuola dell'Infanzia Bosco M.go",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-18"
+   },
+   "open-day-scuola-primaria-di-bosco-marengo": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Scuola Primaria di Bosco Marengo",
+    "manifest": "",
+    "nome": "Open Day Scuola Primaria di Bosco Marengo",
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-18"
@@ -5607,6 +5728,17 @@
  },
  "calamandrana": {
   "eventi": {
+   "mercatini-di-natale-calamandrana": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Dante",
+    "manifest": "Mercatini di Natale - Calamandrana 2026",
+    "nome": "Mercatini di Natale - Calamandrana 2026",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-12"
+   },
    "open-day-scuola-dell-infanzia-don-stefano-minetti-calamandrana": {
     "anni": [
      2026,
@@ -5958,6 +6090,72 @@
  },
  "canelli": {
   "eventi": {
+   "aspettando-il-natale-canelli": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Cavour",
+    "manifest": "Natale a Canelli",
+    "nome": "Aspettando il Natale",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-13"
+   },
+   "caccia-al-tesoro-canelli": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Cavour",
+    "manifest": "Natale a Canelli",
+    "nome": "Caccia al Tesoro",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-20"
+   },
+   "casetta-di-babbo-natale-asd-pedale-canellese-canelli": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Cavour",
+    "manifest": "Natale a Canelli",
+    "nome": "Casetta di Babbo Natale - ASD Pedale Canellese",
+    "organizza": "ASD Pedale Canellese",
+    "pagina": true,
+    "ultima": "2026-12-05"
+   },
+   "casetta-di-babbo-natale-citta-di-canelli": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Cavour",
+    "manifest": "",
+    "nome": "Casetta di Babbo Natale - Città di Canelli",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-05"
+   },
+   "che-sogno-il-musical-canelli": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Teatro Balbo",
+    "manifest": "Natale a Canelli",
+    "nome": "Che Sogno il Musical",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-20"
+   },
+   "christmas-party-e-parata-dei-pupazzi-natalizi-canelli": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Cavour",
+    "manifest": "Natale a Canelli",
+    "nome": "Christmas Party e Parata dei Pupazzi Natalizi",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-19"
+   },
    "festa-della-vendemmia-canelli": {
     "anni": [
      2026
@@ -6024,6 +6222,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2027-05-22"
+   },
+   "lo-schiaccianoci-canelli": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Teatro Balbo",
+    "manifest": "Natale a Canelli",
+    "nome": "Lo Schiaccianoci",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-11"
    },
    "sport-land-la-festa-dello-sport-comune-di-canelli": {
     "anni": [
@@ -6974,6 +7183,17 @@
     "pagina": false,
     "ultima": "2026-08-14"
    },
+   "casalnoceto-c-era-una-volta": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Museo La Memoria del Passato",
+    "manifest": "Casalnoceto Accende il Natale",
+    "nome": "Casalnoceto: C'era una Volta...",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-06"
+   },
    "casalnoceto-fa-l-albero-laboratorio-artistico-comu": {
     "anni": [
      2026
@@ -7018,6 +7238,18 @@
     "pagina": true,
     "ultima": "2026-09-26"
    },
+   "casalnoceto-kids-winter": {
+    "anni": [
+     2026,
+     2027
+    ],
+    "luogo": "Biblioteca Comunale",
+    "manifest": "Casalnoceto Accende il Natale",
+    "nome": "Casalnoceto Kids Winter",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-05"
+   },
    "cena-in-piazza-musica-con-nico-e-franz-casalnoceto": {
     "anni": [
      2026
@@ -7040,6 +7272,50 @@
     "pagina": true,
     "ultima": "2026-08-16"
    },
+   "christmas-in-blues-casalnoceto": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Teatro SOMS",
+    "manifest": "Casalnoceto Accende il Natale",
+    "nome": "Christmas in Blues",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-18"
+   },
+   "ciak-e-natale-concerto-di-natale-casalnoceto": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Biblioteca Comunale",
+    "manifest": "Casalnoceto Accende il Natale",
+    "nome": "Ciak... è Natale! - Concerto di Natale",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-13"
+   },
+   "concerto-appennino-4-province-casalnoceto": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Teatro SOMS",
+    "manifest": "Casalnoceto Accende il Natale",
+    "nome": "Concerto «Appennino 4 Province»",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-27"
+   },
+   "concerto-gospel-pranzo-dell-amicizia-e-ciak-e-nata-casalnoceto": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Museo La Memoria del Passato",
+    "manifest": "Casalnoceto Accende il Natale",
+    "nome": "Concerto Gospel · Pranzo dell'Amicizia e Ciak... è Natale!",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-20"
+   },
    "i-bambini-e-le-loro-famiglie-percorsi-per-crescere-casalnoceto": {
     "anni": [
      2026
@@ -7061,6 +7337,28 @@
     "organizza": "",
     "pagina": false,
     "ultima": "2026-09-24"
+   },
+   "inaugurazione-di-microcosmi-casalnoceto": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Museo La Memoria del Passato",
+    "manifest": "Casalnoceto Accende il Natale",
+    "nome": "Inaugurazione di «Microcosmi»",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-19"
+   },
+   "italodisko-casalnoceto": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Teatro SOMS",
+    "manifest": "Casalnoceto Accende il Natale",
+    "nome": "Italodisko",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-08"
    },
    "kids-move-final-fest-comune-di-casalnoceto": {
     "anni": [
@@ -7106,6 +7404,17 @@
     "pagina": false,
     "ultima": "2026-08-14"
    },
+   "letture-sotto-l-albero-casalnoceto": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Biblioteca Comunale",
+    "manifest": "Casalnoceto Accende il Natale",
+    "nome": "Letture Sotto l'Albero",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-22"
+   },
    "mercatino-di-natale-di-casalnoceto": {
     "anni": [
      2026
@@ -7113,6 +7422,17 @@
     "luogo": "Piazza del paese",
     "manifest": "",
     "nome": "Mercatino di Natale di Casalnoceto",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-12"
+   },
+   "natale-a-quattro-zampe-pazzoshow-e-pony-christmas-casalnoceto": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Teatro SOMS",
+    "manifest": "Casalnoceto Accende il Natale",
+    "nome": "Natale a Quattro Zampe, Pazzoshow e Pony Christmas",
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-12"
@@ -7573,6 +7893,72 @@
  },
  "castagnolemonferrato": {
   "eventi": {
+   "accensione-luci-albero-di-natale-pro-loco-castagno-castagnole-monferrato": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Municipio di Castagnole Monferrato",
+    "manifest": "Oro Incenso Mirra - Presepi nel Monferrato",
+    "nome": "Accensione Luci Albero di Natale - Pro Loco Castagnole Monferrato",
+    "organizza": "Pro Loco Castagnole Monferrato",
+    "pagina": true,
+    "ultima": "2026-12-06"
+   },
+   "apertura-mostra-dei-presepi-pro-loco-castagnole-mo-castagnole-monferrato": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Tenuta La Mercantile",
+    "manifest": "Oro Incenso Mirra - Presepi nel Monferrato",
+    "nome": "Apertura Mostra dei Presepi - Pro Loco Castagnole Monferrato",
+    "organizza": "Pro Loco Castagnole Monferrato",
+    "pagina": true,
+    "ultima": "2026-12-06"
+   },
+   "concerto-di-natale-corale-di-san-martino-castagnole-monferrato": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Teatro di Castagnole Monferrato",
+    "manifest": "Oro Incenso Mirra - Presepi nel Monferrato",
+    "nome": "Concerto di Natale - Corale di San Martino",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-19"
+   },
+   "degustazione-ruche-e-vini-della-cantina-sociale-castagnole-monferrato": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Cantina Sociale di Castagnole Monferrato",
+    "manifest": "Oro Incenso Mirra - Presepi nel Monferrato",
+    "nome": "Degustazione Ruché e Vini della Cantina Sociale",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-28"
+   },
+   "duo-violino-pianoforte-concerto-di-natale-castagnole-monferrato": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Tenuta La Mercantile",
+    "manifest": "Oro Incenso Mirra - Presepi nel Monferrato",
+    "nome": "Duo Violino Pianoforte - Concerto di Natale",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-27"
+   },
+   "messa-di-natale-con-brindisi-e-cioccolata-calda-pr-castagnole-monferrato": {
+    "anni": [
+     2026
+    ],
+    "luogo": "",
+    "manifest": "Oro Incenso Mirra - Presepi nel Monferrato",
+    "nome": "Messa di Natale con Brindisi e Cioccolata Calda - Pro Loco Castagnole Monferrato",
+    "organizza": "Pro Loco Castagnole Monferrato",
+    "pagina": true,
+    "ultima": "2026-12-24"
+   },
    "oro-incenso-mirra-presepi-nel-monferrato-castagnol-castagnole-monferrato": {
     "anni": [
      2026
@@ -7583,6 +7969,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-08"
+   },
+   "tombola-della-befana-pro-loco-castagnole-monferrat-castagnole-monferrato": {
+    "anni": [
+     2027
+    ],
+    "luogo": "",
+    "manifest": "Oro Incenso Mirra - Presepi nel Monferrato",
+    "nome": "Tombola della Befana - Pro Loco Castagnole Monferrato",
+    "organizza": "Pro Loco Castagnole Monferrato",
+    "pagina": true,
+    "ultima": "2027-01-06"
    }
   },
   "nome": "Castagnole Monferrato",
@@ -8205,6 +8602,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-10-30"
+   },
+   "mercatini-di-natale-pro-loco-castelletto-monferrat-castelletto-monferrato": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Astori",
+    "manifest": "",
+    "nome": "Mercatini di Natale - Pro Loco Castelletto Monferrato",
+    "organizza": "Pro Loco Castelletto Monferrato",
+    "pagina": true,
+    "ultima": "2026-12-13"
    },
    "sagra-della-zucca-castelletto-monferrato": {
     "anni": [
@@ -9355,6 +9763,39 @@
  },
  "cinaglio": {
   "eventi": {
+   "accensione-in-piazza-natale-a-cinaglio": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza del paese",
+    "manifest": "Natale a Cinaglio",
+    "nome": "Accensione in Piazza - Natale a Cinaglio",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-08"
+   },
+   "camminata-tra-le-case-di-babbo-natale-cinaglio": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Colle di San Felice",
+    "manifest": "Natale a Cinaglio",
+    "nome": "Camminata tra le Case di Babbo Natale",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-20"
+   },
+   "csc-in-chiesa-cinaglio": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Chiesa di Cinaglio",
+    "manifest": "Natale a Cinaglio",
+    "nome": "CSC in Chiesa",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-13"
+   },
    "festa-patronale-di-san-felice-cinaglio": {
     "anni": [
      2026
@@ -9365,6 +9806,39 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-08-20"
+   },
+   "la-befana-premiera-il-borgo-vincitore-asd-cinaglio": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Circolo Sportivo di Cinaglio",
+    "manifest": "Natale a Cinaglio",
+    "nome": "La Befana Premierà il Borgo Vincitore - ASD Cinaglio",
+    "organizza": "ASD Cinaglio",
+    "pagina": true,
+    "ultima": "2027-01-06"
+   },
+   "mercatino-di-natale-cinaglio": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Cinaglio centro",
+    "manifest": "Natale a Cinaglio",
+    "nome": "Mercatino di Natale",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-13"
+   },
+   "polenta-spezzatino-e-formaggi-pro-loco-di-cinaglio": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Pro Loco di Cinaglio",
+    "manifest": "Natale a Cinaglio",
+    "nome": "Polenta, Spezzatino e Formaggi - Pro Loco di Cinaglio",
+    "organizza": "Pro Loco di Cinaglio",
+    "pagina": true,
+    "ultima": "2026-12-13"
    }
   },
   "nome": "Cinaglio",
@@ -9628,6 +10102,17 @@
  },
  "cortazzone": {
   "eventi": {
+   "fiera-regionale-del-tartufo-cortazzone": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Struttura riscaldata",
+    "manifest": "22ª Fiera Regionale del Tartufo",
+    "nome": "22ª Fiera Regionale del Tartufo",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-05"
+   },
    "sagra-della-tagliatella-al-tartufo-cortazzone": {
     "anni": [
      2026
@@ -9727,6 +10212,23 @@
   "nome": "Cosola",
   "prov": "AL"
  },
+ "cossanobelbo": {
+  "eventi": {
+   "open-day-scuola-primaria-g-tosa-di-cossano-belbo": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Scuola Primaria G. Tosa",
+    "manifest": "",
+    "nome": "Open Day - Scuola Primaria G. Tosa di Cossano Belbo",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-14"
+   }
+  },
+  "nome": "Cossano Belbo",
+  "prov": "CN"
+ },
  "costavescovato": {
   "eventi": {
    "festa-della-vendemmia-a-valli-unite-costa-vescovato": {
@@ -9778,6 +10280,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-05"
+   },
+   "natale-in-biblioteca-costigliole-d-asti": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Sala Consiglio",
+    "manifest": "",
+    "nome": "Natale in Biblioteca",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-12"
    },
    "stramangiando-pro-loco-motta-di-costigliole-d-asti": {
     "anni": [
@@ -15193,6 +15706,17 @@
  },
  "montemagnomonferrato": {
   "eventi": {
+   "accendiamo-il-natale-montemagno-monferrato": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Umberto I",
+    "manifest": "Accendiamo il Natale 2026",
+    "nome": "Accendiamo il Natale 2026",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-06"
+   },
    "accensione-dell-albero-di-natale-comune-di-montema-montemagno-monferrato": {
     "anni": [
      2026
@@ -15663,6 +16187,17 @@
  },
  "moranosulpo": {
   "eventi": {
+   "accensione-luci-morano-sul-po": {
+    "anni": [
+     2026
+    ],
+    "luogo": "",
+    "manifest": "Dicembre Moranese",
+    "nome": "Accensione Luci",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-08"
+   },
    "al-di-dla-festa-morano-sul-po": {
     "anni": [
      2026
@@ -15673,6 +16208,61 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-09-04"
+   },
+   "consegna-letterine-a-babbo-natale-merenda-morano-sul-po": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Vie del centro",
+    "manifest": "Dicembre Moranese",
+    "nome": "Consegna Letterine a Babbo Natale + merenda",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-08"
+   },
+   "le-parole-di-natale-morano-sul-po": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Sala Consiliare",
+    "manifest": "Dicembre Moranese",
+    "nome": "Le parole di Natale",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-19"
+   },
+   "letture-sulla-nostra-morano-famija-muraneisa-morano-sul-po": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Biblioteca A. Ferrari",
+    "manifest": "Dicembre Moranese",
+    "nome": "Letture sulla nostra Morano - Famija Muraneisa",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-08"
+   },
+   "messa-e-vin-brule-morano-sul-po": {
+    "anni": [
+     2026
+    ],
+    "luogo": "",
+    "manifest": "Dicembre Moranese",
+    "nome": "Messa e Vin brulè",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-24"
+   },
+   "pranzo-degli-auguri-pro-loco-morano-sul-po": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Parco Don Michelone - Palatenda",
+    "manifest": "Dicembre Moranese",
+    "nome": "Pranzo degli Auguri - Pro Loco Morano sul Po",
+    "organizza": "Pro Loco Morano sul Po",
+    "pagina": true,
+    "ultima": "2026-12-06"
    }
   },
   "nome": "Morano sul Po",
@@ -16153,6 +16743,17 @@
     "pagina": true,
     "ultima": "2026-09-30"
    },
+   "aspettando-il-natale-a-nizza-nizza-monferrato": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Oratorio Don Bosco",
+    "manifest": "Aspettando il Natale a Nizza",
+    "nome": "Aspettando il Natale a Nizza",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-08"
+   },
    "cinema-all-aperto-bad-guys-troppo-cattivi-oratorio-nizza-monferrato": {
     "anni": [
      2026
@@ -16468,6 +17069,39 @@
     "pagina": true,
     "ultima": "2026-11-21"
    },
+   "allestimento-natalizio-del-for-al-novi-ligure": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Dellepiane",
+    "manifest": "Natale in Novi",
+    "nome": "Allestimento Natalizio del FOR.AL",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-04"
+   },
+   "aspettando-il-natale-orchestra-note-di-classe-e-co-novi-ligure": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Museo dei Campionissimi",
+    "manifest": "Canti di Natale",
+    "nome": "Aspettando il Natale - Orchestra Note di Classe e Coro dell'Istituto Comprensivo 2",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-17"
+   },
+   "auguri-in-musica-coro-voci-bianche-e-giovanile-acc-novi-ligure": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Chiesa della Collegiata",
+    "manifest": "Canti di Natale",
+    "nome": "Auguri in Musica - Coro Voci Bianche e Giovanile Accademia MusicArte",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-22"
+   },
    "balloons-adventures-teatro-marenco-novi-ligure": {
     "anni": [
      2027
@@ -16516,12 +17150,12 @@
     "anni": [
      2026
     ],
-    "luogo": "DLF Piazza Falcone e Borsellino",
+    "luogo": "DLF Piazza Falcone e Borsellino 16",
     "manifest": "",
     "nome": "Board Games - Serata Giochi da Tavolo - Oltre Gioco",
     "organizza": "",
     "pagina": true,
-    "ultima": "2026-11-21"
+    "ultima": "2026-12-19"
    },
    "c-era-una-volta-sui-pattini-novi-ligure": {
     "anni": [
@@ -16534,6 +17168,17 @@
     "pagina": true,
     "ultima": "2026-12-19"
    },
+   "caccia-al-tesoro-di-natale-novi-ligure": {
+    "anni": [
+     2026
+    ],
+    "luogo": "",
+    "manifest": "Natale in Novi",
+    "nome": "Caccia al Tesoro di Natale",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-05"
+   },
    "caffe-e-laboratori-creativi-popcornkids-novi-ligure": {
     "anni": [
      2026
@@ -16544,6 +17189,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-01"
+   },
+   "cantando-la-gioia-istituto-musicale-alfredo-casell-novi-ligure": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Basilica di Santa Maria Maddalena",
+    "manifest": "Canti di Natale",
+    "nome": "Cantando la Gioia - Istituto Musicale Alfredo Casella",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-17"
    },
    "ceramica-terzo-fuoco-e-modellato-associazione-cult-novi-ligure": {
     "anni": [
@@ -16567,6 +17223,17 @@
     "pagina": true,
     "ultima": "2027-03-13"
    },
+   "christmas-workshop-centro-per-le-famiglie-villa-zu-novi-ligure": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Centro Famiglie Villa Zucca",
+    "manifest": "",
+    "nome": "Christmas Workshop - Centro per le Famiglie Villa Zucca",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-09"
+   },
    "con-il-naso-all-insu-museo-dell-apicoltura-magliet-novi-ligure": {
     "anni": [
      2026
@@ -16577,6 +17244,61 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-08-10"
+   },
+   "concerto-degli-auguri-corpo-musicale-romualdo-mare-novi-ligure": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Teatro Romualdo Marenco",
+    "manifest": "Canti di Natale",
+    "nome": "Concerto degli Auguri - Corpo Musicale Romualdo Marenco Città di Novi Ligure APS",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-19"
+   },
+   "concerto-di-natale-corale-novese-novi-ligure": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Auditorium della Biblioteca Civica",
+    "manifest": "Canti di Natale",
+    "nome": "Concerto di Natale - Corale Novese",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-20"
+   },
+   "concerto-di-natale-coro-novincanto-novi-ligure": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Chiesa della Collegiata",
+    "manifest": "Canti di Natale",
+    "nome": "Concerto di Natale - Coro Novincanto",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-18"
+   },
+   "concerto-di-santo-stefano-istituto-musicale-alfred-novi-ligure": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Chiesa di Sant'Antonio",
+    "manifest": "Canti di Natale",
+    "nome": "Concerto di Santo Stefano - Istituto Musicale Alfredo Casella",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-26"
+   },
+   "conclusione-della-caccia-al-tesoro-di-natale-e-cas-novi-ligure": {
+    "anni": [
+     2026
+    ],
+    "luogo": "",
+    "manifest": "Natale in Novi",
+    "nome": "Conclusione della Caccia al Tesoro di Natale e casetta di Babbo Natale",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-20"
    },
    "corso-di-primo-soccorso-pediatrico-novi-ligure": {
     "anni": [
@@ -16651,6 +17373,17 @@
     "luogo": "Centro Fieristico Dolci Terre di Novi",
     "manifest": "",
     "nome": "Dolci Terre di Novi - 29ª Edizione",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-05"
+   },
+   "dolci-terre-di-novi-novi-ligure": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Centro Fieristico",
+    "manifest": "Natale in Novi",
+    "nome": "Dolci Terre di Novi",
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-05"
@@ -16765,6 +17498,17 @@
     "pagina": true,
     "ultima": "2026-09-12"
    },
+   "festa-di-natale-mercatino-di-hobbistica-novi-ligure": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Corso Marenco e Via Girardengo",
+    "manifest": "Natale in Novi",
+    "nome": "Festa di Natale - Mercatino di Hobbistica",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-12"
+   },
    "festa-quartiere-g3-novi-ligure": {
     "anni": [
      2026
@@ -16786,6 +17530,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2027-02-27"
+   },
+   "gala-d-inverno-associazione-novi-musica-e-cultura-novi-ligure": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Teatro Romualdo Marenco",
+    "manifest": "Canti di Natale",
+    "nome": "Galà d'Inverno - Associazione Novi Musica e Cultura",
+    "organizza": "Associazione Novi Musica e Cultura",
+    "pagina": true,
+    "ultima": "2026-12-23"
    },
    "giochi-in-simboli-centro-paideia-di-torino-novi-ligure": {
     "anni": [
@@ -16831,6 +17586,39 @@
     "pagina": true,
     "ultima": "2026-11-19"
    },
+   "giostra-per-bambini-novi-ligure": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazzale Indipendenza",
+    "manifest": "Natale in Novi",
+    "nome": "Giostra per Bambini",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-11-27"
+   },
+   "gran-concerto-di-natale-con-il-sunshine-gospel-cho-novi-ligure": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Dellepiane",
+    "manifest": "Natale in Novi",
+    "nome": "Gran Concerto di Natale con il Sunshine Gospel Choir",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-12"
+   },
+   "groove-di-natale-concerto-live-con-expired-trio-e-novi-ligure": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Androne di Palazzo Dellepiane",
+    "manifest": "Natale in Novi",
+    "nome": "Groove di Natale - Concerto live con Expired Trio e Margherita Garavaglia",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-20"
+   },
    "halloween-party-libreria-i-girasoli-novi-ligure": {
     "anni": [
      2026
@@ -16864,6 +17652,17 @@
     "pagina": true,
     "ultima": "2026-11-21"
    },
+   "il-presepe-di-natale-panaro-novi-ligure": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Androne di Palazzo Dellepiane",
+    "manifest": "Natale in Novi",
+    "nome": "Il Presepe di Natale Panaro",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-04"
+   },
    "il-viaggio-nel-tempo-edutainment-novi-ligure": {
     "anni": [
      2026
@@ -16886,6 +17685,17 @@
     "pagina": true,
     "ultima": "2027-01-30"
    },
+   "l-albero-del-volontariato-novi-ligure": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Chiesa di San Nicolò",
+    "manifest": "Natale in Novi",
+    "nome": "L'Albero del Volontariato",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-03"
+   },
    "la-bella-mai-addormentata-teatro-marenco-novi-ligure": {
     "anni": [
      2027
@@ -16896,6 +17706,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2027-01-17"
+   },
+   "la-magia-del-natale-laboratorio-creativo-arceam-novi-ligure": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Area Bimbi - Locale Soppalco",
+    "manifest": "DolciTerreNovi 2026",
+    "nome": "La magia del Natale - Laboratorio Creativo - ARCEAM",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-06"
    },
    "la-notte-dei-pupazzi-consegna-pupazzi-la-bottega-d-novi-ligure": {
     "anni": [
@@ -17062,6 +17883,28 @@
     "pagina": true,
     "ultima": "2026-12-19"
    },
+   "mercatino-di-natale-novi-ligure": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Corso Marenco",
+    "manifest": "",
+    "nome": "Mercatino di Natale",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-12"
+   },
+   "mostra-collettiva-dei-pittori-novesi-novi-ligure": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Via Girardengo 37",
+    "manifest": "Natale in Novi",
+    "nome": "Mostra Collettiva dei Pittori Novesi",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-11-21"
+   },
    "mostra-delle-illusioni-museo-dei-campionissimi-novi-ligure": {
     "anni": [
      2026
@@ -17105,6 +17948,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2027-05-08"
+   },
+   "novantico-novi-ligure": {
+    "anni": [
+     2026
+    ],
+    "luogo": "",
+    "manifest": "Natale in Novi",
+    "nome": "Novantico",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-19"
    },
    "oceania-novi-ligure": {
     "anni": [
@@ -17205,6 +18059,17 @@
     "pagina": true,
     "ultima": "2026-12-03"
    },
+   "pista-di-pattinaggio-su-ghiaccio-novi-ligure": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza ex corriere",
+    "manifest": "Natale in Novi",
+    "nome": "Pista di Pattinaggio su Ghiaccio",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-05"
+   },
    "pittura-e-tecnica-mista-associazione-culturale-lab-novi-ligure": {
     "anni": [
      2026
@@ -17215,6 +18080,17 @@
     "organizza": "Associazione Culturale Laboratori d'Arte",
     "pagina": true,
     "ultima": "2026-10-17"
+   },
+   "presepi-nel-mondo-novi-ligure": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Galleria Perelli",
+    "manifest": "Natale in Novi",
+    "nome": "Presepi nel Mondo",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-11-24"
    },
    "sabato-nella-natura-a-il-melo-popcornkids-novi-ligure": {
     "anni": [
@@ -17271,6 +18147,17 @@
     "pagina": true,
     "ultima": "2026-11-22"
    },
+   "san-gregorio-armeno-la-magia-del-presepe-napoletan-novi-ligure": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza della Repubblica",
+    "manifest": "Natale in Novi",
+    "nome": "San Gregorio Armeno: la magia del Presepe Napoletano, raccontata dai suoi maestri",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-11"
+   },
    "sconcerto-d-amore-le-acrobazie-musicali-di-una-cop-novi-ligure": {
     "anni": [
      2027
@@ -17314,6 +18201,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-10-10"
+   },
+   "si-accendono-gli-alberi-di-natale-novi-ligure": {
+    "anni": [
+     2026
+    ],
+    "luogo": "",
+    "manifest": "Natale in Novi",
+    "nome": "Si Accendono gli Alberi di Natale",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-04"
    },
    "storie-al-parco-per-la-festa-dei-nonni-la-bottega-novi-ligure": {
     "anni": [
@@ -17380,6 +18278,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-11-07"
+   },
+   "trenino-di-natale-novi-ligure": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Via Girardengo",
+    "manifest": "Natale in Novi",
+    "nome": "Trenino di Natale",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-06"
    },
    "un-bosco-a-tutto-ritmo-presentazione-del-libro-con-novi-ligure": {
     "anni": [
@@ -18285,6 +19194,17 @@
     "pagina": true,
     "ultima": "2026-09-27"
    },
+   "mercatini-di-natale-parodi-ligure": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Centro storico Parodi Ligure",
+    "manifest": "Mercatini di Natale Parodi Ligure 2026",
+    "nome": "Mercatini di Natale Parodi Ligure 2026",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-13"
+   },
    "sagra-di-seisi-parodi-ligure": {
     "anni": [
      2026
@@ -18505,6 +19425,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-11-14"
+   },
+   "novi-kids-club-sabato-nella-natura-pasturana": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Il Melo",
+    "manifest": "Novi Kids Club - Sabato nella Natura",
+    "nome": "Novi Kids Club - Sabato nella Natura",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-05"
    },
    "passeggiata-con-le-lanterne-per-famiglia-popcornki-pasturana": {
     "anni": [
@@ -19229,6 +20160,17 @@
  },
  "pontestura": {
   "eventi": {
+   "mercatino-natalizio-pontestura": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Teatro Verdi",
+    "manifest": "",
+    "nome": "Mercatino Natalizio 2026",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-06"
+   },
    "open-day-scuola-primaria-di-pontestura": {
     "anni": [
      2026
@@ -19555,6 +20497,17 @@
     "organizza": "",
     "pagina": false,
     "ultima": "2026-08-26"
+   },
+   "natale-sotto-il-ricetto-edizione-pro-loco-portacom-portacomaro": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Ricetto di Portacomaro",
+    "manifest": "",
+    "nome": "Natale Sotto il Ricetto - 4ª Edizione - Pro Loco Portacomaro",
+    "organizza": "Pro Loco Portacomaro",
+    "pagina": true,
+    "ultima": "2026-12-12"
    },
    "non-esiste-un-pianeta-b-incontro-su-ambiente-e-cri-portacomaro": {
     "anni": [
@@ -20944,6 +21897,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-08-20"
+   },
+   "letture-di-natale-laboratorio-e-merenda-biblioteca-rocca-d-arazzo": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Biblioteca del Tempo e dei Saperi di Rocca d'Arazzo",
+    "manifest": "",
+    "nome": "Letture di Natale, Laboratorio e Merenda - Biblioteca del Tempo e dei Saperi di Rocca d'Arazzo",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-08"
    }
   },
   "nome": "Rocca d'Arazzo",
@@ -22193,9 +23157,9 @@
     "anni": [
      2026
     ],
-    "luogo": "Centro Storico",
-    "manifest": "Presepe Vivente 2026 - San Damiano d'Asti",
-    "nome": "Presepe Vivente 2026",
+    "luogo": "Cantine dei Padri Dottrinari",
+    "manifest": "",
+    "nome": "Presepe Vivente San Damiano d'Asti",
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-13"
@@ -22361,6 +23325,17 @@
     "pagina": false,
     "ultima": "2026-08-29"
    },
+   "babbo-natale-a-san-giorgio-san-giorgio-monferrato": {
+    "anni": [
+     2026
+    ],
+    "luogo": "",
+    "manifest": "Natale a San Giorgio 2026",
+    "nome": "Babbo Natale a San Giorgio",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-24"
+   },
    "camminare-il-monferrato-sul-cammino-dei-minatori-san-giorgio-monferrato": {
     "anni": [
      2026
@@ -22383,6 +23358,17 @@
     "pagina": true,
     "ultima": "2026-09-05"
    },
+   "concerto-pop-singers-choir-in-chiesa-san-giorgio-monferrato": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Chiesa Parrocchiale",
+    "manifest": "Natale a San Giorgio 2026",
+    "nome": "Concerto Pop Singers Choir in Chiesa",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-13"
+   },
    "giornata-nazionale-dell-albero-san-giorgio-monferrato": {
     "anni": [
      2026
@@ -22394,6 +23380,17 @@
     "pagina": true,
     "ultima": "2026-11-23"
    },
+   "laboratorio-di-creazione-di-decorazioni-natalizie-san-giorgio-monferrato": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Biblioteca Civica",
+    "manifest": "Natale a San Giorgio 2026",
+    "nome": "Laboratorio di Creazione di Decorazioni Natalizie in Pasta di Mais",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-11"
+   },
    "li-brogli-miracolosi-compagnia-teatrale-separe-san-giorgio-monferrato": {
     "anni": [
      2026
@@ -22404,6 +23401,17 @@
     "organizza": "",
     "pagina": false,
     "ultima": "2026-08-29"
+   },
+   "mercatini-natale-a-san-giorgio-san-giorgio-monferrato": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Centro storico",
+    "manifest": "Natale a San Giorgio 2026",
+    "nome": "Mercatini \"Natale a San Giorgio\"",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-13"
    },
    "mercatino-di-natale-a-san-giorgio-vi-edizione-san-giorgio-monferrato": {
     "anni": [
@@ -22460,6 +23468,50 @@
     "organizza": "",
     "pagina": false,
     "ultima": "2026-09-06"
+   },
+   "teatral-concerto-nativitas-con-il-gruppo-in-canto-san-giorgio-monferrato": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Chiesa Parrocchiale",
+    "manifest": "Natale a San Giorgio 2026",
+    "nome": "Teatral-Concerto \"Nativitas\" con il Gruppo In-Canto",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-08"
+   },
+   "tombolata-a-favore-di-aido-san-giorgio-monferrato": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Salone Parrocchiale",
+    "manifest": "Natale a San Giorgio 2026",
+    "nome": "Tombolata a Favore di AIDO",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-06"
+   },
+   "visita-guidata-al-castello-di-san-giorgio-m-san-giorgio-monferrato": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Castello di San Giorgio Monferrato",
+    "manifest": "Natale a San Giorgio 2026",
+    "nome": "Visita Guidata al Castello di San Giorgio M.",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-08"
+   },
+   "visite-guidate-al-castello-di-san-giorgio-m-san-giorgio-monferrato": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Castello di San Giorgio Monferrato",
+    "manifest": "Natale a San Giorgio 2026",
+    "nome": "Visite Guidate al Castello di San Giorgio M.",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-13"
    },
    "visite-guidate-al-castello-e-merenda-sinoira-con-m-san-giorgio-monferrato": {
     "anni": [
@@ -22645,6 +23697,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-10-17"
+   },
+   "mercatino-di-natale-e-grande-festa-del-gemellaggio-san-salvatore-monferrato": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Carmagnola",
+    "manifest": "Mercatino di Natale e Grande Festa del Gemellaggio",
+    "nome": "Mercatino di Natale e Grande Festa del Gemellaggio",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-06"
    },
    "tutti-a-bordo-sul-trenino-di-natale-citta-di-san-s-san-salvatore-monferrato": {
     "anni": [
@@ -23581,6 +24644,23 @@
   "nome": "Serralunga di Crea",
   "prov": "AL"
  },
+ "serravalledasti": {
+  "eventi": {
+   "clifford-il-grande-cane-rosso-pro-loco-serravalle-serravalle-d-asti": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Pro Loco Serravalle d'Asti",
+    "manifest": "Aspettando il Natale - Cinema in Pro Loco",
+    "nome": "Clifford - Il Grande Cane Rosso - Pro Loco Serravalle d'Asti",
+    "organizza": "Pro Loco Serravalle d'Asti",
+    "pagina": true,
+    "ultima": "2026-12-13"
+   }
+  },
+  "nome": "Serravalle d'Asti",
+  "prov": "AT"
+ },
  "serravallescrivia": {
   "eventi": {
    "5-installazioni-immersive-natalizie-serravalle-out-serravalle-scrivia": {
@@ -24202,6 +25282,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-11-21"
+   },
+   "natale-a-spinetta-marengo": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Via Genova",
+    "manifest": "Natale a Spinetta Marengo 2026",
+    "nome": "Natale a Spinetta Marengo 2026",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-05"
    },
    "natale-con-tim-burton-facciamo-squadra-fraschetta-spinetta-marengo": {
     "anni": [
@@ -26951,6 +28042,17 @@
  },
  "vinchio": {
   "eventi": {
+   "accensione-dell-albero-di-natale-comune-di-vinchio": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Prof. Vercelli",
+    "manifest": "",
+    "nome": "Accensione dell'Albero di Natale - Comune di Vinchio e Pro Loco Vinchio",
+    "organizza": "Comune di Vinchio e Pro Loco Vinchio",
+    "pagina": true,
+    "ultima": "2026-12-05"
+   },
    "agosto-vinchio": {
     "anni": [
      2026
