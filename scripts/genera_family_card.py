@@ -491,7 +491,7 @@ def render(pp, nav, foot, css_sito):
   </section>
   <section class="fc-sez fc-perche">
     <h2>Perché c'è la Family Card</h2>
-    <p>Con i bambini anche il costo di un corso, di una giornata sulla neve o di un pomeriggio fuori conta. La Family Card serve a trovare i posti del territorio che fanno un vantaggio alle famiglie, e a farlo valere senza tessere da ritirare.</p>
+    <p>Con i bambini anche il costo di un corso, di una giornata sulla neve o di un pomeriggio fuori conta. La Family Card serve a trovare i posti del territorio che danno un vantaggio alle famiglie, e a farlo valere senza tessere da ritirare.</p>
     <p>Gli sconti li offrono le attività, ognuna con le sue condizioni, scritte qui sopra e nella tessera. Dentro Ginetto non si paga niente: la tessera non costa e non chiede dati di pagamento.</p>
     {primo}
   </section>
@@ -504,7 +504,7 @@ def render(pp, nav, foot, css_sito):
     </dl>
   </section>
   <section class="fc-sez fc-attivita">
-    <p>Hai un'attività e vuoi fare un vantaggio alle famiglie DAOP?</p>
+    <p>Hai un'attività e vuoi offrire un vantaggio alle famiglie DAOP?</p>
     <a href="mailto:{MAIL}?subject={urllib.parse.quote('Un vantaggio per la DAOP Family Card')}">Scrivici a {MAIL} →</a>
   </section>
 </div>
