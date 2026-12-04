@@ -10,6 +10,11 @@
    "nome": "Alba",
    "slug": "alba"
   },
+  "cn-artesina": {
+   "n": 2,
+   "nome": "Artesina",
+   "slug": "artesina"
+  },
   "cn-borgo-san-dalmazzo": {
    "n": 11,
    "nome": "Borgo San Dalmazzo",
@@ -46,7 +51,7 @@
    "slug": "carru"
   },
   "cn-ceva": {
-   "n": 3,
+   "n": 6,
    "nome": "Ceva",
    "slug": "ceva"
   },
@@ -148,6 +153,6 @@
  },
  "province": {
   "AL": 11,
-  "CN": 120
+  "CN": 125
  }
 }

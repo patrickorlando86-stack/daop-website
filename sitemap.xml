@@ -5337,12 +5337,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.daop.it/eventi/inaugurazione-giostra-di-natale-facciamo-squadra-f-spinetta-marengo.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://www.daop.it/eventi/inaugurazione-magico-paese-di-natale-mille-voci-pe-asti.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
@@ -11424,6 +11418,12 @@
   </url>
   <url>
     <loc>https://www.daop.it/corsi/la-canunia-asd.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.daop.it/corsi/sci-snow-club-ceva.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

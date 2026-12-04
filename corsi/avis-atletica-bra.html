@@ -760,6 +760,18 @@ html{scroll-behavior:auto}
 .cr-descr{margin:18px 0 0;font-size:1.02rem;line-height:1.65}
 /* Il paragrafo scritto dai dati (testo_realta): cosa, dove, per che eta'. */
 .cr-intro{margin:24px 0 0;font-size:1.02rem;line-height:1.6}
+/* La DAOP Family Card (04/12/2026): un riquadro sotto l'intro, solo se la
+   societa' ha un vantaggio attivo sulla tab sconti. */
+.cr-fc{display:flex;gap:16px;align-items:center;margin:22px 0 0;padding:14px 16px;
+  border:1px solid #e6dccf;border-radius:16px;background:#fbf6ef}
+.cr-fc img{flex:0 0 auto;width:96px;height:64px;border-radius:8px;transform:rotate(-3deg);
+  box-shadow:0 4px 10px rgba(0,0,0,.18)}
+.cr-fc p{margin:0;line-height:1.45}
+.cr-fc .cr-fc-t{font-weight:700;font-size:1.05rem;color:var(--navy,#1a2d3a)}
+.cr-fc .cr-fc-t b{color:#c4682a}
+.cr-fc .cr-fc-d{font-size:.95rem;color:var(--text-mid,#5a6a75);margin-top:2px}
+.cr-fc a{display:inline-block;margin-top:6px;font-weight:700;color:#0f5c4d}
+@media(max-width:480px){.cr-fc{align-items:flex-start}.cr-fc img{width:72px;height:48px}}
 .cr-h{font-size:1.22rem;margin:34px 0 12px}
 /* La barra in alto e' fissa: senza margine il titolo della sezione ci finisce sotto. */
 .cr-h,#servizi{scroll-margin-top:84px}
@@ -952,7 +964,7 @@ Il Palasport  in viale Risorgimento 31/a</p>            <dl class="co-dati"><dt>
     <a class="btn btn-primary" href="/corsi-provincia-cuneo.html#co-lista">Tutti i corsi in provincia di Cuneo</a>
     <a class="btn btn-teal" href="/servizi/">Tutti i servizi per le famiglie</a>
   </div>
-<section class="eco" aria-labelledby="eco-t"><h2 class="eco-t" id="eco-t">Cerchi un&#x27;altra cosa?</h2><div class="eco-g"><a class="eco-c" href="/eventi.html"><span class="eco-n">Eventi e sagre</span><span class="eco-d">640 eventi in agenda, aggiornati ogni notte</span></a><a class="eco-c" href="/luoghi.html"><span class="eco-n">Luoghi per famiglie</span><span class="eco-d">718 posti scelti a mano, dal parco al museo</span></a><a class="eco-c" href="/centri-estivi.html"><span class="eco-n">Centri estivi e vacanze</span><span class="eco-d">estate, Natale e Pasqua, con le iscrizioni</span></a></div></section>
+<section class="eco" aria-labelledby="eco-t"><h2 class="eco-t" id="eco-t">Cerchi un&#x27;altra cosa?</h2><div class="eco-g"><a class="eco-c" href="/eventi.html"><span class="eco-n">Eventi e sagre</span><span class="eco-d">639 eventi in agenda, aggiornati ogni notte</span></a><a class="eco-c" href="/luoghi.html"><span class="eco-n">Luoghi per famiglie</span><span class="eco-d">721 posti scelti a mano, dal parco al museo</span></a><a class="eco-c" href="/centri-estivi.html"><span class="eco-n">Centri estivi e vacanze</span><span class="eco-d">estate, Natale e Pasqua, con le iscrizioni</span></a></div></section>
 </article>
 <section class="bg-cream ev-ginetto" data-cta="ginetto">
   <div class="section-inner">
@@ -988,6 +1000,7 @@ Il Palasport  in viale Risorgimento 31/a</p>            <dl class="co-dati"><dt>
         <a href="/centri-estivi.html">Centri estivi</a>
         <a href="/corsi.html">Corsi</a>
         <a href="https://ginettoapp.it" target="_blank" rel="noopener">Ginetto AI</a>
+        <a href="/family-card.html">Family Card</a>
       </div>
     </div>
     <div>
