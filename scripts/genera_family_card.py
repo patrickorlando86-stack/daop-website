@@ -56,7 +56,14 @@ STORE_APPLE = "https://apps.apple.com/it/app/id6814767339"
 STORE_PLAY = "https://play.google.com/store/apps/details?id=it.ginettoapp.app"
 MAIL = "info@daop.it"
 COLONNE = ("id luogo", "place_name", "tipo", "valore", "descrizione",
-           "valido_dal", "valido_al")
+           "valido_dal", "valido_al", "localita")
+
+# Il posto come lo cerca la gente, quando non e' il comune (04/12/2026,
+# Patrick: «Ski Leader e' a Prato Nevoso, tecnicamente e' nel comune di
+# Frabosa, ma Prato Nevoso deve comparire come parola chiave»). Chiave: il
+# CODICE del luogo. Se la tab sconti ha la colonna `localita` (o `località`)
+# piena, vince quella: questo elenco e' il ripiego finche' la colonna non c'e'.
+LOCALITA = {"5492": "Prato Nevoso"}
 
 e = G.esc
 
@@ -87,6 +94,7 @@ def leggi_foglio():
     for r in righe:
         r = {(k or "").strip(): (v or "").strip() for k, v in r.items() if k}
         if r.get("id luogo"):
+            r.setdefault("localita", r.get("località", ""))
             out.append({c: r.get(c, "") for c in COLONNE})
     return out
 
@@ -186,7 +194,9 @@ def posti(sconti, luoghi, realta, oggi):
         if rr and os.path.isfile(os.path.join(ROOT, "assets", "loghi", f"{rr[0]}.webp")):
             logo = f"/assets/loghi/{rr[0]}.webp"
         cat = (l.get("categoria") or "").split("›")[-1].strip()
+        loc = next((s.get("localita") for s in ss if s.get("localita")), "") or LOCALITA.get(cod, "")
         out.append({
+            "localita": loc,
             "cod": cod, "nome": nome, "sconti": ss,
             "citta": l.get("città") or l.get("citta") or "",
             "prov": (l.get("provincia") or "").upper(),
@@ -273,8 +283,20 @@ CSS = """
 """
 
 
+def dove_breve(p):
+    """«Prato Nevoso» se il posto ha una localita', se no il comune."""
+    return p["localita"] or p["citta"]
+
+
+def dove_lungo(p):
+    """«Prato Nevoso (Frabosa Sottana)»: la parola che si cerca, e il comune vero."""
+    if p["localita"] and p["citta"] and p["localita"].lower() != p["citta"].lower():
+        return f'{p["localita"]} ({p["citta"]})'
+    return dove_breve(p)
+
+
 def _dove(p):
-    pezzi = [x for x in (p["cat"], p["citta"]) if x]
+    pezzi = [x for x in (p["cat"], dove_lungo(p)) if x]
     s = " · ".join(pezzi)
     nome_prov = G.PROVINCE_NOMI.get(p["prov"])
     if nome_prov and nome_prov.lower() != (p["citta"] or "").lower():
@@ -323,9 +345,15 @@ def render(pp, nav, foot, css_sito):
     titolo = "DAOP Family Card: la tessera gratuita con sconti per le famiglie | DAOP"
     if n:
         dove = f"in provincia di {_elenco(prov)}" if prov else "nel territorio DAOP"
-        descr = (f"La DAOP Family Card è la tessera digitale gratuita per le famiglie, dentro l'app Ginetto: "
-                 f"{'un vantaggio attivo' if n == 1 else f'{n} posti con un vantaggio'} {dove}. "
-                 "Si mostra alla cassa dal telefono.")
+        posti_brevi = [dove_breve(p) for p in pp if dove_breve(p)]
+        if 0 < len(posti_brevi) <= 3:
+            dove = G.a_citta(_elenco(posti_brevi)).strip() + ", " + dove
+        descr = (f"La tessera gratuita delle famiglie DAOP, dentro l'app Ginetto: "
+                 f"{'un vantaggio attivo' if n == 1 else f'{n} posti con un vantaggio'} {dove}.")
+        # La coda si aggiunge solo se ci sta intera: tagliata a metà
+        # («Si…») in pagina dei risultati si legge come un errore.
+        if len(descr) + 36 <= 158:
+            descr += " Si mostra alla cassa dal telefono."
     else:
         descr = ("La DAOP Family Card è la tessera digitale gratuita per le famiglie, dentro l'app Ginetto: "
                  "sconti e vantaggi nei posti convenzionati, da mostrare alla cassa dal telefono.")
@@ -347,7 +375,7 @@ def render(pp, nav, foot, css_sito):
 
     if n == 1:
         p = pp[0]
-        dove_1 = f"a {p['citta']}" if p["citta"] else ""
+        dove_1 = G.a_citta(dove_breve(p)).strip() if dove_breve(p) else ""
         primo = (f"<p>Il primo vantaggio è {e(dove_1)}: "
                  f"{e(pillola(p['sconti'][0]) or 'uno sconto')} con {e(p['nome'])}, "
                  "secondo le condizioni scritte qui sopra.</p>")

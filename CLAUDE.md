@@ -1362,6 +1362,12 @@ La scrive `scripts/genera_family_card.py`, dopo `genera_luoghi.py`.
   tutte le parole del nome dentro lo slug, e una sola). Senza rete usa
   `data/sconti.json`; una tab vuota letta davvero è un dato, non un guasto.
 - **Scaduto = `valido_al` passato**, la regola di `_fcScontoScaduto` in app.js.
+- **La località vince sul comune quando è quella che si cerca** (04/12,
+  Patrick: Ski Leader «tecnicamente è nel comune di Frabosa, ma Prato Nevoso
+  deve comparire come parola chiave»). In pagina «Prato Nevoso (Frabosa
+  Sottana)», nella description e nel testo «a Prato Nevoso». La dice la
+  colonna `localita` della tab sconti se c'è; finché non c'è, `LOCALITA` nel
+  generatore (CODICE del luogo → nome).
 - **Il codice sconto non si stampa**: è nella tessera di chi è iscritto.
 - **Zero sconti attivi: la pagina resta, `noindex` e fuori sitemap**, con «i
   primi vantaggi arrivano» (blocco `FAMILY-CARD` in `sitemap.xml`).
