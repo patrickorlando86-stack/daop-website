@@ -38,6 +38,7 @@ import urllib.request
 import urllib.parse
 
 import genera_eventi as G
+import genera_family_card as FC  # noqa: E402  (riquadro Family Card, 04/12/2026)
 
 ROOT = G.ROOT
 SITE_URL = G.SITE_URL
@@ -2048,6 +2049,18 @@ CSS_REALTA = """
 .cr-descr{margin:18px 0 0;font-size:1.02rem;line-height:1.65}
 /* Il paragrafo scritto dai dati (testo_realta): cosa, dove, per che eta'. */
 .cr-intro{margin:24px 0 0;font-size:1.02rem;line-height:1.6}
+/* La DAOP Family Card (04/12/2026): un riquadro sotto l'intro, solo se la
+   societa' ha un vantaggio attivo sulla tab sconti. */
+.cr-fc{display:flex;gap:16px;align-items:center;margin:22px 0 0;padding:14px 16px;
+  border:1px solid #e6dccf;border-radius:16px;background:#fbf6ef}
+.cr-fc img{flex:0 0 auto;width:96px;height:64px;border-radius:8px;transform:rotate(-3deg);
+  box-shadow:0 4px 10px rgba(0,0,0,.18)}
+.cr-fc p{margin:0;line-height:1.45}
+.cr-fc .cr-fc-t{font-weight:700;font-size:1.05rem;color:var(--navy,#1a2d3a)}
+.cr-fc .cr-fc-t b{color:#c4682a}
+.cr-fc .cr-fc-d{font-size:.95rem;color:var(--text-mid,#5a6a75);margin-top:2px}
+.cr-fc a{display:inline-block;margin-top:6px;font-weight:700;color:#0f5c4d}
+@media(max-width:480px){.cr-fc{align-items:flex-start}.cr-fc img{width:72px;height:48px}}
 .cr-h{font-size:1.22rem;margin:34px 0 12px}
 /* La barra in alto e' fissa: senza margine il titolo della sezione ci finisce sotto. */
 .cr-h,#servizi{scroll-margin-top:84px}
@@ -2617,6 +2630,34 @@ def jsonld_realta(org, corsi_org, info):
                       ensure_ascii=False, indent=1)
 
 
+def blocco_family_card(org):
+    # LA FAMILY CARD (04/12/2026, Patrick: «metti il link alla Family Card
+    # sulla pagina di Ski Leader»). Se un posto con un vantaggio attivo sulla
+    # tab sconti porta a questa pagina (lo stesso aggancio per nome che usa
+    # family-card.html), qui c'e' un riquadro che lo dice e porta alla sua
+    # scheda. Il codice sconto non si stampa: e' nella tessera, dentro l'app.
+    fc = FC.vantaggi_della_realta(url_realta(org))
+    if not fc:
+        return ''
+    fcp = fc[0]
+    s0 = next((x for x in fcp['sconti'] if FC.pillola(x)), fcp['sconti'][0])
+    pill = FC.pillola(s0)
+    dove = fcp['localita'] or fcp['citta']
+    dove_t = G.a_citta(dove).strip() if dove else ''
+    tit = (f'<b>{G.esc(pill)}</b> con la DAOP Family Card' if pill
+           else 'Un vantaggio con la DAOP Family Card')
+    det = s0.get('descrizione') or ''
+    if FC.validita(s0):
+        det = (det.rstrip('. ') + '. ' if det else '') + FC.validita(s0) + '.'
+    return (
+        f'<aside class="cr-fc" aria-label="DAOP Family Card">'
+        f'<img src="/assets/ginetto/family-card-240.webp" alt="" width="96" height="64" decoding="async">'
+        f'<div><p class="cr-fc-t">{tit}{" " + G.esc(dove_t) if dove_t else ""}</p>'
+        + (f'<p class="cr-fc-d">{G.esc(det)}</p>' if det else '')
+        + f'<a href="/family-card.html#v-{G.esc(fcp["cod"])}">La tessera gratuita delle famiglie: come funziona →</a>'
+        f'</div></aside>')
+
+
 def pagina_realta(org, corsi_org, info, css, nav, foot):
     """La pagina di una realta': chi e', dove, i suoi corsi, i suoi servizi,
     i suoi eventi."""
@@ -2735,6 +2776,9 @@ def pagina_realta(org, corsi_org, info, css, nav, foot):
     logo_testa = (f'<img class="cr-logo" src="{G.esc(logo)}" alt="Logo di '
                   f'{G.esc(org)}" width="600" height="600" decoding="async">'
                   if logo else '')
+
+    blocco_fc = blocco_family_card(org)
+    riga_fc = f'\n  {blocco_fc}' if blocco_fc else ''
 
     testa = []
     if info.get('descr'):
@@ -2855,7 +2899,7 @@ def pagina_realta(org, corsi_org, info, css, nav, foot):
   </div>
 </header>
 <article class="cr-wrap" data-org="{slug_realta(org)}" data-org-nome="{G.esc(org)}">
-  <p class="cr-intro">{G.esc(intro)}</p>
+  <p class="cr-intro">{G.esc(intro)}</p>{riga_fc}
 {chr(10).join('  ' + t for t in testa)}
   {'<h2 class="cr-h">Informazioni e contatti</h2>' if riquadro else ''}
   {riquadro}

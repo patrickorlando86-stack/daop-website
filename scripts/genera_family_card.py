@@ -209,6 +209,30 @@ def posti(sconti, luoghi, realta, oggi):
     return out
 
 
+_CACHE = {}
+
+
+def vantaggi_della_realta(url_pagina, oggi=None):
+    """I posti con un vantaggio attivo che portano alla pagina corsi
+    `url_pagina` (/corsi/<slug>.html). La usa genera_corsi.py per il
+    riquadro sulla pagina della societa'. Legge l'istantanea della notte
+    prima (data/sconti.json): genera_corsi gira prima di questo script,
+    quindi uno sconto nuovo arriva sulla pagina della societa' al giro dopo,
+    lo stesso ritardo di realta-pagine.json."""
+    oggi = oggi or datetime.date.today()
+    if oggi not in _CACHE:
+        try:
+            luoghi = json.load(open(LUOGHI, encoding="utf-8"))
+        except (OSError, ValueError):
+            luoghi = []
+        try:
+            realta = json.load(open(REALTA, encoding="utf-8"))
+        except (OSError, ValueError):
+            realta = {}
+        _CACHE[oggi] = posti(leggi_istantanea(), luoghi, realta, oggi)
+    return [p for p in _CACHE[oggi] if p["realta"] and p["realta"].get("url") == url_pagina]
+
+
 # ─────────────────────────── pagina ───────────────────────────
 
 CSS = """
@@ -236,6 +260,8 @@ CSS = """
 .fc-main .fc-lead{color:var(--text-mid,#5a6a75);margin:0 0 22px;font-size:1.02rem}
 /* section{padding:100px 24px} del CSS di sistema vale per ogni <section>: qui si azzera. */
 .fc-sez{margin:0 0 56px;padding:0}
+/* Ci si arriva da #v-<codice> (la pagina della societa'): sotto la nav fissa. */
+.fc-v{scroll-margin-top:90px}
 .fc-v{display:grid;grid-template-columns:200px 1fr;border:1px solid #e6dccf;border-radius:20px;overflow:hidden;background:#fff;margin:0 0 18px}
 .fc-v-logo{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#f6eee2,#fbf6ef);padding:22px}
 .fc-v-logo img{width:120px;height:120px;object-fit:contain;background:#fff;border-radius:18px;padding:10px;box-shadow:0 6px 18px rgba(0,0,0,.08)}

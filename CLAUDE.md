@@ -1381,6 +1381,15 @@ La scrive `scripts/genera_family_card.py`, dopo `genera_luoghi.py`.
   −20%): la prima run notturna lo sostituisce col foglio.
 - Prova: `scripts/prova_family_card.py` (scaduti, codice mai in pagina,
   robots e sitemap d'accordo).
+- **Sulla pagina della società c'è un riquadro** (`blocco_family_card()` in
+  `genera_corsi.py`, sotto l'intro): «−20% con la DAOP Family Card a Prato
+  Nevoso», la descrizione e il link a `/family-card.html#v-<codice>`. Si
+  stampa solo se un posto con un vantaggio attivo porta a quella pagina
+  (`vantaggi_della_realta()`, lo stesso aggancio per nome della card).
+  `genera_corsi.py` gira prima, quindi legge il `data/sconti.json` della
+  notte prima: uno sconto nuovo arriva sulla pagina della società al giro dopo.
+  Il primo (Ski Leader, 04/12) è stato inserito a mano nella pagina generata
+  con lo stesso markup, perché dal cloud il foglio dei corsi non si legge.
 
 ## Le guide stagionali: la prima cosa che ci si porta via
 
