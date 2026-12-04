@@ -410,6 +410,39 @@
     "pagina": true,
     "ultima": "2026-09-20"
    },
+   "angioletti-plisse-laboratorio-alba": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Palazzo Banca d'Alba",
+    "manifest": "Babbo Natale a Palazzo",
+    "nome": "Angioletti Plissé - Laboratorio",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-19"
+   },
+   "arts-crafts-christmas-lavoretti-natalizi-in-ingles-alba": {
+    "anni": [
+     2026
+    ],
+    "luogo": "ToysLand",
+    "manifest": "",
+    "nome": "Arts & Crafts - Christmas. Lavoretti natalizi in inglese",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-13"
+   },
+   "babbo-natale-a-palazzo-alba": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Palazzo Banca d'Alba",
+    "manifest": "Babbo Natale a Palazzo",
+    "nome": "Babbo Natale a Palazzo",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-08"
+   },
    "battistorie-alba": {
     "anni": [
      2026
@@ -442,6 +475,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-08"
+   },
+   "christmas-party-kids-us-alba": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Kids&Us Alba Scuola di Inglese",
+    "manifest": "",
+    "nome": "Christmas Party - Kids&Us Alba",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-19"
    },
    "convegno-in-memoria-di-donato-bosca-con-intervento-alba": {
     "anni": [
@@ -541,6 +585,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-10-25"
+   },
+   "gnomi-del-bosco-laboratorio-alba": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Palazzo Banca d'Alba",
+    "manifest": "Babbo Natale a Palazzo",
+    "nome": "Gnomi del Bosco - Laboratorio",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-12"
    },
    "gruppo-di-cammino-per-donne-in-gravidanza-e-neogen-alba": {
     "anni": [
@@ -849,6 +904,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-13"
+   },
+   "un-natale-kamishibai-alba": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Biblioteca Civica G. Ferrero",
+    "manifest": "",
+    "nome": "Un Natale Kamishibai!",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-10"
    },
    "visita-guidata-a-ritmo-di-musica-hip-hop-ass-cultu-alba": {
     "anni": [
@@ -3747,6 +3813,23 @@
   "nome": "Belforte Monferrato",
   "prov": "AL"
  },
+ "bellino": {
+  "eventi": {
+   "mercatino-di-natale-bellino": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Borgata Chiesa",
+    "manifest": "Mercatino di Natale Bellino 2026",
+    "nome": "Mercatino di Natale Bellino 2026",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-06"
+   }
+  },
+  "nome": "Bellino",
+  "prov": "CN"
+ },
  "belveglio": {
   "eventi": {
    "sagra-della-bagna-cauda-belveglio": {
@@ -5317,6 +5400,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-12"
+   },
+   "presepe-vivente-proloco-di-brossasco": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Per le Vie del Borgo",
+    "manifest": "Presepe Vivente Brossasco 2026",
+    "nome": "Presepe Vivente - Proloco di Brossasco",
+    "organizza": "Proloco di Brossasco",
+    "pagina": true,
+    "ultima": "2026-12-26"
    },
    "san-bernardo-brossasco": {
     "anni": [
@@ -9156,6 +9250,17 @@
  },
  "cavallermaggiore": {
   "eventi": {
+   "nati-per-leggere-cavallermaggiore": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Biblioteca di Cavallermaggiore",
+    "manifest": "Nati per Leggere",
+    "nome": "Nati per Leggere",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-13"
+   },
    "seme-foglia-albero-con-vanessa-barile-cavallermaggiore": {
     "anni": [
      2026
@@ -10214,6 +10319,28 @@
  },
  "cossanobelbo": {
   "eventi": {
+   "dopo-asilo-scuola-dell-infanzia-giuseppe-tosa-cossano-belbo": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Scuola dell'Infanzia Giuseppe Tosa",
+    "manifest": "I Nostri Progetti - Scuola dell'Infanzia Giuseppe Tosa",
+    "nome": "Dopo Asilo - Scuola dell'Infanzia Giuseppe Tosa",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-01"
+   },
+   "musicoterapia-scuola-dell-infanzia-giuseppe-tosa-cossano-belbo": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Scuola dell'Infanzia Giuseppe Tosa",
+    "manifest": "I Nostri Progetti - Scuola dell'Infanzia Giuseppe Tosa",
+    "nome": "Musicoterapia - Scuola dell'Infanzia Giuseppe Tosa",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-01"
+   },
    "open-day-scuola-primaria-g-tosa-di-cossano-belbo": {
     "anni": [
      2026
@@ -10224,6 +10351,39 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-14"
+   },
+   "pet-terapy-scuola-dell-infanzia-giuseppe-tosa-cossano-belbo": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Scuola dell'Infanzia Giuseppe Tosa",
+    "manifest": "I Nostri Progetti - Scuola dell'Infanzia Giuseppe Tosa",
+    "nome": "Pet Terapy - Scuola dell'Infanzia Giuseppe Tosa",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-01"
+   },
+   "psicomotricita-scuola-dell-infanzia-giuseppe-tosa-cossano-belbo": {
+    "anni": [
+     2025
+    ],
+    "luogo": "Scuola dell'Infanzia Giuseppe Tosa",
+    "manifest": "I Nostri Progetti - Scuola dell'Infanzia Giuseppe Tosa",
+    "nome": "Psicomotricità - Scuola dell'Infanzia Giuseppe Tosa",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2025-11-01"
+   },
+   "sport-infanzia-scuola-dell-infanzia-giuseppe-tosa-cossano-belbo": {
+    "anni": [
+     2025
+    ],
+    "luogo": "Scuola dell'Infanzia Giuseppe Tosa",
+    "manifest": "I Nostri Progetti - Scuola dell'Infanzia Giuseppe Tosa",
+    "nome": "Sport Infanzia - Scuola dell'Infanzia Giuseppe Tosa",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2025-11-01"
    }
   },
   "nome": "Cossano Belbo",
@@ -11206,12 +11366,12 @@
     "anni": [
      2026
     ],
-    "luogo": "Museo Diocesano Cuneo - Il Sebastiano",
+    "luogo": "Museo Diocesano Cuneo - San Sebastiano",
     "manifest": "Natale al Museo 2026",
     "nome": "Natale al Museo 2026",
     "organizza": "",
     "pagina": true,
-    "ultima": "2026-12-05"
+    "ultima": "2026-12-12"
    },
    "natale-al-parco-edizione-cuneo": {
     "anni": [
@@ -11759,6 +11919,17 @@
     "organizza": "",
     "pagina": false,
     "ultima": "2026-09-09"
+   },
+   "natale-a-dronero": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Martiri della Libertà",
+    "manifest": "Natale a Dronero",
+    "nome": "Natale a Dronero",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-08"
    }
   },
   "nome": "Dronero",
@@ -12568,6 +12739,17 @@
     "pagina": true,
     "ultima": "2026-09-05"
    },
+   "la-pallina-di-natale-di-cotone-centro-famiglie-fos-fossano": {
+    "anni": [
+     2026
+    ],
+    "luogo": "La Tana",
+    "manifest": "La Tana dei Cuccioli - Laboratori 0-3 anni",
+    "nome": "La pallina di Natale di cotone - Centro Famiglie Fossano",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-17"
+   },
    "laboratorio-creativo-di-halloween-ritratti-di-fami-fossano": {
     "anni": [
      2026
@@ -13168,6 +13350,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-10-04"
+   },
+   "la-corsa-dei-babbi-natale-garessio-sport": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Carrara",
+    "manifest": "",
+    "nome": "La corsa dei Babbi Natale - Garessio Sport",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-20"
    }
   },
   "nome": "Garessio",
@@ -13904,6 +14097,17 @@
  },
  "limonetto": {
   "eventi": {
+   "canto-di-natale-lettura-animata-limonetto": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Biancheri",
+    "manifest": "Feste natalizie a Limonetto",
+    "nome": "Canto di Natale - Lettura Animata",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-30"
+   },
    "castagnata-di-halloween-pro-loco-di-limonetto": {
     "anni": [
      2026
@@ -13914,6 +14118,72 @@
     "organizza": "Pro Loco di Limonetto",
     "pagina": true,
     "ultima": "2026-10-31"
+   },
+   "laboratorio-di-natale-pro-loco-limonetto": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Pro Loco",
+    "manifest": "Feste natalizie a Limonetto",
+    "nome": "Laboratorio di Natale - Pro Loco",
+    "organizza": "Pro Loco",
+    "pagina": true,
+    "ultima": "2026-12-06"
+   },
+   "laboratorio-di-pittura-per-bambini-pro-loco-limonetto": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Pro Loco",
+    "manifest": "Feste natalizie a Limonetto",
+    "nome": "Laboratorio di Pittura per Bambini - Pro Loco",
+    "organizza": "Pro Loco",
+    "pagina": true,
+    "ultima": "2026-12-29"
+   },
+   "snow-walk-ciaspolata-limonetto": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Limonetto",
+    "manifest": "Feste natalizie a Limonetto",
+    "nome": "Snow Walk - Ciaspolata",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-28"
+   },
+   "spazio-compiti-pro-loco-limonetto": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Pro Loco",
+    "manifest": "Feste natalizie a Limonetto",
+    "nome": "Spazio Compiti - Pro Loco",
+    "organizza": "Pro Loco",
+    "pagina": true,
+    "ultima": "2027-01-02"
+   },
+   "tombolata-benefica-per-prorett-ricerca-pro-loco-limonetto": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Pro Loco",
+    "manifest": "Feste natalizie a Limonetto",
+    "nome": "Tombolata Benefica per Prorett Ricerca - Pro Loco",
+    "organizza": "Pro Loco",
+    "pagina": true,
+    "ultima": "2027-01-03"
+   },
+   "torneo-di-burraco-a-coppie-pro-loco-limonetto": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Pro Loco",
+    "manifest": "Feste natalizie a Limonetto",
+    "nome": "Torneo di Burraco a Coppie - Pro Loco",
+    "organizza": "Pro Loco",
+    "pagina": true,
+    "ultima": "2027-01-04"
    }
   },
   "nome": "Limonetto",
@@ -15210,6 +15480,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-10-31"
+   },
+   "mettiamoci-in-gioco-da-10-a-99-anni-cul-dur-ferun-mondovi": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Oratorio del Ferrone",
+    "manifest": "",
+    "nome": "Mettiamoci in Gioco da 10 a 99 Anni - Cul Dur Ferun",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-18"
    },
    "mettiamoci-in-gioco-da-10-a-99-anni-culdur-ferun-mondovi": {
     "anni": [
@@ -18412,6 +18693,17 @@
  },
  "ormea": {
   "eventi": {
+   "accendiamo-il-natale-ormea": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Via Roma",
+    "manifest": "Accendiamo il Natale!",
+    "nome": "Accendiamo il Natale!",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-08"
+   },
    "ciak-si-gira-il-piccolo-talent-ormea": {
     "anni": [
      2026
@@ -19039,6 +19331,17 @@
  },
  "paesana": {
   "eventi": {
+   "accendiamo-insieme-l-albero-di-natale-alle-ferrere-paesana": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Ferrere",
+    "manifest": "",
+    "nome": "Accendiamo insieme l'albero di Natale alle Ferrere - La Ca Dë Tui",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-07"
+   },
    "barbaluc-cantastorie-nel-bosco-della-trebulina-paesana": {
     "anni": [
      2026
@@ -19627,6 +19930,23 @@
    }
   },
   "nome": "Peveragno",
+  "prov": "CN"
+ },
+ "pianfei": {
+  "eventi": {
+   "mercatino-di-natale-pianfei": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Vittorio Emanuele",
+    "manifest": "",
+    "nome": "Mercatino di Natale Pianfei",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-13"
+   }
+  },
+  "nome": "Pianfei",
   "prov": "CN"
  },
  "piasco": {
@@ -24217,6 +24537,17 @@
     "pagina": true,
     "ultima": "2026-10-04"
    },
+   "open-day-scuola-primaria-di-santo-stefano-belbo": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Scuola Primaria di Santo Stefano Belbo",
+    "manifest": "",
+    "nome": "Open Day - Scuola Primaria di Santo Stefano Belbo",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-09"
+   },
    "selvatiche-secondo-natura-santo-stefano-belbo": {
     "anni": [
      2026
@@ -25023,6 +25354,17 @@
  },
  "sommarivadelbosco": {
   "eventi": {
+   "mercatini-di-natale-sommariva-del-bosco": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Seyssel",
+    "manifest": "Mercatini di Natale Sommariva del Bosco",
+    "nome": "Mercatini di Natale Sommariva del Bosco",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-20"
+   },
    "notte-dei-peluches-sommariva-del-bosco": {
     "anni": [
      2026
@@ -26306,6 +26648,23 @@
   "nome": "Treville",
   "prov": "AL"
  },
+ "trinita": {
+  "eventi": {
+   "il-mistero-di-natale-la-sfida-degli-enigmi-trinita": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Umberto I°",
+    "manifest": "",
+    "nome": "Il mistero di Natale - La sfida degli enigmi",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-12"
+   }
+  },
+  "nome": "Trinità",
+  "prov": "CN"
+ },
  "trisobbio": {
   "eventi": {
    "a-trisobbio-c-e-gia-magia-di-natale": {
@@ -26924,6 +27283,28 @@
  },
  "venasca": {
   "eventi": {
+   "accensione-dell-albero-di-natale-comune-di-venasca": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Caduti",
+    "manifest": "Natale 2026 - Venasca",
+    "nome": "Accensione dell'Albero di Natale - Comune di Venasca",
+    "organizza": "Comune di Venasca",
+    "pagina": true,
+    "ultima": "2026-12-07"
+   },
+   "anniversari-di-matrimonio-comune-di-venasca": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Sala Consiliare",
+    "manifest": "Natale 2026 - Venasca",
+    "nome": "Anniversari di Matrimonio - Comune di Venasca",
+    "organizza": "Comune di Venasca",
+    "pagina": true,
+    "ultima": "2026-12-11"
+   },
    "apertura-mensile-la-fabbrica-dei-suoni-venasca": {
     "anni": [
      2026
@@ -26945,6 +27326,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-10-18"
+   },
+   "saluto-ai-nati-del-e-consegna-della-costituzione-a-venasca": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Sala Consiliare del Comune di Venasca",
+    "manifest": "Natale 2026 - Venasca",
+    "nome": "Saluto ai Nati del 2025 e Consegna della Costituzione ai 18enni - Comune di Venasca",
+    "organizza": "Comune di Venasca",
+    "pagina": true,
+    "ultima": "2026-12-12"
    },
    "visita-guidata-la-fabbrica-dei-suoni-venasca": {
     "anni": [
