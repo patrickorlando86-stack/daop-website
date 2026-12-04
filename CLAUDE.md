@@ -1350,6 +1350,32 @@ Copertina e link Amazon di un volume nuovo si aggiungono nel JSON. Fino ad
 allora la pagina mostra un segnaposto e «Cerca il libro su Amazon» porta alla
 pagina autore, e il log lo elenca sotto «DA CARICARE».
 
+## La DAOP Family Card: `/family-card.html` — 04/12/2026
+
+La porta dal sito alla tessera che vive dentro Ginetto dal 27/11. Nasce dal
+mockup scelto da Giovanni, rifatto da noi (Patrick: «non copiarla paro paro»).
+La scrive `scripts/genera_family_card.py`, dopo `genera_luoghi.py`.
+
+- **Si costruisce dalla tab `sconti`**, la stessa dell'app (gid 756052347).
+  Nome, paese, icona e indirizzo vengono dalla tab Luoghi per `CODICE`, il logo
+  da `assets/loghi/` se il posto ha una pagina corsi (`realta-pagine.json`,
+  tutte le parole del nome dentro lo slug, e una sola). Senza rete usa
+  `data/sconti.json`; una tab vuota letta davvero è un dato, non un guasto.
+- **Scaduto = `valido_al` passato**, la regola di `_fcScontoScaduto` in app.js.
+- **Il codice sconto non si stampa**: è nella tessera di chi è iscritto.
+- **Zero sconti attivi: la pagina resta, `noindex` e fuori sitemap**, con «i
+  primi vantaggi arrivano» (blocco `FAMILY-CARD` in `sitemap.xml`).
+- **Niente data in pagina**: cambia solo quando cambiano gli sconti, e il
+  `lastmod` segue quello.
+- **L'immagine è la tessera vera dell'app** (`assets/ginetto/family-card.webp`,
+  copiata da `daop-mobile/ginettoimg/`), col riquadro del codice che dice «Il
+  tuo codice è nell'app».
+- **Link**: footer, colonna Esplora. Non è nel menu in cima (sette voci).
+- **Il primo `data/sconti.json` è scritto a mano** dal mockup (Ski Leader,
+  −20%): la prima run notturna lo sostituisce col foglio.
+- Prova: `scripts/prova_family_card.py` (scaduti, codice mai in pagina,
+  robots e sitemap d'accordo).
+
 ## Le guide stagionali: la prima cosa che ci si porta via
 
 Deciso il 24/08/2026. Fino a qui il sito è un posto dove si **arriva** — da

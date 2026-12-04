@@ -129,6 +129,11 @@ jobs:
         # scritta per corsi/ e guide/.
         run: python scripts/genera_idee.py
 
+      - name: Genera la pagina della DAOP Family Card
+        # Dopo genera_luoghi.py: aggancia la tab sconti ai luoghi di
+        # data/luoghi.json appena riscritto. Senza rete usa data/sconti.json.
+        run: python scripts/genera_family_card.py
+
       - name: Guide stagionali in PDF
         # Ultimo di tutti, e non e' indifferente: legge le pagine GIA' scritte
         # dai passi sopra (fra i marker GUIDA-PDF) e le stampa. Girando prima
@@ -269,7 +274,7 @@ jobs:
                 halloween.html natale.html pasqua.html \
                 centri-estivi.html centri-invernali.html centri-pasquali.html \
                 rubriche.html luoghi.html corsi.html corsi-provincia-*.html                 servizi-provincia-*.html                 $(grep -l 'NAV-CENTRI:START' *.html) \
-                esploratore.html libri.html \
+                esploratore.html libri.html family-card.html data/sconti.json \
                 data/eventi.json data/pagine-evento.json data/pagine-comune.json \
                 data/pagine-landing.json data/storico-comuni.json \
                 data/luoghi.json data/luoghi-comuni.json \
@@ -373,6 +378,10 @@ jobs:
         # diversi e conviene vederli insieme.
         if: always()
         run: python scripts/valida_pdf.py
+
+      - name: La pagina della Family Card
+        if: always()
+        run: python scripts/prova_family_card.py
 
       - name: Controlla il riaggancio dell'edizione
         # Questa e' l'unica prova del repo che difende una cosa che succede fra

@@ -232,7 +232,9 @@ def blocco_footer(assoluto=False, inline=False):
     esplora = [a(f'{r}eventi.html', 'Eventi'), a(f'{r}luoghi.html', 'Luoghi'),
                a(f'{r}centri-estivi.html', 'Centri estivi'),
                a(f'{r}corsi.html', 'Corsi'),
-               a('https://ginettoapp.it', 'Ginetto AI', esterno=True)]
+               a('https://ginettoapp.it', 'Ginetto AI', esterno=True),
+               # La pagina della tessera (04/12/2026, genera_family_card.py).
+               a(f'{r}family-card.html', 'Family Card')]
     seguici = [f'{ind}<!-- FOOTER-SOCIAL:START -->'
                + blocco_social_footer(inline=inline)
                + '<!-- FOOTER-SOCIAL:END -->']
