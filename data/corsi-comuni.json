@@ -80,11 +80,6 @@
    "nome": "Fossano",
    "slug": "fossano"
   },
-  "cn-frabosa-sottana": {
-   "n": 6,
-   "nome": "Frabosa Sottana",
-   "slug": "frabosa-sottana"
-  },
   "cn-la-morra": {
    "n": 1,
    "nome": "La Morra",
@@ -148,6 +143,6 @@
  },
  "province": {
   "AL": 11,
-  "CN": 124
+  "CN": 118
  }
 }
