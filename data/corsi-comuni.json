@@ -10,11 +10,6 @@
    "nome": "Alba",
    "slug": "alba"
   },
-  "cn-artesina": {
-   "n": 2,
-   "nome": "Artesina",
-   "slug": "artesina"
-  },
   "cn-borgo-san-dalmazzo": {
    "n": 11,
    "nome": "Borgo San Dalmazzo",
@@ -51,7 +46,7 @@
    "slug": "carru"
   },
   "cn-ceva": {
-   "n": 6,
+   "n": 3,
    "nome": "Ceva",
    "slug": "ceva"
   },
@@ -85,10 +80,10 @@
    "nome": "Fossano",
    "slug": "fossano"
   },
-  "cn-frabosa-sottana-prato-nevoso": {
-   "n": 2,
-   "nome": "Frabosa Sottana - Prato Nevoso",
-   "slug": "frabosa-sottana-prato-nevoso"
+  "cn-frabosa-sottana": {
+   "n": 6,
+   "nome": "Frabosa Sottana",
+   "slug": "frabosa-sottana"
   },
   "cn-la-morra": {
    "n": 1,
@@ -153,6 +148,6 @@
  },
  "province": {
   "AL": 11,
-  "CN": 125
+  "CN": 124
  }
 }

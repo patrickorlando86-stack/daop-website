@@ -1,3 +1,14 @@
-{"sconti": [
- {"id luogo": "5492", "place_name": "Scuola Sci Ski Leader", "tipo": "percentuale", "valore": "20", "descrizione": "Sconto sui prodotti Ski Leader, escluse le offerte extra risparmio. Valido fino a fine stagione 2026/27.", "valido_dal": "", "valido_al": ""}
-]}
+{
+ "sconti": [
+  {
+   "id luogo": "5492",
+   "place_name": "Scuola Sci Ski Leader",
+   "tipo": "percentuale",
+   "valore": "20",
+   "descrizione": "Corsi di sci e snowboard, stagione invernale 2026/27 (escluse le offerte extra risparmio)",
+   "valido_dal": "",
+   "valido_al": "",
+   "localita": ""
+  }
+ ]
+}
