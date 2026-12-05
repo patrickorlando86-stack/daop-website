@@ -13981,6 +13981,17 @@
  },
  "limonepiemonte": {
   "eventi": {
+   "canto-di-natale-lettura-animata-limone-piemonte": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Biancheri, Limonetto",
+    "manifest": "Feste natalizie a Limonetto",
+    "nome": "Canto di Natale - Lettura Animata",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-30"
+   },
    "corrado-brignolo-presenta-villa-felice-un-libro-di-limone-piemonte": {
     "anni": [
      2026
@@ -14025,6 +14036,28 @@
     "pagina": true,
     "ultima": "2026-10-17"
    },
+   "laboratorio-di-natale-pro-loco-limone-piemonte": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Pro Loco, Limonetto",
+    "manifest": "Feste natalizie a Limonetto",
+    "nome": "Laboratorio di Natale - Pro Loco",
+    "organizza": "Pro Loco",
+    "pagina": true,
+    "ultima": "2026-12-06"
+   },
+   "laboratorio-di-pittura-per-bambini-pro-loco-limone-piemonte": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Pro Loco, Limonetto",
+    "manifest": "Feste natalizie a Limonetto",
+    "nome": "Laboratorio di Pittura per Bambini - Pro Loco",
+    "organizza": "Pro Loco",
+    "pagina": true,
+    "ultima": "2026-12-29"
+   },
    "letture-ad-alta-voce-estate-di-storie-limone-piemonte": {
     "anni": [
      2026
@@ -14058,6 +14091,17 @@
     "pagina": true,
     "ultima": "2026-08-29"
    },
+   "snow-walk-ciaspolata-limone-piemonte": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Limonetto",
+    "manifest": "Feste natalizie a Limonetto",
+    "nome": "Snow Walk - Ciaspolata",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-28"
+   },
    "sotto-un-cielo-di-storie-letture-ad-alta-voce-limone-piemonte": {
     "anni": [
      2026
@@ -14068,6 +14112,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-12"
+   },
+   "spazio-compiti-pro-loco-limone-piemonte": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Pro Loco, Limonetto",
+    "manifest": "Feste natalizie a Limonetto",
+    "nome": "Spazio Compiti - Pro Loco",
+    "organizza": "Pro Loco",
+    "pagina": true,
+    "ultima": "2027-01-02"
    },
    "storie-da-brividino-letture-e-disegni-da-colorare-limone-piemonte": {
     "anni": [
@@ -14090,6 +14145,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-11-21"
+   },
+   "tombolata-benefica-per-prorett-ricerca-pro-loco-limone-piemonte": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Pro Loco, Limonetto",
+    "manifest": "Feste natalizie a Limonetto",
+    "nome": "Tombolata Benefica per Prorett Ricerca - Pro Loco",
+    "organizza": "Pro Loco",
+    "pagina": true,
+    "ultima": "2027-01-03"
    }
   },
   "nome": "Limone Piemonte",
