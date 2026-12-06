@@ -232,9 +232,9 @@
    "stato": "pubblicato",
    "titolo": "Ginetto alla scoperta di Novi Ligure",
    "paese": "Novi Ligure",
-   "saluto": "Si parte da Piazza Dellepiane: sulla facciata di Palazzo Negroni cerca le due meridiane! Poi sali al Parco Castello e guarda Novi dall'alto. In mezzo, una fetta di focaccia ci sta sempre.",
+   "saluto": "Si parte da Piazza Dellepiane: sulla facciata di Palazzo Negroni cerca le due meridiane! Poi sali al Parco Castello e guarda Novi dall'alto, e per finire entra sotto l'arco della Galleria Perelli: alza gli occhi e cerca la torre e la Lanterna nell'affresco. In mezzo, una fetta di focaccia ci sta sempre.",
    "provincia": "Alessandria",
-   "descrizione": "Novi è in Piemonte: perché allora si chiama Ligure? Ginetto lo scopre tappa dopo tappa, tra le meridiane di Piazza Dellepiane, la palla di cannone di via Roma, il Teatro Marenco, le biciclette dei Campionissimi, il cioccolato e la focaccia. In ogni illustrazione si nasconde Briciola, la topolina: trovarla è il gioco che accompagna la lettura.",
+   "descrizione": "Novi è in Piemonte: perché allora si chiama Ligure? Ginetto lo scopre tappa dopo tappa, tra le meridiane di Piazza Dellepiane, la palla di cannone di via Roma, il Teatro Marenco, le biciclette dei Campionissimi, il cioccolato, la focaccia e la torre del castello, fino all'affresco della Galleria Perelli. In ogni illustrazione si nasconde Briciola, la topolina: trovarla è il gioco che accompagna la lettura.",
    "copertina": "assets/ginetto/copertine/vol-5-novi-ligure.webp",
    "fascia": "assets/ginetto/fasce/novi-ligure",
    "copertina_alt": "Copertina del volume 5 di Ginetto l'Esploratore, dedicato a Novi Ligure",
@@ -270,7 +270,11 @@
     {
      "nome": "Il Parco Castello",
      "codice": "3025",
-     "testo": "Sulla collina che domina la città, la torre del castello e un tratto di mura dentro un grande parco per giocare e guardare Novi dall'alto. Qui si scioglie il mistero: «Ligure» è nel nome dal 1863, per il lungo legame con Genova."
+     "testo": "Sulla collina che domina la città, la torre del castello, che risale probabilmente al Duecento (del castello si parla già nel 1135), e un tratto delle mura di quando Novi era una città fortificata. Oggi è un grande parco per giocare e guardare Novi dall'alto. Dalla torre le sentinelle facevano la guardia: oggi è uno dei simboli della città."
+    },
+    {
+     "nome": "La Galleria Perelli",
+     "testo": "Il passaggio coperto costruito nel 1912 per iniziativa di Francesco Parodi, fra via Girardengo e piazza Matteotti. Sotto l'arco, alzando gli occhi, c'è un grande affresco: la Prosperità con la Scienza e la Tecnica, e sullo sfondo la torre del castello di Novi e la Lanterna di Genova, il faro alto 77 metri. Qui si scioglie il mistero: «Ligure» è nel nome dal 1863, per il lungo legame con Genova."
     }
    ]
   },
