@@ -6899,6 +6899,17 @@
     "pagina": true,
     "ultima": "2026-11-15"
    },
+   "laboratorio-di-lettura-associazione-cara-bibliotec-caramagna-piemonte": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Biblioteca di Caramagna Piemonte",
+    "manifest": "",
+    "nome": "Laboratorio di Lettura - Associazione Cara Biblioteca",
+    "organizza": "Associazione Cara Biblioteca",
+    "pagina": true,
+    "ultima": "2026-12-11"
+   },
    "un-incontro-con-matisse-forme-colori-e-meraviglia-caramagna-piemonte": {
     "anni": [
      2026
@@ -10233,6 +10244,17 @@
  },
  "ceva": {
   "eventi": {
+   "corri-con-babbo-natale-ascom-ceva": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Vittorio Emanuele II",
+    "manifest": "Dicembre Cebano 2026",
+    "nome": "Corri con Babbo Natale - ASCOM Ceva",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-13"
+   },
    "halloween-a-ceva-dolcetto-o-scherzetto": {
     "anni": [
      2026
@@ -11176,6 +11198,23 @@
   "nome": "Costigliole Saluzzo",
   "prov": "CN"
  },
+ "cravanzana": {
+  "eventi": {
+   "aspettando-il-natale-cravanzana": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Tensostruttura Comunale",
+    "manifest": "",
+    "nome": "Aspettando il Natale - Cravanzana",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-12"
+   }
+  },
+  "nome": "Cravanzana",
+  "prov": "CN"
+ },
  "cremolino": {
   "eventi": {
    "la-gran-caccia-alla-castagna-pro-loco-cremolino": {
@@ -11503,6 +11542,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-09-05"
+   },
+   "aspettando-natale-cerchiamoci-cuneo": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Movicentro di Cuneo",
+    "manifest": "",
+    "nome": "Aspettando Natale - Cerchiamoci",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-09"
    },
    "babbo-run-illuminatale-cuneo": {
     "anni": [
@@ -11910,6 +11960,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-05"
+   },
+   "immagina-laboratorio-di-lettura-per-bambini-cuneo": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Biblioteca 0-18 di Cuneo",
+    "manifest": "",
+    "nome": "IMMAGINA - Laboratorio di lettura per bambini",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-10"
    },
    "incontro-di-prova-gratuito-deborah-dalmasso-cuneo": {
     "anni": [
@@ -12550,6 +12611,17 @@
     "organizza": "Comune di Dogliani",
     "pagina": false,
     "ultima": "2026-09-19"
+   },
+   "the-children-of-the-elementary-school-dogliani": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Sala Polivalente",
+    "manifest": "The Children of the Elementary School",
+    "nome": "The Children of the Elementary School",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-21"
    }
   },
   "nome": "Dogliani",
@@ -14788,6 +14860,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-10-17"
+   },
+   "inverno-che-meraviglia-letture-e-laboratorio-creat-limone-piemonte": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Biblioteca e Museo dello Sci di Limone Piemonte",
+    "manifest": "",
+    "nome": "Inverno, che meraviglia! - Letture e Laboratorio Creativo",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-19"
    },
    "laboratorio-di-natale-pro-loco-limone-piemonte": {
     "anni": [
@@ -17838,6 +17921,17 @@
  },
  "neive": {
   "eventi": {
+   "casa-di-babbo-natale-con-i-fabulanti-di-neive": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Museo della Donna Selvatica",
+    "manifest": "",
+    "nome": "Casa di Babbo Natale con i Fabulanti di Neive",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-13"
+   },
    "natale-a-neive-con-gli-immancabili-mercatini": {
     "anni": [
      2026
