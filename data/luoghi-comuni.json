@@ -381,7 +381,7 @@
  },
  "c-al-pontestura": {
   "comune": "Pontestura",
-  "n": 1,
+  "n": 2,
   "prov": "AL"
  },
  "c-al-ponti": {
@@ -614,6 +614,11 @@
   "n": 7,
   "prov": "AT"
  },
+ "c-at-casorzo-monferrato": {
+  "comune": "Casorzo Monferrato",
+  "n": 1,
+  "prov": "AT"
+ },
  "c-at-cassinasco": {
   "comune": "Cassinasco",
   "n": 1,
@@ -671,7 +676,7 @@
  },
  "c-at-cinaglio": {
   "comune": "Cinaglio",
-  "n": 1,
+  "n": 2,
   "prov": "AT"
  },
  "c-at-cisterna-d-asti": {
