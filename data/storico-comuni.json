@@ -412,6 +412,7 @@
    },
    "pista-di-pattinaggio-su-ghiaccio-acqui-terme": {
     "anni": [
+     2026,
      2027
     ],
     "luogo": "Piazza Italia",
@@ -419,7 +420,7 @@
     "nome": "Pista di Pattinaggio su Ghiaccio",
     "organizza": "",
     "pagina": true,
-    "ultima": "2027-01-01"
+    "ultima": "2026-12-07"
    },
    "presentazione-del-libro-la-caramella-del-coraggio-acqui-terme": {
     "anni": [
@@ -4363,6 +4364,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-10-25"
+   },
+   "borghetto-in-festa-borghetto-di-borbera": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Europa",
+    "manifest": "Borghetto in Festa",
+    "nome": "Borghetto in Festa",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-20"
    },
    "concerto-del-coro-gospel-di-pozzolo-associazione-a-borghetto-di-borbera": {
     "anni": [
