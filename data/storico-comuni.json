@@ -90,6 +90,17 @@
     "pagina": true,
     "ultima": "2026-09-19"
    },
+   "ambulanza-peluche-cri-acqui-terme": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Corso Italia",
+    "manifest": "Dolce Natale ad Acqui Terme",
+    "nome": "Ambulanza Peluche - CRI Acqui Terme",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-20"
+   },
    "aurum-mostra-personale-di-ezio-e-marco-gaviglio-acqui-terme": {
     "anni": [
      2026
@@ -100,6 +111,17 @@
     "organizza": "",
     "pagina": false,
     "ultima": "2026-08-29"
+   },
+   "caccia-al-dolce-tesoro-di-natale-acqui-terme": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Italia",
+    "manifest": "Dolce Natale ad Acqui Terme",
+    "nome": "Caccia al Dolce Tesoro di Natale",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-08"
    },
    "caccia-al-tesoro-di-halloween-cuoregiovane-acqui-terme": {
     "anni": [
@@ -122,6 +144,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-11-21"
+   },
+   "casetta-di-babbo-natale-dolce-natale-ad-acqui-term-acqui-terme": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Bollente",
+    "manifest": "Dolce Natale ad Acqui Terme",
+    "nome": "Casetta di Babbo Natale - Dolce Natale ad Acqui Terme",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-24"
    },
    "castelli-aperti-a-ferragosto-acqui-terme": {
     "anni": [
@@ -167,6 +200,17 @@
     "pagina": true,
     "ultima": "2026-12-20"
    },
+   "esibizione-e-sfilata-di-s-s-natale-corpo-bandistic-acqui-terme": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Centro Città",
+    "manifest": "Dolce Natale ad Acqui Terme",
+    "nome": "Esibizione e Sfilata di S.S. Natale - Corpo Bandistico Acquese",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-08"
+   },
    "ex-caserma-piazza-don-dolermo-fiera-di-santa-cater-acqui-terme": {
     "anni": [
      2026
@@ -210,6 +254,28 @@
     "organizza": "",
     "pagina": false,
     "ultima": "2026-08-06"
+   },
+   "la-tana-del-grinch-acqui-terme": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Bollente",
+    "manifest": "Dolce Natale ad Acqui Terme",
+    "nome": "La Tana del Grinch",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-19"
+   },
+   "la-tana-del-grinch-vigilia-di-natale-acqui-terme": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Bollente",
+    "manifest": "Dolce Natale ad Acqui Terme",
+    "nome": "La Tana del Grinch - Vigilia di Natale",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-24"
    },
    "librando-mercatino-del-libro-acqui-terme": {
     "anni": [
@@ -299,6 +365,18 @@
     "pagina": true,
     "ultima": "2026-12-05"
    },
+   "museo-archeologico-apertura-straordinaria-acqui-terme": {
+    "anni": [
+     2026,
+     2027
+    ],
+    "luogo": "Castello dei Paleologi",
+    "manifest": "",
+    "nome": "Museo Archeologico - Apertura Straordinaria",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-06"
+   },
    "open-day-scuola-dell-infanzia-e-sezione-primavera-acqui-terme": {
     "anni": [
      2026
@@ -331,6 +409,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-10-10"
+   },
+   "pista-di-pattinaggio-su-ghiaccio-acqui-terme": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Piazza Italia",
+    "manifest": "Dolce Natale ad Acqui Terme",
+    "nome": "Pista di Pattinaggio su Ghiaccio",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-01"
    },
    "presentazione-del-libro-la-caramella-del-coraggio-acqui-terme": {
     "anni": [
@@ -1067,6 +1156,39 @@
     "pagina": true,
     "ultima": "2026-09-05"
    },
+   "apertura-straordinaria-dell-abbazia-capodanno-albugnano": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Abbazia di Santa Maria di Vezzolano",
+    "manifest": "Natale e Capodanno a Vezzolano",
+    "nome": "Apertura straordinaria dell'Abbazia - Capodanno",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-01"
+   },
+   "apertura-straordinaria-dell-abbazia-natale-albugnano": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Abbazia di Santa Maria di Vezzolano",
+    "manifest": "Natale e Capodanno a Vezzolano",
+    "nome": "Apertura straordinaria dell'Abbazia - Natale",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-25"
+   },
+   "concerto-di-cornamuse-con-i-calisson-albugnano": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Abbazia di Santa Maria di Vezzolano",
+    "manifest": "Natale e Capodanno a Vezzolano",
+    "nome": "Concerto di cornamuse con i Calisson",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-09"
+   },
    "halloween-albugnano": {
     "anni": [
      2026
@@ -1077,6 +1199,83 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-10-31"
+   },
+   "il-teatro-delle-marionette-di-maurizio-lupi-albugnano": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Foresteria dell'Abbazia di Vezzolano",
+    "manifest": "Natale e Capodanno a Vezzolano",
+    "nome": "Il Teatro delle Marionette di Maurizio Lupi",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-27"
+   },
+   "laboratorio-di-archeologia-dell-architettura-a-san-albugnano": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Abbazia di Santa Maria di Vezzolano",
+    "manifest": "Natale e Capodanno a Vezzolano",
+    "nome": "Laboratorio di archeologia dell'architettura a Santa Maria di Vezzolano - Valentina Cabiale",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-12"
+   },
+   "mercatino-di-natale-con-piccola-caffetteria-albugnano": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Abbazia di Santa Maria di Vezzolano",
+    "manifest": "Natale e Capodanno a Vezzolano",
+    "nome": "Mercatino di Natale con piccola caffetteria",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-08"
+   },
+   "mercatino-natalizio-abbazia-di-santa-maria-di-vezz-albugnano": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Abbazia di Santa Maria di Vezzolano",
+    "manifest": "Mercatino Natalizio Abbazia di Santa Maria di Vezzolano",
+    "nome": "Mercatino Natalizio Abbazia di Santa Maria di Vezzolano",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-08"
+   },
+   "raccontare-l-archeologia-a-vezzolano-dott-sa-valen-albugnano": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Sala Camilla Serafino",
+    "manifest": "Natale e Capodanno a Vezzolano",
+    "nome": "Raccontare l'Archeologia a Vezzolano - Dott.sa Valentina Barberis",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-12"
+   },
+   "santa-messa-dell-immacolata-albugnano": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Abbazia di Santa Maria di Vezzolano",
+    "manifest": "Natale e Capodanno a Vezzolano",
+    "nome": "Santa Messa dell'Immacolata",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-08"
+   },
+   "visita-guidata-e-gratuita-all-abbazia-maurizio-pis-albugnano": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Abbazia di Santa Maria di Vezzolano",
+    "manifest": "Natale e Capodanno a Vezzolano",
+    "nome": "Visita guidata e gratuita all'Abbazia - Maurizio Pistone",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-08"
    }
   },
   "nome": "Albugnano",
@@ -2298,6 +2497,17 @@
  },
  "arquatascrivia": {
   "eventi": {
+   "mercatino-di-natale-con-prodotti-artigianali-coro-arquata-scrivia": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Sede dell'Associazione Culturale G. Ponta Rigoroso",
+    "manifest": "Mercatino di Natale con prodotti artigianali",
+    "nome": "Mercatino di Natale con prodotti artigianali - Coro Parrocchiale di Rigoroso",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-08"
+   },
    "nutrire-leggere-e-respirare-centro-per-le-famiglie-arquata-scrivia": {
     "anni": [
      2026
@@ -2711,6 +2921,17 @@
     "pagina": true,
     "ultima": "2026-11-01"
    },
+   "giochi-di-ruolo-e-librogame-5-il-dono-dei-biblioma-asti": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Biblioteca Astense Giorgio Faletti",
+    "manifest": "",
+    "nome": "Giochi di Ruolo e Librogame 5 - Il Dono dei Bibliomaster - Biblioteca Astense Giorgio Faletti",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-19"
+   },
    "giochi-di-ruolo-e-librogame-iv-avventure-nelle-lan-asti": {
     "anni": [
      2026
@@ -2831,6 +3052,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-11-13"
+   },
+   "il-mercatino-di-natale-della-biblioteca-con-gli-ac-asti": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Biblioteca Astense Giorgio Faletti",
+    "manifest": "",
+    "nome": "Il Mercatino di Natale della Biblioteca con gli Acchiappalibri",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-19"
    },
    "il-rifugio-nel-bosco-animali-e-piante-della-riserv-asti": {
     "anni": [
@@ -2974,6 +3206,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-11-12"
+   },
+   "natale-in-bibliobimbi-biblioteca-astense-asti": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Bibliobimbi - Biblioteca Astense",
+    "manifest": "",
+    "nome": "Natale in Bibliobimbi - Biblioteca Astense",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-19"
    },
    "natale-sui-pattini-a-s-d-new-asti-skating": {
     "anni": [
@@ -3173,6 +3416,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-09-20"
+   },
+   "storytelling-christmas-una-storia-di-natale-in-ing-asti": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Bibliobimbi della Biblioteca Astense",
+    "manifest": "",
+    "nome": "Storytelling Christmas - Una storia di Natale in inglese! (bambini 3-7 anni)",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-11"
    },
    "taniween-dolcetto-o-scherzetto-per-le-vie-del-borg-asti": {
     "anni": [
@@ -3391,6 +3645,17 @@
  },
  "baldichieridasti": {
   "eventi": {
+   "accendiamo-il-natale-baldichieri-d-asti": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Sala Polivalente",
+    "manifest": "Accendiamo il Natale",
+    "nome": "Accendiamo il Natale",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-08"
+   },
    "cena-propiziatoria-pro-loco-di-cantarana-baldichieri-d-asti": {
     "anni": [
      2026
@@ -3832,6 +4097,17 @@
  },
  "belveglio": {
   "eventi": {
+   "la-casa-di-babbo-natale-comune-di-belveglio": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Vittorio Veneto",
+    "manifest": "",
+    "nome": "La Casa di Babbo Natale - Comune di Belveglio",
+    "organizza": "Comune di Belveglio",
+    "pagina": true,
+    "ultima": "2026-12-18"
+   },
    "sagra-della-bagna-cauda-belveglio": {
     "anni": [
      2026
@@ -4040,6 +4316,23 @@
   },
   "nome": "Bistagno",
   "prov": "AL"
+ },
+ "borghetto": {
+  "eventi": {
+   "borghetto-in-festa": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Europa",
+    "manifest": "Borghetto in Festa",
+    "nome": "Borghetto in Festa",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-20"
+   }
+  },
+  "nome": "Borghetto",
+  "prov": "CN"
  },
  "borghettoborbera": {
   "eventi": {
@@ -4397,6 +4690,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-08-19"
+   },
+   "kamishibai-laboratorio-didattico-ecomuseo-cascina-bosio": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Sede Istituzionale",
+    "manifest": "",
+    "nome": "Kamishibai - Laboratorio didattico - Ecomuseo Cascina Moglioni",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-16"
    }
   },
   "nome": "Bosio",
@@ -6206,6 +6510,83 @@
     "pagina": true,
     "ultima": "2026-12-20"
    },
+   "casetta-delle-associazioni-ass-alzheimer-asti-canelli": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Cavour",
+    "manifest": "Natale a Canelli",
+    "nome": "Casetta delle Associazioni - Ass. Alzheimer Asti",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-08"
+   },
+   "casetta-delle-associazioni-ass-con-te-canelli": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Cavour",
+    "manifest": "Natale a Canelli",
+    "nome": "Casetta delle Associazioni - Ass. Con Te",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-11"
+   },
+   "casetta-delle-associazioni-ass-dal-fuso-in-poi-canelli": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Cavour",
+    "manifest": "Natale a Canelli",
+    "nome": "Casetta delle Associazioni - Ass. Dal Fuso in Poi",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-13"
+   },
+   "casetta-delle-associazioni-ass-parent-project-canelli": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Cavour",
+    "manifest": "Natale a Canelli",
+    "nome": "Casetta delle Associazioni - Ass. Parent Project",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-15"
+   },
+   "casetta-delle-associazioni-ass-romeo-canelli": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Cavour",
+    "manifest": "Natale a Canelli",
+    "nome": "Casetta delle Associazioni - Ass. Romeo",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-20"
+   },
+   "casetta-delle-associazioni-fondazione-telethon-canelli": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Cavour",
+    "manifest": "Natale a Canelli",
+    "nome": "Casetta delle Associazioni - Fondazione Telethon",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-12"
+   },
+   "casetta-delle-associazioni-gruppo-cinofilo-p-c-canelli": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Cavour",
+    "manifest": "Natale a Canelli",
+    "nome": "Casetta delle Associazioni - Gruppo Cinofilo P.C.",
+    "organizza": "Gruppo Cinofilo P.C",
+    "pagina": true,
+    "ultima": "2026-12-19"
+   },
    "casetta-di-babbo-natale-asd-pedale-canellese-canelli": {
     "anni": [
      2026
@@ -6305,6 +6686,17 @@
     "pagina": true,
     "ultima": "2026-09-05"
    },
+   "laeti-cantores-canti-natalizi-canelli": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Chiesa San Tommaso",
+    "manifest": "Natale a Canelli",
+    "nome": "Laeti Cantores - Canti natalizi",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-20"
+   },
    "le-letture-del-sabato-in-biblioteca-biblioteca-civ-canelli": {
     "anni": [
      2026,
@@ -6359,6 +6751,23 @@
   },
   "nome": "Cantarana",
   "prov": "AT"
+ },
+ "capriatadorba": {
+  "eventi": {
+   "mercatino-di-natale-magia-ed-emozioni-delle-feste-capriata-d-orba": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Circolo Parrocchiale",
+    "manifest": "",
+    "nome": "Mercatino di Natale - Magia ed Emozioni delle Feste",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-08"
+   }
+  },
+  "nome": "Capriata d'Orba",
+  "prov": "AL"
  },
  "caraglio": {
   "eventi": {
@@ -7581,6 +7990,40 @@
  },
  "casorzomonferrato": {
   "eventi": {
+   "apericinema-casorzo-monferrato": {
+    "anni": [
+     2026,
+     2027
+    ],
+    "luogo": "Cortil",
+    "manifest": "Natale a Casorzo Monferrato 2026",
+    "nome": "AperiCinema",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-04"
+   },
+   "aspettando-la-befana-casorzo-monferrato": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Salone G. Verdi",
+    "manifest": "Natale a Casorzo Monferrato 2026",
+    "nome": "Aspettando la Befana",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-06"
+   },
+   "benedizione-presepe-casorzo-monferrato": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Chiesa San Rocco",
+    "manifest": "Natale a Casorzo Monferrato 2026",
+    "nome": "Benedizione Presepe",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-08"
+   },
    "casorzo-monferrato-al-di-d-la-festa": {
     "anni": [
      2026
@@ -7591,6 +8034,116 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-08-07"
+   },
+   "cenone-di-capodanno-casorzo-monferrato": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Agriturismo Bispeder",
+    "manifest": "Natale a Casorzo Monferrato 2026",
+    "nome": "Cenone di Capodanno",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-31"
+   },
+   "concerto-gospel-coro-joy-gospel-singers-casorzo-monferrato": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Chiesa San Vincenzo",
+    "manifest": "Natale a Casorzo Monferrato 2026",
+    "nome": "Concerto gospel - Coro «Joy Gospel Singers»",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-19"
+   },
+   "pranzo-di-santo-stefano-casorzo-monferrato": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Agriturismo Bispeder",
+    "manifest": "Natale a Casorzo Monferrato 2026",
+    "nome": "Pranzo di Santo Stefano",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-26"
+   },
+   "san-silvestro-a-l-oratorio-casorzo-monferrato": {
+    "anni": [
+     2026
+    ],
+    "luogo": "L'Oratorio",
+    "manifest": "Natale a Casorzo Monferrato 2026",
+    "nome": "San Silvestro a L'Oratorio",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-31"
+   },
+   "santa-messa-con-panettone-e-cioccolata-casorzo-monferrato": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Chiesa San Vincenzo",
+    "manifest": "Natale a Casorzo Monferrato 2026",
+    "nome": "Santa Messa con Panettone e Cioccolata",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-25"
+   },
+   "spettacolo-di-danza-scuola-danza-piu-casorzo-monferrato": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Salone G. Verdi",
+    "manifest": "Natale a Casorzo Monferrato 2026",
+    "nome": "Spettacolo di danza - Scuola Danza Più",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-20"
+   },
+   "spettacolo-rei-e-pastres-veglia-occitana-casorzo-monferrato": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Salone G. Verdi",
+    "manifest": "Natale a Casorzo Monferrato 2026",
+    "nome": "Spettacolo «Rei e Pastres» - Veglia Occitana",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-07"
+   },
+   "spettacolo-teatrale-facciamo-varieta-compagnia-spa-casorzo-monferrato": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Salone G. Verdi",
+    "manifest": "Natale a Casorzo Monferrato 2026",
+    "nome": "Spettacolo teatrale «Facciamo varietà» - Compagnia Spazio Ritrovato",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-24"
+   },
+   "spettacolo-teatrale-meno-male-che-non-c-e-nessuno-casorzo-monferrato": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Salone G. Verdi",
+    "manifest": "Natale a Casorzo Monferrato 2026",
+    "nome": "Spettacolo teatrale «Meno male che non c'è nessuno» - Compagnia Teatrale Fubinese",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-13"
+   },
+   "torta-dell-immacolata-distribuzione-dolci-casorzo-monferrato": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Chiesa Parrocchiale / Pro Loco",
+    "manifest": "Natale a Casorzo Monferrato 2026",
+    "nome": "Torta dell'Immacolata - Distribuzione dolci",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-08"
    }
   },
   "nome": "Casorzo Monferrato",
@@ -7598,6 +8151,17 @@
  },
  "cassanospinola": {
   "eventi": {
+   "aperibrindisi-di-natale-pro-loco-cassano-spinola": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Casetta Pro Loco",
+    "manifest": "",
+    "nome": "Aperibrindisi di Natale - Pro Loco Cassano Spinola",
+    "organizza": "Pro Loco Cassano Spinola",
+    "pagina": true,
+    "ultima": "2026-12-20"
+   },
    "aperitivo-di-santa-croce-cassano-spinola": {
     "anni": [
      2026
@@ -7830,6 +8394,17 @@
     "pagina": false,
     "ultima": "2026-08-15"
    },
+   "festa-di-natale-a-cassine": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Nuova Bocciofila",
+    "manifest": "Festa di Natale a Cassine",
+    "nome": "Festa di Natale a Cassine",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-20"
+   },
    "halloween-pro-loco-di-cassine": {
     "anni": [
      2026
@@ -7942,6 +8517,17 @@
     "pagina": true,
     "ultima": "2026-11-23"
    },
+   "manuale-quasi-segreto-per-avvistare-babbo-natale-castagnole-delle-lanze": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Biblioteca Comunale di Castagnole delle Lanze",
+    "manifest": "",
+    "nome": "Manuale (quasi segreto) per avvistare Babbo Natale",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-14"
+   },
    "mercatini-di-natale-pro-loco-castagnole-delle-lanz-castagnole-delle-lanze": {
     "anni": [
      2026
@@ -7980,6 +8566,17 @@
     "organizza": "Comune di Castagnole Lanze",
     "pagina": true,
     "ultima": "2026-11-17"
+   },
+   "un-natale-nella-stalla-chiesa-cristiana-evangelica-castagnole-lanze": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Ex Asilo Nido",
+    "manifest": "",
+    "nome": "Un Natale nella stalla - Chiesa Cristiana Evangelica di Castagnole delle Lanze",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-08"
    }
   },
   "nome": "Castagnole Lanze",
@@ -8641,6 +9238,17 @@
     "pagina": true,
     "ultima": "2026-11-06"
    },
+   "la-magia-del-natale-castelletto-d-orba": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Biblioteca Civica Comunale di Castelletto d'Orba",
+    "manifest": "",
+    "nome": "La Magia del Natale",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-13"
+   },
    "sagra-campagnola-crebini-cazzuli-passaronda-castelletto-d-orba": {
     "anni": [
      2026
@@ -8750,6 +9358,67 @@
   },
   "nome": "Castellinaldo d'Alba",
   "prov": "CN"
+ },
+ "castellodiannone": {
+  "eventi": {
+   "artaban-la-leggenda-del-quarto-re-mago-castello-di-annone": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Salone Lungotanaro",
+    "manifest": "Appuntamenti Annonesi per le Festività Natalizie",
+    "nome": "Artabàn - La Leggenda del Quarto Re Mago",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-05"
+   },
+   "concerto-di-natale-corali-di-castello-di-annone-e": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Chiesa Parrocchiale S. Maria delle Ghiare",
+    "manifest": "Appuntamenti Annonesi per le Festività Natalizie",
+    "nome": "Concerto di Natale - Corali di Castello di Annone e Cerro Tanaro",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-20"
+   },
+   "e-natale-sia-castello-di-annone": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Chiesa Parrocchiale",
+    "manifest": "...e Natale sia!",
+    "nome": "...e Natale sia!",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-08"
+   },
+   "inaugurazione-attivita-e-addobbi-natalizi-comune-d-castello-di-annone": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Chiesa e Piazza del paese",
+    "manifest": "Appuntamenti Annonesi per le Festività Natalizie",
+    "nome": "Inaugurazione Attività e Addobbi Natalizi - Comune di Castello di Annone",
+    "organizza": "Comune di Castello di Annone",
+    "pagina": true,
+    "ultima": "2026-12-08"
+   },
+   "mercatino-di-natale-pro-loco-castello-di-annone": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Salone Lungotanaro",
+    "manifest": "Appuntamenti Annonesi per le Festività Natalizie",
+    "nome": "Mercatino di Natale - Pro Loco Castello di Annone",
+    "organizza": "Pro Loco Castello di Annone",
+    "pagina": true,
+    "ultima": "2026-12-13"
+   }
+  },
+  "nome": "Castello di Annone",
+  "prov": "AT"
  },
  "castelnuovobelbo": {
   "eventi": {
@@ -12402,6 +13071,17 @@
  },
  "felizzano": {
   "eventi": {
+   "accensione-albero-di-natale-pro-loco-felizzano": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza P. Ercole",
+    "manifest": "",
+    "nome": "Accensione Albero di Natale - Pro Loco Felizzano",
+    "organizza": "Pro Loco Felizzano",
+    "pagina": true,
+    "ultima": "2026-12-08"
+   },
    "festa-di-fine-estate-felizzano": {
     "anni": [
      2026
@@ -12445,6 +13125,17 @@
     "organizza": "Parrocchia dei Santi Michele e Pietro",
     "pagina": true,
     "ultima": "2026-12-19"
+   },
+   "mercatini-di-natale-pro-loco-felizzano": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Paolo Ercole",
+    "manifest": "",
+    "nome": "Mercatini di Natale - Pro Loco Felizzano",
+    "organizza": "Pro Loco Felizzano",
+    "pagina": true,
+    "ultima": "2026-12-13"
    },
    "sabato-si-riparte-tutti-in-oratorio-allegra-festa-felizzano": {
     "anni": [
@@ -13032,6 +13723,17 @@
     "pagina": true,
     "ultima": "2026-12-12"
    },
+   "paesaggi-incantati-di-natale-art-lab-francavilla-bisio": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Società di Mutuo Soccorso La Fratellanza",
+    "manifest": "",
+    "nome": "Paesaggi Incantati di Natale - Art&Lab",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-13"
+   },
    "pronti-ad-essere-intortati-scuola-primaria-di-fran-francavilla-bisio": {
     "anni": [
      2026
@@ -13134,6 +13836,17 @@
     "luogo": "Piazza Don Orione",
     "manifest": "Natale a Fresonara",
     "nome": "Natale a Fresonara",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-08"
+   },
+   "natale-a-fresonara-creiamo-insieme-la-meraviglia-d": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Don Orione",
+    "manifest": "Natale a Fresonara: Creiamo Insieme la Meraviglia del Natale!",
+    "nome": "Natale a Fresonara: Creiamo Insieme la Meraviglia del Natale!",
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-08"
@@ -13638,6 +14351,23 @@
   "nome": "Govone",
   "prov": "CN"
  },
+ "grazzanobadoglio": {
+  "eventi": {
+   "concerto-di-natale-coro-vocincanto-di-cortiglione-grazzano-badoglio": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Chiesa Parrocchiale Santi Vittore e Corona",
+    "manifest": "",
+    "nome": "Concerto di Natale 2026 - Coro Vocincanto di Cortiglione di Robella d'Asti",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-12"
+   }
+  },
+  "nome": "Grazzano Badoglio",
+  "prov": "AT"
+ },
  "grinzanecavour": {
   "eventi": {
    "lettura-per-bambini-una-mattina-con-viola-pro-loco-grinzane-cavour": {
@@ -13767,6 +14497,17 @@
     "organizza": "Pro Loco di Guazzora",
     "pagina": true,
     "ultima": "2026-10-31"
+   },
+   "in-attesa-della-magia-del-natale-guazzora": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Edificio Tagliacarne",
+    "manifest": "In Attesa della Magia del Natale",
+    "nome": "In Attesa della Magia del Natale",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-13"
    }
   },
   "nome": "Guazzora",
@@ -14856,6 +15597,23 @@
    }
   },
   "nome": "Masio",
+  "prov": "AL"
+ },
+ "melazzo": {
+  "eventi": {
+   "mercatino-di-natale-melazzo": {
+    "anni": [
+     2026
+    ],
+    "luogo": "",
+    "manifest": "Mercatino di Natale Melazzo",
+    "nome": "Mercatino di Natale Melazzo",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-20"
+   }
+  },
+  "nome": "Melazzo",
   "prov": "AL"
  },
  "mirabellomonferrato": {
@@ -15983,6 +16741,23 @@
   "nome": "Montaldeo",
   "prov": "AL"
  },
+ "montaldobormida": {
+  "eventi": {
+   "la-magia-del-natale-montaldo-bormida": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Nuova Europa",
+    "manifest": "La Magia del Natale",
+    "nome": "La Magia del Natale",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-18"
+   }
+  },
+  "nome": "Montaldo Bormida",
+  "prov": "AL"
+ },
  "montecastello": {
   "eventi": {
    "castagnata-pro-loco-montecastello": {
@@ -16033,6 +16808,23 @@
   },
   "nome": "Montegioco",
   "prov": "AL"
+ },
+ "montegrossodasti": {
+  "eventi": {
+   "tombola-della-befana-oratorio-e-circolo-filippo-ca-montegrosso-d-asti": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Ex Bocciofila",
+    "manifest": "",
+    "nome": "Tombola della Befana - Oratorio e Circolo Filippo Carretto ANSPI di Montegrosso d'Asti",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-05"
+   }
+  },
+  "nome": "Montegrosso d'Asti",
+  "prov": "AT"
  },
  "montemagno": {
   "eventi": {
@@ -17178,6 +17970,17 @@
     "pagina": true,
     "ultima": "2026-11-08"
    },
+   "mercatino-dei-ragazzi-fondazione-don-celi-nizza-monferrato": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Martiri di Alessandria",
+    "manifest": "",
+    "nome": "5° Mercatino dei Ragazzi - Fondazione Don Celi",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-12"
+   },
    "nizza-e-sport-pro-loco-nizza-monferrato": {
     "anni": [
      2026
@@ -17448,6 +18251,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-22"
+   },
+   "ballons-adventures-un-avventura-tra-clown-e-pallon-novi-ligure": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Teatro Romualdo Marenco",
+    "manifest": "La Domenica dei Bambini 2026-2027",
+    "nome": "Ballons Adventures - Un'avventura tra clown e palloncini",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-03-21"
    },
    "balloons-adventures-teatro-marenco-novi-ligure": {
     "anni": [
@@ -18384,6 +19198,17 @@
     "pagina": false,
     "ultima": "2026-09-20"
    },
+   "peter-pan-ovvero-l-isola-dei-bambini-sperduti-novi-ligure": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Teatro Romualdo Marenco",
+    "manifest": "La Domenica dei Bambini 2026-2027",
+    "nome": "Peter Pan - Ovvero l'isola dei bambini sperduti",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-04-04"
+   },
    "peter-pan-teatro-marenco-novi-ligure": {
     "anni": [
      2027
@@ -18438,6 +19263,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-11-24"
+   },
+   "regaliamo-emozioni-d-arte-associazione-laboratori-novi-ligure": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Palazzo dell'ex Monte di Pietà",
+    "manifest": "",
+    "nome": "Regaliamo emozioni d'arte - Associazione Laboratori d'Arte di Novi Ligure",
+    "organizza": "Associazione Laboratori d'Arte di Novi Ligure",
+    "pagina": true,
+    "ultima": "2026-12-19"
    },
    "sabato-nella-natura-a-il-melo-popcornkids-novi-ligure": {
     "anni": [
@@ -18512,6 +19348,17 @@
     "luogo": "Teatro Romualdo Marenco",
     "manifest": "La domenica dei bambini - Teatro Marenco",
     "nome": "Sconcerto d'amore. Le acrobazie musicali di una coppia in disaccordo - Teatro Marenco",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-02-28"
+   },
+   "sconcerto-d-amore-novi-ligure": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Teatro Romualdo Marenco",
+    "manifest": "La Domenica dei Bambini 2026-2027",
+    "nome": "Sconcerto d'amore",
     "organizza": "",
     "pagina": true,
     "ultima": "2027-02-28"
@@ -18724,6 +19571,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-26"
+   },
+   "yes-land-clown-giocoleria-e-acrobazie-novi-ligure": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Teatro Romualdo Marenco",
+    "manifest": "La Domenica dei Bambini 2026-2027",
+    "nome": "YES LAND! Clown, giocoleria e acrobazie",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-24"
    },
    "yes-land-teatro-marenco-novi-ligure": {
     "anni": [
@@ -20272,6 +21130,23 @@
   "nome": "Pino d'Asti",
   "prov": "AT"
  },
+ "piovera": {
+  "eventi": {
+   "festa-dell-immacolata-a-n-s-p-i-piovera": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Chiesa Parrocchiale San Michele Arcangelo",
+    "manifest": "Festa dell'Immacolata - A.N.S.P.I. Piovera",
+    "nome": "Festa dell'Immacolata - A.N.S.P.I. Piovera",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-08"
+   }
+  },
+  "nome": "Piovera",
+  "prov": "AL"
+ },
  "piozzo": {
   "eventi": {
    "laboratorio-bimbi-dedicato-alla-zucca-piozzo": {
@@ -21321,6 +22196,45 @@
    }
   },
   "nome": "Quargnento",
+  "prov": "AL"
+ },
+ "quattordio": {
+  "eventi": {
+   "accendiamo-il-natale-ritrovo-con-babbo-natale-pro-quattordio": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Marconi",
+    "manifest": "Natale Quattordiese",
+    "nome": "Accendiamo il Natale! Ritrovo con Babbo Natale - Pro Loco Quattordio",
+    "organizza": "Pro Loco Quattordio",
+    "pagina": true,
+    "ultima": "2026-12-13"
+   },
+   "concerto-di-natale-coro-sonora-passione-pro-loco-q-quattordio": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Chiesa San Pietro",
+    "manifest": "Natale Quattordiese",
+    "nome": "Concerto di Natale Coro Sonora Passione - Pro Loco Quattordio",
+    "organizza": "Pro Loco Quattordio",
+    "pagina": true,
+    "ultima": "2026-12-19"
+   },
+   "concerto-di-natale-dei-bambini-pro-loco-quattordio": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Chiesa San Pietro",
+    "manifest": "Natale Quattordiese",
+    "nome": "Concerto di Natale dei bambini - Pro Loco Quattordio",
+    "organizza": "Pro Loco Quattordio",
+    "pagina": true,
+    "ultima": "2026-12-13"
+   }
+  },
+  "nome": "Quattordio",
   "prov": "AL"
  },
  "racconigi": {
@@ -22674,6 +23588,17 @@
     "organizza": "Pro Loco Rocchetta Tanaro",
     "pagina": true,
     "ultima": "2026-10-31"
+   },
+   "mercatini-di-natale-agli-accorneri-rocchetta-tanaro": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Accorneri",
+    "manifest": "Mercatini di Natale agli Accorneri",
+    "nome": "Mercatini di Natale agli Accorneri",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-13"
    },
    "mercatini-di-natale-comitato-palio-borgo-viatosto-rocchetta-tanaro": {
     "anni": [
@@ -27219,6 +28144,28 @@
     "pagina": true,
     "ultima": "2026-11-21"
    },
+   "a-spasso-ed-in-moto-con-i-babbi-natale-pro-loco-va-valfenera": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Parco Comunale",
+    "manifest": "Buon Natale a Valfenera 2026",
+    "nome": "A Spasso ed in Moto con i Babbi Natale - Pro Loco Valfenera",
+    "organizza": "Pro Loco Valfenera",
+    "pagina": true,
+    "ultima": "2026-12-13"
+   },
+   "accensione-dell-albero-di-natale-pro-loco-valfener-valfenera": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Parco Comunale",
+    "manifest": "Buon Natale a Valfenera 2026",
+    "nome": "Accensione dell'Albero di Natale - Pro Loco Valfenera",
+    "organizza": "Pro Loco Valfenera",
+    "pagina": true,
+    "ultima": "2026-12-08"
+   },
    "camminata-dei-babbi-natale-dell-avis-valfenera": {
     "anni": [
      2026
@@ -27229,6 +28176,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-13"
+   },
+   "concerto-note-di-luce-centro-metamusicale-armonie-valfenera": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Chiesa S. Bartolomeo",
+    "manifest": "Buon Natale a Valfenera 2026",
+    "nome": "Concerto \"Note di luce\" - Centro Metamusicale Armonie di Emozioni",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-08"
    },
    "fiera-di-san-bartolomeo-dell-aglio-e-del-pitu-valfenera": {
     "anni": [
@@ -27274,6 +28232,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-10-24"
+   },
+   "santa-messa-di-natale-e-falo-con-vin-brule-pro-loc-valfenera": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Chiesa S. Bartolomeo",
+    "manifest": "Buon Natale a Valfenera 2026",
+    "nome": "Santa Messa di Natale e Falò con Vin Brulè - Pro Loco Valfenera",
+    "organizza": "Pro Loco Valfenera",
+    "pagina": true,
+    "ultima": "2026-12-24"
    }
   },
   "nome": "Valfenera",
@@ -27993,6 +28962,23 @@
   "nome": "Villafalletto",
   "prov": "CN"
  },
+ "villafrancadasti": {
+  "eventi": {
+   "concerto-di-natale-banda-municipale-di-villafranca-villafranca-d-asti": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Sala Bordone - Area Virano",
+    "manifest": "",
+    "nome": "Concerto di Natale - Banda Municipale di Villafranca",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-10"
+   }
+  },
+  "nome": "Villafranca d'Asti",
+  "prov": "AT"
+ },
  "villalvernia": {
   "eventi": {
    "un-albero-per-ogni-nato-comune-di-villalvernia": {
@@ -28012,6 +28998,39 @@
  },
  "villanovadasti": {
   "eventi": {
+   "apertura-museo-dell-industria-e-della-tradizione-villanova-d-asti": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Museo dell'Industria e della Tradizione",
+    "manifest": "Natale Villanovese 2026",
+    "nome": "Apertura Museo dell'Industria e della Tradizione",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-13"
+   },
+   "armonie-di-emozioni-elegante-concerto-di-natale-villanova-d-asti": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Santuario della Madonnina",
+    "manifest": "Natale Villanovese 2026",
+    "nome": "Armonie di Emozioni - Elegante Concerto di Natale",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-12"
+   },
+   "casa-di-babbo-natale-laboratorio-degli-elfi-e-lett-villanova-d-asti": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Confraternita dei Batù",
+    "manifest": "Natale Villanovese 2026",
+    "nome": "Casa di Babbo Natale - Laboratorio degli Elfi e Lettura di Fiabe",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-13"
+   },
    "elogio-della-bionda-mostra-del-pollo-biondo-piemon-villanova-d-asti": {
     "anni": [
      2026
@@ -28022,6 +29041,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-10-02"
+   },
+   "esibizione-teatrale-itinerante-giovani-teatranti-d-villanova-d-asti": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Concentrico del paese",
+    "manifest": "Natale Villanovese 2026",
+    "nome": "Esibizione Teatrale Itinerante - Giovani Teatranti dell'Astesano",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-13"
    },
    "festa-patronale-di-sant-isidoro-villanova-d-asti": {
     "anni": [
@@ -28056,6 +29086,61 @@
     "pagina": true,
     "ultima": "2026-12-05"
    },
+   "gran-gala-di-natale-della-filarmonica-villanovese-villanova-d-asti": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Chiesa di San Martino",
+    "manifest": "Natale Villanovese 2026",
+    "nome": "Gran Galà di Natale della Filarmonica Villanovese",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-13"
+   },
+   "grande-stand-gastronomico-pro-loco-di-villanova-villanova-d-asti": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Concentrico del paese",
+    "manifest": "Natale Villanovese 2026",
+    "nome": "Grande Stand Gastronomico - Pro Loco di Villanova",
+    "organizza": "Pro Loco di Villanova",
+    "pagina": true,
+    "ultima": "2026-12-13"
+   },
+   "il-classico-canto-di-natale-di-dickens-giovani-tea-villanova-d-asti": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Cinema Comunale",
+    "manifest": "Natale Villanovese 2026",
+    "nome": "Il Classico Canto di Natale di Dickens - Giovani Teatranti dell'Astesano",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-12"
+   },
+   "mercatino-di-natale-e-negozi-aperti-villanova-d-asti": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Concentrico del paese",
+    "manifest": "Natale Villanovese 2026",
+    "nome": "Mercatino di Natale e Negozi Aperti",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-13"
+   },
+   "musica-natalizia-con-il-coro-la-bissoca-e-il-coro-villanova-d-asti": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Concentrico del paese",
+    "manifest": "Natale Villanovese 2026",
+    "nome": "Musica Natalizia con il Coro La Bissòca e il Coro Full of Life",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-13"
+   },
    "open-school-scuola-primaria-villanova-capoluogo-is-villanova-d-asti": {
     "anni": [
      2026
@@ -28089,6 +29174,17 @@
     "pagina": true,
     "ultima": "2026-11-28"
    },
+   "partenza-magico-trenino-di-natale-villanova-d-asti": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza IV Novembre",
+    "manifest": "Natale Villanovese 2026",
+    "nome": "Partenza Magico Trenino di Natale",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-13"
+   },
    "pulciningamba-crescendo-in-sol-a-villanova-d-asti": {
     "anni": [
      2026
@@ -28110,6 +29206,39 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-09-27"
+   },
+   "spettacolo-dell-illusionista-alfred-the-magician-villanova-d-asti": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Concentrico del paese",
+    "manifest": "Natale Villanovese 2026",
+    "nome": "Spettacolo dell'Illusionista Alfred the Magician",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-13"
+   },
+   "spettacolo-majorettes-silver-girls-villanova-d-asti": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Cinema Comunale",
+    "manifest": "Natale Villanovese 2026",
+    "nome": "Spettacolo Majorettes Silver Girls",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-12"
+   },
+   "teatrino-dei-burattini-mubum-compagnia-in-volo-villanova-d-asti": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza IV Novembre",
+    "manifest": "Natale Villanovese 2026",
+    "nome": "Teatrino dei Burattini - MUBUM, Compagnia in Volo",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-13"
    },
    "un-pomeriggio-di-storie-e-giochi-a-villanova-d-ast-villanova-d-asti": {
     "anni": [
