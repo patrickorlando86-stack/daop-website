@@ -11,7 +11,7 @@
 <title>DAOP nei Media – Stampa e Collaborazioni | DAOP</title>
 <meta name="description" content="DAOP nei media: articoli su Novionline, Gazzetta d'Asti, Il Novese, Il Tirreno. Collaborazioni territoriali nelle province di Alessandria, Asti e Cuneo.">
 <meta name="robots" content="index, follow">
-<meta name="keywords" content="DAOP media, rassegna stampa DAOP, Plogging Biking Smiling Novi Ligure, Gazzetta d'Asti, collaborazioni territorio Alessandria">
+<meta name="keywords" content="DAOP media, rassegna stampa DAOP, Edutainment Novi Ligure, caccia al tesoro Natale Novi Ligure, Gazzetta d'Asti, collaborazioni territorio Alessandria">
 <link rel="canonical" href="https://www.daop.it/media.html">
 <meta property="og:title" content="DAOP nei Media – Stampa e Collaborazioni | DAOP">
 <meta property="og:description" content="DAOP nei media: articoli su Novionline, Gazzetta d'Asti, Il Novese, Il Tirreno. Collaborazioni territoriali nelle province di Alessandria, Asti e Cuneo.">
@@ -155,6 +155,17 @@
   .partner-card p{font-size:0.88rem;color:var(--text-mid);line-height:1.68;margin-bottom:16px}
   .partner-link{font-size:0.88rem;font-weight:600;color:#146848;text-decoration:none;display:inline-flex;align-items:center;gap:4px;border-bottom:1px solid #1D9E75;padding-bottom:1px;transition:var(--transition)}
   .partner-link:hover{color:#0f5138}
+  .collab-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+  .collab-chi{display:flex;align-items:center;gap:14px}
+  .partner-card p.collab-sub{font-size:0.85rem;color:var(--orange-ink,#a05714);font-weight:600;margin:2px 0 0}
+  .collab-prog{border-top:1px solid rgba(45,74,92,0.1);padding-top:18px;margin-top:18px}
+  .collab-tit{font-weight:700;color:var(--navy);display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+  .collab-tit .icon{width:20px;height:20px;color:var(--orange)}
+  .collab-quando{font-size:0.75rem;font-weight:600;color:var(--text-mid);background:rgba(45,74,92,0.06);border-radius:100px;padding:2px 10px}
+  .collab-quando.is-ora{color:#146848;background:rgba(29,158,117,0.12)}
+  .partner-card.collab p{margin-bottom:10px}
+  .collab-link{display:flex;flex-wrap:wrap;gap:16px}
+  .partner-card.collab:hover{transform:none}
 
   /* ── BG ── */
   .bg-cream{background:var(--cream)}
@@ -401,52 +412,49 @@
   </div>
 </section>
 
-<!-- COLLABORAZIONI -->
+<!-- CON CHI LAVORIAMO (07/12/2026: era «Collaborazioni» con il solo Plogging,
+     finito a settembre. Una persona, i suoi progetti dal piu' recente; il link
+     della caccia va alla nostra scheda evento, che e' quella che prende la
+     ricerca. Al terzo progetto o al secondo partner si aggiunge una scheda.) -->
 <section class="bg-white">
-  <div class="section-inner-wide">
-    <div class="section-header" style="max-width:1000px;margin-left:auto;margin-right:auto;">
+  <div class="section-inner">
+    <div class="section-header">
       <span class="section-label">Territorio</span>
-      <h2 class="section-title">Collaborazioni</h2>
-      <p class="section-subtitle">DAOP come media partner e partner educativo di progetti che condividono i nostri valori</p>
+      <h2 class="section-title">Con chi lavoriamo</h2>
+      <p class="section-subtitle">I progetti per le famiglie che facciamo insieme ad altre realtà del territorio</p>
     </div>
-    <div style="max-width:1000px;margin:0 auto;">
-
-      <div class="partner-card" style="max-width:100%;">
-        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
-          <div style="display:flex;align-items:center;gap:12px;">
-            <div class="partner-icon" style="margin:0;"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bike"/></svg></div>
-            <span class="partner-badge badge-navy" style="margin:0;">Media Partner Ufficiale</span>
+    <div class="partner-card collab">
+      <div class="collab-head">
+        <div class="collab-chi">
+          <div class="partner-icon" style="margin:0;"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-handshake"/></svg></div>
+          <div>
+            <h3 style="margin:0;">Edutainment</h3>
+            <p class="collab-sub">Paolo Plaza · Animatamente e Pazzanimazione</p>
           </div>
-          <a href="https://www.instagram.com/edutainment___/" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:6px;text-decoration:none;font-size:0.83rem;font-weight:600;color:var(--navy);background:rgba(45,74,92,0.07);border-radius:20px;padding:5px 12px;">
+        </div>
+        <a href="https://www.instagram.com/edutainment___/" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:6px;text-decoration:none;font-size:0.83rem;font-weight:600;color:var(--navy);background:rgba(45,74,92,0.07);border-radius:20px;padding:5px 12px;">
             <svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
             @edutainment___
           </a>
-        </div>
+      </div>
+      <p>Animazione, giochi e laboratori per bambini a Novi Ligure e dintorni. Con Paolo costruiamo iniziative per le famiglie: lui le anima in piazza, DAOP le racconta e porta le famiglie a giocare.</p>
 
-        <h3 style="font-size:1.35rem;margin-bottom:8px;">Plogging, Biking &amp; Smiling – Novi Ligure</h3>
-        <p style="font-size:0.92rem;color:var(--orange-ink,#a05714);font-weight:600;margin-bottom:14px;">Ideato da Animatamente e Pazzanimazione · con il supporto del Comune di Novi Ligure</p>
-        <p style="margin-bottom:20px;">Progetto gratuito per famiglie e bambini che unisce sport, sostenibilità e cura del territorio. Gli eventi si svolgono in primavera tra giochi, plogging in squadra e missioni ambientali per le vie della città, con un Passaporto Ecologico per ogni partecipante. Il programma culmina con la grande Festa dello Sport di settembre 2026. DAOP è media partner ufficiale dell'iniziativa.</p>
-
-        <div style="background:rgba(45,74,92,0.04);border-radius:12px;padding:16px 20px;margin-bottom:20px;">
-          <div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--teal-ink,#467477);margin-bottom:10px;">Partner del progetto</div>
-          <div style="display:flex;flex-wrap:wrap;gap:8px;">
-            <a href="https://www.compagniadisanpaolo.it/it/" target="_blank" rel="noopener" style="font-size:0.82rem;background:white;border:1px solid rgba(45,74,92,0.12);border-radius:20px;padding:4px 12px;color:var(--text-mid);text-decoration:none;">Fondazione Compagnia di San Paolo</a>
-            <a href="https://www.acosspa.it/" target="_blank" rel="noopener" style="font-size:0.82rem;background:white;border:1px solid rgba(45,74,92,0.12);border-radius:20px;padding:4px 12px;color:var(--text-mid);text-decoration:none;">Gruppo ACOS</a>
-            <a href="https://www.azimutcoop.it/" target="_blank" rel="noopener" style="font-size:0.82rem;background:white;border:1px solid rgba(45,74,92,0.12);border-radius:20px;padding:4px 12px;color:var(--text-mid);text-decoration:none;">Azimut Cooperativa Sociale</a>
-            <a href="https://www.gestioneambiente.net/" target="_blank" rel="noopener" style="font-size:0.82rem;background:white;border:1px solid rgba(45,74,92,0.12);border-radius:20px;padding:4px 12px;color:var(--text-mid);text-decoration:none;">Gestione Ambiente</a>
-            <a href="https://www.pazzanimazione.it/" target="_blank" rel="noopener" style="font-size:0.82rem;background:white;border:1px solid rgba(45,74,92,0.12);border-radius:20px;padding:4px 12px;color:var(--text-mid);text-decoration:none;">Pazzanimazione</a>
-            <span style="font-size:0.82rem;background:rgba(232,149,74,0.1);border:1px solid rgba(232,149,74,0.3);border-radius:20px;padding:4px 12px;color:var(--orange-ink,#a05714);font-weight:600;">Dove Andiamo Oggi Papi</span>
-          </div>
-        </div>
-
-        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-          <span style="font-size:0.78rem;font-weight:700;color:var(--text-mid);text-transform:uppercase;letter-spacing:0.05em;">Rassegna stampa:</span>
-          <a href="https://www.giornale7.it/novi-ligure-al-via-il-progetto-plogging-biking-smiling/" target="_blank" rel="noopener" class="partner-link" style="font-size:0.82rem;">Giornale7 →</a>
-          <a href="https://alessandriasara.it/novi-ligure-progetto-plogging-biking-smiling/" target="_blank" rel="noopener" class="partner-link" style="font-size:0.82rem;">AlessandriaSara →</a>
-          <a href="https://www.initaly.it/it/articolo/plogging-biking-smiling-a-novi-ligure-due-sabati-di-giochi-e-cura-dellambiente-5278" target="_blank" rel="noopener" class="partner-link" style="font-size:0.82rem;">InItaly →</a>
+      <div class="collab-prog">
+        <div class="collab-tit"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-map"/></svg> Caccia al tesoro di Natale <span class="collab-quando is-ora">5-20 dicembre 2026</span></div>
+        <p>Indovinelli fra il centro storico di Novi Ligure e le vetrine dei negozi, con Le Vetrine di Novi. Il premio lo consegna Babbo Natale.</p>
+        <div class="collab-link">
+          <a href="/eventi/caccia-al-tesoro-di-natale-novi-ligure.html" class="partner-link">Come si gioca e dove →</a>
+          <a href="https://novionline.ilpiccolo.net/2026/12/05/novi-ligure-al-via-la-caccia-al-tesoro-di-natale/" target="_blank" rel="noopener" class="partner-link">Ne parla Novionline →</a>
         </div>
       </div>
 
+      <div class="collab-prog">
+        <div class="collab-tit"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bike"/></svg> Plogging, Biking &amp; Smiling <span class="collab-quando">concluso a settembre 2026</span></div>
+        <p>Giochi, plogging in squadra e missioni ambientali per famiglie, gratuiti, con il supporto del Comune di Novi Ligure. DAOP era media partner del progetto.</p>
+        <div class="collab-link">
+          <a href="https://www.giornale7.it/novi-ligure-al-via-il-progetto-plogging-biking-smiling/" target="_blank" rel="noopener" class="partner-link">Ne parla Giornale7 →</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
