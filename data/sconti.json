@@ -9,6 +9,16 @@
    "valido_dal": "",
    "valido_al": "",
    "localita": ""
+  },
+  {
+   "id luogo": "2019",
+   "place_name": "Pazzanimazione",
+   "tipo": "fisso",
+   "valore": "20",
+   "descrizione": "Solo sulle feste \"EDUTAINMENT by PAZZANIMAZIONE\"",
+   "valido_dal": "",
+   "valido_al": "2027-10-31",
+   "localita": ""
   }
  ]
 }
