@@ -1,0 +1,87 @@
+name: pubblica-sito
+
+# Pubblica daop.it su GitHub Pages SENZA i file di lavoro del repo.
+#
+# Fino al 10/12/2026 Pages pubblicava la radice del repo cosi' com'era, quindi
+# chiunque scaricava con un link l'intero database gia' pulito
+# (daop.it/data/eventi.json, data/luoghi.json con ~250 email), lo storico di
+# Search Console e GA4, i generatori e CLAUDE.md. Le pagine non leggono niente
+# di tutto questo: lo usano i generatori PRIMA di scrivere l'HTML.
+#
+# Qui si copia il sito in _site/ togliendo quello che non e' sito, e si
+# pubblica quella copia. Il repo resta com'e', i generatori leggono data/ come
+# prima.
+#
+# Eccezione, e va tenuta: data/locandine-usate.json resta online. Lo legge la
+# funzione notturna dell'app (mappaDAOP/mobile, netlify/functions/lib/
+# locandine-orfane.js) per sapere quali locandine NON cancellare dal bucket.
+# Senza quel file la potatura si ferma (non cancella niente), quindi toglierlo
+# non rompe le immagini ma fa crescere il bucket. Contiene solo nomi di file.
+#
+# QUANDO GIRA. Una push fatta da un'altra Action con GITHUB_TOKEN non fa
+# partire altri workflow: per questo, oltre alla push (il downloader dal PC,
+# una push a mano), si aggancia alla fine della run notturna e dell'auto-merge
+# con workflow_run, che e' l'eccezione ammessa. Con la vecchia pubblicazione
+# "dal ramo" questo non serviva: la faceva GitHub da solo a ogni push.
+#
+# Per tornare indietro: Settings -> Pages -> Source "Deploy from a branch"
+# (main, /), oppure
+#   gh api -X PUT repos/patrickorlando86-stack/daop-website/pages \
+#     -f build_type=legacy -f "source[branch]=main" -f "source[path]=/"
+
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    # Sono i `name:` dei due workflow, non i nomi dei file.
+    workflows: ["Aggiorna eventi", auto-merge-to-main]
+    types: [completed]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  pubblica:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - name: Copia il sito senza i file di lavoro
+        run: |
+          mkdir _site
+          rsync -a ./ _site/ \
+            --exclude='.git/' --exclude='.github/' --exclude='.claude/' \
+            --exclude='/data/' --exclude='/scripts/' --exclude='/tests/' \
+            --exclude='/gsc/' --exclude='/contenuti/' \
+            --exclude='/corsi-prova/' --exclude='/corsi-prova.html' \
+            --exclude='*.md' --exclude='*.py' --exclude='__pycache__/' \
+            --exclude='/_site/'
+          mkdir -p _site/data
+          cp data/locandine-usate.json _site/data/
+          # Guardie: se una di queste manca, la pubblicazione si ferma invece
+          # di mettere online un sito a meta'.
+          for f in index.html eventi.html luoghi.html 404.html robots.txt \
+                   sitemap.xml CNAME .well-known/tdmrep.json; do
+            test -f "_site/$f" || { echo "::error::manca $f"; exit 1; }
+          done
+          test ! -e _site/data/eventi.json || { echo "::error::data/eventi.json finirebbe online"; exit 1; }
+          du -sh _site
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4

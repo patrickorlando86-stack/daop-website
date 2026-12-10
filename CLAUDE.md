@@ -7908,6 +7908,30 @@ proxy anti-bot rischia di bloccare un crawler di ricerca su un sito che vive di
 Google, per proteggere date e orari che le Pro Loco vogliono far girare. Le
 licenze a pagamento (RSL) non si preparano: non arriveranno a un sito locale.
 
+## Il sito pubblicato non è il repo — 10/12/2026
+
+Fino a quel giorno Pages pubblicava la radice del repo, quindi
+`daop.it/data/luoghi.json` (1.128 luoghi, ~250 email) ed `eventi.json` si
+scaricavano con un link, insieme a `scripts/`, `tests/`, lo storico GA4/GSC e
+questo file. Ora pubblica `.github/workflows/pubblica-sito.yml` (Pages in
+modalità «GitHub Actions»): copia il sito in `_site/` **senza** `data/`,
+`scripts/`, `tests/`, `contenuti/`, `corsi-prova`, `*.md` e `*.py`.
+
+- **`data/locandine-usate.json` resta online apposta**: lo legge la potatura
+  del bucket nell'app (`netlify/functions/lib/locandine-orfane.js`). Senza, la
+  potatura si ferma e il bucket cresce.
+- **Una pagina nuova che legge un file da `data/` col browser non lo trova**:
+  oggi nessuna lo fa. Se serve, va aggiunto alla copia nel workflow.
+- **Parte a ogni push su `main` e alla fine della run notturna e
+  dell'auto-merge** (`workflow_run`): le push fatte con `GITHUB_TOKEN` non
+  fanno partire altri workflow.
+- **Il repo resta pubblico**, quindi i dati si leggono ancora da github.com. La
+  chiusura vera è un repo sorgente privato che spinge solo l'HTML in un repo
+  pubblico: gratis, ma tocca anche il downloader. Non fatto.
+- Accanto, `condizioni.html` (noindex, link nel footer da
+  `blocco_footer_fondo()`): il riutilizzo della banca dati (artt. 102-bis e
+  102-ter L. 633/1941). Non ferma nessuno, serve a una diffida.
+
 ## Verifiche prima di pubblicare
 
 Girano tutti in CI **dopo** il commit: il sito si aggiorna comunque e la run

@@ -269,6 +269,7 @@ def blocco_footer_fondo(assoluto=False, inline=False):
             f'      <a href="mailto:info@daop.it"{st_a}>info@daop.it</a>\n'
             f'      <a href="{r}privacy.html"{st_a}>Privacy</a>\n'
             f'      <a href="/cookie-policy.html"{st_a}>Cookie</a>\n'
+            f'      <a href="/condizioni.html"{st_a}>Condizioni d\'uso</a>\n'
             f'    </div>\n  ')
 
 
