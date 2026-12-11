@@ -7867,7 +7867,7 @@
      2026
     ],
     "luogo": "Piazza Castello",
-    "manifest": "",
+    "manifest": "Natale a Casale Monferrato",
     "nome": "Pista di pattinaggio sul ghiaccio - Natale sul ghiaccio Casale Monferrato",
     "organizza": "",
     "pagina": true,
@@ -16583,14 +16583,15 @@
    },
    "visita-guidata-gratuita-ai-presepi-mombello-monferrato": {
     "anni": [
-     2026
+     2026,
+     2027
     ],
     "luogo": "Casalino di Mombello Monferrato",
     "manifest": "Il Borgo dei Presepi",
     "nome": "Visita guidata gratuita ai presepi",
     "organizza": "",
     "pagina": true,
-    "ultima": "2026-12-13"
+    "ultima": "2027-01-17"
    },
    "visite-guidate-gratuite-ai-presepi-mombello-monferrato": {
     "anni": [
@@ -21444,6 +21445,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-24"
+   },
+   "laboratorio-di-candele-artigianali-novi-kids-club-pasturana": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Il Melo",
+    "manifest": "Novi Kids Club",
+    "nome": "Laboratorio di candele artigianali - Novi Kids Club",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-19"
    },
    "le-letture-del-sabato-halloween-pasturana": {
     "anni": [
