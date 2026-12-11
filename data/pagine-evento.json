@@ -13333,7 +13333,7 @@
   "ora": "17:00",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 776,
+  "riga": 773,
   "slug": "concerto-dell-epifania-con-i-popglow-pianfei",
   "updated": "2026-12-11"
  },
@@ -15622,6 +15622,7 @@
   "prov": "CN",
   "riga": 771,
   "slug": "crusa-run-pianfei",
+  "spostata": "merenda-presso-i-locali-degli-alpini-pianfei",
   "updated": "2026-12-11"
  },
  "crusa-run-pianfei-edizione": {
@@ -15649,7 +15650,7 @@
   "ora": "14:00",
   "prezzo": "3€ Gara / 10€ Merenda + Gara",
   "prov": "CN",
-  "riga": 769,
+  "riga": 768,
   "slug": "crusa-run-pianfei-edizione",
   "updated": "2026-12-11"
  },
@@ -23187,6 +23188,7 @@
   "prezzo": "Non indicato",
   "prov": "CN",
   "riga": 766,
+  "ritirata": "2026-12-11",
   "slug": "fiera-del-pesco-christmas-edition-canale",
   "updated": "2026-12-11"
  },
@@ -25391,7 +25393,7 @@
   "ora": "14:00",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 768,
+  "riga": 767,
   "slug": "giocando-con-la-croce-bianca-croce-bianca-di-ceva",
   "updated": "2026-12-11"
  },
@@ -30340,7 +30342,7 @@
   "ora": "15:30-17:00",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 767,
+  "riga": 766,
   "slug": "il-dono-piu-bello-genitori-in-gioco-san-michele-mondovi",
   "updated": "2026-12-11"
  },
@@ -43197,6 +43199,7 @@
   "prezzo": "Ingresso libero",
   "prov": "CN",
   "riga": 775,
+  "ritirata": "2026-12-11",
   "slug": "mercatino-di-natale-con-animazione-e-spettacoli-pianfei",
   "updated": "2026-12-11"
  },
@@ -44107,7 +44110,7 @@
   "ora": "16:00",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 773,
+  "riga": 771,
   "slug": "merenda-presso-i-locali-degli-alpini-pianfei",
   "updated": "2026-12-11"
  },
@@ -46178,7 +46181,7 @@
   "ora": "10:00",
   "prezzo": "Ingresso libero",
   "prov": "CN",
-  "riga": 777,
+  "riga": 774,
   "slug": "natale-a-piobesi-piobesi-d-alba",
   "updated": "2026-12-11"
  },
@@ -49652,7 +49655,7 @@
   "ora": "14:00",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 772,
+  "riga": 770,
   "slug": "oratorio-aperto-per-i-bambini-pianfei",
   "updated": "2026-12-11"
  },
@@ -53488,7 +53491,7 @@
   "ora": "15:00-18:00",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 770,
+  "riga": 769,
   "slug": "presepe-in-crusa-gli-amici-del-presepe-pianfei",
   "updated": "2026-12-11"
  },
@@ -60221,7 +60224,7 @@
   "ora": "16:45",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 774,
+  "riga": 772,
   "slug": "spettacolo-con-gi-raf-pianfei",
   "updated": "2026-12-11"
  },
