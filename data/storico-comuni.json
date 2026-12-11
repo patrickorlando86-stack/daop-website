@@ -17784,6 +17784,17 @@
  },
  "montechiarodasti": {
   "eventi": {
+   "aspettando-il-natale-caccia-al-tesoro-natalizia-montechiaro-d-asti": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Oratorio",
+    "manifest": "",
+    "nome": "Aspettando il Natale - Caccia al Tesoro Natalizia",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-12"
+   },
    "fiera-nazionale-del-tartufo-bianco-del-monferrato-montechiaro-d-asti": {
     "anni": [
      2026
@@ -30533,7 +30544,7 @@
     "anni": [
      2026
     ],
-    "luogo": "Cinema Comunale",
+    "luogo": "",
     "manifest": "Natale Villanovese 2026",
     "nome": "Spettacolo Majorettes Silver Girls",
     "organizza": "",
