@@ -619,7 +619,7 @@
     "nome": "Escape Room at the Museum",
     "organizza": "",
     "pagina": true,
-    "ultima": "2026-11-14"
+    "ultima": "2026-12-12"
    },
    "escape-room-at-the-museum-kids-us-alba": {
     "anni": [
@@ -4061,6 +4061,17 @@
     "pagina": true,
     "ultima": "2026-12-27"
    },
+   "laboratorio-di-riciclo-creativo-a-tema-natalizio-a-barge": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Salone L. Geymonat - Biblioteca M. Ginotta",
+    "manifest": "",
+    "nome": "Laboratorio di riciclo creativo a tema natalizio - Aprica S.p.A.",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-18"
+   },
    "mercatini-di-natale-pro-loco-barge": {
     "anni": [
      2026
@@ -6147,6 +6158,17 @@
     "pagina": true,
     "ultima": "2026-12-13"
    },
+   "presepi-a-busca": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Centro storico di Busca",
+    "manifest": "",
+    "nome": "Presepi a Busca",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-20"
+   },
    "sulle-note-di-halloween-laboratorio-musicale-1-3-a-busca": {
     "anni": [
      2026
@@ -6670,6 +6692,17 @@
     "pagina": true,
     "ultima": "2026-12-20"
    },
+   "fiera-del-pesco-christmas-edition-canale": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Biblioteca Civica Prof. Pietro Cauda",
+    "manifest": "Fiera del Pesco Christmas Edition 2026",
+    "nome": "Fiera del Pesco Christmas Edition 2026",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-12"
+   },
    "lettura-animata-a-tema-natalizio-con-sara-troletti-canale": {
     "anni": [
      2026
@@ -7016,6 +7049,23 @@
   },
   "nome": "Cantarana",
   "prov": "AT"
+ },
+ "caprauna": {
+  "eventi": {
+   "festa-di-natale-a-caprauna": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Fattoria di Cinzia",
+    "manifest": "Festa di Natale a Caprauna",
+    "nome": "Festa di Natale a Caprauna",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-19"
+   }
+  },
+  "nome": "Caprauna",
+  "prov": "CN"
  },
  "capriatadorba": {
   "eventi": {
@@ -8809,6 +8859,17 @@
  },
  "castagnito": {
   "eventi": {
+   "natale-in-slitta-castagnito": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Bocciofila di Castagnito",
+    "manifest": "Natale in Slitta",
+    "nome": "Natale in Slitta",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-13"
+   },
    "sport-in-piazza-comune-di-castagnito": {
     "anni": [
      2026
@@ -10718,6 +10779,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-13"
+   },
+   "giocando-con-la-croce-bianca-croce-bianca-di-ceva": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Via Marenco",
+    "manifest": "Dicembre Cebano 2026",
+    "nome": "Giocando con la Croce Bianca - Croce Bianca di Ceva",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-12"
    },
    "halloween-a-ceva-dolcetto-o-scherzetto": {
     "anni": [
@@ -15567,6 +15639,17 @@
     "pagina": true,
     "ultima": "2026-10-31"
    },
+   "storie-sotto-l-albero-letture-e-laboratorio-creati-limone-piemonte": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Biblioteca e Museo dello Sci di Limone Piemonte",
+    "manifest": "",
+    "nome": "Storie sotto l'Albero - Letture e Laboratorio Creativo",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-23"
+   },
    "storie-tra-i-rami-letture-ad-alta-voce-limone-piemonte": {
     "anni": [
      2026
@@ -16107,6 +16190,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-11-18"
+   },
+   "libri-da-sentire-radici-semi-parole-valentina-dell-marene": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Biblioteca di Marene",
+    "manifest": "",
+    "nome": "Libri da... Sentire! Radici, semi, parole - Valentina Dellavalle",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-19"
    },
    "multisensoriale-in-biblioteca-bambini-3-6-anni-marene": {
     "anni": [
@@ -17593,6 +17687,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-10-10"
+   },
+   "una-montagna-di-magia": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Centro storico di Montà",
+    "manifest": "Una Montagna di Magia!",
+    "nome": "Una Montagna di Magia!",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-20"
    },
    "yoga-della-risata-radici-di-luce-monta": {
     "anni": [
@@ -19082,6 +19187,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-09-20"
+   },
+   "fiera-di-santa-lucia-novello": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Vie del centro",
+    "manifest": "Fiera di Santa Lucia",
+    "nome": "Fiera di Santa Lucia",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-13"
    },
    "i-sabatini-con-marta-valsania-novello": {
     "anni": [
@@ -20608,6 +20724,17 @@
     "pagina": true,
     "ultima": "2026-08-21"
    },
+   "laboratorio-piccoli-doni-aspettando-il-natale-ormea": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Spazio Giovani Ri-generazioni presso Vecchie Scuole",
+    "manifest": "Aspettando il Natale",
+    "nome": "Laboratorio piccoli Doni - Aspettando il Natale",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-20"
+   },
    "mini-olimpiadi-ormea-edizione": {
     "anni": [
      2026
@@ -20618,6 +20745,17 @@
     "organizza": "",
     "pagina": false,
     "ultima": "2026-08-07"
+   },
+   "natale-e-passato-ma-a-ormea-la-festa-continua": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Vecchie Scuole",
+    "manifest": "Natale è Passato ma a Ormea la Festa Continua",
+    "nome": "Natale è Passato ma a Ormea la Festa Continua",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-27"
    },
    "pizza-party-ormea": {
     "anni": [
@@ -20651,6 +20789,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-11-28"
+   },
+   "tombolata-di-beneficenza-a-favore-della-casa-di-ri-ormea": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Società Operaia",
+    "manifest": "",
+    "nome": "Tombolata di Beneficenza a favore della Casa di Riposo di Ormea",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-18"
    },
    "un-escursione-con-gli-amici-pelosi-ormea": {
     "anni": [
@@ -21805,6 +21954,50 @@
  },
  "pianfei": {
   "eventi": {
+   "concerto-dell-epifania-con-i-popglow-pianfei": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Oratorio",
+    "manifest": "Presepe in Crusà Pianfei",
+    "nome": "Concerto dell'Epifania con i PopGlow",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-06"
+   },
+   "crusa-run-pianfei": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Vittorio Emanuele",
+    "manifest": "Presepe in Crusà Pianfei",
+    "nome": "Crusà Run",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-12"
+   },
+   "crusa-run-pianfei-edizione": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Vittorio Emanuele",
+    "manifest": "",
+    "nome": "Crusa' Run Pianfei - 3^ Edizione",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-12"
+   },
+   "mercatino-di-natale-con-animazione-e-spettacoli-pianfei": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Vittorio Emanuele",
+    "manifest": "Presepe in Crusà Pianfei",
+    "nome": "Mercatino di Natale con animazione e spettacoli",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-13"
+   },
    "mercatino-di-natale-pianfei": {
     "anni": [
      2026
@@ -21815,6 +22008,50 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-13"
+   },
+   "merenda-presso-i-locali-degli-alpini-pianfei": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Locali degli Alpini",
+    "manifest": "Presepe in Crusà Pianfei",
+    "nome": "Merenda presso i locali degli alpini",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-12"
+   },
+   "oratorio-aperto-per-i-bambini-pianfei": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Oratorio",
+    "manifest": "Presepe in Crusà Pianfei",
+    "nome": "Oratorio aperto per i bambini",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-12"
+   },
+   "presepe-in-crusa-gli-amici-del-presepe-pianfei": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Confraternita di San Michele detta Crusà",
+    "manifest": "Presepe in Crusà Pianfei",
+    "nome": "Presepe in Crusà - Gli Amici del Presepe Pianfei",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-20"
+   },
+   "spettacolo-con-gi-raf-pianfei": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Oratorio",
+    "manifest": "Presepe in Crusà Pianfei",
+    "nome": "Spettacolo con Gi&Raf",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-12"
    }
   },
   "nome": "Pianfei",
@@ -22076,6 +22313,23 @@
   },
   "nome": "Pino d'Asti",
   "prov": "AT"
+ },
+ "piobesidalba": {
+  "eventi": {
+   "natale-a-piobesi-piobesi-d-alba": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza San Pietro",
+    "manifest": "",
+    "nome": "Natale a Piobesi",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-12"
+   }
+  },
+  "nome": "Piobesi d'Alba",
+  "prov": "CN"
  },
  "piovera": {
   "eventi": {
@@ -24814,6 +25068,17 @@
  },
  "saliceto": {
   "eventi": {
+   "mercatini-di-natale-saliceto": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza della Chiesa San Lorenzo",
+    "manifest": "Mercatini di Natale Saliceto",
+    "nome": "Mercatini di Natale Saliceto",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-20"
+   },
    "storie-in-valigia-saliceto": {
     "anni": [
      2026
@@ -25944,6 +26209,17 @@
     "pagina": true,
     "ultima": "2026-10-25"
    },
+   "il-dono-piu-bello-genitori-in-gioco-san-michele-mondovi": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Biblioteca",
+    "manifest": "",
+    "nome": "Il Dono Più Bello - Genitori in Gioco",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-12"
+   },
    "vieni-anche-tu-pomeriggi-creativi-nel-monregalese-san-michele-mondovi": {
     "anni": [
      2026
@@ -26834,6 +27110,17 @@
     "pagina": true,
     "ultima": "2026-09-19"
    },
+   "tra-cielo-e-stelle-con-valentina-dellavalle-savigliano": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Biblioteca Civica di Savigliano - Sala S. Agostino",
+    "manifest": "",
+    "nome": "Tra Cielo e Stelle con Valentina Dellavalle",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-15"
+   },
    "visita-guidata-corsette-sul-trenino-e-laboratorio-savigliano": {
     "anni": [
      2026
@@ -27379,6 +27666,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-05"
+   },
+   "sei-nella-festa-grande-festa-di-natale-in-oratorio-sommariva-del-bosco": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Oratorio di Via S. Maria",
+    "manifest": "",
+    "nome": "Sei nella Festa - Grande Festa di Natale in Oratorio - Parrocchia SS. Giacomo e Filippo Apostoli",
+    "organizza": "Parrocchia SS. Giacomo e Filippo Apostoli",
+    "pagina": true,
+    "ultima": "2026-12-19"
    }
   },
   "nome": "Sommariva del Bosco",
@@ -29426,6 +29724,17 @@
  },
  "verzuolo": {
   "eventi": {
+   "accendiamo-il-natale-pro-loco-villa-di-verzuolo": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Martiri",
+    "manifest": "",
+    "nome": "Accendiamo il Natale - Pro Loco Villa di Verzuolo",
+    "organizza": "Pro Loco Villa di Verzuolo",
+    "pagina": true,
+    "ultima": "2026-12-12"
+   },
    "dal-seme-all-albero-laboratorio-di-lettura-ad-alta-verzuolo": {
     "anni": [
      2026
