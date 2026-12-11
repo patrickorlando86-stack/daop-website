@@ -133,6 +133,29 @@
    "ev_scroll_depth": 15500,
    "ginetto_pre": 0,
    "ginetto_post": 95
+  },
+  {
+   "fine": "2026-12-07",
+   "inizio": "2026-11-10",
+   "utenti": 8585,
+   "sessioni": 9625,
+   "viste": 16590,
+   "pagine_sessione": 1.72,
+   "copertura": 44.0,
+   "ev_click_come_arrivare": 137,
+   "ev_click_telefono": 23,
+   "ev_click_email": 12,
+   "ev_click_locandina": 92,
+   "ev_click_sito_organizzatore": 13,
+   "ev_click_social": 20,
+   "ev_aggiungi_calendario": 98,
+   "ev_apri_ginetto": 185,
+   "ev_apri_corso": 71,
+   "ev_vicino_a_me": 77,
+   "ev_scroll_depth": 17401,
+   "ev_scarica_guida": 1,
+   "ginetto_pre": 0,
+   "ginetto_post": 185
   }
  ]
 }

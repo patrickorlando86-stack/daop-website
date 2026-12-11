@@ -676,12 +676,16 @@ def soglie(ora, prec):
             f" i {PAVIMENTO_ALLARME} della soglia. Il sistema non si regge da"
             " solo: e' la sola riga di questo cruscotto che chiede una decisione"
             " subito.")
-    # Suona quando la soglia si PASSA, non a ogni lettura che ci sta sopra:
-    # dal 30/09/2026 diceva "la prima volta" tutte le settimane, e un avviso
-    # che suona sempre smette di essere letto.
-    prima = (prec or {}).get('bambini_impr')
-    if (ora['bambini_impr'] >= BAMBINI_SVEGLIA
-            and (prima is None or prima < BAMBINI_SVEGLIA)):
+    # Suona la PRIMA volta che la soglia si passa, in tutto lo storico con la
+    # stessa finestra. Confrontare solo con la lettura precedente non basta: il
+    # 28/11/2026 ha fatto 199, un'impressione sotto, e l'11/12 l'avviso e' tornato
+    # a dire "la prima volta" su una domanda che ci trovava dall'08/09 (357).
+    # Un avviso che suona a ogni oscillazione sulla soglia smette di essere letto.
+    gia = [l for l in _tutte()
+           if l.get('finestra') == ora.get('finestra')
+           and l.get('ultimo', '') < ora['ultimo']
+           and (l.get('bambini_impr') or 0) >= BAMBINI_SVEGLIA]
+    if ora['bambini_impr'] >= BAMBINI_SVEGLIA and not gia:
         fuori.append(
             f"le query 'per bambini' fanno {ora['bambini_impr']} impressioni"
             f" (soglia {BAMBINI_SVEGLIA}): quella domanda ci ha trovati, ed e'"
