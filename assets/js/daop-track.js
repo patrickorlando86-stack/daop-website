@@ -198,6 +198,12 @@
     if (href.indexOf('mailto:') === 0) return 'click_email';
     if (href.indexOf('tel:') === 0) return 'click_telefono';
     if (href.indexOf('ginettoapp.it') !== -1) return 'apri_ginetto';
+    /* Gli store di Ginetto (12/12/2026, i bottoni in cima alle schede): stessa
+       azione, chi l'apra dal browser o la scarichi. Senza questa riga finivano
+       nel ramo generico come click_sito_organizzatore. Quale dei due lo dice
+       destination_url. */
+    if (href.indexOf('apps.apple.com/it/app/id6814767339') !== -1 ||
+        href.indexOf('play.google.com/store/apps/details?id=it.ginettoapp.app') !== -1) return 'apri_ginetto';
     if (href.indexOf('gioco.sane-italia.it') !== -1) return 'gioca_ora';
     if (href.indexOf('instagram.com') !== -1 ||
         href.indexOf('facebook.com') !== -1 ||

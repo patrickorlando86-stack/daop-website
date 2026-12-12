@@ -243,6 +243,33 @@ Cosa cambia in pagina, e **cosa deliberatamente no**:
   pretendendo che stia nella metà bassa della pagina, perché «facciamolo
   risaltare» è esattamente la proposta che tornerà.
 
+**Il 12/12/2026 è tornata, e Patrick l'ha decisa: i social salgono in cima, ma
+come bottoni accanto a Ginetto, non come credito.** «Se sono eventi di Asti, il
+social di DAOP Asti… così li portiamo dentro i nostri social», «Facebook,
+Instagram e Ginetto tutte allo stesso livello», «falli belli ed evidenti». La
+pillola di Ginetto sotto il titolo delle schede vive (06/11) è diventata
+`blocco_seguici()`: tre bottoni pieni e della stessa misura (oro **Scarica
+Ginetto · e iscriviti alla newsletter DAOP**, Instagram e Facebook **DAOP
+<provincia>**, da `PROVINCE_IG`), tre tessere affiancate sul telefono.
+- **Il credito resta dov'è e com'è**: è la firma della scheda, e `tests/social.js`
+  continua a volerlo nella metà bassa. Le due cose non si contraddicono: in cima
+  c'è un invito, in fondo un'attribuzione.
+- **Solo sulle schede vive**, come la pillola: sulle concluse in cima ci sono gli
+  eventi vicini, sulle ritirate niente.
+- **Ginetto apre lo store del telefono** (`SEGUICI_JS`: App Store su iPhone,
+  Play su Android, `ginettoapp.it` da computer o senza JS), perché l'iscrizione
+  alla newsletter sta nella home dell'app. `daop-track.js` conta i due store come
+  `apri_ginetto`; quale lo dice `destination_url`.
+- **`cta_id` resta `ginetto-testa`**, per non spezzare la serie del 06/11: dentro
+  il blocco i tre si distinguono dal nome dell'evento (`apri_ginetto` /
+  `click_social`). ⚠️ Il 12/12 è uno scalino in quella serie: la vista è la
+  stessa, il blocco no.
+- **Ricerca fatta prima di decidere** (sintesi): un invito in cima funziona per
+  chi sa già cosa vuole, ma chiedere prima di aver dato qualcosa rende meno. Qui
+  il titolo, la data e il comune sono già stati dati, e l'orario sta subito sotto.
+- `tests/luoghi.js` controlla che l'Instagram in cima sia della stessa provincia
+  del credito in fondo (verificata rossa mettendo `daop_cuneo` su una scheda di Asti).
+
 **L'aspettativa va tenuta in scala:** l'invito al canale — stesso tipo di
 richiesta, un tocco solo — convertiva a **~l'1%**, e quello era il numero nel
 posto *buono*. Un credito ben fatto vale l'ordine di grandezza di una decina di
