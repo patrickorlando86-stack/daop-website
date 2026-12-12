@@ -3420,18 +3420,38 @@ PAGINA_CSS = """
 .ev-hero .ev-ginetto-fascia a{color:var(--gold,#c9a227);font-weight:700;
   text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .ev-hero .ev-scelto{background:rgba(255,255,255,.14);color:#f6d9b4;margin:0 0 12px}
-/* La pillola di Ginetto sotto il titolo delle schede vive (06/11/2026, prova,
-   cta_id ginetto-testa). Faccina + domanda + invito, tutta cliccabile, nel
-   dorato dei riquadri delle feste. */
-.ev-hero .ev-gin-testa{margin:14px 0 0}
-/* :only-child perche' .page-hero p > a:only-child (0,2,2) la faceva dorata. */
-.ev-hero .ev-gin-testa > a:only-child{display:inline-flex;align-items:center;gap:10px;max-width:100%;
-  padding:5px 16px 5px 5px;border-radius:999px;background:rgba(255,255,255,.12);
-  border:1.5px solid #e9c46a;color:#fff;text-decoration:none;line-height:1.3;font-size:.95rem}
-.ev-hero .ev-gin-testa > a:only-child:hover{background:rgba(255,255,255,.2)}
-.ev-hero .ev-gin-testa img{width:44px;height:44px;flex:none;border-radius:50%;
-  background:#fdf3dc;border:2px solid #e9c46a}
-.ev-hero .ev-gin-testa b{color:#f4d58d;white-space:nowrap}
+/* I tre bottoni sotto il titolo delle schede vive (12/12/2026, Patrick: «Facebook,
+   Instagram e Ginetto tutte allo stesso livello… falli belli ed evidenti»). Erano
+   la pillola di Ginetto del 06/11 (cta_id ginetto-testa, che resta). Pieni, stessa
+   misura, ognuno col suo colore: oro Ginetto, sfumatura Instagram, blu Facebook.
+   Sul telefono tre tessere affiancate con l'icona sopra. Un <div>, non un <p>:
+   .page-hero p > a:only-child (0,2,2) li farebbe dorati. */
+.ev-hero .ev-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;
+  margin:18px 0 0;max-width:640px}
+.ev-hero .ev-seg.ev-seg--1{grid-template-columns:minmax(0,1fr);max-width:300px}
+.ev-hero .ev-seg a.ev-seg-btn{display:flex;align-items:center;gap:10px;min-height:60px;
+  padding:9px 12px;border-radius:16px;color:#fff;text-decoration:none;line-height:1.2;
+  box-shadow:0 6px 18px rgba(0,0,0,.28);transition:transform .15s,box-shadow .15s}
+.ev-hero .ev-seg a.ev-seg-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.34)}
+.ev-hero .ev-seg a.ev-seg-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.ev-hero .ev-seg .ev-seg-ico{width:40px;height:40px;flex:none;display:flex;align-items:center;
+  justify-content:center}
+.ev-hero .ev-seg .ev-seg-ico svg{width:30px;height:30px;fill:#fff}
+.ev-hero .ev-seg .ev-seg-ico img{width:40px;height:40px;border-radius:50%;background:#fdf3dc;
+  border:2px solid #fff}
+.ev-hero .ev-seg b{display:block;font-size:.98rem;font-weight:800}
+.ev-hero .ev-seg small{display:block;font-size:.78rem;font-weight:600;opacity:.95;margin-top:2px}
+.ev-hero .ev-seg a.ev-seg-gin{background:linear-gradient(135deg,#f4d58d,#e9c46a 55%,#d9a93a);color:#1e3342}
+.ev-hero .ev-seg a.ev-seg-ig{background:linear-gradient(45deg,#f58529,#dd2a7b 50%,#8134af)}
+.ev-hero .ev-seg a.ev-seg-fb{background:#1877f2}
+@media(max-width:600px){
+  .ev-hero .ev-seg{gap:8px}
+  .ev-hero .ev-seg a.ev-seg-btn{flex-direction:column;justify-content:flex-start;text-align:center;
+    gap:6px;padding:12px 6px 10px;min-height:0}
+  .ev-hero .ev-seg.ev-seg--1 a.ev-seg-btn{flex-direction:row;text-align:left}
+  .ev-hero .ev-seg b{font-size:.9rem}
+  .ev-hero .ev-seg small{font-size:.72rem}
+}
 @media(max-width:600px){.ev-hero{padding:120px 20px 44px}}
 /* La fascia illustrata di una stagionale (23/09/2026, prima /halloween.html).
    Stessa .page-hero, ma al posto della texture all'8% c'e' il disegno pieno,
@@ -3751,6 +3771,68 @@ def blocco_ginetto(citta="", alto=False):
   </div>
 </section>
 """
+
+
+GINETTO_IOS = 'https://apps.apple.com/it/app/id6814767339'
+GINETTO_ANDROID = 'https://play.google.com/store/apps/details?id=it.ginettoapp.app'
+
+_IG_SVG = ('<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" '
+           'rx="5" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="12" cy="12" r="4.2" '
+           'fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="17.4" cy="6.6" r="1.4"/></svg>')
+_FB_SVG = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-5 2.2-5 5v2H7v4'
+           'h2v9h4v-9h3l1-4h-4V9c0-.6.4-1 1-1z"/></svg>')
+
+# Manda il bottone di Ginetto allo store del telefono che si ha in mano. Senza JS,
+# o da computer, resta ginettoapp.it: la stessa app nel browser, newsletter compresa.
+SEGUICI_JS = ("(function(){var a=document.querySelector('a.ev-seg-gin');if(!a)return;"
+              "var u=navigator.userAgent||'';"
+              "if(/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))"
+              f"a.href='{GINETTO_IOS}';"
+              f"else if(/Android/.test(u))a.href='{GINETTO_ANDROID}';}})();")
+
+
+def blocco_seguici(prov):
+    """I tre bottoni in cima alle schede vive: Ginetto, Instagram, Facebook.
+
+    12/12/2026, Patrick: «devono essere Facebook, Instagram e Ginetto tutte allo
+    stesso livello», «falli belli ed evidenti». Prende il posto della pillola di
+    Ginetto del 06/11 e ne tiene il data-cta, cosi' la vista resta contata.
+
+    - I social sono quelli della PROVINCIA DELL'EVENTO, da PROVINCE_IG: l'unico
+      posto dove i profili vivono (footer e credito pescano da li'). Una
+      provincia senza riga, o senza Facebook, non inventa niente: resta solo
+      quello che c'e', e con Ginetto da solo il bottone e' uno.
+    - Ginetto dice «Scarica» e la newsletter, perche' l'iscrizione alla
+      newsletter DAOP sta nella home dell'app. Lo store giusto lo sceglie
+      SEGUICI_JS; il link di partenza e' ginettoapp.it, che daop-track.js conta
+      come apri_ginetto (e conta cosi' anche i due store, vedi nome_evento).
+    - Il credito «seguila per gli eventi in arrivo» in fondo resta: e' la firma
+      della scheda, non un invito, e tests/social.js lo vuole nella meta' bassa.
+    """
+    p = PROVINCE_IG.get((prov or '').upper()) or {}
+    nome_p = PROVINCE_NOMI.get((prov or '').upper(), '')
+    btn = [
+        '<a class="ev-seg-btn ev-seg-gin" href="https://ginettoapp.it" target="_blank" rel="noopener">'
+        '<span class="ev-seg-ico"><img src="/assets/images/ginetto-faccina.webp" width="112" '
+        'height="112" alt=""></span>'
+        '<span><b>Scarica Ginetto</b><small>e iscriviti alla newsletter DAOP</small></span></a>'
+    ]
+    if p.get('ig') and nome_p:
+        btn.append(
+            f'<a class="ev-seg-btn ev-seg-ig" href="https://www.instagram.com/{esc(p["ig"])}/" '
+            'target="_blank" rel="noopener">'
+            f'<span class="ev-seg-ico">{_IG_SVG}</span>'
+            f'<span><b>Instagram</b><small>DAOP {esc(nome_p)}</small></span></a>')
+    if p.get('fb') and nome_p:
+        btn.append(
+            f'<a class="ev-seg-btn ev-seg-fb" href="{esc(p["fb"])}" target="_blank" rel="noopener">'
+            f'<span class="ev-seg-ico">{_FB_SVG}</span>'
+            f'<span><b>Facebook</b><small>DAOP {esc(nome_p)}</small></span></a>')
+    classe = 'ev-seg' + (' ev-seg--1' if len(btn) == 1 else '')
+    etichetta = f'Ginetto e i social di DAOP {esc(nome_p)}' if nome_p else 'Ginetto'
+    return (f'\n    <div class="{classe}" data-cta="ginetto-testa" role="group" '
+            f'aria-label="{etichetta}">' + ''.join(btn) + '</div>'
+            f'\n    <script>{SEGUICI_JS}</script>')
 
 
 ORG_ID = f"{SITE_URL}/#organization"
@@ -5412,17 +5494,15 @@ def render_pagina(rec, css, nav, foot, oggi, orfano=False, vicini=(), hub=None):
     # Solo sulle schede VIVE: sulle concluse in cima ci sono gia' gli eventi vicini
     # (cta_id ora, in misura dal 25/09), e due richieste nello stesso punto si dimezzano.
     # Sulle ritirate e le spostate no, per la ragione di sempre.
-    ginetto_testa = ''
-    if not (concluso or ritirata):
-        dove_g = f" vicino {esc(a_citta(citta).strip())}" if citta else ""
-        # Con la faccina e tutta cliccabile (Patrick: «il faccino di Ginetto, se no puo'
-        # essere poco evidente»): una pillola, non una riga di testo che si salta.
-        ginetto_testa = (
-            f'\n    <p class="ev-gin-testa" data-cta="ginetto-testa">'
-            '<a href="https://ginettoapp.it" target="_blank" rel="noopener">'
-            '<img src="/assets/images/ginetto-faccina.webp" width="112" height="112" alt="">'
-            f'<span>Cerchi altro da fare{dove_g}? <b>Chiedilo a Ginetto&nbsp;&rarr;</b></span>'
-            '</a></p>')
+    #
+    # Dal 12/12/2026 la pillola e' diventata TRE BOTTONI UGUALI (blocco_seguici):
+    # Ginetto + Instagram e Facebook DAOP della provincia dell'evento. Patrick: «se
+    # sono eventi di Asti il social di DAOP Asti… cosi' li portiamo dentro i nostri
+    # social», «tutte allo stesso livello». cta_id resta ginetto-testa, per non
+    # spezzare la serie del 06/11: i tre si distinguono dal nome dell'evento GA4
+    # (apri_ginetto / click_social) e da destination_url. ⚠️ Nella serie di
+    # ginetto-testa il 12/12 e' uno scalino: la vista e' la stessa, il blocco no.
+    ginetto_testa = '' if (concluso or ritirata) else blocco_seguici(e.get('prov'))
     meta_d = trunc(f"{testa}. {descr_txt}" if descr_txt
                    else f"{nome}{a_citta(citta)}: {periodo_esteso(e)}.", 152)
     # noindex tiene la scheda ritirata fuori da Google, non fuori da WhatsApp:

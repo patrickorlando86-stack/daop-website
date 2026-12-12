@@ -1142,6 +1142,29 @@ module.exports = async function luoghi(browser) {
       ? `riga di Ginetto in cima alle schede: ${testaStorte.length} storte (es. ${testaStorte[0]})`
       : 'ogni scheda viva ha una riga di Ginetto sotto il titolo, le concluse no');
   }
+  // Dal 12/12/2026 quella riga sono tre bottoni (Ginetto, Instagram, Facebook): i
+  // social devono essere quelli della PROVINCIA della scheda, cioe' lo stesso
+  // profilo che il credito in fondo nomina. Nessun conteggio di bottoni: una
+  // provincia senza Facebook ne ha due, ed e' giusto.
+  {
+    const socialStorti = [];
+    let viste = 0;
+    for (const f of nostre) {
+      const html = fs.readFileSync(path.join(RADICE, f), 'utf8');
+      if (famiglia(f, html) !== 'scheda') continue;
+      const m = html.match(/<div class="ev-seg[^"]*" data-cta="ginetto-testa"[\s\S]*?<\/div>/);
+      if (!m) continue;
+      viste++;
+      if (!m[0].includes('class="ev-seg-btn ev-seg-gin"')) socialStorti.push(`${f} (senza Ginetto)`);
+      const ig = (m[0].match(/instagram\.com\/([A-Za-z0-9_.]+)/) || [])[1];
+      const resto = html.slice(html.indexOf(m[0]) + m[0].length);
+      const credito = (resto.match(/instagram\.com\/([A-Za-z0-9_.]+)/) || [])[1];
+      if (credito && ig !== credito) socialStorti.push(`${f} (${ig || 'nessuno'} in cima, ${credito} nel credito)`);
+    }
+    r.ok(viste > 0 && socialStorti.length === 0, socialStorti.length
+      ? `bottoni social in cima alle schede: ${socialStorti.length} storti (es. ${socialStorti[0]})`
+      : `in cima alle schede vive Ginetto e i social della provincia della scheda (${viste} schede)`);
+  }
   r.ok(hubPosto.length === 0, hubPosto.length
     ? `Ginetto ancora in fondo su ${hubPosto.length} pagine comune o landing (es. ${hubPosto[0]})`
     : "su pagine comune e landing Ginetto sta nel posto che era del canale");
