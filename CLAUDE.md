@@ -7599,6 +7599,35 @@ Tutti e tre passano da `alleggerisci()`, che tocca solo `luoghi.html`:
 ~2,3 KB a luogo, quindi a ~45 luoghi in più si torna all'avviso di 1,8 MB. Il
 passo dopo è dividere la pagina per provincia, non togliere altro.
 
+**Divisa per provincia lo stesso giorno** (12/12/2026, Patrick: «dividi
+luoghi.html per provincia»). L'elenco sta in `/luoghi-provincia-alessandria.html`,
+`-asti.html`, `-cuneo.html` (la grammatica di `/eventi-provincia-<nome>.html`):
+780, 444 e 678 KB, cioè ognuna con ~1 MB di margine. Ognuna ha filtri, mappa,
+vicino a me, gli sponsorizzati della sua provincia, il suo title e H1 («Dove
+andare con i bambini in provincia di X»), canonical a sé, in sitemap.
+`/luoghi.html` (163 KB) è l'**indice**: le tre province con i numeri, gli
+sponsorizzati a rotazione (come link), tutti i comuni con il link al loro
+gruppo, «come è ordinato».
+
+- **Gli indirizzi si compongono in un posto solo**: `pagina_prov()`,
+  `href_prov()`, `href_riga()`, `href_comune()` in `genera_luoghi.py`. Li usano
+  `pagine_luoghi.py`, `genera_idee.py`, `genera_ginetto.py`.
+  `genera_eventi.py` non importa `genera_luoghi` (sarebbe un giro): legge
+  l'indirizzo dal campo `pagina` di `data/luoghi-comuni.json`, con il solito
+  giro di ritardo. Un indice senza quel campo porta a `/luoghi.html`.
+- **I link vecchi non si rompono.** In giro ci sono `/luoghi.html#lg-…`,
+  `#c-<prov>-…` e `?prov=` (pagine scritte a mano, chat, segnalibri). Pages non
+  fa redirect e l'ancora non arriva al server, quindi `_rimando_vecchi_link()`
+  mette in testa a `/luoghi.html` uno script che manda alla provincia giusta con
+  `location.replace`, tenendo `?q=` e l'ancora (~30 KB: la mappa luogo →
+  provincia). `?q=` da solo resta sull'indice, e le carte delle province
+  portano la ricerca con sé.
+- **Una provincia nuova** in `PROVINCE_PUBBLICATE` ha la sua pagina da sola.
+  I file nuovi vanno anche in `FILE_GENERATI_SITO` del downloader
+  (`luoghi-provincia-*.html`): il workflow li ha già.
+- `tests/luoghi.js` apre la provincia più grande per le prove dell'elenco,
+  legge **tutti** i file per le ancore in arrivo, e prova l'indice e i rimandi.
+
 ### Quanto si scorre prima di vedere un evento, e dov'è davvero il grasso
 
 Misurato il 15/08/2026 a 412px, perché è la domanda che torna ogni volta che si

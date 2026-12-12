@@ -4212,7 +4212,11 @@ def link_luoghi(citta, prov):
         return ''
     n = dati.get('n') or 0
     quanti = "Un posto" if n == 1 else f"{n} posti"
-    return (f'<a href="/luoghi.html#{ancora}">{quanti} per famiglie'
+    # Dal 12/12/2026 i luoghi stanno in una pagina per provincia: l'indirizzo
+    # lo scrive genera_luoghi.py nell'indice (`pagina`). Un indice vecchio,
+    # senza quel campo, porta a /luoghi.html, che rimanda da sola alla
+    # provincia giusta.
+    return (f'<a href="{dati.get("pagina") or "/luoghi.html"}#{ancora}">{quanti} per famiglie'
             f'{a_citta(esc(dati.get("comune") or citta))}</a>')
 
 
@@ -4317,7 +4321,7 @@ def link_sponsor(citta, prov, oggi=None):
     s = sponsor[oggi.toordinal() % len(sponsor)]
     tipo = f' · {esc(s["tipo"])}' if s.get('tipo') else ''
     return (f'<p class="ev-spons"><span class="ev-spons-l">Sponsorizzato</span> '
-            f'<a href="/luoghi.html#{esc(s["ancora"])}">{esc(s["nome"])}</a>'
+            f'<a href="{dati.get("pagina") or "/luoghi.html"}#{esc(s["ancora"])}">{esc(s["nome"])}</a>'
             f'{tipo}{a_citta(esc(dati.get("comune") or citta))}</p>')
 
 

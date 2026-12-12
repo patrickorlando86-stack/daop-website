@@ -661,17 +661,19 @@ module.exports = async function corsi(browser) {
   // La soglia e' larga apposta: una societa' sportiva sta legittimamente in
   // tutti e due i cataloghi — la PGS Roccavione e' un corso E un luogo. Quello
   // che non e' legittimo e' che si somiglino per meta'.
-  const fileLuoghi = path.join(RADICE, 'luoghi.html');
-  if (fs.existsSync(fileLuoghi)) {
+  // Dal 12/12/2026 le righe dei luoghi stanno nelle pagine di provincia.
+  const fileLuoghi = fs.readdirSync(RADICE)
+    .filter((f) => /^luoghi-provincia-[a-z-]+\.html$/.test(f)).map((f) => path.join(RADICE, f));
+  if (fileLuoghi.length) {
     const nomi = (testo, cls) => new Set(
       [...testo.matchAll(new RegExp(`class="${cls}"[^>]*>([^<]{2,90})`, 'g'))]
         .map((m) => m[1].trim().toLowerCase()).filter(Boolean));
     const qui = nomi(fs.readFileSync(file, 'utf8'), 'ev-name');
-    const la = nomi(fs.readFileSync(fileLuoghi, 'utf8'), 'lg-nome');
+    const la = nomi(fileLuoghi.map((f) => fs.readFileSync(f, 'utf8')).join('\n'), 'lg-nome');
     const comuni = [...qui].filter((n) => la.has(n));
     const quota = qui.size ? comuni.length / qui.size : 0;
     r.ok(quota < 0.5,
-      `${comuni.length} nomi su ${qui.size} stanno anche in luoghi.html `
+      `${comuni.length} nomi su ${qui.size} stanno anche fra i luoghi `
       + `(${Math.round(quota * 100)}%)`
       + (quota < 0.5 ? '' : ' — questa pagina sta pubblicando i LUOGHI, non i corsi'));
   }

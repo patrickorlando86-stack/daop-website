@@ -1214,6 +1214,9 @@ LUOGHI_CSS = """
    - toccare la regola nel guscio sposterebbe l'hero di 290 file. Sul telefono
    sono allineati dal padding: 20px l'hero, 20px .lg-wrap. */
 .lg-hero .page-hero-inner{max-width:900px}
+/* Le altre province, sotto l'intro delle pagine di provincia (12/12/2026). */
+.lg-hero .lg-altre{margin:10px 0 0;font-size:.92rem}
+.lg-hero .lg-altre a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 /* La fascia illustrata (24/09/2026): parte da .ev-hero--img di PAGINA_CSS (la
    stessa di /halloween.html), ma SENZA il velo scuro da sinistra - il disegno
    e' gia' in penombra a sinistra, dove sta il testo, e il velo ci aggiungeva
@@ -2219,6 +2222,33 @@ def ancora_comune(prov, comune):
     return f"c-{prov.lower()}-{pag}" if prov else f"c-{pag}"
 
 
+# Una pagina per provincia (12/12/2026). luoghi.html era a 1,94 MB contro i 2 MB
+# che Googlebot legge di un HTML, e ogni luogo nuovo la avvicinava: alleggerirla
+# spostava il problema di qualche mese. Le righe adesso stanno in
+# /luoghi-provincia-<nome>.html (la grammatica di /eventi-provincia-<nome>.html),
+# e /luoghi.html e' l'indice: le tre province, i comuni, gli sponsorizzati.
+# Gli indirizzi si compongono SOLO qui: li usano questa pagina, pagine_luoghi,
+# genera_idee, genera_ginetto e (dall'indice dei comuni) genera_eventi.
+def pagina_prov(prov):
+    """Il file della pagina luoghi di una provincia, o '' se non e' nostra."""
+    nome = G.PROVINCE_NOMI.get((prov or '').upper())
+    return f"luoghi-provincia-{G.slugify(nome)}.html" if nome else ''
+
+
+def href_prov(prov):
+    f = pagina_prov(prov)
+    return f"/{f}" if f else "/luoghi.html"
+
+
+def href_riga(l):
+    """Dove sta la riga di un luogo: /luoghi-provincia-<nome>.html#lg-..."""
+    return f"{href_prov(l.get('prov'))}#{l['slug']}"
+
+
+def href_comune(prov, comune):
+    return f"{href_prov(prov)}#{ancora_comune(prov, comune)}"
+
+
 def gruppi_comune(elenco, oggi):
     """Le righe raggruppate per comune. Il raggruppamento e' anche la risposta a
     "con che ordine sono messi": comune in ordine alfabetico, luoghi in ordine
@@ -2308,7 +2338,7 @@ COME_ORDINIAMO = """    <section class="lg-ordine" id="come-ordiniamo">
     </section>"""
 
 
-def jsonld(elenco):
+def jsonld(elenco, url=None, nome="Dove andare con i bambini"):
     """ItemList delle voci + Place completo SOLO per le schede curate.
 
     Un Place per ognuno degli 800 luoghi sarebbe mezzo mega di dati strutturati
@@ -2324,16 +2354,16 @@ def jsonld(elenco):
     grafo = [{
         "@context": "https://schema.org",
         "@type": "CollectionPage",
-        "@id": PAGE_URL,
-        "url": PAGE_URL,
-        "name": "Dove andare con i bambini",
+        "@id": url or PAGE_URL,
+        "url": url or PAGE_URL,
+        "name": nome,
         "isPartOf": {"@type": "WebSite", "name": "DAOP", "url": G.SITE_URL},
     }]
     for l in elenco:
         if not l.get('premium'):
             continue
         p = {"@context": "https://schema.org", "@type": "Place",
-             "@id": f"{PAGE_URL}#{l['slug']}", "name": l['nome'],
+             "@id": f"{url or PAGE_URL}#{l['slug']}", "name": l['nome'],
              "address": {"@type": "PostalAddress", "addressLocality": l['comune'],
                          "addressRegion": l.get('regione') or l['prov'] or "Piemonte",
                          "addressCountry": "IT"}}
@@ -2457,74 +2487,17 @@ def alleggerisci(pagina):
                   r'\1 data-m\2\3', pagina, flags=re.S)
 
 
-def render(elenco, oggi, fuori_lista=()):
+def _documento(titolo, descr, url, testa, hero, corpo, css_extra='', js=''):
+    """La pagina intera attorno a un corpo: guscio, testa, hero, Ginetto, footer.
+    La usano le pagine di provincia e l'indice (/luoghi.html)."""
     css, nav, foot = G._guscio()
     e = G.esc
-    n = len(elenco)
-    comuni = len({(l['prov'], l['comune']) for l in elenco})
-    zona = dove_siamo(elenco)
-
-    # Senza "| DAOP" in coda, come le pagine di intenzione: il nome del sito sta
-    # gia' in og:site_name, e in SERP quei sette caratteri sono quelli che fanno
-    # tagliare il titolo.
-    titolo = f"Dove andare con i bambini in {zona}"
-    descr = (f"{n} luoghi per famiglie in {comuni} comuni: parchi, fattorie didattiche, "
-             "musei, piscine, sport e spazi al chiuso. Si filtra per provincia, comune, "
-             "tipo ed età.")
-    # Diceva "e se piove": quel filtro e' stato tolto il 13/08/2026, e la
-    # descrizione e' la riga che Google mostra - prometteva un comando che la
-    # pagina non ha (corretto il 24/09/2026).
-
-    # Corta apposta. Il conteggio e la zona stanno gia' due righe sopra,
-    # nell'occhiello, e i filtri si vedono subito sotto: elencarli a parole era
-    # spiegare una cosa che si tocca. Qui resta solo quello che l'intestazione
-    # non dice - di che roba e' fatto l'elenco, e cosa succede se apri una riga.
-    # L'elenco degli esempi e' scritto a mano e non dedotto dai numeri. Provato:
-    # ordinando per quantita' la frase cominciava con "Nidi e Micro-nidi", che e'
-    # la categoria piu' numerosa (123) e la meno invitante su una pagina che si
-    # intitola "Dove andare con i bambini". I nidi sono poi usciti dalla pagina
-    # (28/09) e la frase li nominava ancora: tolti il 02/10/2026.
-    # Niente coda "in N c'e' gia' un evento in programma": il numero e' piccolo
-    # (9 su 823) e prometteva poco a costo di una riga in piu'. Chi ha un evento
-    # lo dice gia' da solo, con la pillola verde sulla riga.
-    # Sta nell'HERO, non in cima al corpo: sotto la fascia scura era un paragrafo
-    # grigio appoggiato sul crema senza niente che lo tenesse su, e la sua CSS
-    # spiega perche' (vedi .lg-hero .lg-intro). Nell'hero e' il terzo gradino di
-    # una scala che si legge: titolo, dove e quanti, di cosa e' fatto.
-    intro = ('    <p class="lg-intro">Fattorie didattiche, musei, parchi e panchine giganti, '
-             'piscine, gelaterie e biblioteche: scelti uno per uno. '
-             'Apri una riga per orari, prezzi e contatti.</p>')
-
-    # La data in cima, come su /halloween.html (24/09/2026): e' li' che chi
-    # legge si chiede "e' ancora vero?". In fondo non la leggeva nessuno.
-    agg = f'{oggi.day} {G.MESI_LUNGHI[oggi.month - 1]} {oggi.year}'
-
-    vuoto = ('<div class="lg-vuoto" id="lg-vuoto" hidden><b>Nessun luogo con questi filtri.</b>'
-             'Prova a togliere la provincia o il tipo di luogo.</div>')
-
-    corpo = "\n".join(x for x in [
-        '  <div class="lg-wrap">',
-        filtri(elenco),
-        vetrina(elenco, oggi, fuori_lista),
-        vuoto,
-        gruppi_comune(elenco, oggi),
-        COME_ORDINIAMO,
-        # In fondo due porte e basta, piu' Ginetto subito sotto (24/09/2026).
-        # Erano sei blocchi: bollino, metodo e zone stanno gia' nel footer, e
-        # la riga delle quattro porte ripeteva eventi e corsi. Si tiene quello
-        # che serve a chi ha appena cercato un posto: cosa c'e' da fare questo
-        # weekend, e un'idea gia' pronta. Chi non ha trovato niente ha Ginetto.
-        '    <div class="com-link"><a href="/eventi/weekend.html">Cosa c\'è questo weekend</a>'
-        + _link_idee() + '</div>',
-        '  </div>',
-    ] if x)
-
     alt_og = ("Illustrazione: Ginetto e Briciola indicano un parco giochi in una "
               "piazza di paese")
     # L'anteprima per WhatsApp e Facebook (24/09/2026): lo stesso disegno
     # della fascia, ritagliato 1200x630 sui personaggi.
     og_img = f"{G.SITE_URL}/assets/images/stagioni/luoghi-og.jpg"
-    pagina = f"""<!DOCTYPE html>
+    return f"""<!DOCTYPE html>
 <!-- PAGINA GENERATA da scripts/genera_luoghi.py: le modifiche scritte a mano
      qui dentro spariscono alla run successiva, senza avvisare. Si tocca il
      generatore. Il CSS della nav, del footer e dei componenti comuni arriva da
@@ -2536,11 +2509,11 @@ def render(elenco, oggi, fuori_lista=()):
 <title>{e(titolo)}</title>
 <meta name="description" content="{e(descr)}">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="{PAGE_URL}">
+<link rel="canonical" href="{url}">
 <meta property="og:title" content="{e(titolo)}">
 <meta property="og:description" content="{e(descr)}">
 <meta property="og:type" content="website">
-<meta property="og:url" content="{PAGE_URL}">
+<meta property="og:url" content="{url}">
 <meta property="og:locale" content="it_IT">
 <meta property="og:site_name" content="DAOP">
 <meta property="og:image" content="{og_img}">
@@ -2569,24 +2542,17 @@ def render(elenco, oggi, fuori_lista=()):
      perche' quella regola vive li' e non nel guscio. Si include invece di
      ricopiarla, come fanno le pagine di intenzione: la regola sta in un posto
      solo. Nessun selettore generico dentro, quindi non tocca le classi lg-*. -->
-<style>{css}{G.PAGINA_CSS}{G.COMUNE_CSS}{LUOGHI_CSS}{_css_categorie(elenco)}</style>
+<style>{css}{G.PAGINA_CSS}{G.COMUNE_CSS}{LUOGHI_CSS}{css_extra}</style>
 <script src="/assets/js/cookie-consent.js"></script>
 <script src="/assets/js/daop-track.js" defer></script>
-{jsonld(elenco)}
+{testa}
 </head>
 <body>
 {nav}
 <main id="contenuto">
 <header class="page-hero ev-hero lg-hero ev-hero--img" style="--fascia:url(/assets/images/stagioni/luoghi-1600.webp);--fascia-m:url(/assets/images/stagioni/luoghi-m.webp)">
   <div class="page-hero-inner">
-    <div class="ev-crumb" role="navigation" aria-label="Percorso">
-      <a href="/">Home</a> › <span>Luoghi</span>
-    </div>
-    <h1>Dove andare <em>con i bambini</em></h1>
-    <p class="ev-when">{e(zona)} · {n} luoghi in {comuni} comuni</p>
-    <p class="ev-agg">Ultimo aggiornamento: {agg}</p>
-{intro}
-  </div>
+{hero}  </div>
 </header>
 {corpo}
 {G.blocco_ginetto()}</main>
@@ -2595,18 +2561,282 @@ def render(elenco, oggi, fuori_lista=()):
 function toggleMobile(){{var m=document.getElementById('mobile-menu');if(m)m.classList.toggle('open');}}
 function closeMobile(){{var m=document.getElementById('mobile-menu');if(m)m.classList.remove('open');}}
 </script>
-<!-- Senza defer, come nelle pagine di intenzione: LUOGHI_JS qui sotto ha
+{js}</body>
+</html>
+"""
+
+
+JS_ELENCO = """<!-- Senza defer, come nelle pagine di intenzione: LUOGHI_JS qui sotto ha
      bisogno di window.daopVicino subito, e uno script differito girerebbe
      dopo. -->
 <script src="/assets/js/daop-vicino.js"></script>
 <!-- La mappa: questo file e' piccolo; la libreria vera (~280 KB compressi) e
      le mappe di sfondo le carica lui, e solo quando qualcuno tocca «Mappa». -->
 <script src="/assets/js/daop-mappa.js"></script>
-{LUOGHI_JS}
-</body>
-</html>
+""" + LUOGHI_JS
+
+
+def _conta(elenco):
+    return len(elenco), len({(l['prov'], l['comune']) for l in elenco})
+
+
+def _data_agg(oggi):
+    return f'{oggi.day} {G.MESI_LUNGHI[oggi.month - 1]} {oggi.year}'
+
+
+def render(elenco, oggi, fuori_lista=(), prov=None, province=()):
+    """La pagina di UNA provincia: l'elenco con filtri, mappa e vicino a me.
+
+    `province` sono le coppie (sigla, numero di luoghi) di tutte le province
+    pubblicate, per la riga che porta alle altre."""
+    e = G.esc
+    n, comuni = _conta(elenco)
+    nome_prov = G.PROVINCE_NOMI.get(prov, prov)
+    url = G.SITE_URL + href_prov(prov)
+
+    # Senza "| DAOP" in coda, come le pagine di intenzione: il nome del sito sta
+    # gia' in og:site_name, e in SERP quei sette caratteri sono quelli che fanno
+    # tagliare il titolo.
+    titolo = f"Dove andare con i bambini in provincia di {nome_prov}"
+    descr = (f"{n} luoghi per famiglie in {comuni} comuni della provincia di {nome_prov}: "
+             "parchi, fattorie didattiche, musei, piscine, sport e spazi al chiuso. "
+             "Si filtra per comune, tipo ed età.")
+    # Diceva "e se piove": quel filtro e' stato tolto il 13/08/2026, e la
+    # descrizione e' la riga che Google mostra - prometteva un comando che la
+    # pagina non ha (corretto il 24/09/2026).
+
+    # Corta apposta. Il conteggio e la zona stanno gia' due righe sopra,
+    # nell'occhiello, e i filtri si vedono subito sotto: elencarli a parole era
+    # spiegare una cosa che si tocca. Qui resta solo quello che l'intestazione
+    # non dice - di che roba e' fatto l'elenco, e cosa succede se apri una riga.
+    # L'elenco degli esempi e' scritto a mano e non dedotto dai numeri. Provato:
+    # ordinando per quantita' la frase cominciava con "Nidi e Micro-nidi", che e'
+    # la categoria piu' numerosa (123) e la meno invitante su una pagina che si
+    # intitola "Dove andare con i bambini". I nidi sono poi usciti dalla pagina
+    # (28/09) e la frase li nominava ancora: tolti il 02/10/2026.
+    # Niente coda "in N c'e' gia' un evento in programma": il numero e' piccolo
+    # (9 su 823) e prometteva poco a costo di una riga in piu'. Chi ha un evento
+    # lo dice gia' da solo, con la pillola verde sulla riga.
+    # Sta nell'HERO, non in cima al corpo: sotto la fascia scura era un paragrafo
+    # grigio appoggiato sul crema senza niente che lo tenesse su, e la sua CSS
+    # spiega perche' (vedi .lg-hero .lg-intro). Nell'hero e' il terzo gradino di
+    # una scala che si legge: titolo, dove e quanti, di cosa e' fatto.
+    intro = ('    <p class="lg-intro">Fattorie didattiche, musei, parchi e panchine giganti, '
+             'piscine, gelaterie e biblioteche: scelti uno per uno. '
+             'Apri una riga per orari, prezzi e contatti.</p>')
+
+    # La data in cima, come su /halloween.html (24/09/2026): e' li' che chi
+    # legge si chiede "e' ancora vero?". In fondo non la leggeva nessuno.
+    agg = _data_agg(oggi)
+
+    vuoto = ('<div class="lg-vuoto" id="lg-vuoto" hidden><b>Nessun luogo con questi filtri.</b>'
+             'Prova a togliere il comune o il tipo di luogo.</div>')
+
+    # Le altre province stanno a un tocco, nell'hero: chi arriva da Google su
+    # Alessandria e cerca un posto a Nizza Monferrato non deve passare dal menu.
+    altre = [(p, k) for p, k in province if p != prov]
+    riga_altre = ''
+    if altre:
+        voci = [f'<a href="{href_prov(p)}">{e(G.PROVINCE_NOMI.get(p, p))}</a> ({k})'
+                for p, k in altre]
+        riga_altre = ('    <p class="lg-altre">Anche in provincia di '
+                      + (", ".join(voci[:-1]) + " e " + voci[-1] if len(voci) > 1 else voci[0])
+                      + ' · <a href="/luoghi.html">tutte le province</a></p>\n')
+
+    corpo = "\n".join(x for x in [
+        '  <div class="lg-wrap">',
+        filtri(elenco),
+        vetrina(elenco, oggi, fuori_lista),
+        vuoto,
+        gruppi_comune(elenco, oggi),
+        COME_ORDINIAMO,
+        # In fondo due porte e basta, piu' Ginetto subito sotto (24/09/2026).
+        # Erano sei blocchi: bollino, metodo e zone stanno gia' nel footer, e
+        # la riga delle quattro porte ripeteva eventi e corsi. Si tiene quello
+        # che serve a chi ha appena cercato un posto: cosa c'e' da fare questo
+        # weekend, e un'idea gia' pronta. Chi non ha trovato niente ha Ginetto.
+        '    <div class="com-link"><a href="/eventi/weekend.html">Cosa c\'è questo weekend</a>'
+        + f'<a href="{G.href_eventi_prov(prov)}">Eventi in provincia di {e(nome_prov)}</a>'
+        + _link_idee() + '</div>',
+        '  </div>',
+    ] if x)
+
+    hero = f"""    <div class="ev-crumb" role="navigation" aria-label="Percorso">
+      <a href="/">Home</a> › <a href="/luoghi.html">Luoghi</a> › <span>Provincia di {e(nome_prov)}</span>
+    </div>
+    <h1>Dove andare <em>con i bambini</em> in provincia di {e(nome_prov)}</h1>
+    <p class="ev-when">{n} luoghi in {comuni} comuni</p>
+    <p class="ev-agg">Ultimo aggiornamento: {agg}</p>
+{intro}
+{riga_altre}"""
+    return alleggerisci(_documento(titolo, descr, url, jsonld(elenco, url, titolo), hero, corpo,
+                                   _css_categorie(elenco), JS_ELENCO))
+
+
+
+HUB_CSS = """
+.lg-prov{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:0}
+.lg-prov a.lg-pc{display:block;padding:18px 18px 16px;background:#fff;border:1px solid rgba(0,0,0,.08);
+  border-radius:16px;color:var(--navy);text-decoration:none;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.lg-prov a.lg-pc:hover,.lg-prov a.lg-pc:focus-visible{border-color:var(--navy)}
+.lg-pc h2{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:800;margin:0 0 4px}
+.lg-pc .lg-pc-n{display:block;font-size:.85rem;font-weight:700;color:var(--text-mid)}
+.lg-pc .lg-pc-cat{display:block;margin:8px 0 10px;font-size:.84rem;line-height:1.5;color:var(--text-mid)}
+.lg-pc .lg-pc-vai{font-size:.88rem;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.lg-hub-q{margin:0 0 14px;padding:12px 14px;background:var(--cream);border-radius:12px;font-size:.92rem}
+.lg-hub-sp{margin:26px 0 0;padding:14px 16px;border:1px solid rgba(201,162,39,0.35);border-radius:14px}
+.lg-hub-sp > p{margin:0 0 6px;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.lg-hub-sp > p span{font-weight:600;text-transform:none;letter-spacing:0;color:var(--text-light)}
+.lg-hub-sp ul{list-style:none;margin:0;padding:0}
+.lg-hub-sp li{padding:7px 0;border-top:1px solid rgba(0,0,0,.06);font-size:.92rem}
+.lg-hub-sp li:first-child{border-top:0}
+.lg-hub-sp li a{font-weight:700;color:var(--navy)}
+.lg-hub-sp li span{color:var(--text-light)}
+.lg-wrap .lg-com{margin:30px 0 0;padding:0}
+.lg-com h2{font-family:'Playfair Display',serif;font-size:1.24rem;font-weight:800;margin:0 0 4px}
+.lg-com > p{margin:0 0 10px;font-size:.88rem;color:var(--text-mid)}
+.lg-com details{border-top:1px solid rgba(0,0,0,.08);padding:10px 0}
+.lg-com summary{cursor:pointer;font-weight:700;color:var(--navy)}
+.lg-com ul{list-style:none;margin:10px 0 0;padding:0;columns:3 180px;column-gap:18px;font-size:.88rem}
+.lg-com li{break-inside:avoid;padding:3px 0}
+.lg-com li a{color:var(--navy)}
+.lg-com li span{color:var(--text-light)}
 """
-    return alleggerisci(pagina)
+
+
+def _rimando_vecchi_link(elenco):
+    """Lo script in testa a /luoghi.html che porta i link vecchi nel posto nuovo.
+
+    Fino al 12/12/2026 ogni luogo stava qui, e in giro ci sono link a
+    /luoghi.html#lg-<luogo>, #c-<prov>-<comune> e ?prov=: nelle pagine scritte
+    a mano, nelle chat, nei segnalibri. GitHub Pages non fa redirect e
+    l'ancora non arriva mai al server, quindi si fa qui: prima che la pagina si
+    disegni, con location.replace (il passaggio non resta nella cronologia).
+    La mappa luogo -> provincia costa ~30 KB, ed e' la sola strada per
+    un'ancora che non dice la sua provincia."""
+    codici = [p for p in G.PROVINCE_PUBBLICATE if pagina_prov(p)]
+    dest = {p.lower(): href_prov(p) for p in codici}
+    nomi = {G.slugify(G.PROVINCE_NOMI[p]): p.lower() for p in codici}
+    per_prov = {}
+    for l in elenco:
+        if l.get('prov') in codici:
+            per_prov.setdefault(l['prov'].lower(), []).append(l['slug'][3:])
+    mappa = {k: " ".join(sorted(v)) for k, v in per_prov.items()}
+    dati = json.dumps({'d': dest, 'n': nomi, 'm': mappa}, ensure_ascii=False,
+                      separators=(',', ':'))
+    return ('<script>(function(){var X=' + dati + ';'
+            'var h=location.hash.slice(1),p="",s=location.search;'
+            'try{p=(new URLSearchParams(s).get("prov")||"").trim().toLowerCase();}catch(e){}'
+            'p=X.n[p]||p;'
+            'var c=/^c-([a-z]{2})-/.exec(h);if(c)p=c[1];'
+            'else if(h.indexOf("lg-")===0){var t=h.slice(3);'
+            'for(var k in X.m){if((" "+X.m[k]+" ").indexOf(" "+t+" ")>-1){p=k;break;}}}'
+            'if(X.d[p])location.replace(X.d[p]+s+location.hash);})();</script>')
+
+
+def render_hub(elenco, oggi, fuori_lista=()):
+    """/luoghi.html dal 12/12/2026: l'indice delle province, non l'elenco.
+
+    Tiene l'indirizzo che ha l'anzianita' e i link (nav di tutto il sito,
+    footer, pagine di intenzione), il titolo di sempre e il riquadro
+    Sponsorizzati - che chi ha pagato ha comprato QUI. Le righe stanno nelle
+    pagine di provincia; i link vecchi ci arrivano da soli (vedi sopra)."""
+    e = G.esc
+    n, comuni = _conta(elenco)
+    zona = dove_siamo(elenco)
+    titolo = f"Dove andare con i bambini in {zona}"
+    descr = (f"{n} luoghi per famiglie in {comuni} comuni: parchi, fattorie didattiche, "
+             "musei, piscine, sport e spazi al chiuso, provincia per provincia.")
+    codici = [p for p in G.PROVINCE_PUBBLICATE if pagina_prov(p)
+              and any(l['prov'] == p for l in elenco)]
+
+    carte = []
+    for p in codici:
+        righe = [l for l in elenco if l['prov'] == p]
+        k, c = _conta(righe)
+        cat = collections.Counter(l.get('cat_nome') for l in righe if l.get('cat_nome'))
+        tipi = ", ".join(t.lower() if i else t for i, (t, _) in enumerate(cat.most_common(4)))
+        nome = e(G.PROVINCE_NOMI[p])
+        carte.append(f'<a class="lg-pc" href="{href_prov(p)}" data-prov="{p.lower()}">'
+                     f'<h2>Provincia di {nome}</h2>'
+                     f'<span class="lg-pc-n">{k} luoghi in {c} comuni</span>'
+                     + (f'<span class="lg-pc-cat">{e(tipi)}…</span>' if tipi else '')
+                     + f'<span class="lg-pc-vai">Vedi i luoghi in provincia di {nome} →</span></a>')
+
+    # Gli sponsorizzati restano qui, a rotazione come nella lista (vetrina()),
+    # ma come link: ognuno porta alla sua pagina, o alla sua riga.
+    cand = sorted((l for l in list(elenco) + list(fuori_lista)
+                   if l.get('evidenza') and l.get('premium')),
+                  key=lambda l: (G.slugify(l['nome']), l['slug']))
+    spons = ''
+    if cand:
+        k0 = oggi.toordinal() % len(cand)
+        giro = (cand[k0:] + cand[:k0])[:VETRINA_POSTI]
+        voci = "".join(
+            f'<li><a href="{e(l.get("pagina") or href_riga(l))}">{e(l["nome"])}</a> '
+            f'<span>· {e(l.get("cat_sotto") or l.get("cat_nome") or "")}'
+            f'{" · " if (l.get("cat_sotto") or l.get("cat_nome")) else ""}{e(l["comune"])}</span></li>'
+            for l in giro)
+        spons = (f'<div class="lg-hub-sp"><p>Sponsorizzati <span>· spazi a pagamento, '
+                 f'<a href="#come-ordiniamo">come funziona</a></span></p><ul>{voci}</ul></div>')
+
+    gruppi = []
+    for p in codici:
+        voci = "".join(
+            f'<li><a href="{href_comune(pr, com)}">{e(com)}</a> <span>{len(r)}</span></li>'
+            for (pr, com), r in _per_comune(elenco) if pr == p)
+        gruppi.append(f'<details><summary>Provincia di {e(G.PROVINCE_NOMI[p])}</summary>'
+                      f'<ul>{voci}</ul></details>')
+
+    intro = ('    <p class="lg-intro">Fattorie didattiche, musei, parchi e panchine giganti, '
+             'piscine, gelaterie e biblioteche: scelti uno per uno. '
+             'Scegli la provincia: dentro si filtra per comune, tipo ed età.</p>')
+    hero = f"""    <div class="ev-crumb" role="navigation" aria-label="Percorso">
+      <a href="/">Home</a> › <span>Luoghi</span>
+    </div>
+    <h1>Dove andare <em>con i bambini</em></h1>
+    <p class="ev-when">{e(zona)} · {n} luoghi in {comuni} comuni</p>
+    <p class="ev-agg">Ultimo aggiornamento: {_data_agg(oggi)}</p>
+{intro}
+"""
+    corpo = "\n".join(x for x in [
+        '  <div class="lg-wrap">',
+        '    <p class="lg-hub-q" id="lg-hub-q" hidden></p>',
+        '    <div class="lg-prov">' + "".join(carte) + '</div>',
+        spons,
+        '    <section class="lg-com"><h2>Tutti i comuni</h2>'
+        '<p>Il numero è quanti luoghi ci sono.</p>' + "".join(gruppi) + '</section>',
+        COME_ORDINIAMO,
+        '    <div class="com-link"><a href="/eventi/weekend.html">Cosa c\'è questo weekend</a>'
+        + _link_idee() + '</div>',
+        '  </div>',
+    ] if x)
+
+    grafo = {"@context": "https://schema.org", "@type": "CollectionPage",
+             "@id": PAGE_URL, "url": PAGE_URL, "name": "Dove andare con i bambini",
+             "isPartOf": {"@type": "WebSite", "name": "DAOP", "url": G.SITE_URL},
+             "hasPart": [{"@type": "CollectionPage", "url": G.SITE_URL + href_prov(p),
+                          "name": f"Dove andare con i bambini in provincia di {G.PROVINCE_NOMI[p]}"}
+                         for p in codici]}
+    testa = (_rimando_vecchi_link(elenco) + '\n<script type="application/ld+json">'
+             + json.dumps(grafo, ensure_ascii=False, separators=(',', ':')) + '</script>')
+    # Una ricerca arrivata qui (/luoghi.html?q=...) non si perde: le carte
+    # delle province la portano con se'.
+    js = """<script>
+(function () {
+  try {
+    var q = (new URLSearchParams(location.search).get('q') || '').trim().slice(0, 80);
+    if (!q) return;
+    var box = document.getElementById('lg-hub-q');
+    box.textContent = 'Cerchi «' + q + '»: scegli la provincia.';
+    box.hidden = false;
+    [].forEach.call(document.querySelectorAll('a.lg-pc'), function (a) {
+      a.href = a.getAttribute('href') + '?q=' + encodeURIComponent(q);
+    });
+  } catch (e) {}
+})();
+</script>"""
+    return _documento(titolo, descr, PAGE_URL, testa, hero, corpo, HUB_CSS, js)
 
 
 # /piscine.html e' stata TOLTA il 24/09/2026 (Patrick). Era nata il 17/08 come
@@ -2698,7 +2928,8 @@ def salva_indice_comuni(elenco):
     giorno, invece di avere un link rotto subito."""
     indice = {}
     for (prov, comune), righe in _per_comune(elenco):
-        voce = {'comune': comune, 'prov': prov, 'n': len(righe)}
+        voce = {'comune': comune, 'prov': prov, 'n': len(righe),
+                'pagina': href_prov(prov)}
         # Chi paga, per la riga "Sponsorizzato" sulle schede evento dello
         # stesso comune (link_sponsor() in genera_eventi.py). Stessa regola del
         # riquadro in cima a questa pagina - premium e non "In evidenza = no" -
@@ -2828,7 +3059,22 @@ def main():
     # stesso ritardo di un giro di data/luoghi-comuni.json, e va bene per la
     # stessa ragione: un numero di ieri sbaglia di poco e sbaglia gratis.
     G.conteggio_scrivi('luoghi', len(elenco))
-    open(OUT_PATH, "w", encoding="utf-8").write(render(elenco, oggi, fuori_lista))
+    # Una pagina per provincia, poi l'indice (12/12/2026, vedi pagina_prov()).
+    province = [(p, sum(1 for l in elenco if l['prov'] == p))
+                for p in G.PROVINCE_PUBBLICATE if pagina_prov(p)]
+    province = [(p, k) for p, k in province if k]
+    for p, k in province:
+        righe = [l for l in elenco if l['prov'] == p]
+        fuori = [x for x in fuori_lista if x.get('prov') == p]
+        f = os.path.join(ROOT, pagina_prov(p))
+        open(f, "w", encoding="utf-8").write(render(righe, oggi, fuori, p, province))
+        update_sitemap(k, G.SITE_URL + href_prov(p))
+        print(f"[genera_luoghi] {pagina_prov(p)}: {k} luoghi, "
+              f"{os.path.getsize(f) / 1024:.0f} KB")
+    senza = sum(1 for l in elenco if not pagina_prov(l['prov']))
+    if senza:
+        print(f"[genera_luoghi] ATTENZIONE: {senza} luoghi in province senza pagina")
+    open(OUT_PATH, "w", encoding="utf-8").write(render_hub(elenco, oggi, fuori_lista))
     salva_istantanea(foglio)
     salva_indice_comuni(elenco)
     update_sitemap(len(elenco))
