@@ -28,6 +28,28 @@ module.exports = async function luoghi(browser) {
 
   r.titolo('luoghi.html — telefono 412px');
   let { ctx, page } = await apri(browser, 'luoghi.html', 412);
+
+  // Il peso (12/12/2026): Googlebot di un HTML legge i primi 2 MB e taglia li'.
+  // Qui la descrizione dei luoghi esiste solo in questa pagina, quindi sopra
+  // quella soglia una parte dell'elenco sparisce da Google senza un errore.
+  const pesoLuoghi = fs.statSync(path.join(RADICE, 'luoghi.html')).size;
+  r.ok(pesoLuoghi < 2000 * 1000,
+    `luoghi.html pesa ${Math.round(pesoLuoghi / 1000)} KB (Googlebot legge i primi 2000)`);
+  // «Manca qualcosa?» non sta nella pagina: la rimette il JS quando la riga
+  // si apre, una volta sola anche riaprendola.
+  const idM = await page.locator('details.lg-row[data-m]').first().getAttribute('id');
+  if (idM) {
+    const rM = page.locator('#' + idM);
+    await rM.locator('summary').click();
+    await rM.locator('summary').click();
+    await rM.locator('summary').click();
+    await page.waitForTimeout(200);
+    const frasi = await rM.locator('.lg-manca a[href="/index.html#social"]').count();
+    r.ok(frasi === 1, `«Manca qualcosa?» aprendo la riga: ${frasi} (attesa 1)`);
+    await rM.locator('summary').click();
+  } else {
+    r.ok(false, 'nessuna riga con data-m: la frase «Manca qualcosa?» non torna da nessuna parte');
+  }
   const tot = await page.locator(RIGA).count();
   r.ok(tot > 0, `${tot} luoghi in pagina`);
 

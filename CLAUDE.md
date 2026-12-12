@@ -7574,6 +7574,26 @@ li scarica alla prima riga aperta o alla prima ricerca. Risultato: **1,17 MB**
   che la route serve dal repo. `tests/agenda.js` controlla che `eventi.html`
   stia sotto 1,8 MB e che la riga si riempia aprendola.
 
+**`luoghi.html` alleggerita senza toccare il testo** (12/12/2026): da 1,94 a
+1,70 MB. Qui il sistema dell'agenda (dettagli in un file a parte) **non si
+usa**: solo 5 luoghi hanno una pagina propria, quindi la descrizione degli
+altri esiste solo su `luoghi.html`, e caricarla dopo la toglierebbe a Google.
+Tre tagli, tutti in `genera_luoghi.py`:
+
+- **JSON-LD senza l'`ItemList`** (138 KB): partiva al byte 1,79 milioni, a un
+  passo dal taglio di Googlebot, e non rendeva niente (voci di solo nome e
+  ancora; il carosello vuole schede complete). Resta il `CollectionPage`,
+  compatto e nel `<head>`, con i `Place` delle schede curate.
+- **La freccina è un `<i class="lg-chev">`** disegnato dal CSS con una
+  `mask` (57 KB).
+- **«Manca qualcosa o è cambiato?»** non è più su ogni riga (71 KB): la riga
+  porta `data-m` e `LUOGHI_JS` rimette la frase quando si apre.
+
+Tutti e tre passano da `alleggerisci()`, che tocca solo `luoghi.html`:
+`riga()` la usano anche `/idee/` ed `esploratore/`. **Il margine è corto**:
+~2,3 KB a luogo, quindi a ~45 luoghi in più si torna all'avviso di 1,8 MB. Il
+passo dopo è dividere la pagina per provincia, non togliere altro.
+
 ### Quanto si scorre prima di vedere un evento, e dov'è davvero il grasso
 
 Misurato il 15/08/2026 a 412px, perché è la domanda che torna ogni volta che si
