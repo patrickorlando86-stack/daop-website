@@ -185,7 +185,8 @@ jobs:
           #   data/pagine-comune.json, data/pagine-landing.json  i registri dei
           #     lastmod: senza, la sitemap dichiara "modificata oggi" a ogni giro.
           #   zone.html, sagre-provincia-*.html  pagine generate come le altre.
-          #   luoghi.html, data/luoghi.json  l'elenco dei posti e l'istantanea
+          #   luoghi.html (indice), luoghi-provincia-*.html (gli elenchi, dal
+          #     12/12/2026), data/luoghi.json  l'elenco dei posti e l'istantanea
           #     del catalogo, che fa da ripiego quando il foglio non risponde -
           #     stessa funzione che data/eventi.json ha per l'agenda.
           #   ferragosto.html  il 13/08/2026 non era in NESSUNA delle due liste
@@ -273,7 +274,7 @@ jobs:
                 befana.html capodanno.html carnevale.html ferragosto.html \
                 halloween.html natale.html pasqua.html \
                 centri-estivi.html centri-invernali.html centri-pasquali.html \
-                rubriche.html luoghi.html corsi.html corsi-provincia-*.html                 servizi-provincia-*.html                 $(grep -l 'NAV-CENTRI:START' *.html) \
+                rubriche.html luoghi.html luoghi-provincia-*.html corsi.html corsi-provincia-*.html                 servizi-provincia-*.html                 $(grep -l 'NAV-CENTRI:START' *.html) \
                 esploratore.html libri.html family-card.html data/sconti.json \
                 data/eventi.json data/pagine-evento.json data/pagine-comune.json \
                 data/pagine-landing.json data/storico-comuni.json \

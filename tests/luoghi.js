@@ -18,6 +18,15 @@ const fs = require('fs');
 const path = require('path');
 const { apri, esito, RADICE } = require('./_aiuto');
 
+// Dal 12/12/2026 l'elenco sta in una pagina per provincia e /luoghi.html e'
+// l'indice. Le prove che aprono una pagina usano la provincia piu' grande; quelle
+// che leggono i file li leggono tutti (LISTE). Nessun nome di provincia scritto
+// qui oltre a questo: le pagine si trovano su disco.
+const LISTE = fs.readdirSync(RADICE).filter((f) => /^luoghi-provincia-[a-z-]+\.html$/.test(f)).sort();
+const LISTA = LISTE.slice().sort((a, b) =>
+  fs.statSync(path.join(RADICE, b)).size - fs.statSync(path.join(RADICE, a)).size)[0];
+const leggi = (f) => fs.readFileSync(path.join(RADICE, f), 'utf8');
+
 // Le righe dell'ELENCO. Il riquadro "Sponsorizzati" ne contiene delle copie,
 // che passano dagli stessi filtri ma non si contano: vedi le prove sul riquadro.
 const RIGA = '.lg-row[data-cat]:not(.lg-vetrina .lg-row)';
@@ -26,15 +35,51 @@ const visibili = (page) => page.locator(`${RIGA}:not([hidden])`).count();
 module.exports = async function luoghi(browser) {
   const r = esito();
 
-  r.titolo('luoghi.html — telefono 412px');
+  // ── l'indice e i link di prima ────────────────────────────────────────
+  // /luoghi.html non ha piu' le righe, ma tutti i link vecchi (#lg-…, #c-…,
+  // ?prov=) devono arrivare alla provincia giusta, con la riga aperta.
+  r.titolo('luoghi.html — l\'indice delle province');
+  r.ok(LISTE.length > 0, `${LISTE.length} pagine di provincia: ${LISTE.join(', ')}`);
   let { ctx, page } = await apri(browser, 'luoghi.html', 412);
+  const carte = await page.$$eval('a.lg-pc', (a) => a.map((x) => x.getAttribute('href').slice(1)));
+  r.ok(carte.length === LISTE.length && carte.every((c) => LISTE.includes(c)),
+    `l'indice porta a ogni pagina di provincia (${carte.length})`);
+  const hubCom = await page.$$eval('.lg-com a', (a) => a.map((x) => x.getAttribute('href')));
+  const idDi = {};
+  for (const f of LISTE) idDi[f] = new Set([...leggi(f).matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
+  const hubRotti = hubCom.filter((h) => { const [f, a] = h.slice(1).split('#'); return !(idDi[f] && idDi[f].has(a)); });
+  r.ok(hubCom.length > 0 && hubRotti.length === 0, hubRotti.length
+    ? `comuni dell'indice verso ancore che non ci sono: ${hubRotti.slice(0, 3).join(', ')}`
+    : `ogni comune dell'indice porta al suo gruppo (${hubCom.length})`);
+  r.ok(await page.locator(RIGA).count() === 0, 'l\'indice non ripete le righe');
+  await ctx.close();
+  const rigaLista = [...leggi(LISTA).matchAll(/<details class="lg-row[^"]*" id="(lg-[^"]+)"/g)]
+    .map((m) => m[1]).find((x) => !x.endsWith('-ev'));
+  const gruppoLista = [...leggi(LISTA).matchAll(/<h2 id="(c-[^"]+)"/g)][0][1];
+  for (const [vecchio, atteso, aperta] of [
+    [`luoghi.html#${rigaLista}`, `${LISTA}#${rigaLista}`, rigaLista],
+    [`luoghi.html#${gruppoLista}`, `${LISTA}#${gruppoLista}`, null],
+    [`luoghi.html?prov=${gruppoLista.slice(2, 4)}`, `${LISTA}?prov=${gruppoLista.slice(2, 4)}`, null]]) {
+    ({ ctx, page } = await apri(browser, vecchio, 412));
+    await page.waitForTimeout(600);
+    const dove = page.url().replace(/^.*\//, '');
+    const ok = dove === atteso && (!aperta ||
+      await page.evaluate((id) => document.getElementById(id).open, aperta));
+    r.ok(ok, `/${vecchio} -> /${dove}${aperta ? ', riga aperta' : ''}`);
+    await ctx.close();
+  }
+
+  r.titolo(`${LISTA} — telefono 412px`);
+  ({ ctx, page } = await apri(browser, LISTA, 412));
 
   // Il peso (12/12/2026): Googlebot di un HTML legge i primi 2 MB e taglia li'.
   // Qui la descrizione dei luoghi esiste solo in questa pagina, quindi sopra
   // quella soglia una parte dell'elenco sparisce da Google senza un errore.
-  const pesoLuoghi = fs.statSync(path.join(RADICE, 'luoghi.html')).size;
-  r.ok(pesoLuoghi < 2000 * 1000,
-    `luoghi.html pesa ${Math.round(pesoLuoghi / 1000)} KB (Googlebot legge i primi 2000)`);
+  for (const f of ['luoghi.html', ...LISTE]) {
+    const peso = fs.statSync(path.join(RADICE, f)).size;
+    r.ok(peso < 1800 * 1000,
+      `${f} pesa ${Math.round(peso / 1000)} KB (Googlebot legge i primi 2000)`);
+  }
   // «Manca qualcosa?» non sta nella pagina: la rimette il JS quando la riga
   // si apre, una volta sola anche riaprendola.
   const idM = await page.locator('details.lg-row[data-m]').first().getAttribute('id');
@@ -247,7 +292,7 @@ module.exports = async function luoghi(browser) {
   ({ ctx, page } = await apri(browser, 'luoghi.html?q=feste+di+compleanno&prov=cuneo', 412));
   const pre = await page.evaluate(() => {
     const q = document.getElementById('lg-q');
-    const p = document.querySelector('#lg-toolbar select[data-campo="prov"]');
+    const p = { value: (location.pathname.match(/luoghi-provincia-cuneo/) ? 'cn' : location.pathname) };
     const righe = [...document.querySelectorAll('.lg-grp > .lg-row[data-cat]')];
     const viste = righe.filter((d) => !d.hidden);
     const attese = righe.filter((d) => d.dataset.prov === 'cn' && d.querySelector('.is-feste'));
@@ -260,21 +305,21 @@ module.exports = async function luoghi(browser) {
     };
   });
   r.ok(pre.q === 'feste di compleanno', `?q= scrive nella casella di ricerca (${pre.q})`);
-  r.ok(pre.prov === 'cn', `?prov=cuneo accende la tendina per nome (${pre.prov})`);
+  r.ok(pre.prov === 'cn', `?prov=cuneo porta alla pagina di Cuneo (${pre.prov})`);
   r.ok(pre.fuori === 0, pre.fuori ? `${pre.fuori} righe mostrate che non c'entrano`
     : 'si vedono solo righe di Cuneo che parlano di feste di compleanno');
   r.ok(pre.perse === 0, pre.perse ? `${pre.perse} posti di Cuneo con la pillola restano nascosti`
     : 'ogni posto di Cuneo con la pillola e\' nell\'elenco');
   await ctx.close();
   ({ ctx, page } = await apri(browser, 'luoghi.html?prov=torino', 412));
-  r.ok(await page.evaluate(() =>
-    document.querySelector('#lg-toolbar select[data-campo="prov"]').value === 'all'),
-    'una provincia che la tendina non ha si ignora: la pagina parte intera');
+  await page.waitForTimeout(400);
+  r.ok(/\/luoghi\.html\?prov=torino$/.test(page.url()),
+    'una provincia che non abbiamo si ignora: resta l\'indice');
   await ctx.close();
 
   // ── le convenzioni che qualcuno smonterebbe per distrazione ───────────
-  r.titolo('luoghi.html — convenzioni');
-  ({ ctx, page } = await apri(browser, 'luoghi.html', 412));
+  r.titolo(`${LISTA} — convenzioni`);
+  ({ ctx, page } = await apri(browser, LISTA, 412));
 
   r.ok(await page.evaluate(() =>
     getComputedStyle(document.querySelector('.lg-row')).contentVisibility === 'auto'),
@@ -435,8 +480,12 @@ module.exports = async function luoghi(browser) {
       if (!s.provincia || !s.vuotoNascosto || !s.posti) segue = false;
       if (!s.conta) conta = false;
     }
-    await page.selectOption('#lg-toolbar [data-campo="prov"]', 'all');
-    await page.waitForTimeout(200);
+    // Su una pagina di provincia la tendina non c'e' (una provincia sola):
+    // il riquadro e' gia' quello della provincia, e il ciclo non gira.
+    if (province.length) {
+      await page.selectOption('#lg-toolbar [data-campo="prov"]', 'all');
+      await page.waitForTimeout(200);
+    }
     r.ok(segue,
       'il riquadro segue la provincia scelta, sta nei suoi posti, e senza schede di quella provincia sparisce col titolo');
     r.ok(conta, 'il conteggio "N luoghi" non conta due volte le schede del riquadro');
@@ -500,8 +549,8 @@ module.exports = async function luoghi(browser) {
   // permessi, con una spia sulla Geolocation API: la posizione non si chiede
   // mai da sola. Nessun conteggio scritto nella prova: solo rapporti fra quello
   // che il controllo promette e quello che l'elenco mostra.
-  r.titolo('luoghi.html — vicino a me');
-  ({ ctx, page } = await apri(browser, 'luoghi.html', 412, () => {
+  r.titolo(`${LISTA} — vicino a me`);
+  ({ ctx, page } = await apri(browser, LISTA, 412, () => {
     window.__geo = 0;
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition = function () { window.__geo++; };
@@ -670,8 +719,8 @@ module.exports = async function luoghi(browser) {
   // sfondo, cosi' la prova non dipende dalla rete ma la libreria vera parte
   // lo stesso. Nessun conteggio: il numero di segnaposto si confronta con le
   // righe che l'elenco mostra, qualunque sia.
-  r.titolo('luoghi.html — la mappa');
-  ({ ctx, page } = await apri(browser, 'luoghi.html', 412, () => {
+  r.titolo(`${LISTA} — la mappa`);
+  ({ ctx, page } = await apri(browser, LISTA, 412, () => {
     window.__mappa = 0;
     document.addEventListener('daop:mappa', () => { window.__mappa++; });
   }));
@@ -713,8 +762,9 @@ module.exports = async function luoghi(browser) {
   const punti = () => page.evaluate(() => Number(document.getElementById('lg-mappa').dataset.punti));
   r.ok(await punti() === await righeConXY(),
     `un segnaposto per ogni riga visibile, copie sponsorizzate escluse (${await punti()})`);
-  const provM = await page.locator('select[data-campo="prov"] option').nth(1).getAttribute('value');
-  await page.selectOption('select[data-campo="prov"]', provM);
+  // Il tipo di luogo e non la provincia: dal 12/12/2026 ogni pagina ne ha una.
+  const provM = await page.locator('select[data-campo="cat"] option').nth(1).getAttribute('value');
+  await page.selectOption('select[data-campo="cat"]', provM);
   await page.waitForTimeout(600);
   r.ok(await punti() === await righeConXY(),
     `la mappa segue i filtri (${provM}: ${await punti()} segnaposto, ${await righeConXY()} righe)`);
@@ -730,7 +780,7 @@ module.exports = async function luoghi(browser) {
       'la mappa si sposta con due dita: un dito continua a scorrere la pagina');
     // Un posto solo in elenco: la mappa lo centra, lo si tocca, e deve aprire
     // la riga vera, col nome sotto la barra appiccicosa e non dietro.
-    await page.selectOption('select[data-campo="prov"]', 'all');
+    await page.selectOption('select[data-campo="cat"]', 'all');
     const nomeUnico = await page.evaluate(() => {
       const t = [...document.querySelectorAll('.lg-grp > .lg-row[data-lat] .lg-nome')].map((x) => x.textContent);
       return t.find((n) => t.filter((m) => m === n).length === 1 && n.length > 10);
@@ -771,8 +821,8 @@ module.exports = async function luoghi(browser) {
   // Il bucket Supabase ha 5 GB al mese e l'08/08/2026 le locandine lo hanno
   // quasi bruciato. Qui si controlla sul browser vero, non sul markup: si
   // scorre TUTTA la pagina e non deve partire nessuna richiesta di foto.
-  r.titolo('luoghi.html — la banda delle foto');
-  ({ ctx, page } = await apri(browser, 'luoghi.html', 412));
+  r.titolo(`${LISTA} — la banda delle foto`);
+  ({ ctx, page } = await apri(browser, LISTA, 412));
   const foto = [];
   page.on('request', (req) => {
     if (/supabase\.co/.test(req.url())) foto.push(req.url());
@@ -824,7 +874,9 @@ module.exports = async function luoghi(browser) {
   // silenzio - il link sparisce, oppure punta a un'ancora che non c'e' e
   // scarica in cima a una pagina da 800 righe. Nessuna delle due fa rumore.
   r.titolo('luoghi.html — i link in arrivo dalle schede evento');
-  const ancore = new Set(await page.$$eval('.lg-grp-h h2[id]', (h) => h.map((x) => x.id)));
+  const ancore = new Set(LISTE.flatMap((f) =>
+    [...leggi(f).matchAll(/<h2 id="(c-[^"]+)"/g)].map((m) => `${f}#${m[1]}`)));
+  const vecchi = [];
   const schede = ['eventi', 'eventi/comune'].flatMap((d) =>
     fs.readdirSync(path.join(RADICE, d))
       .filter((f) => f.endsWith('.html'))
@@ -834,10 +886,11 @@ module.exports = async function luoghi(browser) {
   for (const f of schede) {
     const html = fs.readFileSync(path.join(RADICE, f), 'utf8');
     let trovato = false;
-    for (const m of html.matchAll(/href="\/luoghi\.html#(c-[a-z0-9-]+)"/g)) {
+    for (const m of html.matchAll(/href="\/(luoghi-provincia-[a-z-]+\.html#c-[a-z0-9-]+)"/g)) {
       trovato = true;
       if (!bersagli.has(m[1])) bersagli.set(m[1], f);
     }
+    if (/href="\/luoghi\.html#/.test(html)) vecchi.push(f);
     if (trovato) conLink++;
   }
   r.ok(bersagli.size > 0,
@@ -845,7 +898,10 @@ module.exports = async function luoghi(browser) {
   const rotti = [...bersagli].filter(([a]) => !ancore.has(a));
   r.ok(rotti.length === 0, rotti.length
     ? `ancore inesistenti: ${rotti.slice(0, 3).map(([a, f]) => `#${a} (${f})`).join(', ')}`
-    : 'ogni ancora linkata esiste davvero in luoghi.html');
+    : 'ogni ancora linkata esiste davvero nella sua pagina di provincia');
+  r.ok(vecchi.length === 0, vecchi.length
+    ? `schede che linkano ancora /luoghi.html#…: ${vecchi.slice(0, 3).join(', ')}`
+    : 'nessuna scheda passa dal rimando di /luoghi.html');
 
   // ── un'ancora che c'e' ma non porta ───────────────────────────────────
   // L'esistenza non basta, ed e' il difetto trovato l'11/09/2026 sul link
@@ -880,7 +936,7 @@ module.exports = async function luoghi(browser) {
   };
 
   for (const larghezza of [412, 1280]) {
-    const a = larghezza === 412 ? { ctx, page } : await apri(browser, 'luoghi.html', larghezza);
+    const a = larghezza === 412 ? { ctx, page } : await apri(browser, LISTA, larghezza);
 
     // 1. il link "spazi a pagamento, come funziona". Lo stampano DUE posti, e
     //    tutti e due esistono solo finche' qualcuno paga: la testa del riquadro
@@ -928,7 +984,7 @@ module.exports = async function luoghi(browser) {
     //    il ponte delle ~450 schede evento. Qui non c'e' nessun clic: e' il
     //    browser che salta al caricamento, ed e' l'altra meta' dello stesso
     //    difetto - l'intestazione del comune arrivava sotto la nav.
-    const primo = [...bersagli.keys()][0];
+    const primo = ([...bersagli.keys()].find((k) => k.startsWith(LISTA + '#')) || '#').split('#')[1];
     const c = await atterra(a.page, `#${primo}`, (p) => p.evaluate((h) => {
       window.scrollTo(0, 0);
       location.hash = '';
@@ -947,8 +1003,14 @@ module.exports = async function luoghi(browser) {
   // Che la riga porti a una scheda ancora pagata NON e' una prova ma una nota:
   // l'indice arriva con un giro di ritardo, quindi il giorno dopo una scadenza
   // la scheda evento puo' ancora nominare chi ha appena smesso di pagare.
-  const righeElenco = new Set(await page.$$eval('.lg-grp .lg-row[id]', (d) => d.map((x) => x.id)));
-  const pagate = new Set(await page.$$eval('.lg-grp .lg-row.is-prem[id]', (d) => d.map((x) => x.id)));
+  // Le righe si leggono dai file: quelle della vetrina hanno l'id con -ev e
+  // non entrano.
+  const righeElenco = new Set(LISTE.flatMap((f) =>
+    [...leggi(f).matchAll(/<details class="lg-row[^"]*" id="(lg-[^"]+)"/g)]
+      .map((m) => `${f}#${m[1]}`).filter((x) => !x.endsWith('-ev'))));
+  const pagate = new Set(LISTE.flatMap((f) =>
+    [...leggi(f).matchAll(/<details class="lg-row[^"]* is-prem[^"]*" id="(lg-[^"]+)"/g)]
+      .map((m) => m[1]).filter((x) => !x.endsWith('-ev'))));
   const sRotte = [];
   const sMute = [];
   const sDoppie = [];
@@ -962,15 +1024,15 @@ module.exports = async function luoghi(browser) {
     if (blocchi.length > 1) sDoppie.push(f);
     for (const [, dentro] of blocchi) {
       if (!/^<span class="ev-spons-l">Sponsorizzato<\/span> <a /.test(dentro)) sMute.push(f);
-      const m = dentro.match(/href="\/luoghi\.html#(lg-[a-z0-9-]+)"/);
-      if (!m || !righeElenco.has(m[1])) sRotte.push(`${f} -> ${m ? m[1] : '?'}`);
-      else if (!pagate.has(m[1])) sNonPagate.push(m[1]);
+      const m = dentro.match(/href="\/(luoghi-provincia-[a-z-]+\.html)#(lg-[a-z0-9-]+)"/);
+      if (!m || !righeElenco.has(`${m[1]}#${m[2]}`)) sRotte.push(`${f} -> ${m ? m[1] + '#' + m[2] : '?'}`);
+      else if (!pagate.has(m[2])) sNonPagate.push(m[2]);
     }
   }
   if (fileSpons) {
     r.ok(sRotte.length === 0, sRotte.length
       ? `righe "Sponsorizzato" verso ancore inesistenti: ${sRotte.slice(0, 3).join(', ')}`
-      : 'ogni riga "Sponsorizzato" porta a una riga che esiste in luoghi.html');
+      : 'ogni riga "Sponsorizzato" porta a una riga che esiste nella sua provincia');
     r.ok(sMute.length === 0, sMute.length
       ? `la parola "Sponsorizzato" non viene prima del nome: ${sMute.slice(0, 3).join(', ')}`
       : 'la parola "Sponsorizzato" viene prima del nome, su ogni scheda');
@@ -1306,7 +1368,7 @@ module.exports = async function luoghi(browser) {
     [/instagram\.com/i, 'Profilo Instagram'],
     [/youtube\.com/i, 'Canale YouTube']];
 
-  for (const f of ['luoghi.html']) {
+  for (const f of LISTE) {
     const html = fs.readFileSync(path.join(RADICE, f), 'utf8');
     const bottoni = [...html.matchAll(
       /<a href="(https?:\/\/[^"]+)"[^>]*>(Sito del luogo|Pagina Facebook|Profilo Instagram|Canale YouTube)<\/a>/g)]
@@ -1336,7 +1398,7 @@ module.exports = async function luoghi(browser) {
   // canonico della COSA; un profilo social e' `sameAs`. Al 05/09/2026 DUE delle
   // quattro schede a pagamento dichiaravano una pagina Facebook o Instagram
   // come sito ufficiale del luogo - proprio quelle che vendiamo.
-  const pagina = fs.readFileSync(path.join(RADICE, 'luoghi.html'), 'utf8');
+  const pagina = LISTE.map(leggi).join('\n');
   const posti = [...pagina.matchAll(
     /<script type="application\/ld\+json">\s*([\s\S]*?)\s*<\/script>/g)]
     .map((m) => { try { return JSON.parse(m[1]); } catch (e) { return null; } })

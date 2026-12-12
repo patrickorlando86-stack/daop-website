@@ -197,7 +197,7 @@ def render(idea, voci, oggi):
 
     voci_ld = [{"@type": "ListItem", "position": i,
                 "name": l["nome"],
-                "url": f'{L.PAGE_URL}#{l["slug"]}'}
+                "url": G.SITE_URL + L.href_riga(l)}
                for i, (l, _r) in enumerate(voci, 1)]
     ld = {
         "@context": "https://schema.org",
