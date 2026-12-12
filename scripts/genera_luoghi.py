@@ -2566,6 +2566,16 @@ function closeMobile(){{var m=document.getElementById('mobile-menu');if(m)m.clas
 """
 
 
+ZONE_PROV = {
+    'AL': ("dal Monferrato casalese all'Acquese e all'Ovadese, dal Gaviese e dal "
+           "Novese al Tortonese, con la Val Borbera e la Val Curone"),
+    'AT': ("dal Monferrato astigiano alla Valle Belbo, fra Nizza Monferrato e "
+           "Canelli, fino alla Langa Astigiana"),
+    'CN': ("dalle Langhe e dal Roero alle valli Po, Varaita, Maira, Stura, Gesso e "
+           "Pesio, fino alle piste di Prato Nevoso e Limone"),
+}
+
+
 JS_ELENCO = """<!-- Senza defer, come nelle pagine di intenzione: LUOGHI_JS qui sotto ha
      bisogno di window.daopVicino subito, e uno script differito girerebbe
      dopo. -->
@@ -2625,8 +2635,14 @@ def render(elenco, oggi, fuori_lista=(), prov=None, province=()):
     # grigio appoggiato sul crema senza niente che lo tenesse su, e la sua CSS
     # spiega perche' (vedi .lg-hero .lg-intro). Nell'hero e' il terzo gradino di
     # una scala che si legge: titolo, dove e quanti, di cosa e' fatto.
+    # Le zone della provincia, con i nomi che usano le famiglie (12/12/2026). Chi
+    # scrive di gite con i bambini non dice «provincia di Cuneo»: dice Langhe,
+    # Valle Maira, Monferrato. Scritte a mano e non dedotte dai dati, ma solo
+    # zone dove ci sono luoghi in elenco.
+    zone = ZONE_PROV.get(prov, '')
     intro = ('    <p class="lg-intro">Fattorie didattiche, musei, parchi e panchine giganti, '
-             'piscine, gelaterie e biblioteche: scelti uno per uno. '
+             'piscine, gelaterie e biblioteche: scelti uno per uno'
+             + (f', {e(zone)}' if zone else '') + '. '
              'Apri una riga per orari, prezzi e contatti.</p>')
 
     # La data in cima, come su /halloween.html (24/09/2026): e' li' che chi
