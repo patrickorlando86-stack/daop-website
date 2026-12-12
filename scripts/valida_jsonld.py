@@ -44,6 +44,14 @@ EVENT_OBBLIGATORI = ('name', 'startDate', 'location')
 EVENT_CONSIGLIATI = ('endDate', 'description', 'image', 'url', 'eventStatus',
                      'eventAttendanceMode')
 
+# Googlebot di un HTML legge solo i primi 2 MB e TAGLIA li', senza scartare la
+# pagina (12/12/2026: eventi.html a 3,05 MB, col blocco JSON-LD dal byte 2,39
+# milioni). Questo script legge il file intero, quindi senza un controllo sulla
+# posizione direbbe "valido" a un blocco che Google non vede o vede a meta'.
+# Si conta in byte UTF-8, che e' quello che Google conta, non in caratteri.
+LIMITE_GOOGLE = 2 * 1000 * 1000
+SOGLIA_PESO = 1800 * 1000
+
 
 def _quando(v):
     """La stringa di data, se e' una data ISO leggibile; None altrimenti."""
@@ -107,7 +115,16 @@ def controlla_event(ev, dove, err, avv):
 
 def controlla_file(path, err, avv):
     dove = os.path.relpath(path, ROOT)
-    testo = open(path, encoding='utf-8').read()
+    grezzi = open(path, 'rb').read()
+    testo = grezzi.decode('utf-8')
+    if len(grezzi) > SOGLIA_PESO:
+        avv.append((dove, f"pagina oltre {SOGLIA_PESO // 1000} KB: Googlebot legge "
+                    f"solo i primi {LIMITE_GOOGLE // 1000} KB", f"{len(grezzi) // 1000} KB"))
+    for m in re.finditer(rb'<script type="application/ld\+json"[^>]*>.*?</script>', grezzi, re.S):
+        if m.end() > LIMITE_GOOGLE:
+            err.append((dove, f"blocco JSON-LD oltre i primi {LIMITE_GOOGLE // 1000} KB: "
+                        "Google lo riceve tagliato o non lo riceve",
+                        f"byte {m.start()}-{m.end()}"))
     blocchi = BLOCCO_RE.findall(testo)
     if not blocchi:
         # Una pagina che rimanda altrove (la scheda SPOSTATA: refresh a 0

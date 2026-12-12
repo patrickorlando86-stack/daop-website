@@ -1732,18 +1732,33 @@ def event_jsonld(e, url_override=None):
 # (inverno) si prendono comunque i primi JSONLD_MIN per data.
 JSONLD_GIORNI = 14
 JSONLD_MIN = 40
+# 12/12/2026: la finestra da sola NON e' un tetto. A dicembre in 14 giorni ci
+# stavano 518 Event (compresi quelli in corso da ottobre) per 656 KB, scritti in
+# fondo a una pagina da 3,05 MB: il blocco partiva al byte 2,39 milioni.
+# Googlebot di un HTML legge solo i primi 2 MB e taglia li', senza scartare la
+# pagina - quindi riceveva un JSON troncato (l'errore «"}" mancante» del 28/11 e
+# del 12/12) o, oltre i 2 MB, nessun dato strutturato. Il test in tempo reale
+# scarica la pagina intera e non lo vede. Da qui tre cose: un tetto fisso di
+# Event, la descrizione accorciata (quella intera sta sulla scheda, che e'
+# l'url dell'Event) e il blocco nel <head>, dove il taglio non arriva mai.
+JSONLD_MAX = 50
+JSONLD_DESCR = 300
 
 
 def eventi_per_jsonld(events, oggi=None):
     """Gli eventi che l'agenda dichiara nel suo JSON-LD: quelli che cominciano
     entro JSONLD_GIORNI (compresi i gia' in corso), o almeno i primi JSONLD_MIN
-    per data. L'ordine resta quello dell'agenda."""
+    per data, e comunque non piu' di JSONLD_MAX. Nel tetto entrano prima quelli
+    che cominciano da oggi in poi, per data, e solo dopo quelli gia' in corso:
+    un mercatino aperto da ottobre ha gia' avuto il suo posto. L'ordine resta
+    quello dell'agenda."""
     oggi = oggi or datetime.date.today()
     limite = oggi + datetime.timedelta(days=JSONLD_GIORNI)
     vicini = [e for e in events if e['d_start'] <= limite]
-    if len(vicini) >= JSONLD_MIN:
-        return vicini
-    tenuti = {id(e) for e in sorted(events, key=lambda e: e['d_start'])[:JSONLD_MIN]}
+    if len(vicini) < JSONLD_MIN:
+        vicini = sorted(events, key=lambda e: e['d_start'])[:JSONLD_MIN]
+    scelti = sorted(vicini, key=lambda e: (e['d_start'] < oggi, e['d_start']))[:JSONLD_MAX]
+    tenuti = {id(e) for e in scelti}
     return [e for e in events if id(e) in tenuti]
 
 
@@ -1754,10 +1769,14 @@ def render_jsonld(events):
     Compatto, non indentato: con 280 eventi l'indentazione a due spazi vale da
     sola ~150 KB di HTML, e nessuno legge questo blocco a occhio - chi vuole
     controllarlo usa il Rich Results Test, che formatta da se'. inject() lo
-    scrive in fondo al body, non nel <head>: e' il blocco piu' pesante della
-    pagina e non ha niente da dire al browser prima del contenuto."""
+    scrive nel <head>: vedi JSONLD_MAX per perche' non sta piu' in fondo."""
     graph = [event_jsonld(e, pagina_url(e) if merita_indice(e) else None)
              for e in eventi_per_jsonld(events)]
+    # La descrizione intera sta sulla scheda dell'evento: qui ne basta l'inizio,
+    # ed era la meta' del peso del blocco (~1,7 KB a Event su 2,9).
+    for obj in graph:
+        if len(obj.get('description') or '') > JSONLD_DESCR:
+            obj['description'] = trunc(obj['description'], JSONLD_DESCR)
     payload = json.dumps({"@context": "https://schema.org", "@graph": graph},
                          ensure_ascii=False, separators=(',', ':'))
     return ('<script type="application/ld+json" id="eventi-jsonld">'
@@ -11369,11 +11388,12 @@ def inject(tipo_opts, lista, jsonld, prov_opts=None, comuni_html=None, hero=None
     s, n2 = re.subn(r'(<!-- EVENTI-LISTA:START -->\n).*?(\n *<!-- EVENTI-LISTA:END -->)',
                     lambda m: m.group(1) + lista + m.group(2), s, count=1, flags=re.S)
     # Il JSON-LD non viene sostituito dov'e': viene tolto e riscritto in fondo
-    # al body. Stava nel <head>, cioe' ~520 KB (62 KB gzip, il 30% del
-    # trasferito) che il browser doveva scaricare PRIMA del primo byte di
-    # contenuto visibile. Con l'88% del traffico da smartphone e' il primo costo
-    # da togliere dalla strada. Per Google e' indifferente: legge i dati
-    # strutturati ovunque stiano nel documento.
+    # al <head>. Dal 29/11 al 12/12/2026 stava in fondo al body, per non far
+    # scaricare ~520 KB prima del contenuto; ma la pagina e' passata i 2 MB e
+    # Googlebot, che di un HTML legge solo i primi 2 MB, lo riceveva tagliato o
+    # non lo riceveva affatto (vedi JSONLD_MAX). Col tetto pesa ~40 KB, cioe'
+    # davanti al contenuto non costa piu' niente, e nel <head> il taglio non
+    # arriva mai.
     #
     # Togliamo anche la riga vuota che il vecchio blocco si lasciava dietro,
     # altrimenti a ogni run la pagina ne accumula una.
@@ -11382,7 +11402,7 @@ def inject(tipo_opts, lista, jsonld, prov_opts=None, comuni_html=None, hero=None
     if n3 == 1:
         # lambda e non stringa: il payload JSON contiene \" e \u..., che come
         # replacement letterale re li interpreterebbe come escape ("bad escape").
-        s, n3 = re.subn(r'(?=</body>)', lambda _: jsonld + '\n', s, count=1)
+        s, n3 = re.subn(r'(?=</head>)', lambda _: jsonld + '\n', s, count=1)
     # Il blocco province e' opzionale: se i marker non ci sono (eventi.html piu'
     # vecchio del deploy) si va avanti con un avviso invece di far fallire tutto.
     n4 = 1
