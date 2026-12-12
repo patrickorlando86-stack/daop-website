@@ -2584,7 +2584,7 @@ def render(elenco, oggi, fuori_lista=()):
     </div>
     <h1>Dove andare <em>con i bambini</em></h1>
     <p class="ev-when">{e(zona)} · {n} luoghi in {comuni} comuni</p>
-    <p class="ev-agg">Ultimo aggiornamento: {agg}</p>
+    <p class="ev-agg">Ultimo aggiornamento: {agg}</p>{G.blocco_seguici_scelta()}
 {intro}
   </div>
 </header>

@@ -3392,6 +3392,42 @@ GINETTO_CSS = """
 .info-strip.gin-card a.gin-btn:hover{background:#f4d58d;text-decoration:none}
 @media(max-width:600px){.info-strip.gin-card{align-items:center;text-align:center}
   .info-strip.gin-card .ginetto-faccia{width:120px;height:120px}}
+/* I tre bottoni sotto il titolo delle schede vive (12/12/2026, Patrick: «Facebook,
+   Instagram e Ginetto tutte allo stesso livello… falli belli ed evidenti»). Erano
+   la pillola di Ginetto del 06/11 (cta_id ginetto-testa, che resta). Pieni, stessa
+   misura, ognuno col suo colore: oro Ginetto, sfumatura Instagram, blu Facebook.
+   Sul telefono tre tessere affiancate con l'icona sopra. Un <div>, non un <p>:
+   .page-hero p > a:only-child (0,2,2) li farebbe dorati. Stanno in GINETTO_CSS
+   e su .page-hero (non .ev-hero) perche' li usano anche le schede dei luoghi
+   sponsorizzati, che caricano GINETTO_CSS ma non PAGINA_CSS. */
+.page-hero .ev-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;
+  margin:18px 0 0;max-width:640px}
+.page-hero .ev-seg.ev-seg--1{grid-template-columns:minmax(0,1fr);max-width:300px}
+/* Le testate centrate (schede dei luoghi sponsorizzati) li vogliono al centro. */
+.page-hero:not(.ev-hero) .ev-seg{margin-left:auto;margin-right:auto}
+.page-hero .ev-seg a.ev-seg-btn{display:flex;align-items:center;gap:10px;min-height:60px;
+  padding:9px 12px;border-radius:16px;color:#fff;text-decoration:none;line-height:1.2;
+  box-shadow:0 6px 18px rgba(0,0,0,.28);transition:transform .15s,box-shadow .15s}
+.page-hero .ev-seg a.ev-seg-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.34)}
+.page-hero .ev-seg a.ev-seg-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.page-hero .ev-seg .ev-seg-ico{width:40px;height:40px;flex:none;display:flex;align-items:center;
+  justify-content:center}
+.page-hero .ev-seg .ev-seg-ico svg{width:30px;height:30px;fill:#fff}
+.page-hero .ev-seg .ev-seg-ico img{width:40px;height:40px;border-radius:50%;background:#fdf3dc;
+  border:2px solid #fff}
+.page-hero .ev-seg b{display:block;font-size:.98rem;font-weight:800}
+.page-hero .ev-seg small{display:block;font-size:.78rem;font-weight:600;opacity:.95;margin-top:2px}
+.page-hero .ev-seg a.ev-seg-gin{background:linear-gradient(135deg,#f4d58d,#e9c46a 55%,#d9a93a);color:#1e3342}
+.page-hero .ev-seg a.ev-seg-ig{background:linear-gradient(45deg,#f58529,#dd2a7b 50%,#8134af)}
+.page-hero .ev-seg a.ev-seg-fb{background:#1877f2}
+@media(max-width:600px){
+  .page-hero .ev-seg{gap:8px}
+  .page-hero .ev-seg a.ev-seg-btn{flex-direction:column;justify-content:flex-start;text-align:center;
+    gap:6px;padding:12px 6px 10px;min-height:0}
+  .page-hero .ev-seg.ev-seg--1 a.ev-seg-btn{flex-direction:row;text-align:left}
+  .page-hero .ev-seg b{font-size:.9rem}
+  .page-hero .ev-seg small{font-size:.72rem}
+}
 """
 
 
@@ -3420,38 +3456,6 @@ PAGINA_CSS = """
 .ev-hero .ev-ginetto-fascia a{color:var(--gold,#c9a227);font-weight:700;
   text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .ev-hero .ev-scelto{background:rgba(255,255,255,.14);color:#f6d9b4;margin:0 0 12px}
-/* I tre bottoni sotto il titolo delle schede vive (12/12/2026, Patrick: «Facebook,
-   Instagram e Ginetto tutte allo stesso livello… falli belli ed evidenti»). Erano
-   la pillola di Ginetto del 06/11 (cta_id ginetto-testa, che resta). Pieni, stessa
-   misura, ognuno col suo colore: oro Ginetto, sfumatura Instagram, blu Facebook.
-   Sul telefono tre tessere affiancate con l'icona sopra. Un <div>, non un <p>:
-   .page-hero p > a:only-child (0,2,2) li farebbe dorati. */
-.ev-hero .ev-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;
-  margin:18px 0 0;max-width:640px}
-.ev-hero .ev-seg.ev-seg--1{grid-template-columns:minmax(0,1fr);max-width:300px}
-.ev-hero .ev-seg a.ev-seg-btn{display:flex;align-items:center;gap:10px;min-height:60px;
-  padding:9px 12px;border-radius:16px;color:#fff;text-decoration:none;line-height:1.2;
-  box-shadow:0 6px 18px rgba(0,0,0,.28);transition:transform .15s,box-shadow .15s}
-.ev-hero .ev-seg a.ev-seg-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.34)}
-.ev-hero .ev-seg a.ev-seg-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.ev-hero .ev-seg .ev-seg-ico{width:40px;height:40px;flex:none;display:flex;align-items:center;
-  justify-content:center}
-.ev-hero .ev-seg .ev-seg-ico svg{width:30px;height:30px;fill:#fff}
-.ev-hero .ev-seg .ev-seg-ico img{width:40px;height:40px;border-radius:50%;background:#fdf3dc;
-  border:2px solid #fff}
-.ev-hero .ev-seg b{display:block;font-size:.98rem;font-weight:800}
-.ev-hero .ev-seg small{display:block;font-size:.78rem;font-weight:600;opacity:.95;margin-top:2px}
-.ev-hero .ev-seg a.ev-seg-gin{background:linear-gradient(135deg,#f4d58d,#e9c46a 55%,#d9a93a);color:#1e3342}
-.ev-hero .ev-seg a.ev-seg-ig{background:linear-gradient(45deg,#f58529,#dd2a7b 50%,#8134af)}
-.ev-hero .ev-seg a.ev-seg-fb{background:#1877f2}
-@media(max-width:600px){
-  .ev-hero .ev-seg{gap:8px}
-  .ev-hero .ev-seg a.ev-seg-btn{flex-direction:column;justify-content:flex-start;text-align:center;
-    gap:6px;padding:12px 6px 10px;min-height:0}
-  .ev-hero .ev-seg.ev-seg--1 a.ev-seg-btn{flex-direction:row;text-align:left}
-  .ev-hero .ev-seg b{font-size:.9rem}
-  .ev-hero .ev-seg small{font-size:.72rem}
-}
 @media(max-width:600px){.ev-hero{padding:120px 20px 44px}}
 /* La fascia illustrata di una stagionale (23/09/2026, prima /halloween.html).
    Stessa .page-hero, ma al posto della texture all'8% c'e' il disegno pieno,
@@ -3837,6 +3841,51 @@ def blocco_seguici(prov):
     return (f'\n    <div class="{classe}" data-cta="ginetto-testa" role="group" '
             f'aria-label="{etichetta}">' + ''.join(btn) + '</div>'
             f'\n    <script>{SEGUICI_JS}</script>')
+
+
+def blocco_seguici_scelta():
+    """I tre bottoni su una pagina di TUTTE le province: /luoghi.html.
+
+    12/12/2026, Patrick: «mettili anche nelle pagine dei luoghi». Il catalogo
+    non ha una provincia sola, quindi i social SEGUONO LA TENDINA della pagina:
+    scelta Asti, i due bottoni portano a DAOP Asti. Prima della scelta portano a
+    /index.html#social, dove ci sono tutti e tre i profili, e dicono «scegli la
+    tua provincia»: un profilo preso a caso sarebbe quello sbagliato per due
+    lettori su tre. La mappa arriva da PROVINCE_IG, come sempre.
+    """
+    mappa = {c.lower(): {'ig': f"https://www.instagram.com/{PROVINCE_IG[c]['ig']}/",
+                         'fb': PROVINCE_IG[c].get('fb', ''),
+                         'nome': PROVINCE_NOMI.get(c, c)}
+             for c in PROVINCE_PUBBLICATE if c in PROVINCE_IG}
+    btn = (
+        '<a class="ev-seg-btn ev-seg-gin" href="https://ginettoapp.it" target="_blank" rel="noopener">'
+        '<span class="ev-seg-ico"><img src="/assets/images/ginetto-faccina.webp" width="112" '
+        'height="112" alt=""></span>'
+        '<span><b>Scarica Ginetto</b><small>e iscriviti alla newsletter DAOP</small></span></a>'
+        '<a class="ev-seg-btn ev-seg-ig" href="/index.html#social">'
+        f'<span class="ev-seg-ico">{_IG_SVG}</span>'
+        '<span><b>Instagram</b><small>DAOP · scegli la provincia</small></span></a>'
+        '<a class="ev-seg-btn ev-seg-fb" href="/index.html#social">'
+        f'<span class="ev-seg-ico">{_FB_SVG}</span>'
+        '<span><b>Facebook</b><small>DAOP · scegli la provincia</small></span></a>')
+    dati = esc(json.dumps(mappa, ensure_ascii=False))
+    js = ("(function(){var b=document.querySelector('.ev-seg[data-prov-social]');if(!b)return;"
+          "var m=JSON.parse(b.getAttribute('data-prov-social'));"
+          "function metti(k,cls,url,nome){var a=b.querySelector('a.'+cls);if(!a)return;"
+          "var s=a.querySelector('small');"
+          "if(url){a.href=url;a.target='_blank';a.rel='noopener';s.textContent='DAOP '+nome;}"
+          "else{a.href='/index.html#social';a.removeAttribute('target');a.removeAttribute('rel');"
+          "s.textContent='DAOP \\u00b7 scegli la provincia';}}"
+          "function agg(){var sel=document.querySelector('select[data-campo=\"prov\"]');"
+          "var p=m[sel&&sel.value]||null;"
+          "metti('ig','ev-seg-ig',p&&p.ig,p&&p.nome);metti('fb','ev-seg-fb',p&&p.fb,p&&p.nome);}"
+          "document.addEventListener('change',function(e){if(e.target&&e.target.matches"
+          "&&e.target.matches('select[data-campo=\"prov\"]'))agg();});"
+          "if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',agg);"
+          "else agg();window.addEventListener('load',agg);})();")
+    return (f'\n    <div class="ev-seg" data-cta="ginetto-testa" data-prov-social="{dati}" '
+            'role="group" aria-label="Ginetto e i social di DAOP">' + btn + '</div>'
+            f'\n    <script>{SEGUICI_JS}{js}</script>')
 
 
 ORG_ID = f"{SITE_URL}/#organization"
