@@ -548,38 +548,6 @@
 .ev-hero .ev-ginetto-fascia a{color:var(--gold,#c9a227);font-weight:700;
   text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .ev-hero .ev-scelto{background:rgba(255,255,255,.14);color:#f6d9b4;margin:0 0 12px}
-/* I tre bottoni sotto il titolo delle schede vive (12/12/2026, Patrick: «Facebook,
-   Instagram e Ginetto tutte allo stesso livello… falli belli ed evidenti»). Erano
-   la pillola di Ginetto del 06/11 (cta_id ginetto-testa, che resta). Pieni, stessa
-   misura, ognuno col suo colore: oro Ginetto, sfumatura Instagram, blu Facebook.
-   Sul telefono tre tessere affiancate con l'icona sopra. Un <div>, non un <p>:
-   .page-hero p > a:only-child (0,2,2) li farebbe dorati. */
-.ev-hero .ev-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;
-  margin:18px 0 0;max-width:640px}
-.ev-hero .ev-seg.ev-seg--1{grid-template-columns:minmax(0,1fr);max-width:300px}
-.ev-hero .ev-seg a.ev-seg-btn{display:flex;align-items:center;gap:10px;min-height:60px;
-  padding:9px 12px;border-radius:16px;color:#fff;text-decoration:none;line-height:1.2;
-  box-shadow:0 6px 18px rgba(0,0,0,.28);transition:transform .15s,box-shadow .15s}
-.ev-hero .ev-seg a.ev-seg-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.34)}
-.ev-hero .ev-seg a.ev-seg-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.ev-hero .ev-seg .ev-seg-ico{width:40px;height:40px;flex:none;display:flex;align-items:center;
-  justify-content:center}
-.ev-hero .ev-seg .ev-seg-ico svg{width:30px;height:30px;fill:#fff}
-.ev-hero .ev-seg .ev-seg-ico img{width:40px;height:40px;border-radius:50%;background:#fdf3dc;
-  border:2px solid #fff}
-.ev-hero .ev-seg b{display:block;font-size:.98rem;font-weight:800}
-.ev-hero .ev-seg small{display:block;font-size:.78rem;font-weight:600;opacity:.95;margin-top:2px}
-.ev-hero .ev-seg a.ev-seg-gin{background:linear-gradient(135deg,#f4d58d,#e9c46a 55%,#d9a93a);color:#1e3342}
-.ev-hero .ev-seg a.ev-seg-ig{background:linear-gradient(45deg,#f58529,#dd2a7b 50%,#8134af)}
-.ev-hero .ev-seg a.ev-seg-fb{background:#1877f2}
-@media(max-width:600px){
-  .ev-hero .ev-seg{gap:8px}
-  .ev-hero .ev-seg a.ev-seg-btn{flex-direction:column;justify-content:flex-start;text-align:center;
-    gap:6px;padding:12px 6px 10px;min-height:0}
-  .ev-hero .ev-seg.ev-seg--1 a.ev-seg-btn{flex-direction:row;text-align:left}
-  .ev-hero .ev-seg b{font-size:.9rem}
-  .ev-hero .ev-seg small{font-size:.72rem}
-}
 @media(max-width:600px){.ev-hero{padding:120px 20px 44px}}
 /* La fascia illustrata di una stagionale (23/09/2026, prima /halloween.html).
    Stessa .page-hero, ma al posto della texture all'8% c'e' il disegno pieno,
@@ -850,6 +818,42 @@
 .info-strip.gin-card a.gin-btn:hover{background:#f4d58d;text-decoration:none}
 @media(max-width:600px){.info-strip.gin-card{align-items:center;text-align:center}
   .info-strip.gin-card .ginetto-faccia{width:120px;height:120px}}
+/* I tre bottoni sotto il titolo delle schede vive (12/12/2026, Patrick: «Facebook,
+   Instagram e Ginetto tutte allo stesso livello… falli belli ed evidenti»). Erano
+   la pillola di Ginetto del 06/11 (cta_id ginetto-testa, che resta). Pieni, stessa
+   misura, ognuno col suo colore: oro Ginetto, sfumatura Instagram, blu Facebook.
+   Sul telefono tre tessere affiancate con l'icona sopra. Un <div>, non un <p>:
+   .page-hero p > a:only-child (0,2,2) li farebbe dorati. Stanno in GINETTO_CSS
+   e su .page-hero (non .ev-hero) perche' li usano anche le schede dei luoghi
+   sponsorizzati, che caricano GINETTO_CSS ma non PAGINA_CSS. */
+.page-hero .ev-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;
+  margin:18px 0 0;max-width:640px}
+.page-hero .ev-seg.ev-seg--1{grid-template-columns:minmax(0,1fr);max-width:300px}
+/* Le testate centrate (schede dei luoghi sponsorizzati) li vogliono al centro. */
+.page-hero:not(.ev-hero) .ev-seg{margin-left:auto;margin-right:auto}
+.page-hero .ev-seg a.ev-seg-btn{display:flex;align-items:center;gap:10px;min-height:60px;
+  padding:9px 12px;border-radius:16px;color:#fff;text-decoration:none;line-height:1.2;text-align:left;
+  box-shadow:0 6px 18px rgba(0,0,0,.28);transition:transform .15s,box-shadow .15s}
+.page-hero .ev-seg a.ev-seg-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.34)}
+.page-hero .ev-seg a.ev-seg-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.page-hero .ev-seg .ev-seg-ico{width:40px;height:40px;flex:none;display:flex;align-items:center;
+  justify-content:center}
+.page-hero .ev-seg .ev-seg-ico svg{width:30px;height:30px;fill:#fff}
+.page-hero .ev-seg .ev-seg-ico img{width:40px;height:40px;border-radius:50%;background:#fdf3dc;
+  border:2px solid #fff}
+.page-hero .ev-seg b{display:block;font-size:.98rem;font-weight:800}
+.page-hero .ev-seg small{display:block;font-size:.78rem;font-weight:600;opacity:.95;margin-top:2px}
+.page-hero .ev-seg a.ev-seg-gin{background:linear-gradient(135deg,#f4d58d,#e9c46a 55%,#d9a93a);color:#1e3342}
+.page-hero .ev-seg a.ev-seg-ig{background:linear-gradient(45deg,#f58529,#dd2a7b 50%,#8134af)}
+.page-hero .ev-seg a.ev-seg-fb{background:#1877f2}
+@media(max-width:600px){
+  .page-hero .ev-seg{gap:8px}
+  .page-hero .ev-seg a.ev-seg-btn{flex-direction:column;justify-content:flex-start;text-align:center;
+    gap:6px;padding:12px 6px 10px;min-height:0}
+  .page-hero .ev-seg.ev-seg--1 a.ev-seg-btn{flex-direction:row;text-align:left}
+  .page-hero .ev-seg b{font-size:.9rem}
+  .page-hero .ev-seg small{font-size:.72rem}
+}
 
 /* L'elenco "cosa c'e' per i bambini": le stesse righe delle altre, ma senza il
    wrapper .com-b - data, titolo e fascia d'eta' stanno tutti e tre in fila.
@@ -993,6 +997,9 @@
    - toccare la regola nel guscio sposterebbe l'hero di 290 file. Sul telefono
    sono allineati dal padding: 20px l'hero, 20px .lg-wrap. */
 .lg-hero .page-hero-inner{max-width:900px}
+/* Le altre province, sotto l'intro delle pagine di provincia (12/12/2026). */
+.lg-hero .lg-altre{margin:10px 0 0;font-size:.92rem}
+.lg-hero .lg-altre a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 /* La fascia illustrata (24/09/2026): parte da .ev-hero--img di PAGINA_CSS (la
    stessa di /halloween.html), ma SENZA il velo scuro da sinistra - il disegno
    e' gia' in penombra a sinistra, dove sta il testo, e il velo ci aggiungeva
@@ -1461,11 +1468,11 @@ html{scroll-behavior:auto}
   <ol class="gn-tappe">
     <li><h3>Piazza Dellepiane</h3><p>Davanti c&#x27;è la Collegiata di Santa Maria Assunta, al centro la Fontana del Sale. Sulla facciata dipinta di Palazzo Negroni si cercano due meridiane di epoca napoleonica: una segnava l&#x27;ora, l&#x27;altra quanto mancava al tramonto.</p></li>
     <li><h3>La palla di cannone di via Roma</h3><p>Accanto alla chiesa di San Pietro, al numero 79 di via Roma, una piccola targa e una vera palla di cannone nel muro. Ricorda la battaglia di Novi del 15 agosto 1799, fra francesi, austriaci e russi. In cima alla collina la chiesa del Carmine fu distrutta quel giorno; la sua Madonna si salvò ed è in San Pietro.</p></li>
-    <li><h3>Il Teatro Marenco</h3><p>Aperto nel 1839, con la sala modellata anche sul Carlo Felice di Genova. Porta il nome di Romualdo Marenco, nato a Novi, autore del balletto Excelsior. Custodisce 29 marionette antiche, tra cui il genovese Baciccia. <a class="gn-scheda" href="/luoghi.html#lg-teatro-romualdo-marenco-novi-ligure-novi-ligure">La scheda: Teatro Romualdo Marenco Novi Ligure &rarr;</a></p></li>
-    <li><h3>Il Museo dei Campionissimi</h3><p>In un ex capannone di quasi 3.000 metri quadrati, la storia della bicicletta e di Girardengo e Coppi. Coppi da ragazzo faceva le consegne in bici per una salumeria di via Paolo da Novi. <a class="gn-scheda" href="/luoghi.html#lg-museo-dei-campionissimi-novi-ligure">La scheda: Museo dei Campionissimi &rarr;</a></p></li>
+    <li><h3>Il Teatro Marenco</h3><p>Aperto nel 1839, con la sala modellata anche sul Carlo Felice di Genova. Porta il nome di Romualdo Marenco, nato a Novi, autore del balletto Excelsior. Custodisce 29 marionette antiche, tra cui il genovese Baciccia. <a class="gn-scheda" href="/luoghi-provincia-alessandria.html#lg-teatro-romualdo-marenco-novi-ligure-novi-ligure">La scheda: Teatro Romualdo Marenco Novi Ligure &rarr;</a></p></li>
+    <li><h3>Il Museo dei Campionissimi</h3><p>In un ex capannone di quasi 3.000 metri quadrati, la storia della bicicletta e di Girardengo e Coppi. Coppi da ragazzo faceva le consegne in bici per una salumeria di via Paolo da Novi. <a class="gn-scheda" href="/luoghi-provincia-alessandria.html#lg-museo-dei-campionissimi-novi-ligure">La scheda: Museo dei Campionissimi &rarr;</a></p></li>
     <li><h3>Il cioccolato di Novi</h3><p>La città del cioccolato: Pernigotti dal 1860, Novi dal 1903, e le botteghe artigiane. Nel 2001 qui si fece un gianduiotto da oltre 40 quintali, grande come 400.000 normali.</p></li>
     <li><h3>La focaccia novese</h3><p>Sottile, dorata, con gli avvallamenti fatti con i polpastrelli: è un prodotto tradizionale del Piemonte, del Novese e dell&#x27;Ovadese. Qualcuno la inzuppa nel cappuccino.</p></li>
-    <li><h3>Il Parco Castello</h3><p>Sulla collina che domina la città, la torre del castello e un tratto di mura dentro un grande parco per giocare e guardare Novi dall&#x27;alto. Qui si scioglie il mistero: «Ligure» è nel nome dal 1863, per il lungo legame con Genova. <a class="gn-scheda" href="/luoghi.html#lg-parco-castello-novi-ligure">La scheda: Parco Castello &rarr;</a></p></li>
+    <li><h3>Il Parco Castello</h3><p>Sulla collina che domina la città, la torre del castello e un tratto di mura dentro un grande parco per giocare e guardare Novi dall&#x27;alto. Qui si scioglie il mistero: «Ligure» è nel nome dal 1863, per il lungo legame con Genova. <a class="gn-scheda" href="/luoghi-provincia-alessandria.html#lg-parco-castello-novi-ligure">La scheda: Parco Castello &rarr;</a></p></li>
   </ol>
   <p class="gn-briciola"><b>Hai trovato Briciola?</b> Nel libro la topolina si nasconde in ogni illustrazione. <a href="#libro">Guarda il libro &darr;</a></p>
   <h2>In programma a Novi Ligure</h2>
@@ -1477,7 +1484,7 @@ html{scroll-behavior:auto}
 <details class="lg-row cat-cultura-istruzione" id="lg-teatro-romualdo-marenco-novi-ligure-novi-ligure" data-cat="cultura-istruzione" data-prov="al" data-comune="novi-ligure" data-etamin="6" data-etamax="99" data-lat="44.761" data-lon="8.7825" data-citta="Novi Ligure"><summary><span class="lg-ico" aria-hidden="true">🎭</span><span class="lg-txt"><span class="lg-nome">Teatro Romualdo Marenco Novi Ligure</span><span class="lg-meta"><span class="lg-cat">Teatri</span> · Novi Ligure (AL)</span></span><span class="lg-pills"><span class="lg-tag is-daop"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7z"/></svg><i> Consigliato DAOP</i></span><span class="lg-tag is-ev"><b>8</b><i> eventi in programma</i></span></span><svg class="lg-chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="lg-body"><img class="lg-foto" src="https://aaseyjdsldgjerjqlumu.supabase.co/storage/v1/object/public/luoghi-foto/2115.jpg" alt="Teatro Romualdo Marenco Novi Ligure, Novi Ligure" loading="lazy" decoding="async" width="360" height="270"><p class="lg-credito">Foto: <a href="https://maps.google.com/maps/contrib/109670797868894532033" target="_blank" rel="noopener nofollow">Giuseppe Luppino</a> · Google Maps</p><p>Capolavoro dell&#x27;800 riaperto nel 2021 dopo 70 anni: 500 posti con platea e 61 palchi. Stagione teatrale e concerti.</p><ul class="lg-serv"><li class="is-pratico">Parcheggio</li></ul><ul class="lg-facts"><li><b>Cosa c'è:</b> <span>Teatro, Prosa, Stagione teatrale, Teatro storico 1839, Musica</span></li><li><b>Dove:</b> <span>Via Nicolo&#x27; Girardengo 48</span></li><li><b>Se piove:</b> <span>Si va lo stesso, è al chiuso</span></li><li><b>Orari:</b> <span>Stagione nov-mag, verificare programmazione</span></li><li><b>Età:</b> <span>da 6 anni</span></li><li><b>Telefono:</b> <a href="tel:3477360627">347 7360627</a></li></ul><p class="lg-manca">Qui DAOP ha seguito 5 eventi per famiglie, l'ultimo il 15 novembre 2026.</p><div class="lg-next"><p>In programma qui</p><ul><li><a href="/eventi/concerto-degli-auguri-corpo-musicale-romualdo-mare-novi-ligure.html">Concerto degli Auguri - Corpo Musicale Romualdo Marenco Città di Novi…</a> <span>· 19 dic</span></li><li><a href="/eventi/gala-d-inverno-associazione-novi-musica-e-cultura-novi-ligure.html">Galà d&#x27;Inverno - Associazione Novi Musica e Cultura</a> <span>· 23 dic</span></li><li><a href="/eventi/winnie-the-pooh-ora-abbiamo-sei-anni-teatro-marenc-novi-ligure.html">Winnie the Pooh. Ora abbiamo sei anni - Teatro Marenco</a> <span>· 26 dic</span></li><li><a href="/eventi/la-bella-mai-addormentata-teatro-marenco-novi-ligure.html">La bella mai addormentata - Teatro Marenco</a> <span>· 17 gen</span></li><li><a href="/eventi/yes-land-teatro-marenco-novi-ligure.html">Yes Land! - Teatro Marenco</a> <span>· 24 gen</span></li></ul></div><div class="lg-act"><a href="https://www.google.com/maps/search/?api=1&query=44.761,8.7825" target="_blank" rel="noopener">Apri nelle mappe</a><a href="https://www.teatroromualdomarenco.it" target="_blank" rel="noopener nofollow">Sito del luogo</a><a href="mailto:segreteria.teatromarenco@gmail.com">Scrivi al luogo</a></div><p class="lg-manca"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7z"/></svg> Questo posto ha il <a href="/bollino.html">bollino Family Friendly</a> di DAOP.</p><p class="lg-manca">Manca qualcosa o è cambiato? <a href="/index.html#social">Scrivicelo</a>.</p></div></details>
 <details class="lg-row cat-cultura-istruzione" id="lg-biblioteca-civica-novi-ligure-novi-ligure" data-cat="cultura-istruzione" data-prov="al" data-comune="novi-ligure" data-etamin="0" data-etamax="99" data-lat="44.7613607" data-lon="8.782713" data-citta="Novi Ligure"><summary><span class="lg-ico" aria-hidden="true">📚</span><span class="lg-txt"><span class="lg-nome">Biblioteca Civica Novi Ligure</span><span class="lg-meta"><span class="lg-cat">Biblioteche</span> · Novi Ligure (AL)</span></span><span class="lg-pills"><span class="lg-tag is-daop"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7z"/></svg><i> Consigliato DAOP</i></span><span class="lg-tag is-ev"><b>2</b><i> eventi in programma</i></span></span><svg class="lg-chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="lg-body"><img class="lg-foto" src="https://aaseyjdsldgjerjqlumu.supabase.co/storage/v1/object/public/luoghi-foto/20.jpg" alt="Biblioteca Civica Novi Ligure, Novi Ligure" loading="lazy" decoding="async" width="360" height="270"><p class="lg-credito">Foto: <a href="https://maps.google.com/maps/contrib/112489952085475752555" target="_blank" rel="noopener nofollow">Valentina Leardi</a> · Google Maps</p><p>La Biblioteca Civica di Novi Ligure ha uno Spazio Giovani Lettori diviso in due: la sala 0-6 anni, con libri tattili, albi illustrati e un angolo morbido per i più piccoli, e la sala ragazzi, con narrativa, fumetti e postazioni per studiare. Ci sono un angolo per l&#x27;allattamento e il fasciatoio. Durante l&#x27;anno letture e laboratori creativi; d&#x27;estate, dal giovedì, il chiostro resta aperto a orario…</p><ul class="lg-serv"><li class="is-pratico">Ci passa il passeggino</li></ul><ul class="lg-facts"><li><b>Cosa c'è:</b> <span>Biblioteca, Sala 0-6 anni, Sala ragazzi, Letture, Laboratori creativi, Angolo allattamento, Fasciatoio, Chiostro estivo</span></li><li><b>Dove:</b> <span>Via Guglielmo Marconi 66</span></li><li><b>Se piove:</b> <span>Si va lo stesso, è al chiuso</span></li><li><b>Orari:</b> <span>Orario invernale: martedì e giovedì 9:30-12:30 e 15:00-18:30; mercoledì, venerdì e sabato 9:30-12:30; lunedì chiuso. Prima di andare conviene una telefonata.</span></li><li><b>Ingresso:</b> <span>Gratuito</span></li><li><b>Telefono:</b> <a href="tel:014376246">0143 76246</a></li></ul><p class="lg-manca">Qui DAOP ha seguito 14 eventi per famiglie, l'ultimo il 1 dicembre 2026.</p><div class="lg-next"><p>In programma qui</p><ul><li><a href="/eventi/natale-con-attilio-la-bottega-del-sanconiglio-novi-ligure.html">Natale con Attilio - La Bottega del Sanconiglio</a> <span>· 12 dic</span></li><li><a href="/eventi/matite-sotto-l-albero-novi-ligure.html">Matite sotto l&#x27;albero</a> <span>· 19 dic</span></li></ul></div><div class="lg-act"><a href="https://www.google.com/maps/search/?api=1&query=44.76136065,8.782712999" target="_blank" rel="noopener">Apri nelle mappe</a><a href="mailto:biblioteca.direzione@comune.noviligure.al.it">Scrivi al luogo</a></div><p class="lg-manca"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7z"/></svg> Questo posto ha il <a href="/bollino.html">bollino Family Friendly</a> di DAOP.</p><p class="lg-manca">Manca qualcosa o è cambiato? <a href="/index.html#social">Scrivicelo</a>.</p></div></details>
 <details class="lg-row cat-ristorazione" id="lg-albergo-ristorante-pizzeria-verdi-novi-ligure" data-cat="ristorazione" data-prov="al" data-comune="novi-ligure" data-etamin="0" data-etamax="99" data-lat="44.760784" data-lon="8.7933355" data-citta="Novi Ligure"><summary><span class="lg-ico" aria-hidden="true">🍕</span><span class="lg-txt"><span class="lg-nome">Albergo Ristorante Pizzeria Verdi</span><span class="lg-meta"><span class="lg-cat">Pizzerie</span> · Novi Ligure (AL)</span></span><span class="lg-pills"><span class="lg-tag is-feste" title="Feste di compleanno"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/><path d="M2 21h20"/><path d="M7 8v3"/><path d="M12 8v3"/><path d="M17 8v3"/></svg><i> Feste di compleanno</i></span></span><svg class="lg-chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="lg-body"><img class="lg-foto" src="https://aaseyjdsldgjerjqlumu.supabase.co/storage/v1/object/public/luoghi-foto/2014.jpg" alt="Albergo Ristorante Pizzeria Verdi, Novi Ligure" loading="lazy" decoding="async" width="360" height="270"><p class="lg-credito">Foto: <a href="https://maps.google.com/maps/contrib/113069514765158041700" target="_blank" rel="noopener nofollow">Albergo Ristorante Pizzeria Verdi</a> · Google Maps</p><p>La Pizzeria Verdi di Novi Ligure è la scelta ideale per le famiglie, grazie al suo ambiente spazioso, l&#x27;atmosfera accogliente e un menù bimbi dedicato a 10 euro con sorpresa inclusa. Cucina tipica piemontese, pizze cotte in forno a legna e organizzazione di feste di compleanno e carnevale.</p><ul class="lg-serv"><li class="is-pratico">Parcheggio</li><li class="is-pratico">Cani ammessi</li><li class="is-pratico">Feste di compleanno</li></ul><ul class="lg-facts"><li><b>Cosa c'è:</b> <span>Pizzeria, Ristorazione, Menu bimbi, Compleanni, Feste, Albergo, Animali ammessi, Wi-Fi, Accesso disabili</span></li><li><b>Dove:</b> <span>Via Monte Rosa, 4/6/8</span></li><li><b>Se piove:</b> <span>Si va lo stesso, è al chiuso</span></li><li><b>Telefono:</b> <a href="tel:014372722">0143 72722</a></li></ul><div class="lg-act"><a href="https://www.google.com/maps/search/?api=1&query=44.760784,8.7933355" target="_blank" rel="noopener">Apri nelle mappe</a><a href="https://www.albergoverdi.net" target="_blank" rel="noopener nofollow">Sito del luogo</a><a href="mailto:info@albergoverdi.net">Scrivi al luogo</a></div><p class="lg-manca">Manca qualcosa o è cambiato? <a href="/index.html#social">Scrivicelo</a>.</p></div></details></div>
-  <div class="com-link"><a href="/luoghi.html#c-al-novi-ligure">19 posti per famiglie a Novi Ligure</a></div>
+  <div class="com-link"><a href="/luoghi-provincia-alessandria.html#c-al-novi-ligure">19 posti per famiglie a Novi Ligure</a></div>
   <section class="gn-libro" id="libro"><img src="/assets/ginetto/copertine/vol-5-novi-ligure.webp" alt="Copertina del volume 5 di Ginetto l&#x27;Esploratore, dedicato a Novi Ligure" width="980" height="980" loading="lazy" decoding="async"><div><p class="gn-occh">Il libro · Volume 5</p><h2>Ginetto alla scoperta di Novi Ligure</h2><p>Novi è in Piemonte: perché allora si chiama Ligure? Ginetto lo scopre tappa dopo tappa, tra le meridiane di Piazza Dellepiane, la palla di cannone di via Roma, il Teatro Marenco, le biciclette dei Campionissimi, il cioccolato e la focaccia. In ogni illustrazione si nasconde Briciola, la topolina: trovarla è il gioco che accompagna la lettura.</p><a class="gn-btn" href="https://amzn.eu/d/0ahQ73RS" target="_blank" rel="noopener">Vedi il libro su Amazon</a></div></section>
   <h2>Altro a Novi Ligure</h2>
   <div class="com-link"><a href="/esploratore/caccia-di-natale-novi-ligure.html">🎄 La caccia al tesoro di Natale di Ginetto a Novi Ligure</a><a href="/esploratore.html">Tutta la collana di Ginetto</a></div>

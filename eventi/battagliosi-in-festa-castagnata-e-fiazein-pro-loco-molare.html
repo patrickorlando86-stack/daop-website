@@ -546,38 +546,6 @@
 .ev-hero .ev-ginetto-fascia a{color:var(--gold,#c9a227);font-weight:700;
   text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .ev-hero .ev-scelto{background:rgba(255,255,255,.14);color:#f6d9b4;margin:0 0 12px}
-/* I tre bottoni sotto il titolo delle schede vive (12/12/2026, Patrick: «Facebook,
-   Instagram e Ginetto tutte allo stesso livello… falli belli ed evidenti»). Erano
-   la pillola di Ginetto del 06/11 (cta_id ginetto-testa, che resta). Pieni, stessa
-   misura, ognuno col suo colore: oro Ginetto, sfumatura Instagram, blu Facebook.
-   Sul telefono tre tessere affiancate con l'icona sopra. Un <div>, non un <p>:
-   .page-hero p > a:only-child (0,2,2) li farebbe dorati. */
-.ev-hero .ev-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;
-  margin:18px 0 0;max-width:640px}
-.ev-hero .ev-seg.ev-seg--1{grid-template-columns:minmax(0,1fr);max-width:300px}
-.ev-hero .ev-seg a.ev-seg-btn{display:flex;align-items:center;gap:10px;min-height:60px;
-  padding:9px 12px;border-radius:16px;color:#fff;text-decoration:none;line-height:1.2;
-  box-shadow:0 6px 18px rgba(0,0,0,.28);transition:transform .15s,box-shadow .15s}
-.ev-hero .ev-seg a.ev-seg-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.34)}
-.ev-hero .ev-seg a.ev-seg-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.ev-hero .ev-seg .ev-seg-ico{width:40px;height:40px;flex:none;display:flex;align-items:center;
-  justify-content:center}
-.ev-hero .ev-seg .ev-seg-ico svg{width:30px;height:30px;fill:#fff}
-.ev-hero .ev-seg .ev-seg-ico img{width:40px;height:40px;border-radius:50%;background:#fdf3dc;
-  border:2px solid #fff}
-.ev-hero .ev-seg b{display:block;font-size:.98rem;font-weight:800}
-.ev-hero .ev-seg small{display:block;font-size:.78rem;font-weight:600;opacity:.95;margin-top:2px}
-.ev-hero .ev-seg a.ev-seg-gin{background:linear-gradient(135deg,#f4d58d,#e9c46a 55%,#d9a93a);color:#1e3342}
-.ev-hero .ev-seg a.ev-seg-ig{background:linear-gradient(45deg,#f58529,#dd2a7b 50%,#8134af)}
-.ev-hero .ev-seg a.ev-seg-fb{background:#1877f2}
-@media(max-width:600px){
-  .ev-hero .ev-seg{gap:8px}
-  .ev-hero .ev-seg a.ev-seg-btn{flex-direction:column;justify-content:flex-start;text-align:center;
-    gap:6px;padding:12px 6px 10px;min-height:0}
-  .ev-hero .ev-seg.ev-seg--1 a.ev-seg-btn{flex-direction:row;text-align:left}
-  .ev-hero .ev-seg b{font-size:.9rem}
-  .ev-hero .ev-seg small{font-size:.72rem}
-}
 @media(max-width:600px){.ev-hero{padding:120px 20px 44px}}
 /* La fascia illustrata di una stagionale (23/09/2026, prima /halloween.html).
    Stessa .page-hero, ma al posto della texture all'8% c'e' il disegno pieno,
@@ -848,6 +816,42 @@
 .info-strip.gin-card a.gin-btn:hover{background:#f4d58d;text-decoration:none}
 @media(max-width:600px){.info-strip.gin-card{align-items:center;text-align:center}
   .info-strip.gin-card .ginetto-faccia{width:120px;height:120px}}
+/* I tre bottoni sotto il titolo delle schede vive (12/12/2026, Patrick: «Facebook,
+   Instagram e Ginetto tutte allo stesso livello… falli belli ed evidenti»). Erano
+   la pillola di Ginetto del 06/11 (cta_id ginetto-testa, che resta). Pieni, stessa
+   misura, ognuno col suo colore: oro Ginetto, sfumatura Instagram, blu Facebook.
+   Sul telefono tre tessere affiancate con l'icona sopra. Un <div>, non un <p>:
+   .page-hero p > a:only-child (0,2,2) li farebbe dorati. Stanno in GINETTO_CSS
+   e su .page-hero (non .ev-hero) perche' li usano anche le schede dei luoghi
+   sponsorizzati, che caricano GINETTO_CSS ma non PAGINA_CSS. */
+.page-hero .ev-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;
+  margin:18px 0 0;max-width:640px}
+.page-hero .ev-seg.ev-seg--1{grid-template-columns:minmax(0,1fr);max-width:300px}
+/* Le testate centrate (schede dei luoghi sponsorizzati) li vogliono al centro. */
+.page-hero:not(.ev-hero) .ev-seg{margin-left:auto;margin-right:auto}
+.page-hero .ev-seg a.ev-seg-btn{display:flex;align-items:center;gap:10px;min-height:60px;
+  padding:9px 12px;border-radius:16px;color:#fff;text-decoration:none;line-height:1.2;text-align:left;
+  box-shadow:0 6px 18px rgba(0,0,0,.28);transition:transform .15s,box-shadow .15s}
+.page-hero .ev-seg a.ev-seg-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.34)}
+.page-hero .ev-seg a.ev-seg-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.page-hero .ev-seg .ev-seg-ico{width:40px;height:40px;flex:none;display:flex;align-items:center;
+  justify-content:center}
+.page-hero .ev-seg .ev-seg-ico svg{width:30px;height:30px;fill:#fff}
+.page-hero .ev-seg .ev-seg-ico img{width:40px;height:40px;border-radius:50%;background:#fdf3dc;
+  border:2px solid #fff}
+.page-hero .ev-seg b{display:block;font-size:.98rem;font-weight:800}
+.page-hero .ev-seg small{display:block;font-size:.78rem;font-weight:600;opacity:.95;margin-top:2px}
+.page-hero .ev-seg a.ev-seg-gin{background:linear-gradient(135deg,#f4d58d,#e9c46a 55%,#d9a93a);color:#1e3342}
+.page-hero .ev-seg a.ev-seg-ig{background:linear-gradient(45deg,#f58529,#dd2a7b 50%,#8134af)}
+.page-hero .ev-seg a.ev-seg-fb{background:#1877f2}
+@media(max-width:600px){
+  .page-hero .ev-seg{gap:8px}
+  .page-hero .ev-seg a.ev-seg-btn{flex-direction:column;justify-content:flex-start;text-align:center;
+    gap:6px;padding:12px 6px 10px;min-height:0}
+  .page-hero .ev-seg.ev-seg--1 a.ev-seg-btn{flex-direction:row;text-align:left}
+  .page-hero .ev-seg b{font-size:.9rem}
+  .page-hero .ev-seg small{font-size:.72rem}
+}
 </style>
 <script src="/assets/js/cookie-consent.js"></script>
 <script src="/assets/js/daop-track.js" defer></script>
@@ -1037,7 +1041,7 @@
   
   
   <div class="ev-actions"><a class="btn btn-navy" href="/eventi.html">Vedi gli eventi di oggi</a></div>
-  <section class="ev-vicini" aria-labelledby="ev-vicini-t" data-cta="vicini"><h2 id="ev-vicini-t">Altri eventi vicino a Molare</h2><ul><li><a href="/eventi/mercatini-di-natale-molare.html"><span class="ev-vic-d">sabato 19 dic</span><span class="ev-vic-n">Mercatini di Natale - Molare</span><span class="ev-vic-c">Molare</span></a></li><li><a href="/eventi/un-albero-per-molare.html"><span class="ev-vic-d">sabato 19 dic</span><span class="ev-vic-n">Un Albero per Molare 2026</span><span class="ev-vic-c">Molare</span></a></li><li><a href="/eventi/leonardo-da-vinci-genio-in-movimento-novi-ligure.html"><span class="ev-vic-d">in corso</span><span class="ev-vic-n">Leonardo da Vinci - Genio in Movimento</span><span class="ev-vic-c">Novi Ligure</span></a></li><li><a href="/eventi/casa-di-babbo-natale-e-installazioni-natalizie-ser-serravalle-scrivia.html"><span class="ev-vic-d">in corso</span><span class="ev-vic-n">Casa di Babbo Natale e installazioni natalizie - Serravalle Designer…</span><span class="ev-vic-c">Serravalle Scrivia</span></a></li><li><a href="/eventi/mostra-collettiva-dei-pittori-novesi-novi-ligure.html"><span class="ev-vic-d">in corso</span><span class="ev-vic-n">Mostra Collettiva dei Pittori Novesi</span><span class="ev-vic-c">Novi Ligure</span></a></li><li><a href="/eventi/presepi-nel-mondo-novi-ligure.html"><span class="ev-vic-d">in corso</span><span class="ev-vic-n">Presepi nel Mondo</span><span class="ev-vic-c">Novi Ligure</span></a></li></ul><p class="ev-vic-all"><a href="/eventi/comune/molare.html">Tutti gli eventi a Molare</a> · <a href="/luoghi.html#c-al-molare">2 posti per famiglie a Molare</a> · <a href="/corsi-provincia-alessandria.html#co-lista">11 corsi per bambini in provincia di Alessandria</a> · <a href="/sagre-provincia-alessandria.html">Le sagre in provincia di Alessandria</a> · <a href="/eventi-provincia-alessandria.html">Eventi per bambini in provincia di Alessandria</a> · <a href="/eventi/oggi.html">Cosa c'è oggi</a> · <a href="/eventi/weekend.html">Questo weekend</a> · <a href="/eventi.html">Tutta l'agenda DAOP</a></p></section>
+  <section class="ev-vicini" aria-labelledby="ev-vicini-t" data-cta="vicini"><h2 id="ev-vicini-t">Altri eventi vicino a Molare</h2><ul><li><a href="/eventi/mercatini-di-natale-molare.html"><span class="ev-vic-d">sabato 19 dic</span><span class="ev-vic-n">Mercatini di Natale - Molare</span><span class="ev-vic-c">Molare</span></a></li><li><a href="/eventi/un-albero-per-molare.html"><span class="ev-vic-d">sabato 19 dic</span><span class="ev-vic-n">Un Albero per Molare 2026</span><span class="ev-vic-c">Molare</span></a></li><li><a href="/eventi/leonardo-da-vinci-genio-in-movimento-novi-ligure.html"><span class="ev-vic-d">in corso</span><span class="ev-vic-n">Leonardo da Vinci - Genio in Movimento</span><span class="ev-vic-c">Novi Ligure</span></a></li><li><a href="/eventi/casa-di-babbo-natale-e-installazioni-natalizie-ser-serravalle-scrivia.html"><span class="ev-vic-d">in corso</span><span class="ev-vic-n">Casa di Babbo Natale e installazioni natalizie - Serravalle Designer…</span><span class="ev-vic-c">Serravalle Scrivia</span></a></li><li><a href="/eventi/mostra-collettiva-dei-pittori-novesi-novi-ligure.html"><span class="ev-vic-d">in corso</span><span class="ev-vic-n">Mostra Collettiva dei Pittori Novesi</span><span class="ev-vic-c">Novi Ligure</span></a></li><li><a href="/eventi/presepi-nel-mondo-novi-ligure.html"><span class="ev-vic-d">in corso</span><span class="ev-vic-n">Presepi nel Mondo</span><span class="ev-vic-c">Novi Ligure</span></a></li></ul><p class="ev-vic-all"><a href="/eventi/comune/molare.html">Tutti gli eventi a Molare</a> · <a href="/luoghi-provincia-alessandria.html#c-al-molare">2 posti per famiglie a Molare</a> · <a href="/corsi-provincia-alessandria.html#co-lista">11 corsi per bambini in provincia di Alessandria</a> · <a href="/sagre-provincia-alessandria.html">Le sagre in provincia di Alessandria</a> · <a href="/eventi-provincia-alessandria.html">Eventi per bambini in provincia di Alessandria</a> · <a href="/eventi/oggi.html">Cosa c'è oggi</a> · <a href="/eventi/weekend.html">Questo weekend</a> · <a href="/eventi.html">Tutta l'agenda DAOP</a></p></section>
   <aside class="ev-firma"><p class="ev-firma-t"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="M22 4 12 14.01l-3-3"/></svg> Scheda verificata da DAOP</p><p>Selezionata e verificata da <strong>DAOP – Dove Andiamo Oggi Papi</strong>, l'associazione delle famiglie di Alessandria, Asti e Cuneo. Ultimo controllo: <time datetime="2026-10-11">11 ottobre 2026</time>.</p><div class="ev-fonte"><div class="fonte-chi">Segnalato da <a class="ev-ig" href="https://www.instagram.com/daop_alessandria/" target="_blank" rel="noopener">@daop_alessandria</a>, la nostra pagina per la provincia di Alessandria: seguila per gli eventi in arrivo.</div></div><p class="ev-firma-nota">Le informazioni possono cambiare. Prima di partire, controlla eventuali aggiornamenti dell'organizzatore.<span class="ev-firma-link"><a href="/zone.html">Le pagine della tua zona</a> · <a href="/metodo.html">Come verifichiamo gli eventi</a> · <a href="mailto:info@daop.it?subject=Correzione%20scheda%3A%20Battagliosi%20in%20Festa%20-%20Castagnata%20e%20Fiazein%20-%20Pro%20Loco%20Battagliosi%20Albareto">Segnala una correzione</a></span></p></aside>
 </article>
 <section class="bg-cream ev-ginetto" data-cta="ginetto">
