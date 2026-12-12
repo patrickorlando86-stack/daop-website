@@ -7517,6 +7517,33 @@ sull'elenco. Le schede in `/eventi/` hanno già il loro Event completo. Resta il
 di pagina: `eventi.html` (2,33 MB senza il blocco) e `luoghi.html` (1,94 MB)
 lo fanno scattare, e la cosa da fare è alleggerirle, non alzare la soglia.
 
+**I dettagli delle righe stanno in un file a parte** (12/12/2026). Tolto il
+JSON-LD, `eventi.html` pesava ancora **2,33 MB**, e **1,28 MB** erano i
+dettagli nascosti delle righe (descrizione, indirizzo, i bottoni): ripetuti per
+673 eventi, aperti da pochi. Il 75% del peso era dicembre stesso, quindi
+togliere gli eventi lontani non serviva. Ora `riga()` li mette in
+`DETTAGLI_AGENDA` e `scrivi_dettagli()` li scrive in
+**`assets/eventi-dettagli.json`** (non in `data/`, che non va online); la pagina
+li scarica alla prima riga aperta o alla prima ricerca. Risultato: **1,17 MB**
+(il file viaggia in ~120 KB compressi).
+
+- **Nella pagina resta «Scheda completa»** in ogni dettaglio: è il link con cui
+  Google arriva alle schede dall'agenda, e se il file non arriva è quello che la
+  riga aperta mostra.
+- **La ricerca cerca ancora nelle descrizioni**: alla prima ricerca parte il
+  file, e quando arriva l'indice si rifà.
+- **Il segnaposto `#ev-dettagli` porta il file con un'impronta** (`?v=`): Pages
+  tiene i file in cache dieci minuti, e una pagina nuova col file di ieri
+  aprirebbe righe a metà.
+- **Il file è nell'elenco del workflow e nel manifest delle locandine**
+  (`genera_manifest_locandine.py` lo legge come gli HTML). Va aggiunto anche a
+  `FILE_GENERATI_SITO` del downloader: senza, una pubblicazione dal downloader
+  porta online l'agenda nuova con i dettagli vecchi.
+- **Le prove aprono le pagine da `file://`**, da dove `fetch()` non parte:
+  `_aiuto.js` gira le richieste che cominciano per `/` su `http://sito.prova`,
+  che la route serve dal repo. `tests/agenda.js` controlla che `eventi.html`
+  stia sotto 1,8 MB e che la riga si riempia aprendola.
+
 ### Quanto si scorre prima di vedere un evento, e dov'è davvero il grasso
 
 Misurato il 15/08/2026 a 412px, perché è la domanda che torna ogni volta che si

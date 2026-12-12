@@ -14803,10 +14803,42 @@
     // riga. Costruirlo subito voleva dire leggere il textContent di ~290 schede
     // al caricamento, cioe' un megabyte di testo prima ancora che qualcuno
     // abbia scritto una lettera. Si popola alla prima ricerca vera.
+    //
+    // Dal 12/12/2026 il dettaglio delle righe non sta nella pagina ma in un file
+    // a parte (#ev-dettagli lo indica, col numero di versione): era 1,28 MB, e
+    // teneva eventi.html sopra i 2 MB che Googlebot legge. Arriva alla prima
+    // riga aperta o alla prima ricerca, una volta sola. Se non arriva, la riga
+    // aperta mostra «Scheda completa», che nella pagina c'e' sempre, e la
+    // ricerca resta su nome, luogo ed etichette.
+    const fonteDet = document.getElementById('ev-dettagli');
+    let dettagli = null, dettagliPronti = null;
+    function caricaDettagli() {
+      if (!fonteDet) return Promise.resolve(null);
+      if (!dettagli) {
+        dettagli = fetch(fonteDet.dataset.src)
+          .then(r => (r.ok ? r.json() : null))
+          .then(m => (dettagliPronti = m))
+          .catch(() => null);
+      }
+      return dettagli;
+    }
+    function testoDi(html) {
+      const t = document.createElement('template');
+      t.innerHTML = html;
+      return t.content.textContent;
+    }
     let testo = null;
     function indice() {
       if (!testo) {
-        testo = new Map(cards.map(c => [c, c.textContent.toLowerCase().replace(/\s+/g, ' ')]));
+        const m = dettagliPronti;
+        // Ancora senza dettagli: si cerca su quello che c'e', e appena il file
+        // arriva l'indice si rifa' e i filtri si riapplicano. Una volta sola:
+        // al secondo giro dettagliPronti e' pieno, o il file non c'e'.
+        if (!m && fonteDet) caricaDettagli().then(x => { if (x) { testo = null; apply(); } });
+        testo = new Map(cards.map(c => {
+          const extra = m && m[c.id] && !c.querySelector('.ev-det[data-pieno]') ? ' ' + testoDi(m[c.id]) : '';
+          return [c, (c.textContent + extra).toLowerCase().replace(/\s+/g, ' ')];
+        }));
       }
       return testo;
     }
@@ -15274,14 +15306,34 @@
       a.href = 'https://calendar.google.com/calendar/render?' + p;
     }
 
+    function riempi(card, m) {
+      const det = card.querySelector('.ev-det');
+      if (!det || det.dataset.pieno || !m || !m[card.id]) return;
+      det.innerHTML = m[card.id];
+      det.dataset.pieno = '1';
+    }
+
     function apriRiga(card, apri) {
       const det = card.querySelector('.ev-det');
       if (!det) return;
-      if (apri) preparaCal(card);
       det.hidden = !apri;
       card.classList.toggle('is-open', apri);
       const btn = card.querySelector('.ev-row');
       if (btn) btn.setAttribute('aria-expanded', String(apri));
+      if (!apri) return;
+      // La riga si apre subito, con quello che ha; il resto arriva dal file.
+      // Di solito e' gia' qui: si comincia a scaricarlo al primo tocco
+      // sull'elenco, prima ancora del clic.
+      if (fonteDet && !det.dataset.pieno) {
+        caricaDettagli().then(m => { riempi(card, m); preparaCal(card); });
+      } else {
+        preparaCal(card);
+      }
+    }
+    if (fonteDet) {
+      const prima = () => caricaDettagli();
+      list.addEventListener('pointerdown', prima, { once: true, passive: true });
+      list.addEventListener('focusin', prima, { once: true });
     }
 
     list.addEventListener('click', function (ev) {

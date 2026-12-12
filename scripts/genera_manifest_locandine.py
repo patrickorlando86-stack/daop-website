@@ -91,7 +91,11 @@ def nomi_dalle_pagine(radice=ROOT):
     for cartella, sotto, file in os.walk(radice):
         sotto[:] = [d for d in sotto if d not in SALTA]
         for f in file:
-            if not f.endswith(".html"):
+            # eventi-dettagli.json (12/12/2026): i dettagli dell'agenda che
+            # eventi.html carica al tocco, con dentro il link «Locandina».
+            # Oggi ogni locandina li' e' citata anche dalla sua scheda, ma un
+            # nome citato solo da quel file verrebbe cancellato dal bucket.
+            if not (f.endswith(".html") or f == "eventi-dettagli.json"):
                 continue
             pagine += 1
             percorso = os.path.join(cartella, f)

@@ -40,8 +40,28 @@ async function apri(browser, file, larghezza = 412, prima = null) {
   });
   const page = await ctx.newPage();
   if (prima) await page.addInitScript(prima);
+  // fetch() da una pagina aperta da file:// non parte nemmeno: Chromium non
+  // lo permette, e la richiesta non arriva alla route qui sotto. Online la
+  // pagina e' su https e il problema non c'e'. Dal 12/12/2026 eventi.html
+  // carica i dettagli delle righe con fetch('/assets/...'), quindi qui le
+  // richieste che cominciano per '/' si girano su un'origine finta, che la
+  // route serve dal repo come fa con gli script.
+  await page.addInitScript(() => {
+    if (location.protocol !== 'file:') return;
+    const vero = window.fetch.bind(window);
+    window.fetch = (u, o) => vero(typeof u === 'string' && u.startsWith('/')
+      ? 'http://sito.prova' + u : u, o);
+  });
   await page.route('**/*', (route) => {
     const u = route.request().url();
+    if (u.startsWith('http://sito.prova/')) {
+      const vero = path.join(RADICE, decodeURIComponent(new URL(u).pathname));
+      const cors = { 'Access-Control-Allow-Origin': '*' };
+      if (vero.startsWith(RADICE) && fs.existsSync(vero) && fs.statSync(vero).isFile()) {
+        return route.fulfill({ path: vero, headers: cors });
+      }
+      return route.fulfill({ status: 404, headers: cors, body: '' });
+    }
     if (u.startsWith('file://')) {
       // Le pagine generate linkano gli asset alla radice
       // (/assets/js/daop-vicino.js): da file:// quello diventa
