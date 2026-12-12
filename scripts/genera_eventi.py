@@ -8079,6 +8079,17 @@ def _landing_shell(spec, css, nav, foot, oggi):
             f'{spec["ginetto_fascia"]} '
             '<a href="https://ginettoapp.it" target="_blank" rel="noopener">'
             'Chiedilo a Ginetto&nbsp;&rarr;</a></p>')
+    # I tre bottoni Ginetto/Instagram/Facebook (12/12/2026, Patrick: «mettili
+    # anche nelle pagine provinciali»): sulle pagine che hanno una provincia -
+    # eventi, sagre, oggi/weekend, Halloween, Natale, mercatini, Befana di UNA
+    # provincia - sotto il sottotitolo, come su schede e pagine comune. Dove la
+    # pagina aveva la riga «Chiedilo a Ginetto» la prendono loro: Ginetto due
+    # volte nello stesso punto sarebbe la stessa richiesta fatta due volte.
+    # Le trasversali (/halloween.html, /eventi/oggi.html...) non hanno una
+    # provincia e restano come sono.
+    seguici = blocco_seguici(spec['prov']) if spec.get('prov') else ''
+    if seguici:
+        ginetto_fascia = ''
     fascia = spec.get('fascia')
     img_og = fascia['og'] if fascia else DEFAULT_IMG
     # Le misure si dichiarano solo per l'anteprima della fascia, che e' sempre
@@ -8137,7 +8148,7 @@ def _landing_shell(spec, css, nav, foot, oggi):
       {briciole}
     </div>
     <h1>{esc(spec['h1'])}</h1>
-    <p class="ev-when"{scade_attr}>{esc(spec['sotto'])}</p>{ginetto_fascia}{agg_cima}
+    <p class="ev-when"{scade_attr}>{esc(spec['sotto'])}</p>{ginetto_fascia}{seguici}{agg_cima}
   </div>
 </header>
 <article class="ev-wrap ev-wrap--hero">
