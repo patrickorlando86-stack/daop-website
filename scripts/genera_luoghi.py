@@ -2612,8 +2612,11 @@ def render(elenco, oggi, fuori_lista=(), prov=None, province=()):
     # famiglie, piu' spesso di «dove andare», che resta nel title e nell'H1.
     # Niente «quando piove» come promessa di un filtro (vedi sotto): «al
     # chiuso» dice la stessa cosa senza promettere un comando.
-    descr = (f"Cosa fare con i bambini in provincia di {nome_prov}: {n} luoghi per "
-             f"famiglie in {comuni} comuni, fra parchi, fattorie didattiche, musei, "
+    # «Tutto l'anno» distingue questa pagina da /eventi-provincia-<nome>.html,
+    # che risponde alla stessa domanda con una data: qui i posti, la' gli
+    # appuntamenti. Le due si linkano.
+    descr = (f"Cosa fare con i bambini in provincia di {nome_prov}, tutto l'anno: "
+             f"{n} luoghi in {comuni} comuni fra parchi, fattorie didattiche, musei, "
              "piscine e posti al chiuso.")
     # Diceva "e se piove": quel filtro e' stato tolto il 13/08/2026, e la
     # descrizione e' la riga che Google mostra - prometteva un comando che la

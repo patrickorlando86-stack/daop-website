@@ -8117,13 +8117,25 @@ def _landing_shell(spec, css, nav, foot, oggi):
     # si scrive solo se la run arriva in fondo: e' l'ultimo aggiornamento
     # riuscito.
     data_agg = f"{oggi.day} {MESI_LUNGHI[oggi.month - 1]} {oggi.year}"
+    # Il ponte verso i luoghi della stessa provincia (12/12/2026): chi
+    # cerca «cosa fare con i bambini in provincia di X» puo' volere un evento
+    # con una data o un posto aperto sempre. Le due pagine si dividono la
+    # domanda e si linkano, invece di farsi concorrenza. In coda anche quando
+    # la data sta in cima e la coda di solito non c'e'.
+    luoghi_prov = ''
+    if spec.get('prov'):
+        dest = pagina_luoghi({'prov': spec['prov']})
+        if dest != '/luoghi.html' and os.path.exists(os.path.join(ROOT, dest.lstrip('/'))):
+            luoghi_prov = (f'    <a href="{dest}">Posti per famiglie in provincia di '
+                           f'{esc(PROVINCE_NOMI.get(spec["prov"], spec["prov"]))}, tutto l\'anno</a>\n')
     if spec.get('agg_in_cima'):
         agg_cima = (f'\n    <p class="ev-agg">Ultimo aggiornamento: {data_agg} · '
                     '<a href="/metodo.html">Come verifichiamo gli eventi</a></p>')
-        coda = ''
+        coda = f'<div class="com-link">\n{luoghi_prov}  </div>' if luoghi_prov else ''
     else:
         agg_cima = ''
         coda = ('<div class="com-link">\n'
+                + luoghi_prov +
                 '    <a href="/eventi.html">Tutta l\'agenda DAOP</a>\n'
                 '    <a href="/metodo.html">Come verifichiamo gli eventi</a>\n'
                 '  </div>\n'
