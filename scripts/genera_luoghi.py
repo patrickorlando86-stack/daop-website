@@ -1339,6 +1339,9 @@ input.ev-select.is-comune.is-on::-webkit-calendar-picker-indicator{filter:invert
 .lg-chev{flex:0 0 auto;width:17px;height:17px;fill:none;stroke:var(--text-light);
   stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s ease}
 .lg-row[open] .lg-chev{transform:rotate(180deg)}
+i.lg-chev{display:inline-block;background:var(--text-light);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") center/contain no-repeat}
 @media(max-width:600px){
   .lg-row > summary{padding:12px 8px;gap:10px}
   .lg-nome{font-size:0.94rem}
@@ -1471,6 +1474,20 @@ html{scroll-behavior:auto}
 """
 
 LUOGHI_JS = r"""<script>
+// La frase «Manca qualcosa?» non sta nella pagina (vedi alleggerisci()):
+// si rimette in fondo alla riga quando si apre, una volta. Prima di tutto il
+// resto, e fuori dal controllo sulla barra qui sotto: vale per ogni riga.
+document.addEventListener('toggle', function (ev) {
+  var d = ev.target;
+  if (!d.open || !d.hasAttribute || !d.hasAttribute('data-m')) return;
+  d.removeAttribute('data-m');
+  var b = d.querySelector('.lg-body');
+  if (!b) return;
+  var p = document.createElement('p');
+  p.className = 'lg-manca';
+  p.innerHTML = 'Manca qualcosa o è cambiato? <a href="/index.html#social">Scrivicelo</a>.';
+  b.appendChild(p);
+}, true);
 (function () {
   var bar = document.getElementById('lg-toolbar');
   if (!bar) return;
@@ -2298,8 +2315,12 @@ def jsonld(elenco):
     che non produce nessun rich result: Google non ha un risultato ricco per un
     "luogo" generico. Le schede curate hanno orari, telefono e foto dati da chi
     gestisce il posto: quelle si possono dichiarare, e sono poche."""
-    voci = [{"@type": "ListItem", "position": i, "name": l['nome'],
-             "url": f"{PAGE_URL}#{l['slug']}"} for i, l in enumerate(elenco, 1)]
+    # Fino al 12/12/2026 qui c'era anche un ItemList con tutte le voci: 138 KB,
+    # scritti in fondo alla pagina a partire dal byte 1,79 milioni, cioe' a un
+    # passo dai 2 MB che Googlebot legge di un HTML (eventi.html ci era gia'
+    # caduta: blocco tagliato, «"}" mancante» in Search Console). E non rendeva
+    # niente: le voci erano solo nome e un'ancora di questa stessa pagina, e il
+    # carosello di Google vuole per ogni voce una scheda completa del suo tipo.
     grafo = [{
         "@context": "https://schema.org",
         "@type": "CollectionPage",
@@ -2307,9 +2328,6 @@ def jsonld(elenco):
         "url": PAGE_URL,
         "name": "Dove andare con i bambini",
         "isPartOf": {"@type": "WebSite", "name": "DAOP", "url": G.SITE_URL},
-        "mainEntity": {"@type": "ItemList", "numberOfItems": len(elenco),
-                       "itemListOrder": "https://schema.org/ItemListUnordered",
-                       "itemListElement": voci},
     }]
     for l in elenco:
         if not l.get('premium'):
@@ -2344,8 +2362,8 @@ def jsonld(elenco):
             p['image'] = l['foto'][:3]
         grafo.append(p)
     return "\n".join(
-        '<script type="application/ld+json">\n' + json.dumps(g, ensure_ascii=False, indent=1)
-        + '\n</script>' for g in grafo)
+        '<script type="application/ld+json">' + json.dumps(g, ensure_ascii=False, separators=(',', ':'))
+        + '</script>' for g in grafo)
 
 
 # I profili social nella colonna Website: il bottone dice CHE COSA sono.
@@ -2419,6 +2437,26 @@ def _css_categorie(elenco):
         for slug, (c, t, i) in sorted(visti.items())) + "\n"
 
 
+# Due cose ripetute su ogni riga di luoghi.html e che nella pagina non
+# servono (12/12/2026): la freccina, disegnata per intero 727 volte (57 KB), e
+# la frase «Manca qualcosa o e' cambiato? Scrivicelo», 725 volte (71 KB). La
+# pagina era a 1,94 MB, contro i 2 MB che Googlebot legge di un HTML. La
+# freccina diventa un <i> che il CSS disegna (LUOGHI_CSS, «i.lg-chev»); la
+# frase la rimette LUOGHI_JS quando la riga si apre, dove la riga porta
+# data-m. Solo qui: riga() la usano anche /idee/ ed esploratore, che restano
+# com'erano.
+MANCA_GENERICA = ('<p class="lg-manca">Manca qualcosa o è cambiato? '
+                  '<a href="/index.html#social">Scrivicelo</a>.</p>')
+CHEV_LEGGERA = '<i class="lg-chev" aria-hidden="true"></i>'
+
+
+def alleggerisci(pagina):
+    pagina = pagina.replace(CHEV, CHEV_LEGGERA)
+    return re.sub(r'(<details [^>]*class="lg-row[^"]*"[^>]*)(>(?:(?!</details>).)*?)'
+                  + re.escape(MANCA_GENERICA) + r'(</div></details>)',
+                  r'\1 data-m\2\3', pagina, flags=re.S)
+
+
 def render(elenco, oggi, fuori_lista=()):
     css, nav, foot = G._guscio()
     e = G.esc
@@ -2486,7 +2524,7 @@ def render(elenco, oggi, fuori_lista=()):
     # L'anteprima per WhatsApp e Facebook (24/09/2026): lo stesso disegno
     # della fascia, ritagliato 1200x630 sui personaggi.
     og_img = f"{G.SITE_URL}/assets/images/stagioni/luoghi-og.jpg"
-    return f"""<!DOCTYPE html>
+    pagina = f"""<!DOCTYPE html>
 <!-- PAGINA GENERATA da scripts/genera_luoghi.py: le modifiche scritte a mano
      qui dentro spariscono alla run successiva, senza avvisare. Si tocca il
      generatore. Il CSS della nav, del footer e dei componenti comuni arriva da
@@ -2534,6 +2572,7 @@ def render(elenco, oggi, fuori_lista=()):
 <style>{css}{G.PAGINA_CSS}{G.COMUNE_CSS}{LUOGHI_CSS}{_css_categorie(elenco)}</style>
 <script src="/assets/js/cookie-consent.js"></script>
 <script src="/assets/js/daop-track.js" defer></script>
+{jsonld(elenco)}
 </head>
 <body>
 {nav}
@@ -2564,10 +2603,10 @@ function closeMobile(){{var m=document.getElementById('mobile-menu');if(m)m.clas
      le mappe di sfondo le carica lui, e solo quando qualcuno tocca «Mappa». -->
 <script src="/assets/js/daop-mappa.js"></script>
 {LUOGHI_JS}
-{jsonld(elenco)}
 </body>
 </html>
 """
+    return alleggerisci(pagina)
 
 
 # /piscine.html e' stata TOLTA il 24/09/2026 (Patrick). Era nata il 17/08 come
