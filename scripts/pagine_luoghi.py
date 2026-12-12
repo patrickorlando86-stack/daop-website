@@ -339,7 +339,7 @@ def pagina(l, elenco, css, nav, foot):
     <span class="pl-spons">Sponsorizzato</span>
     <span class="section-label">{e(l['comune'])}{sigla} · {e(tipo)}</span>
     <h1>{e(l['nome'])}</h1>
-    <p class="pl-sub">{e(tipo)} per bambini e famiglie {e(dove)}{sigla}</p>
+    <p class="pl-sub">{e(tipo)} per bambini e famiglie {e(dove)}{sigla}</p>{G.blocco_seguici(l.get('prov'))}
   </div>
 </header>
 <article class="pl-wrap" data-org="{e(l['slug'])}" data-org-nome="{e(l['nome'])}">

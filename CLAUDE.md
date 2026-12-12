@@ -264,6 +264,14 @@ Ginetto · e iscriviti alla newsletter DAOP**, Instagram e Facebook **DAOP
   mercatini, Befana di una provincia, da `_landing_shell()` quando la spec ha
   `prov`. Dove c'era la riga «Chiedilo a Ginetto» (`ginetto_fascia`) i bottoni
   la sostituiscono. Le trasversali senza provincia restano come sono.
+- **E nelle pagine dei luoghi** (12/12, «mettili anche nelle pagine dei luoghi»):
+  sotto il sottotitolo delle schede sponsorizzate attive in `luoghi/`, con la
+  provincia del posto (le scadute sono rimandi e non li hanno), e in testa a
+  `luoghi.html` con `blocco_seguici_scelta()`. Il catalogo ha tre province, quindi
+  i social **seguono la tendina Provincia** (anche da `?prov=`); senza scelta
+  portano a `/index.html#social` e dicono «scegli la provincia». Il CSS sta in
+  `GINETTO_CSS` su `.page-hero`, perché le schede sponsorizzate non caricano
+  `PAGINA_CSS`.
 - **Ginetto apre lo store del telefono** (`SEGUICI_JS`: App Store su iPhone,
   Play su Android, `ginettoapp.it` da computer o senza JS), perché l'iscrizione
   alla newsletter sta nella home dell'app. `daop-track.js` conta i due store come
