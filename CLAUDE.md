@@ -259,6 +259,11 @@ Ginetto · e iscriviti alla newsletter DAOP**, Instagram e Facebook **DAOP
 - **E sotto il titolo di tutte le pagine comune** (12/12, «mettili anche nelle
   pagine comune»), con la provincia del comune. Il riquadro di Ginetto a metà
   pagina resta: è il posto del canale, misurato dal 04/09.
+- **E sotto il sottotitolo delle 24 pagine provinciali** (12/12, «mettili anche
+  nelle pagine provinciali»): eventi, sagre, oggi/weekend, Halloween, Natale,
+  mercatini, Befana di una provincia, da `_landing_shell()` quando la spec ha
+  `prov`. Dove c'era la riga «Chiedilo a Ginetto» (`ginetto_fascia`) i bottoni
+  la sostituiscono. Le trasversali senza provincia restano come sono.
 - **Ginetto apre lo store del telefono** (`SEGUICI_JS`: App Store su iPhone,
   Play su Android, `ginettoapp.it` da computer o senza JS), perché l'iscrizione
   alla newsletter sta nella home dell'app. `daop-track.js` conta i due store come
