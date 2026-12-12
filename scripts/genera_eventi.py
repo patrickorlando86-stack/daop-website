@@ -1722,65 +1722,19 @@ def event_jsonld(e, url_override=None):
     return obj
 
 
-# Quanti giorni avanti l'agenda dichiara i suoi Event a Google (29/11/2026).
-# Con tutti gli eventi il blocco era arrivato a ~700 KB (529 Event) e il 28-29/11
-# Search Console ha segnalato eventi.html come «non analizzabile» («Nome membro
-# oggetto o "}" mancante»): il test in tempo reale lo leggeva intero, quindi era
-# una copia arrivata tagliata. Gli eventi oltre la finestra hanno gia' il loro
-# Event completo sulla propria scheda, che e' la pagina che Google mostra per
-# quell'evento: qui erano un doppione. Sotto JSONLD_MIN eventi in finestra
-# (inverno) si prendono comunque i primi JSONLD_MIN per data.
-JSONLD_GIORNI = 14
-JSONLD_MIN = 40
-# 12/12/2026: la finestra da sola NON e' un tetto. A dicembre in 14 giorni ci
-# stavano 518 Event (compresi quelli in corso da ottobre) per 656 KB, scritti in
-# fondo a una pagina da 3,05 MB: il blocco partiva al byte 2,39 milioni.
-# Googlebot di un HTML legge solo i primi 2 MB e taglia li', senza scartare la
-# pagina - quindi riceveva un JSON troncato (l'errore «"}" mancante» del 28/11 e
-# del 12/12) o, oltre i 2 MB, nessun dato strutturato. Il test in tempo reale
-# scarica la pagina intera e non lo vede. Da qui tre cose: un tetto fisso di
-# Event, la descrizione accorciata (quella intera sta sulla scheda, che e'
-# l'url dell'Event) e il blocco nel <head>, dove il taglio non arriva mai.
-JSONLD_MAX = 50
-JSONLD_DESCR = 300
-
-
-def eventi_per_jsonld(events, oggi=None):
-    """Gli eventi che l'agenda dichiara nel suo JSON-LD: quelli che cominciano
-    entro JSONLD_GIORNI (compresi i gia' in corso), o almeno i primi JSONLD_MIN
-    per data, e comunque non piu' di JSONLD_MAX. Nel tetto entrano prima quelli
-    che cominciano da oggi in poi, per data, e solo dopo quelli gia' in corso:
-    un mercatino aperto da ottobre ha gia' avuto il suo posto. L'ordine resta
-    quello dell'agenda."""
-    oggi = oggi or datetime.date.today()
-    limite = oggi + datetime.timedelta(days=JSONLD_GIORNI)
-    vicini = [e for e in events if e['d_start'] <= limite]
-    if len(vicini) < JSONLD_MIN:
-        vicini = sorted(events, key=lambda e: e['d_start'])[:JSONLD_MIN]
-    scelti = sorted(vicini, key=lambda e: (e['d_start'] < oggi, e['d_start']))[:JSONLD_MAX]
-    tenuti = {id(e) for e in scelti}
-    return [e for e in events if id(e) in tenuti]
-
-
-def render_jsonld(events):
-    """Blocco <script> JSON-LD con gli eventi dei prossimi JSONLD_GIORNI
-    (schema.org/Event): vedi eventi_per_jsonld().
-
-    Compatto, non indentato: con 280 eventi l'indentazione a due spazi vale da
-    sola ~150 KB di HTML, e nessuno legge questo blocco a occhio - chi vuole
-    controllarlo usa il Rich Results Test, che formatta da se'. inject() lo
-    scrive nel <head>: vedi JSONLD_MAX per perche' non sta piu' in fondo."""
-    graph = [event_jsonld(e, pagina_url(e) if merita_indice(e) else None)
-             for e in eventi_per_jsonld(events)]
-    # La descrizione intera sta sulla scheda dell'evento: qui ne basta l'inizio,
-    # ed era la meta' del peso del blocco (~1,7 KB a Event su 2,9).
-    for obj in graph:
-        if len(obj.get('description') or '') > JSONLD_DESCR:
-            obj['description'] = trunc(obj['description'], JSONLD_DESCR)
-    payload = json.dumps({"@context": "https://schema.org", "@graph": graph},
-                         ensure_ascii=False, separators=(',', ':'))
-    return ('<script type="application/ld+json" id="eventi-jsonld">'
-            + payload + '</script>')
+# L'agenda NON dichiara piu' i suoi Event (12/12/2026). Fino a quel giorno
+# eventi.html portava un blocco JSON-LD con gli Event della finestra: arrivato a
+# 518 Event e 656 KB in fondo a una pagina da 3,05 MB, partiva oltre i 2 MB che
+# Googlebot legge di un HTML (taglia li', senza errori), e Search Console dava
+# «"}" mancante» il 28/11 e il 12/12. Il test in tempo reale scarica la pagina
+# intera e non lo vedeva.
+#
+# Non lo si e' ridotto, lo si e' tolto: la documentazione di Google sugli Event
+# dice che l'esperienza eventi supporta solo pagine dedicate a UN evento, e
+# chiede il markup sulla pagina dell'evento, non sugli elenchi. Quel lavoro lo
+# fanno gia' le schede in /eventi/, ognuna col suo Event completo. Sull'agenda
+# resta il CollectionPage scritto a mano nel <head>, che e' il tipo giusto per
+# una pagina elenco. inject() toglie il vecchio blocco se lo trova ancora.
 
 
 # ---------------------------------------------------------------------------
@@ -11381,28 +11335,16 @@ def blocco_hero(events, oggi):
     return f"    <h1>{h1}</h1>\n    <p>{occhiello}</p>{coda}"
 
 
-def inject(tipo_opts, lista, jsonld, prov_opts=None, comuni_html=None, hero=None):
+def inject(tipo_opts, lista, prov_opts=None, comuni_html=None, hero=None):
     s = open(HTML_PATH, encoding="utf-8").read()
     s, n1 = re.subn(r'(<!-- EVENTI-TIPO:START -->\n).*?(\n *<!-- EVENTI-TIPO:END -->)',
                     lambda m: m.group(1) + tipo_opts + m.group(2), s, count=1, flags=re.S)
     s, n2 = re.subn(r'(<!-- EVENTI-LISTA:START -->\n).*?(\n *<!-- EVENTI-LISTA:END -->)',
                     lambda m: m.group(1) + lista + m.group(2), s, count=1, flags=re.S)
-    # Il JSON-LD non viene sostituito dov'e': viene tolto e riscritto in fondo
-    # al <head>. Dal 29/11 al 12/12/2026 stava in fondo al body, per non far
-    # scaricare ~520 KB prima del contenuto; ma la pagina e' passata i 2 MB e
-    # Googlebot, che di un HTML legge solo i primi 2 MB, lo riceveva tagliato o
-    # non lo riceveva affatto (vedi JSONLD_MAX). Col tetto pesa ~40 KB, cioe'
-    # davanti al contenuto non costa piu' niente, e nel <head> il taglio non
-    # arriva mai.
-    #
-    # Togliamo anche la riga vuota che il vecchio blocco si lasciava dietro,
-    # altrimenti a ogni run la pagina ne accumula una.
-    s, n3 = re.subn(r'<script type="application/ld\+json" id="eventi-jsonld">.*?</script>\n?',
-                    '', s, count=1, flags=re.S)
-    if n3 == 1:
-        # lambda e non stringa: il payload JSON contiene \" e \u..., che come
-        # replacement letterale re li interpreterebbe come escape ("bad escape").
-        s, n3 = re.subn(r'(?=</head>)', lambda _: jsonld + '\n', s, count=1)
+    # Il blocco degli Event non si scrive piu' (vedi il commento sopra
+    # «PAGINE EVENTO DEDICATE»): se c'e' ancora, si toglie.
+    s = re.sub(r'<script type="application/ld\+json" id="eventi-jsonld">.*?</script>\n?',
+               '', s, count=1, flags=re.S)
     # Il blocco province e' opzionale: se i marker non ci sono (eventi.html piu'
     # vecchio del deploy) si va avanti con un avviso invece di far fallire tutto.
     n4 = 1
@@ -11428,8 +11370,8 @@ def inject(tipo_opts, lista, jsonld, prov_opts=None, comuni_html=None, hero=None
         if n6 != 1:
             print("[genera_eventi] ATTENZIONE: marker EVENTI-HERO non trovati in "
                   "eventi.html: titolo e occhiello restano quelli scritti a mano")
-    if n1 != 1 or n2 != 1 or n3 != 1:
-        raise SystemExit(f"Ancoraggi non trovati in eventi.html (tipo={n1}, lista={n2}, json-ld={n3})")
+    if n1 != 1 or n2 != 1:
+        raise SystemExit(f"Ancoraggi non trovati in eventi.html (tipo={n1}, lista={n2})")
     open(HTML_PATH, "w", encoding="utf-8").write(s)
 
 
@@ -12054,8 +11996,7 @@ def main():
     # adesso, se no le generate di stanotte portano la stagione di ieri.
     aggiorna_nav()
     tipo_opts, lista = render(events, hub)
-    jsonld = render_jsonld(events)
-    inject(tipo_opts, lista, jsonld, opzioni_provincia(events), blocco_comuni(hub, oggi),
+    inject(tipo_opts, lista, opzioni_provincia(events), blocco_comuni(hub, oggi),
            blocco_hero(events, oggi))
     inject_home(render_home(events), blocco_stagione(events, oggi),
                 blocco_numeri(events))

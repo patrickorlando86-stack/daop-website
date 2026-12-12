@@ -7500,19 +7500,22 @@ Pixel 6, CPU 4x), da non smontare per distrazione:
   riempiono all'apertura della riga, leggendo dal DOM. Senza JS il link apre
   Calendar col modulo vuoto invece di essere rotto.
 
-Il JSON-LD in fondo **si lascia, ma solo per le prossime due settimane** (29/11/2026).
-Toglierlo del tutto vale ~50 ms misurati e costa i rich result eventi sulla
-pagina più forte del sito. Con tutti gli eventi però era arrivato a **~700 KB
-(529 Event)**, e il 28-29/11 Search Console ha dato eventi.html «Dati
-strutturati non analizzabili» («Nome membro oggetto o "}" mancante»). Il file
-era valido, e il test in tempo reale leggeva 529 elementi validi: Google aveva
-ricevuto una copia tagliata. Ora `eventi_per_jsonld()` dichiara solo gli eventi
-che cominciano entro `JSONLD_GIORNI` (14), o almeno i primi `JSONLD_MIN` (40).
-Quelli più lontani hanno già il loro Event completo sulla propria scheda, che è
-la pagina che Google mostra per quell'evento: qui erano un doppione. A fine
-novembre 30 giorni erano ancora ~520 KB (dicembre è pieno), 14 sono ~390 KB,
-la taglia che il blocco aveva per mesi senza errori. La lista a schermo non
-cambia.
+**Il JSON-LD degli Event sull'agenda non c'è più** (12/12/2026). Il 29/11 era
+stato ridotto agli eventi dei 14 giorni dopo l'errore «Nome membro oggetto o "}"
+mancante» in Search Console, ma a dicembre erano ancora **518 Event, 656 KB**, in
+fondo a una pagina da **3,05 MB**: il blocco partiva al byte 2,39 milioni.
+**Googlebot di un HTML legge solo i primi 2 MB** (blog di Google, 31/03/2026) e
+lì taglia senza dare errori: riceveva il blocco a metà, o niente. Il test in
+tempo reale scarica la pagina intera, ed è per questo che diceva «valido».
+
+Non lo si è rimesso piccolo nel `<head>` (fatto per un giorno), lo si è tolto:
+la documentazione Google sugli Event dice che l'esperienza eventi supporta solo
+pagine dedicate a **un** evento, e vuole il markup sulla scheda, non
+sull'elenco. Le schede in `/eventi/` hanno già il loro Event completo. Resta il
+`CollectionPage` scritto a mano nel `<head>`. `valida_jsonld.py` adesso dà
+**errore** se un blocco JSON-LD finisce oltre i 2 MB e un **avviso** sopra 1,8 MB
+di pagina: `eventi.html` (2,33 MB senza il blocco) e `luoghi.html` (1,94 MB)
+lo fanno scattare, e la cosa da fare è alleggerirle, non alzare la soglia.
 
 ### Quanto si scorre prima di vedere un evento, e dov'è davvero il grasso
 
