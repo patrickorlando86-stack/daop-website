@@ -278,6 +278,14 @@ Ginetto · e iscriviti alla newsletter DAOP**, Instagram e Facebook **DAOP
   se no quella dei corsi se sono tutti di una (oggi Cuneo), se no la versione
   «scegli la provincia». Dal 12/12 sera anche le pagine dei servizi (indice,
   `servizi-provincia-*`, `servizi/<realtà>.html`), con la stessa regola.
+  Lo stesso giorno sistemata `corsi/pazzanimazione.html`, che ha solo centri
+  invernali: l'intro diceva «date, età, orari e costi qui sotto», cioè la
+  promessa che `tests/corsi.js` vieta a tutte le realtà, e la prova la dava
+  orfana perché guardava solo `corsi.html` e `servizi/` — mentre la linka
+  `centri-invernali.html`. Ora l'intro dice «li trovi nella sezione qui sotto»
+  e la prova accetta anche un link da `centri-<stagione>.html`. La frase è
+  stata cambiata anche a mano nella pagina generata, identica a quella del
+  generatore (dal cloud il foglio dei corsi non si legge).
 - **Ginetto apre lo store del telefono** (`SEGUICI_JS`: App Store su iPhone,
   Play su Android, `ginettoapp.it` da computer o senza JS), perché l'iscrizione
   alla newsletter sta nella home dell'app. `daop-track.js` conta i due store come

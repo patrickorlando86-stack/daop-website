@@ -2747,8 +2747,11 @@ def pagina_realta(org, corsi_org, info, css, nav, foot):
     elif servizi:
         intro = testo_servizi(org, servizi, info)
     else:
+        # Niente «date, eta', orari e costi qui sotto» (12/12/2026): il
+        # paragrafo d'apertura non promette quello che il foglio puo' non dire,
+        # la regola di tests/corsi.js per tutte le realta'. Lo dice la card.
         intro = (f"{org} organizza {_stagioni_centri(centri)} per bambini"
-                 f"{G.a_citta(citta)}: date, età, orari e costi qui sotto.")
+                 f"{G.a_citta(citta)}: li trovi nella sezione qui sotto.")
     if centri and (corsi_veri or servizi):
         intro += (f" Organizza anche {_stagioni_centri(centri)}, "
                   f"nella sezione qui sotto.")
