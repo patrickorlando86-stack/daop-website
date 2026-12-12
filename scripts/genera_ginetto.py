@@ -569,7 +569,7 @@ def render_tappe(v, volumi, oggi, ctx=None):
         l = per_codice.get(cod) if cod else None
         if not l or not l.get("slug"):
             return ""
-        return (f' <a class="gn-scheda" href="/luoghi.html#{e(l["slug"])}">'
+        return (f' <a class="gn-scheda" href="{e(L.href_riga(l))}">'
                 f'La scheda: {e(l["nome"])} &rarr;</a>')
 
     lis = "\n".join(f'    <li><h3>{e(t["nome"])}</h3><p>{e(t["testo"])}{_scheda(t)}</p></li>'

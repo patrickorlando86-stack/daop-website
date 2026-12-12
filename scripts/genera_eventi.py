@@ -4238,6 +4238,21 @@ def indice_luoghi():
     return _INDICE_LUOGHI
 
 
+def pagina_luoghi(dati):
+    """La pagina luoghi di un comune dell'indice.
+
+    Dal 12/12/2026 i luoghi stanno in una pagina per provincia, e l'indirizzo
+    lo scrive genera_luoghi.py nell'indice (`pagina`). Un indice della notte
+    prima puo' non averlo - e' successo la prima notte - e allora si ricava
+    dalla provincia con la stessa regola di genera_luoghi.pagina_prov(), che
+    da qui non si importa (sarebbe un giro). /luoghi.html, l'ultimo ripiego,
+    rimanda da sola alla provincia giusta."""
+    if dati.get('pagina'):
+        return dati['pagina']
+    nome = PROVINCE_NOMI.get((dati.get('prov') or '').upper())
+    return f"/luoghi-provincia-{slugify(nome)}.html" if nome else "/luoghi.html"
+
+
 def link_luoghi(citta, prov):
     """Il link ai luoghi del comune, o '' se in quel comune non ce n'e' nessuno.
 
@@ -4261,7 +4276,7 @@ def link_luoghi(citta, prov):
         return ''
     n = dati.get('n') or 0
     quanti = "Un posto" if n == 1 else f"{n} posti"
-    return (f'<a href="/luoghi.html#{ancora}">{quanti} per famiglie'
+    return (f'<a href="{pagina_luoghi(dati)}#{ancora}">{quanti} per famiglie'
             f'{a_citta(esc(dati.get("comune") or citta))}</a>')
 
 
@@ -4366,7 +4381,7 @@ def link_sponsor(citta, prov, oggi=None):
     s = sponsor[oggi.toordinal() % len(sponsor)]
     tipo = f' · {esc(s["tipo"])}' if s.get('tipo') else ''
     return (f'<p class="ev-spons"><span class="ev-spons-l">Sponsorizzato</span> '
-            f'<a href="/luoghi.html#{esc(s["ancora"])}">{esc(s["nome"])}</a>'
+            f'<a href="{pagina_luoghi(dati)}#{esc(s["ancora"])}">{esc(s["nome"])}</a>'
             f'{tipo}{a_citta(esc(dati.get("comune") or citta))}</p>')
 
 

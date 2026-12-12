@@ -195,11 +195,11 @@ def _ritorno(l, elenco):
     l'ha, e il suo comune puo' non avere nessuna meta."""
     slug = l['slug']
     if any(x.get('slug') == slug for x in elenco):
-        return f"/luoghi.html#{slug}"
+        return L.href_riga(l)
     if any(x['prov'] == l['prov'] and G.slugify(x['comune']) == G.slugify(l['comune'])
            for x in elenco):
-        return f"/luoghi.html#{L.ancora_comune(l['prov'], l['comune'])}"
-    return "/luoghi.html"
+        return L.href_comune(l['prov'], l['comune'])
+    return L.href_prov(l['prov'])
 
 
 def pagina(l, elenco, css, nav, foot):
@@ -285,13 +285,13 @@ def pagina(l, elenco, css, nav, foot):
     if vic:
         corpo.append('<h2 class="pl-h">Nei dintorni</h2>')
         corpo.append('<div class="pl-vicini" data-cta="vicini">' + ''.join(
-            f'<a href="/luoghi.html#{x["slug"]}"><span aria-hidden="true">{e(x.get("icona") or "📍")}</span>'
+            f'<a href="{L.href_riga(x)}"><span aria-hidden="true">{e(x.get("icona") or "📍")}</span>'
             f'<span><b>{e(x["nome"])}</b><small>{e(x.get("cat_sotto") or x.get("cat_nome") or "")}'
             f' · {e(x["comune"])} · {d:.0f} km</small></span></a>' for d, x in vic) + '</div>')
 
     corpo.append('<p class="pl-nota">Sponsorizzato: questa pagina la paga chi gestisce il '
                  'luogo. Non cambia l\'ordine dell\'elenco dei luoghi, che resta per comune. '
-                 '<a href="/luoghi.html#come-ordiniamo">Come funziona</a>.</p>')
+                 f'<a href="{L.href_prov(l["prov"])}#come-ordiniamo">Come funziona</a>.</p>')
     torna = _ritorno(l, elenco)
     corpo.append(f'<p class="pl-torna"><a href="{torna}">← '
                  + (f'Tutti i luoghi {e(dove)}' if torna != '/luoghi.html' else 'Tutti i luoghi')
@@ -440,8 +440,8 @@ def scrivi(base, elenco, agenda):
     for slug, voce in registro.items():
         if slug in attive:
             continue
-        verso = (f"/luoghi.html#lg-{slug}" if any(y.get('slug') == 'lg-' + slug for y in elenco)
-                 else "/luoghi.html")
+        gemella = next((y for y in elenco if y.get('slug') == 'lg-' + slug), None)
+        verso = L.href_riga(gemella) if gemella else "/luoghi.html"
         open(os.path.join(DIR_PATH, slug + '.html'), 'w', encoding='utf-8').write(
             rimando(voce.get('nome', ''), verso))
         spente += 1

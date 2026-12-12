@@ -54,7 +54,8 @@ function profiliAttesi() {
 // gia' due volte la fonte dello stesso difetto sui marker.
 function campione() {
   const fissi = ['eventi.html', 'index.html', 'rubriche.html', '404.html',
-    'luoghi.html', 'sagre-provincia-cuneo.html', 'eventi-provincia-cuneo.html'];
+    'luoghi.html', 'luoghi-provincia-cuneo.html', 'sagre-provincia-cuneo.html',
+    'eventi-provincia-cuneo.html'];
   const uno = (dir) => {
     const d = path.join(RADICE, dir);
     if (!fs.existsSync(d)) return [];
