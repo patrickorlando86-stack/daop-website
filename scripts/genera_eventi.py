@@ -3808,6 +3808,10 @@ def blocco_seguici(prov):
       come apri_ginetto (e conta cosi' anche i due store, vedi nome_evento).
     - Il credito «seguila per gli eventi in arrivo» in fondo resta: e' la firma
       della scheda, non un invito, e tests/social.js lo vuole nella meta' bassa.
+    - Anche sotto il titolo delle PAGINE COMUNE (12/12/2026, Patrick: «mettili
+      anche nelle pagine comune»), con la provincia del comune. Il riquadro di
+      Ginetto a meta' pagina resta: e' il posto misurato del 04/09, e le due si
+      contano a parte (cta_id ginetto-testa contro ginetto, page_path dice dove).
     """
     p = PROVINCE_IG.get((prov or '').upper()) or {}
     nome_p = PROVINCE_NOMI.get((prov or '').upper(), '')
@@ -7498,7 +7502,7 @@ def render_comune(dati, css, nav, foot, oggi, vicini=None):
       <a href="/">Home</a> › <a href="/eventi.html">Eventi</a> › <span>{esc(citta)}</span>
     </div>
     <h1>{esc(h1)}</h1>
-    <p class="ev-when">{esc(sotto)}</p>
+    <p class="ev-when">{esc(sotto)}</p>{blocco_seguici(dati['prov'])}
   </div>
 </header>
 <article class="ev-wrap ev-wrap--hero">
