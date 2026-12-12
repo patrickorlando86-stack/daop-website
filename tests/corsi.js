@@ -871,6 +871,15 @@ module.exports = async function corsi(browser) {
   const fileHubServizi = path.join(RADICE, 'servizi', 'index.html');
   const hubServizi = fs.existsSync(fileHubServizi)
     ? fs.readFileSync(fileHubServizi, 'utf8') : '';
+  // Dal 12/12/2026 vale anche un hub dei CENTRI: una realta' che ha SOLO centri
+  // (Pazzanimazione, centri invernali a Novi) sta in centri-<stagione>.html, che
+  // la linka dalla card del centro. Con corsi.html e servizi/ soltanto la prova
+  // la dava orfana, mentre la linkavano centri-invernali.html, luoghi.html e la
+  // Family Card. I file si prendono per nome, non da un elenco: una stagione
+  // nuova entra da se'.
+  const hubCentri = fs.readdirSync(RADICE)
+    .filter((n) => /^centri-[a-z]+\.html$/.test(n))
+    .map((n) => fs.readFileSync(path.join(RADICE, n), 'utf8')).join('\n');
   const fileSitemap = path.join(RADICE, 'sitemap.xml');
   const sitemap = fs.existsSync(fileSitemap)
     ? fs.readFileSync(fileSitemap, 'utf8') : '';
@@ -1060,18 +1069,22 @@ module.exports = async function corsi(browser) {
     // fuori sitemap - se una delle tre cade, l'anteprima e' uscita in pubblico.
     const slug = f.replace(/\.html$/, '');
     if (!(slug in realtaPubbliche)) {
-      r.ok(!hub.includes(`/corsi/${f}`) && !hubServizi.includes(`/corsi/${f}`),
-        `${f}: in anteprima, e né corsi.html né servizi/ la linkano`);
+      r.ok(!hub.includes(`/corsi/${f}`) && !hubServizi.includes(`/corsi/${f}`)
+        && !hubCentri.includes(`/corsi/${f}`),
+        `${f}: in anteprima, e né corsi.html né servizi/ né i centri la linkano`);
       r.ok(/noindex/.test(rob) && !inSitemap,
         `${f}: in anteprima, noindex e fuori sitemap`);
     } else {
       const daCorsi = hub.includes(`/corsi/${f}`);
       const daServizi = hubServizi.includes(`/corsi/${f}`);
-      r.ok(daCorsi || daServizi, daCorsi
+      const daCentri = hubCentri.includes(`/corsi/${f}`);
+      r.ok(daCorsi || daServizi || daCentri, daCorsi
         ? `${f}: corsi.html la linka (non è orfana)`
         : daServizi
           ? `${f}: servizi/ la linka (non è orfana: ha solo servizi)`
-          : `${f}: né corsi.html né servizi/ la linkano (è orfana)`);
+          : daCentri
+            ? `${f}: una pagina dei centri la linka (non è orfana: ha solo centri)`
+            : `${f}: né corsi.html né servizi/ né i centri la linkano (è orfana)`);
     }
     await q.ctx.close();
   }
