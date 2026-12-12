@@ -3,7 +3,9 @@
 // ricerca, filtri, vista calendario, ancore #ev-.
 'use strict';
 
-const { apri, esito } = require('./_aiuto');
+const fs = require('fs');
+const path = require('path');
+const { apri, esito, RADICE } = require('./_aiuto');
 
 module.exports = async function agenda(browser) {
   const r = esito();
@@ -69,14 +71,30 @@ module.exports = async function agenda(browser) {
   const prima = page.locator('.event-card').first();
   r.ok(await prima.locator('.ev-det').evaluate((d) => d.hidden), 'il dettaglio parte chiuso');
 
-  // Il link calendario nell'HTML e' la sola base: i campi li mette il JS
-  // all'apertura della riga. Se qualcuno rimettesse l'URL intero nell'href
-  // tornerebbero i 144 KB, e questa prova se ne accorge.
-  const href0 = await prima.locator('.ev-gcal').getAttribute('href');
+  // Dal 12/12/2026 il dettaglio non sta nella pagina: arriva da
+  // assets/eventi-dettagli.json alla prima apertura. Nella pagina resta solo
+  // «Scheda completa», che e' anche quello che si vede se il file non arriva.
+  // eventi.html sopra i 2 MB perde la sua parte finale in Google.
+  const dimensione = fs.statSync(path.join(RADICE, 'eventi.html')).size;
+  r.ok(dimensione < 1800 * 1000,
+    `eventi.html pesa ${Math.round(dimensione / 1000)} KB (Googlebot legge i primi 2000)`);
+  const segnaposto = await page.locator('#ev-dettagli').getAttribute('data-src');
+  r.ok(/^\/assets\/eventi-dettagli\.json\?v=\w+$/.test(segnaposto || ''),
+    'il segnaposto dei dettagli porta il file con la versione');
+  const dettagli = JSON.parse(fs.readFileSync(path.join(RADICE, 'assets', 'eventi-dettagli.json'), 'utf8'));
+  const idPrima = await prima.getAttribute('id');
+  r.ok(Boolean(dettagli[idPrima]), 'il file ha il dettaglio della prima riga');
+  r.ok(!(await prima.locator('.ev-det .event-desc').count()),
+    'la descrizione non sta nella pagina');
+  // Il link calendario e' la sola base: i campi li mette il JS all'apertura
+  // della riga. Se qualcuno rimettesse l'URL intero nell'href tornerebbero i
+  // 144 KB (ora nel file dei dettagli), e questa prova se ne accorge.
+  const href0 = (dettagli[idPrima].match(/class="event-act ev-gcal" href="([^"]*)"/) || [])[1];
   r.ok(href0 === 'https://calendar.google.com/calendar/render?action=TEMPLATE',
     'href calendario e\' la sola base finche\' la riga e\' chiusa');
 
   await prima.locator('.ev-row').click();
+  await prima.locator('.ev-det .ev-gcal').waitFor({ timeout: 5000 });
   await page.waitForTimeout(150);
   r.ok(!(await prima.locator('.ev-det').evaluate((d) => d.hidden)), 'il dettaglio si apre al tocco');
   r.ok(await prima.locator('.ev-row').evaluate((b) => b.getAttribute('aria-expanded') === 'true'),
@@ -568,9 +586,7 @@ module.exports = async function agenda(browser) {
   // fine piu' vicina, cioe' il primo giorno in cui qualche riga e' finita.
   // Nessun conteggio: si controllano rapporti fra il file e la pagina.
   r.titolo('eventi.html — letta il giorno dopo');
-  const fs = require('fs');
-  const path = require('path');
-  const { RADICE, orologio, piuGiorni } = require('./_aiuto');
+  const { orologio, piuGiorni } = require('./_aiuto');
   const html = fs.readFileSync(path.join(RADICE, 'eventi.html'), 'utf8');
   const nelFile = [...html.matchAll(
     // La classe puo' portare altro dietro: "event-card is-ongoing" sono proprio

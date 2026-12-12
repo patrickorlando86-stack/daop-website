@@ -204,7 +204,12 @@ module.exports = async function scheda(browser) {
   // aperto - e con lei l'ancora #programma: un'ancora che non esiste scarica
   // in cima a una pagina lunga, che e' peggio di nessun link.
   r.titolo('eventi.html — la descrizione dentro la riga');
-  const agenda = fs.readFileSync(path.join(RADICE, 'eventi.html'), 'utf8');
+  // Dal 12/12/2026 il dettaglio delle righe sta in assets/eventi-dettagli.json
+  // (ancora -> HTML del dettaglio): si ricompone la stessa forma che la
+  // pagina aveva, cosi' il confronto qui sotto non cambia.
+  const agenda = Object.entries(JSON.parse(fs.readFileSync(
+    path.join(RADICE, 'assets', 'eventi-dettagli.json'), 'utf8')))
+    .map(([id, det]) => `<article class="event-card" id="${id}">${det}</article>`).join('\n');
   const feed = JSON.parse(fs.readFileSync(path.join(RADICE, 'data', 'eventi.json'), 'utf8'));
   const perAncora = new Map(feed.map((e) => [e.anchor, e]));
   // Lo stesso marcatore di PROG_MARCA: "Programma:" vale solo se apre una
@@ -300,7 +305,10 @@ module.exports = async function scheda(browser) {
   const ORA = /<span class="ev-line">[^<]*?\b(\d{1,2})[:.](\d{2})\b/;
   const FINE = /data-end="([\d-]+)"/;
   const inAgenda = new Map(), appuntamenti = new Map();
-  for (const m of agenda.matchAll(CARD)) {
+  // Le date e «Scheda completa» stanno nella pagina, non nel file dei
+  // dettagli: qui si legge eventi.html.
+  const pagina = fs.readFileSync(path.join(RADICE, 'eventi.html'), 'utf8');
+  for (const m of pagina.matchAll(CARD)) {
     const s = VERSO.exec(m[0]);
     if (!s) continue;
     if (!inAgenda.has(s[1])) { inAgenda.set(s[1], new Set()); appuntamenti.set(s[1], new Set()); }

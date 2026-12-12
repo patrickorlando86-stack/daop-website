@@ -12,6 +12,7 @@ Rigenera SOLO, dentro eventi.html, quello che sta fra i marker EVENTI-TIPO
 (opzioni del filtro per tipo), EVENTI-LISTA (corsie "in evidenza" + agenda
 raggruppata per giornata) e il blocco JSON-LD. Tutto il resto resta intatto.
 """
+import hashlib
 import os, re, csv, io, json, html, math, datetime, urllib.request, urllib.parse, unicodedata, sys, collections, random, glob, difflib, itertools, functools
 
 SHEET_ID = "186XuLRXD2DXHL5CVy1vgNfmbEhpSbpW5pSgr4ARhugs"
@@ -1142,6 +1143,28 @@ def prezzo_pill(e):
     return ''
 
 
+# I dettagli delle righe dell'agenda, per ancora: li riempie riga(), li scrive
+# scrivi_dettagli(). Stanno in assets/ e non in data/, perche' data/ non va
+# online (pubblica-sito.yml) e questo file lo legge il browser.
+DETTAGLI_AGENDA = {}
+DETTAGLI_PATH = os.path.join(ROOT, "assets", "eventi-dettagli.json")
+
+
+def scrivi_dettagli():
+    """Scrive i dettagli dell'agenda raccolti da riga() e torna il segnaposto
+    da mettere in pagina. Il file e' compatto e con le chiavi in ordine, cosi'
+    il diff notturno mostra solo le righe cambiate. Il segnaposto porta
+    l'indirizzo con un'impronta del contenuto: Pages fa tenere i file in cache
+    dieci minuti, e una pagina nuova con il file di ieri aprirebbe righe vuote."""
+    testo = json.dumps(DETTAGLI_AGENDA, ensure_ascii=False, separators=(',', ':'),
+                       sort_keys=True) + '\n'
+    with open(DETTAGLI_PATH, "w", encoding="utf-8") as fh:
+        fh.write(testo)
+    v = hashlib.sha1(testo.encode('utf-8')).hexdigest()[:10]
+    return (f'<div id="ev-dettagli" data-src="/assets/eventi-dettagli.json?v={v}" '
+            f'hidden></div>\n')
+
+
 def riga(e, today, hub=None):
     """Una riga dell'agenda: intestazione sempre visibile (miniatura, nome,
     contesto, etichette) + dettaglio che si apre al tocco."""
@@ -1231,6 +1254,19 @@ def riga(e, today, hub=None):
                   f'<a class="ev-ig" href="{f["url"]}" target="_blank" rel="noopener">'
                   f'@{esc(f["ig"])}</a></p>' if f else '')
 
+    # Il dettaglio intero NON sta nella pagina (12/12/2026): va in
+    # DETTAGLI_AGENDA, che main() scrive in DETTAGLI_PATH, e l'agenda lo carica
+    # alla prima riga aperta o alla prima ricerca. Era 1,28 MB su 2,39, cioe'
+    # la meta' di quello che teneva eventi.html sopra i 2 MB che Googlebot
+    # legge. Nella pagina resta solo «Scheda completa»: e' il link con cui
+    # Google arriva alle schede dall'agenda, e se il file non arriva e' anche
+    # quello che la riga aperta mostra.
+    det_intero = (f'<div class="event-desc">{descrizione_riga(e, today)}</div>{dove_html}'
+                  f'<div class="event-actions">{"".join(acts)}</div>{fonte_html}')
+    DETTAGLI_AGENDA[anchor] = re.sub(r'\n[ \t]*', '', det_intero)
+    det_pagina = (f'<div class="event-actions">{acts[0]}</div>'
+                  if ha_pagina(e) else '')
+
     return f'''        <article class="event-card{' is-ongoing' if ongoing else ''}" id="{anchor}" data-category="{slug}" data-province="{e['prov'].lower()}" data-start="{e['d_start'].isoformat()}" data-end="{e['d_end'].isoformat()}"{geo_attrs(e)}{free_attr(e)} style="--cat-color:{color};--cat-tint:{tint};--cat-ink:{ink}">
           <h4 class="ev-h"><button class="ev-row" type="button" aria-expanded="false" aria-controls="det-{anchor}">
             {thumb}
@@ -1241,12 +1277,7 @@ def riga(e, today, hub=None):
             </span>
             {simbolo("i-chevron-down", "icon ev-chev")}
           </button></h4>
-          <div class="ev-det" id="det-{anchor}" hidden>
-            <div class="event-desc">{descrizione_riga(e, today)}</div>{dove_html}
-            <div class="event-actions">
-              {chr(10) + '              '.join(acts)}
-            </div>{fonte_html}
-          </div>
+          <div class="ev-det" id="det-{anchor}" hidden>{det_pagina}</div>
         </article>'''
 
 
@@ -1404,6 +1435,7 @@ def intestazione_giorno(d, today):
 def render(events, hub=None):
     """Restituisce (opzioni del filtro Tipo, agenda completa)."""
     today = datetime.date.today()
+    DETTAGLI_AGENDA.clear()
     present = {bucket(e)[0] for e in events}
 
     # ── in evidenza: oggi e il primo weekend utile ──────────────────────────
@@ -11996,6 +12028,9 @@ def main():
     # adesso, se no le generate di stanotte portano la stagione di ieri.
     aggiorna_nav()
     tipo_opts, lista = render(events, hub)
+    # L'indentazione delle righe valeva ~150 KB e nel browser non fa niente:
+    # nell'agenda non c'e' testo preformattato, e un a capo resta uno spazio.
+    lista = scrivi_dettagli() + re.sub(r'\n[ \t]+', '\n', lista)
     inject(tipo_opts, lista, opzioni_provincia(events), blocco_comuni(hub, oggi),
            blocco_hero(events, oggi))
     inject_home(render_home(events), blocco_stagione(events, oggi),
