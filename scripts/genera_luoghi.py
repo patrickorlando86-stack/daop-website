@@ -2598,9 +2598,13 @@ def render(elenco, oggi, fuori_lista=(), prov=None, province=()):
     # gia' in og:site_name, e in SERP quei sette caratteri sono quelli che fanno
     # tagliare il titolo.
     titolo = f"Dove andare con i bambini in provincia di {nome_prov}"
-    descr = (f"{n} luoghi per famiglie in {comuni} comuni della provincia di {nome_prov}: "
-             "parchi, fattorie didattiche, musei, piscine, sport e spazi al chiuso. "
-             "Si filtra per comune, tipo ed età.")
+    # «Cosa fare con i bambini» in testa (12/12/2026): e' come scrivono le
+    # famiglie, piu' spesso di «dove andare», che resta nel title e nell'H1.
+    # Niente «quando piove» come promessa di un filtro (vedi sotto): «al
+    # chiuso» dice la stessa cosa senza promettere un comando.
+    descr = (f"Cosa fare con i bambini in provincia di {nome_prov}: {n} luoghi per "
+             f"famiglie in {comuni} comuni, fra parchi, fattorie didattiche, musei, "
+             "piscine e posti al chiuso.")
     # Diceva "e se piove": quel filtro e' stato tolto il 13/08/2026, e la
     # descrizione e' la riga che Google mostra - prometteva un comando che la
     # pagina non ha (corretto il 24/09/2026).
