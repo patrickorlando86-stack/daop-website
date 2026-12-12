@@ -3226,7 +3226,7 @@ def pagina_servizi(org, servizi, altri, info, css, nav, foot):
     {logo_testa}
     <span class="section-label">{G.esc(citta or 'Piemonte')} · Servizi per le famiglie</span>
     <h1>{G.esc(org)}</h1>
-    {occhiello}
+    {occhiello}{seguici_corsi(servizi)}
   </div>
 </header>
 <article class="cr-wrap" data-org="{slug}" data-org-nome="{G.esc(org)}">
@@ -3665,7 +3665,7 @@ def pagina_indice_servizi(voci, css, nav, foot, in_indice=False, prov=None,
     </div>
     <span class="section-label">{G.esc(nome_prov) + ' · ' if nome_prov else ''}Famiglie</span>
     <h1>Servizi per le famiglie{f' <em>{G.esc(dove)}</em>' if dove else ''}</h1>
-    <p>Quello che prenoti tu, quando ti serve.</p>
+    <p>Quello che prenoti tu, quando ti serve.</p>{seguici_corsi([c for _, sv, _, _ in voci for c in sv], prov)}
   </div>
 </header>
 <article class="cr-wrap">
@@ -5655,6 +5655,8 @@ def seguici_corsi(corsi, prov=None):
     sull'hub sia sulle pagine delle realta'). Con piu' province i social dicono
     «scegli la provincia» e portano a /index.html#social: un profilo preso a
     caso sarebbe quello sbagliato per chi sta in un'altra.
+    Dal 12/12 anche sulle pagine dei SERVIZI (indice, servizi-provincia-* e
+    /servizi/<realta>.html), con la stessa regola: le righe hanno 'prov'.
     """
     if prov:
         return G.blocco_seguici(prov)
