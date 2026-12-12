@@ -3406,7 +3406,7 @@ GINETTO_CSS = """
 /* Le testate centrate (schede dei luoghi sponsorizzati) li vogliono al centro. */
 .page-hero:not(.ev-hero) .ev-seg{margin-left:auto;margin-right:auto}
 .page-hero .ev-seg a.ev-seg-btn{display:flex;align-items:center;gap:10px;min-height:60px;
-  padding:9px 12px;border-radius:16px;color:#fff;text-decoration:none;line-height:1.2;
+  padding:9px 12px;border-radius:16px;color:#fff;text-decoration:none;line-height:1.2;text-align:left;
   box-shadow:0 6px 18px rgba(0,0,0,.28);transition:transform .15s,box-shadow .15s}
 .page-hero .ev-seg a.ev-seg-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.34)}
 .page-hero .ev-seg a.ev-seg-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}

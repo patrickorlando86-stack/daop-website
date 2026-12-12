@@ -272,6 +272,11 @@ Ginetto · e iscriviti alla newsletter DAOP**, Instagram e Facebook **DAOP
   portano a `/index.html#social` e dicono «scegli la provincia». Il CSS sta in
   `GINETTO_CSS` su `.page-hero`, perché le schede sponsorizzate non caricano
   `PAGINA_CSS`.
+- **E nelle pagine dei corsi** (12/12, «mettili anche nelle pagine dei corsi»):
+  in testa a `corsi.html`, alle `corsi-provincia-*` e alle pagine delle realtà in
+  `corsi/`, con `seguici_corsi()` in `genera_corsi.py`: la provincia della pagina,
+  se no quella dei corsi se sono tutti di una (oggi Cuneo), se no la versione
+  «scegli la provincia». Le pagine dei servizi restano come sono.
 - **Ginetto apre lo store del telefono** (`SEGUICI_JS`: App Store su iPhone,
   Play su Android, `ginettoapp.it` da computer o senza JS), perché l'iscrizione
   alla newsletter sta nella home dell'app. `daop-track.js` conta i due store come

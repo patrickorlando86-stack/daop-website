@@ -2895,7 +2895,7 @@ def pagina_realta(org, corsi_org, info, css, nav, foot):
     {logo_testa}
     <span class="section-label">{G.esc(citta or 'Piemonte')}{' · ' + G.esc(' · '.join(macro[:2])) if macro else ''}</span>
     <h1>{G.esc(org)}</h1>
-    {occhiello}
+    {occhiello}{seguici_corsi(corsi_org)}
   </div>
 </header>
 <article class="cr-wrap" data-org="{slug_realta(org)}" data-org-nome="{G.esc(org)}">
@@ -5645,6 +5645,26 @@ def blocco_vista(n_corsi, n_realta):
         '  </div>\n')
 
 
+def seguici_corsi(corsi, prov=None):
+    """I tre bottoni Ginetto/Instagram/Facebook in testa alle pagine dei corsi.
+
+    12/12/2026, Patrick: «mettili anche nelle pagine dei corsi». Gli stessi di
+    schede, comuni, provinciali e luoghi (G.blocco_seguici), e la provincia si
+    decide cosi': quella della pagina (/corsi-provincia-<x>.html), se no quella
+    dei corsi che la pagina mostra, se sono tutti di una (oggi Cuneo, sia
+    sull'hub sia sulle pagine delle realta'). Con piu' province i social dicono
+    «scegli la provincia» e portano a /index.html#social: un profilo preso a
+    caso sarebbe quello sbagliato per chi sta in un'altra.
+    """
+    if prov:
+        return G.blocco_seguici(prov)
+    sigle = {(c.get('prov') or '').strip().upper()
+             for c in corsi if (c.get('prov') or '').strip()}
+    if len(sigle) == 1:
+        return G.blocco_seguici(next(iter(sigle)))
+    return G.blocco_seguici_scelta()
+
+
 def render(corsi, css, nav, foot, realta=None, prov=None, porte=''):
     """La pagina: un elenco piatto di corsi, e in fondo le schede delle realta'.
 
@@ -5803,7 +5823,7 @@ def render(corsi, css, nav, foot, realta=None, prov=None, porte=''):
     </div>
     <span class="section-label">{G.esc(zona_breve) + ' · ' if zona_breve else ''}Famiglie</span>
     <h1>Corsi per bambini{f' <em>{G.esc(dove)}</em>' if dove else ''}</h1>
-    <p>{G.esc(testo_hero(corsi, dove))}</p>
+    <p>{G.esc(testo_hero(corsi, dove))}</p>{seguici_corsi(corsi, prov)}
   </div>
 </header>
 <article class="co-wrap">
