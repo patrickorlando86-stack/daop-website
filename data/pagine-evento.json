@@ -2326,6 +2326,34 @@
   "slug": "alessandria-veg-festival",
   "updated": "2026-12-14"
  },
+ "ali-di-luce-sulla-mangiatoia-segui-la-capanna-borghetto-di-borbera": {
+  "anchor": "ev-2026-12-19-ali-di-luce-sulla-mangiatoia-segui-la-capanna",
+  "categoria": "Cultura",
+  "citta": "Borghetto di Borbera",
+  "consigliato": "No",
+  "d_end": "2026-12-19",
+  "d_start": "2026-12-19",
+  "descr": "Ali di Luce sulla Mangiatoia è una tappa di «Segui la Capanna», l'itinerario tra i presepi delle Valli Borbera e Spinti: il presepe si visita all'Oasi del Kookaburra, in via Dietro gli Orti 38 a Borghetto di Borbera, sabato pomeriggio dalle 15 alle 17.",
+  "df": "19/12/2026",
+  "di": "19/12/2026",
+  "eta": "Tutte le età (famiglie)",
+  "festa": "natale",
+  "first_seen": "2026-12-14",
+  "indirizzo": "Via Dietro gli Orti 38 - Borghetto di Borbera (AL)",
+  "last_seen": "2026-12-14",
+  "lat": "44.7308921",
+  "loc": "daop_alessandria_4051163292323036969.webp",
+  "lon": "8.9453314",
+  "luogo": "Oasi del Kookaburra",
+  "manifest": "Natale in Val Borbera e Spinti",
+  "nome": "Ali di Luce sulla Mangiatoia - Segui la Capanna",
+  "ora": "15:00-17:00",
+  "prezzo": "Non indicato",
+  "prov": "AL",
+  "riga": 699,
+  "slug": "ali-di-luce-sulla-mangiatoia-segui-la-capanna-borghetto-di-borbera",
+  "updated": "2026-12-14"
+ },
  "alice-nel-paese-delle-meraviglie-teatro-alfieri-asti": {
   "anchor": "ev-2026-12-20-alice-nel-paese-delle-meraviglie-teatro-alfieri",
   "categoria": "Spettacolo",
@@ -5092,7 +5120,7 @@
   "ora": "18:00",
   "prezzo": "Non indicato",
   "prov": "AT",
-  "riga": 714,
+  "riga": 713,
   "slug": "aspettando-il-natale-costigliole-d-asti",
   "updated": "2026-12-14"
  },
@@ -5689,7 +5717,7 @@
   "ora": "21:00",
   "prezzo": "Ingresso libero",
   "prov": "AL",
-  "riga": 704,
+  "riga": 703,
   "slug": "auguri-in-piazza-pro-loco-di-sale",
   "updated": "2026-12-14"
  },
@@ -13501,7 +13529,7 @@
   "ora": "21:00",
   "prezzo": "Non indicato",
   "prov": "AT",
-  "riga": 717,
+  "riga": 716,
   "slug": "concerto-dell-epifania-complesso-bandistico-costig-costigliole-d-asti",
   "updated": "2026-12-14"
  },
@@ -17307,7 +17335,7 @@
   "ora": "20:30",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 705,
+  "riga": 704,
   "slug": "edizione-del-presepe-vivente-di-capriata-d-orba",
   "updated": "2026-12-14"
  },
@@ -21651,7 +21679,7 @@
   "ora": "vari",
   "prezzo": "Gratuito",
   "prov": "AL",
-  "riga": 703,
+  "riga": 702,
   "slug": "festa-di-natale-a-molino-dei-torti",
   "updated": "2026-12-14"
  },
@@ -21736,6 +21764,7 @@
   "prezzo": "Non indicato",
   "prov": "AL",
   "riga": 701,
+  "ritirata": "2026-12-14",
   "slug": "festa-di-natale-kamishibai-laboratorio-didattico-bosio",
   "updated": "2026-12-14"
  },
@@ -32145,7 +32174,7 @@
   "ora": "da verificare",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 707,
+  "riga": 706,
   "slug": "il-tuo-selfie-con-babbo-natale-centro-serravalle-serravalle-scrivia",
   "updated": "2026-12-14"
  },
@@ -34005,7 +34034,7 @@
   "ora": "21:30",
   "prezzo": "Non indicato",
   "prov": "AT",
-  "riga": 719,
+  "riga": 717,
   "slug": "l-incantesimo-di-natale-san-martino-alfieri",
   "updated": "2026-12-14"
  },
@@ -39031,7 +39060,7 @@
   "ora": "da verificare",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 706,
+  "riga": 705,
   "slug": "le-magiche-storie-di-natale-serravalle-scrivia",
   "updated": "2026-12-14"
  },
@@ -44731,7 +44760,7 @@
   "ora": "21:00",
   "prezzo": "Gratuito",
   "prov": "AT",
-  "riga": 715,
+  "riga": 714,
   "slug": "messa-della-vigilia-costigliole-d-asti",
   "updated": "2026-12-14"
  },
@@ -45266,7 +45295,7 @@
   "ora": "14:30",
   "prezzo": "Non indicato",
   "prov": "AT",
-  "riga": 711,
+  "riga": 710,
   "slug": "missione-presepe-biblioteca-comunale-bubbio",
   "updated": "2026-12-14"
  },
@@ -45629,7 +45658,7 @@
   "ora": "vari",
   "prezzo": "Ingresso libero",
   "prov": "AT",
-  "riga": 710,
+  "riga": 709,
   "slug": "mostra-dei-presepi-bubbio",
   "updated": "2026-12-14"
  },
@@ -47565,6 +47594,7 @@
   "prezzo": "Non indicato",
   "prov": "AL",
   "riga": 699,
+  "ritirata": "2026-12-14",
   "slug": "natale-in-val-borbera-e-spinti-borghetto-di-borbera",
   "updated": "2026-12-14"
  },
@@ -47620,7 +47650,7 @@
   "ora": "da verificare",
   "prezzo": "Non indicato",
   "prov": "AT",
-  "riga": 720,
+  "riga": 718,
   "slug": "natale-montaldese-pro-loco-montaldo-scarampi",
   "updated": "2026-12-14"
  },
@@ -47877,7 +47907,7 @@
   "ora": "vari",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 702,
+  "riga": 701,
   "slug": "natale-un-magico-panorama-alessandria",
   "updated": "2026-12-14"
  },
@@ -54620,7 +54650,7 @@
   "ora": "vari",
   "prezzo": "Ingresso libero",
   "prov": "AL",
-  "riga": 708,
+  "riga": 707,
   "slug": "presepe-vivente-mirabello-monferrato",
   "updated": "2026-12-14"
  },
@@ -58475,7 +58505,7 @@
   "ora": "15:00",
   "prezzo": "Ingresso libero",
   "prov": "AT",
-  "riga": 712,
+  "riga": 711,
   "slug": "saltinpiazza-winter-aspettando-natale-viarigi",
   "updated": "2026-12-14"
  },
@@ -58984,6 +59014,7 @@
   "prezzo": "Ingresso libero",
   "prov": "AT",
   "riga": 718,
+  "ritirata": "2026-12-14",
   "slug": "santa-messa-di-natale-chiesa-s-bartolomeo-valfenera",
   "updated": "2026-12-14"
  },
@@ -63631,7 +63662,7 @@
   "ora": "20:30",
   "prezzo": "Non indicato",
   "prov": "AT",
-  "riga": 713,
+  "riga": 712,
   "slug": "tombola-benefica-costigliole-d-asti",
   "updated": "2026-12-14"
  },
@@ -63659,7 +63690,7 @@
   "ora": "20:00",
   "prezzo": "Non indicato",
   "prov": "AT",
-  "riga": 716,
+  "riga": 715,
   "slug": "tombola-benefica-di-santo-stefano-costigliole-d-asti",
   "updated": "2026-12-14"
  },
@@ -67680,7 +67711,7 @@
   "ora": "14:00",
   "prezzo": "Ingresso libero",
   "prov": "AT",
-  "riga": 709,
+  "riga": 708,
   "slug": "villaggio-di-natale-comune-di-bubbio",
   "updated": "2026-12-14"
  },
