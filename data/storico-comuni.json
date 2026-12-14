@@ -277,6 +277,17 @@
     "pagina": true,
     "ultima": "2026-12-24"
    },
+   "letture-sotto-l-albero-con-caff-libro-junior-acqui-terme": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Sala Ex Kaimano",
+    "manifest": "Dolce Natale ad Acqui Terme",
+    "nome": "Letture sotto l'albero con Caff&libro junior",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-19"
+   },
    "librando-mercatino-del-libro-acqui-terme": {
     "anni": [
      2026
@@ -1493,6 +1504,17 @@
     "pagina": true,
     "ultima": "2026-12-01"
    },
+   "chiamata-ai-balocchi-babbo-natale-sceglie-la-mobil-alessandria": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Chiostro di Santa Maria di Castello",
+    "manifest": "",
+    "nome": "Chiamata ai Balocchi - Babbo Natale sceglie la mobilità sostenibile",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-19"
+   },
    "chiamata-alla-parata-alessandria-giro-di-ruota": {
     "anni": [
      2026
@@ -2130,6 +2152,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-08-01"
+   },
+   "natale-un-magico-panorama-alessandria": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Centro Commerciale Panorama",
+    "manifest": "Natale, un magico Panorama",
+    "nome": "Natale, un magico Panorama",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-19"
    },
    "nel-bosco-di-lorien-gruppo-di-giochi-di-ruolo-asso-alessandria": {
     "anni": [
@@ -4695,6 +4728,17 @@
     "pagina": true,
     "ultima": "2026-12-20"
    },
+   "natale-in-val-borbera-e-spinti-borghetto-di-borbera": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Oasi del Kookaburra",
+    "manifest": "Natale in Val Borbera e Spinti",
+    "nome": "Natale in Val Borbera e Spinti",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-19"
+   },
    "pranzo-e-merenda-con-babbo-natale-borghetto-di-borbera": {
     "anni": [
      2026
@@ -4955,6 +4999,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-08-19"
+   },
+   "festa-di-natale-kamishibai-laboratorio-didattico-bosio": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Sede Istituzionale Aree Protette Appennino Piemontese",
+    "manifest": "",
+    "nome": "Festa di Natale - Kamishibai, Laboratorio didattico",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-16"
    },
    "kamishibai-laboratorio-didattico-ecomuseo-cascina-bosio": {
     "anni": [
@@ -6019,6 +6074,39 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-10-25"
+   },
+   "missione-presepe-biblioteca-comunale-bubbio": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Biblioteca Comunale",
+    "manifest": "Un giorno di Natale",
+    "nome": "Missione Presepe! - Biblioteca Comunale",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-20"
+   },
+   "mostra-dei-presepi-bubbio": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Chiesa dei Battuti",
+    "manifest": "Un giorno di Natale",
+    "nome": "Mostra dei Presepi",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-20"
+   },
+   "villaggio-di-natale-comune-di-bubbio": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza del paese",
+    "manifest": "Un giorno di Natale",
+    "nome": "Villaggio di Natale - Comune di Bubbio",
+    "organizza": "Comune di Bubbio",
+    "pagina": true,
+    "ultima": "2026-12-20"
    }
   },
   "nome": "Bubbio",
@@ -7069,6 +7157,28 @@
  },
  "capriatadorba": {
   "eventi": {
+   "edizione-del-presepe-vivente-di-capriata-d-orba": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Campo Sportivo (punto di partenza navetta)",
+    "manifest": "",
+    "nome": "40ª edizione del Presepe Vivente di Capriata d'Orba",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-24"
+   },
+   "insieme-a-te-chiedi-all-esperto-capriata-d-orba": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Biblioteca E. Brizzolesi di Capriata d'Orba",
+    "manifest": "Insieme a Te - Incontri tra mamme papà e bebè",
+    "nome": "Insieme a Te - Chiedi all'esperto",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-19"
+   },
    "mercatino-di-natale-magia-ed-emozioni-delle-feste-capriata-d-orba": {
     "anni": [
      2026
@@ -7398,6 +7508,17 @@
     "pagina": true,
     "ultima": "2026-10-18"
    },
+   "natale-a-carrosio-pro-loco-carrosio": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Salone Ex Asilo",
+    "manifest": "",
+    "nome": "Natale a Carrosio - Pro Loco Carrosio",
+    "organizza": "Pro Loco Carrosio",
+    "pagina": true,
+    "ultima": "2026-12-20"
+   },
    "vediamoci-al-parco-centro-per-le-famiglie-villa-zu-carrosio": {
     "anni": [
      2026
@@ -7631,6 +7752,17 @@
  },
  "casaleggioboiro": {
   "eventi": {
+   "canto-di-natale-di-charles-dickens-la-piccola-comp-casaleggio-boiro": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Biblioteca di Casaleggio Boiro",
+    "manifest": "",
+    "nome": "Canto di Natale di Charles Dickens - La Piccola Compagnia dell'Assenzio",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-19"
+   },
    "concerto-di-natale-freedom-sisters-gospel-choir-casaleggio-boiro": {
     "anni": [
      2026
@@ -7713,6 +7845,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-11-28"
+   },
+   "elleboro-la-rosa-di-natale-casale-monferrato": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Biblioteca delle Ragazze e dei Ragazzi Emanuele Luzzati",
+    "manifest": "Dicembre in Biblioteca",
+    "nome": "Elleboro – la rosa di Natale",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-22"
    },
    "festa-del-tartufo-bianco-del-monferrato-casale-monferrato": {
     "anni": [
@@ -7857,6 +8000,17 @@
     "pagina": true,
     "ultima": "2026-11-29"
    },
+   "lettori-voraci-casale-monferrato": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Biblioteca delle Ragazze e dei Ragazzi Emanuele Luzzati",
+    "manifest": "Dicembre in Biblioteca",
+    "nome": "Lettori voraci 2026",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-17"
+   },
    "mercatini-botteghe-storiche-casale-monferrato": {
     "anni": [
      2026
@@ -7889,6 +8043,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-13"
+   },
+   "nati-per-leggere-con-i-raccontastorie-casale-monferrato": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Biblioteca delle Ragazze e dei Ragazzi Emanuele Luzzati",
+    "manifest": "Dicembre in Biblioteca",
+    "nome": "Nati per Leggere con i raccontastorie",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-05"
    },
    "non-sono-pronta-attraversare-piccoli-e-grandi-camb-casale-monferrato": {
     "anni": [
@@ -7989,6 +8154,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-11-19"
+   },
+   "storie-per-le-feste-casale-monferrato": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Biblioteca delle Ragazze e dei Ragazzi Emanuele Luzzati",
+    "manifest": "Dicembre in Biblioteca",
+    "nome": "Storie per le feste!",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-15"
    },
    "teatro-in-inglese-con-kids-us-around-the-world-bib-casale-monferrato": {
     "anni": [
@@ -11768,6 +11944,17 @@
  },
  "costiglioledasti": {
   "eventi": {
+   "aspettando-il-natale-costigliole-d-asti": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Chiesa parrocchiale di Costigliole",
+    "manifest": "Natale a Costigliole d'Asti",
+    "nome": "Aspettando il Natale",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-20"
+   },
    "castelli-aperti-a-ferragosto-castello-di-rora-costigliole-d-asti": {
     "anni": [
      2026
@@ -11778,6 +11965,17 @@
     "organizza": "",
     "pagina": false,
     "ultima": "2026-08-15"
+   },
+   "concerto-dell-epifania-complesso-bandistico-costig-costigliole-d-asti": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Chiesa parrocchiale di Costigliole",
+    "manifest": "Natale a Costigliole d'Asti",
+    "nome": "Concerto dell'Epifania - Complesso Bandistico Costigliolese",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-05"
    },
    "il-castello-di-natale-costigliole-d-asti": {
     "anni": [
@@ -11800,6 +11998,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-05"
+   },
+   "messa-della-vigilia-costigliole-d-asti": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Chiese parrocchiali di Costigliole, Motta e Boglietto",
+    "manifest": "Natale a Costigliole d'Asti",
+    "nome": "Messa della Vigilia",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-24"
    },
    "natale-in-biblioteca-costigliole-d-asti": {
     "anni": [
@@ -11833,6 +12042,28 @@
     "organizza": "Pro Loco Motta di Costigliole d'Asti",
     "pagina": true,
     "ultima": "2026-09-27"
+   },
+   "tombola-benefica-costigliole-d-asti": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Oratorio di Costigliole - Cenacolo",
+    "manifest": "Natale a Costigliole d'Asti",
+    "nome": "Tombola benefica",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-19"
+   },
+   "tombola-benefica-di-santo-stefano-costigliole-d-asti": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Salone dell'Oratorio di Boglietto",
+    "manifest": "Natale a Costigliole d'Asti",
+    "nome": "Tombola benefica di Santo Stefano",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-26"
    },
    "un-albero-per-ogni-bambino-comune-di-costigliole-d-costigliole-d-asti": {
     "anni": [
@@ -16463,6 +16694,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-09-20"
+   },
+   "presepe-vivente-mirabello-monferrato": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Marconi",
+    "manifest": "Presepe Vivente - Mirabello Monferrato",
+    "nome": "Presepe Vivente - Mirabello Monferrato",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-24"
    }
   },
   "nome": "Mirabello Monferrato",
@@ -16538,6 +16780,23 @@
    }
   },
   "nome": "Molare",
+  "prov": "AL"
+ },
+ "molinodeitorti": {
+  "eventi": {
+   "festa-di-natale-a-molino-dei-torti": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Chiesa S. Maria delle Grazie",
+    "manifest": "Festa di Natale a Molino dei Torti",
+    "nome": "Festa di Natale a Molino dei Torti",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-20"
+   }
+  },
+  "nome": "Molino dei Torti",
   "prov": "AL"
  },
  "mombarcaro": {
@@ -17764,6 +18023,23 @@
   },
   "nome": "Montaldo Bormida",
   "prov": "AL"
+ },
+ "montaldoscarampi": {
+  "eventi": {
+   "natale-montaldese-pro-loco-montaldo-scarampi": {
+    "anni": [
+     2026
+    ],
+    "luogo": "",
+    "manifest": "",
+    "nome": "Natale Montaldese - Pro Loco Montaldo Scarampi",
+    "organizza": "Pro Loco Montaldo Scarampi",
+    "pagina": true,
+    "ultima": "2026-12-24"
+   }
+  },
+  "nome": "Montaldo Scarampi",
+  "prov": "AT"
  },
  "montecastello": {
   "eventi": {
@@ -21672,6 +21948,17 @@
     "pagina": true,
     "ultima": "2026-10-03"
    },
+   "le-letture-del-sabato-pasturana": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Biblioteca Comunale E. Arecco",
+    "manifest": "Le Letture del Sabato",
+    "nome": "Le Letture del Sabato",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-19"
+   },
    "le-letture-del-sabato-tornati-a-scuola-pasturana": {
     "anni": [
      2026
@@ -23339,6 +23626,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-11-21"
+   },
+   "eventi-di-dicembre-biblioteca-comunale-g-s-p-raite-quargnento": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Biblioteca Comunale G. S. P. Raiteri",
+    "manifest": "Eventi di Dicembre - Biblioteca Comunale G. S. P. Raiteri",
+    "nome": "Eventi di Dicembre - Biblioteca Comunale G. S. P. Raiteri",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-19"
    },
    "halloween-dei-piccoli-biblioteca-g-s-p-raiteri-quargnento": {
     "anni": [
@@ -25018,6 +25316,17 @@
  },
  "sale": {
   "eventi": {
+   "auguri-in-piazza-pro-loco-di-sale": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Verdi",
+    "manifest": "",
+    "nome": "Auguri in Piazza - Pro Loco di Sale",
+    "organizza": "Pro Loco di Sale",
+    "pagina": true,
+    "ultima": "2026-12-24"
+   },
    "autunno-in-biblioteca-sale": {
     "anni": [
      2026
@@ -25039,6 +25348,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-16"
+   },
+   "presepi-di-classe-gli-amici-di-santa-maria-e-san-s-sale": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Santa Maria",
+    "manifest": "",
+    "nome": "Presepi di Classe 2026 - Gli Amici di Santa Maria e San Siro",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-19"
    },
    "sale-in-zucca-pro-loco-di-sale": {
     "anni": [
@@ -26175,6 +26495,17 @@
  },
  "sanmartinoalfieri": {
   "eventi": {
+   "l-incantesimo-di-natale-san-martino-alfieri": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Chiesa di San Martino Alfieri",
+    "manifest": "",
+    "nome": "L'incantesimo di Natale",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-24"
+   },
    "la-mia-divina-commedia-associazione-culturale-per-san-martino-alfieri": {
     "anni": [
      2026
@@ -27285,6 +27616,17 @@
     "pagina": true,
     "ultima": "2026-11-14"
    },
+   "a-natale-siamo-tutti-piu-serravalle-scrivia": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Centro Serravalle",
+    "manifest": "",
+    "nome": "A Natale Siamo Tutti Più...?",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-19"
+   },
    "accensione-dell-albero-di-natale-serravalle-design-serravalle-scrivia": {
     "anni": [
      2026
@@ -27384,6 +27726,17 @@
     "pagina": true,
     "ultima": "2026-10-31"
    },
+   "il-tuo-selfie-con-babbo-natale-centro-serravalle-serravalle-scrivia": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Centro Serravalle",
+    "manifest": "",
+    "nome": "Il Tuo Selfie con Babbo Natale - Centro Serravalle",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-24"
+   },
    "la-banda-di-tutti-consulta-pari-opportunita-lumina-serravalle-scrivia": {
     "anni": [
      2026
@@ -27438,6 +27791,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-08"
+   },
+   "le-magiche-storie-di-natale-serravalle-scrivia": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Centro Serravalle",
+    "manifest": "",
+    "nome": "Le Magiche Storie di Natale",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-23"
    },
    "mandala-di-natale-con-la-natura-consulta-pari-oppo-serravalle-scrivia": {
     "anni": [
@@ -27515,6 +27879,18 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-10-30"
+   },
+   "topini-di-biblioteca-christmas-edition-con-jolanda-serravalle-scrivia": {
+    "anni": [
+     2026,
+     2027
+    ],
+    "luogo": "Biblioteca Comunale R. Allegri",
+    "manifest": "Topini di Biblioteca - Christmas Edition",
+    "nome": "Topini di Biblioteca - Christmas Edition con Jolanda: Laboratorio di burattini",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-05"
    }
   },
   "nome": "Serravalle Scrivia",
@@ -28204,6 +28580,18 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2027-01-16"
+   },
+   "presepi-da-tutto-il-mondo-mostra-itinerante-comune-terruggia": {
+    "anni": [
+     2026,
+     2027
+    ],
+    "luogo": "Teatro Le Muse",
+    "manifest": "Presepi da Tutto il Mondo",
+    "nome": "Presepi da Tutto il Mondo - Mostra Itinerante - Comune di Terruggia",
+    "organizza": "Comune di Terruggia",
+    "pagina": true,
+    "ultima": "2027-01-06"
    },
    "terruggia-halloween": {
     "anni": [
@@ -29544,6 +29932,17 @@
     "pagina": true,
     "ultima": "2026-10-24"
    },
+   "santa-messa-di-natale-chiesa-s-bartolomeo-valfenera": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Chiesa S. Bartolomeo",
+    "manifest": "Natale a Valfenera 2026",
+    "nome": "Santa Messa di Natale - Chiesa S. Bartolomeo",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-24"
+   },
    "santa-messa-di-natale-e-falo-con-vin-brule-pro-loc-valfenera": {
     "anni": [
      2026
@@ -29994,6 +30393,17 @@
     "organizza": "",
     "pagina": false,
     "ultima": "2026-08-28"
+   },
+   "saltinpiazza-winter-aspettando-natale-viarigi": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza del paese",
+    "manifest": "",
+    "nome": "SaltinPiazza Winter - Aspettando Natale",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-19"
    }
   },
   "nome": "Viarigi",
@@ -30303,6 +30713,17 @@
  },
  "villalvernia": {
   "eventi": {
+   "mercatini-di-natale-villalvernia": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Sichaldi",
+    "manifest": "Mercatini di Natale - Villalvernia 2026",
+    "nome": "Mercatini di Natale - Villalvernia 2026",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-19"
+   },
    "un-albero-per-ogni-nato-comune-di-villalvernia": {
     "anni": [
      2026
