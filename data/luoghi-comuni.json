@@ -121,7 +121,7 @@
  },
  "c-al-capriata-d-orba": {
   "comune": "Capriata d'Orba",
-  "n": 2,
+  "n": 3,
   "pagina": "/luoghi-provincia-alessandria.html",
   "prov": "AL"
  },
@@ -169,7 +169,7 @@
  },
  "c-al-casaleggio-boiro": {
   "comune": "Casaleggio Boiro",
-  "n": 2,
+  "n": 3,
   "pagina": "/luoghi-provincia-alessandria.html",
   "prov": "AL"
  },
@@ -715,6 +715,12 @@
  },
  "c-at-belveglio": {
   "comune": "Belveglio",
+  "n": 1,
+  "pagina": "/luoghi-provincia-asti.html",
+  "prov": "AT"
+ },
+ "c-at-bubbio": {
+  "comune": "Bubbio",
   "n": 1,
   "pagina": "/luoghi-provincia-asti.html",
   "prov": "AT"
