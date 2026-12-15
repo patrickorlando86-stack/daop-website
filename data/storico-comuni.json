@@ -3837,6 +3837,17 @@
     "pagina": true,
     "ultima": "2026-10-11"
    },
+   "la-via-dei-presepi-esposizione-presepi-artigianali-bagnasco": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Via Fossato e Sant'Antonio",
+    "manifest": "Presepe Vivente di Bagnasco 2026",
+    "nome": "La Via dei Presepi - Esposizione Presepi Artigianali",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-06"
+   },
    "presepe-vivente-di-bagnasco-sacra-rappresentazione": {
     "anni": [
      2026
@@ -3858,6 +3869,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-24"
+   },
+   "sacra-rappresentazione-presepe-vivente-di-bagnasco": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Centro Storico di Bagnasco",
+    "manifest": "Presepe Vivente di Bagnasco 2026",
+    "nome": "Sacra Rappresentazione - Presepe Vivente di Bagnasco",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-27"
    },
    "storie-con-la-coda-bagnasco": {
     "anni": [
@@ -4311,6 +4333,17 @@
  },
  "beinette": {
   "eventi": {
+   "canzoni-sotto-l-albero-ensemble-del-giglio-beinette": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Chiesa Parrocchiale di Beinette",
+    "manifest": "",
+    "nome": "Canzoni sotto l'albero - Ensemble del Giglio",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-19"
+   },
    "giochi-della-tradizione-l-albero-del-macrame-beinette": {
     "anni": [
      2026
@@ -5897,6 +5930,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-27"
+   },
+   "re-cantarane-e-la-lettera-di-babbo-natale-la-compa-bra": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Biblioteca Civica Giovanni Arpino di Bra",
+    "manifest": "",
+    "nome": "Re Cantarane e la lettera di Babbo Natale - La Compagnia di Cantarane",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-17"
    },
    "realizzazione-di-un-portacandela-the-play-lab-bra": {
     "anni": [
@@ -7681,6 +7725,23 @@
    }
   },
   "nome": "Carrù",
+  "prov": "CN"
+ },
+ "cartignano": {
+  "eventi": {
+   "alla-scoperta-delle-stelle-con-il-planetario-starl-cartignano": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Struttura Polivalente",
+    "manifest": "",
+    "nome": "Alla scoperta delle stelle con il planetario StarLab",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-19"
+   }
+  },
+  "nome": "Cartignano",
   "prov": "CN"
  },
  "cartosio": {
@@ -10665,6 +10726,28 @@
  },
  "cavallermaggiore": {
   "eventi": {
+   "mercatini-di-natale-e-della-befana-cavallermaggiore": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Ala Comunale - Piazza Vittorio Emanuele",
+    "manifest": "Mercatini di Natale e della Befana",
+    "nome": "Mercatini di Natale e della Befana",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-19"
+   },
+   "mercatini-di-natale-e-della-befana-pro-loco-cavall-cavallermaggiore": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Ala Comunale - Piazza Vittorio Emanuele",
+    "manifest": "Mercatini di Natale e della Befana",
+    "nome": "Mercatini di Natale e della Befana - Pro Loco Cavallermaggiore",
+    "organizza": "Pro Loco Cavallermaggiore",
+    "pagina": true,
+    "ultima": "2027-01-06"
+   },
    "nati-per-leggere-cavallermaggiore": {
     "anni": [
      2026
@@ -11154,6 +11237,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-10-31"
+   },
+   "storie-per-scaldare-le-orecchie-chiusa-di-pesio": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Biblioteca Civica Ezio Alberione",
+    "manifest": "",
+    "nome": "Storie per Scaldare le Orecchie",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-30"
    }
   },
   "nome": "Chiusa di Pesio",
@@ -13036,6 +13130,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-11"
+   },
+   "natale-a-confreria-amici-di-confreria-asd-cuneo": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Palestrina di Confreria",
+    "manifest": "",
+    "nome": "Natale a Confreria - Amici di Confreria ASD",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-20"
    },
    "natale-al-borgo-cuneo": {
     "anni": [
@@ -15677,6 +15782,17 @@
     "pagina": true,
     "ultima": "2026-11-22"
    },
+   "tombolata-di-natale-pro-loco-lagnasco": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Centro Incontri",
+    "manifest": "",
+    "nome": "Tombolata di Natale - Pro Loco Lagnasco",
+    "organizza": "Pro Loco Lagnasco",
+    "pagina": true,
+    "ultima": "2026-12-18"
+   },
    "vivi-il-pony-in-coppia-ippica-saluzzese-lagnasco": {
     "anni": [
      2026
@@ -17286,6 +17402,17 @@
  },
  "mondovi": {
   "eventi": {
+   "adolescenza-alle-porte-posso-fare-una-domanda-mondovi": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Asilo Nido Comunale Nidomondo",
+    "manifest": "Posso fare una domanda?",
+    "nome": "Adolescenza alle porte - Posso fare una domanda?",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-04-17"
+   },
    "all-ombra-di-un-racconto-ludofavole-d-autunno-mondovi": {
     "anni": [
      2026
@@ -17473,6 +17600,17 @@
     "pagina": true,
     "ultima": "2026-12-05"
    },
+   "il-diritto-al-tempo-della-rielaborazione-posso-far-mondovi": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Asilo Nido Comunale Nidomondo",
+    "manifest": "Posso fare una domanda?",
+    "nome": "Il diritto al tempo della rielaborazione - Posso fare una domanda?",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-02-27"
+   },
    "il-principe-tessitore-e-altre-storie-principesche-mondovi": {
     "anni": [
      2026
@@ -17494,6 +17632,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-12"
+   },
+   "il-sonno-autonomo-una-conquista-posso-fare-una-dom-mondovi": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Asilo Nido Comunale Nidomondo",
+    "manifest": "Posso fare una domanda?",
+    "nome": "Il sonno autonomo, una conquista? - Posso fare una domanda?",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-16"
    },
    "incontra-babbo-natale-mondovicino-centro-commercia": {
     "anni": [
@@ -17604,6 +17753,28 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-10-31"
+   },
+   "le-nuove-autonomie-e-le-nuove-liberta-posso-fare-u-mondovi": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Asilo Nido Comunale Nidomondo",
+    "manifest": "Posso fare una domanda?",
+    "nome": "Le nuove autonomie e le nuove libertà - Posso fare una domanda?",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-30"
+   },
+   "lo-sviluppo-motorio-dai-primi-movimenti-alle-lungh-mondovi": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Asilo Nido Comunale Nidomondo",
+    "manifest": "Posso fare una domanda?",
+    "nome": "Lo sviluppo motorio: dai primi movimenti alle lunghe corse - Posso fare una domanda?",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-03-13"
    },
    "mettiamoci-in-gioco-da-10-a-99-anni-cul-dur-ferun-mondovi": {
     "anni": [
@@ -17802,6 +17973,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-10-31"
+   },
+   "tutti-a-tavola-posso-fare-una-domanda-mondovi": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Asilo Nido Comunale Nidomondo",
+    "manifest": "Posso fare una domanda?",
+    "nome": "Tutti a tavola! - Posso fare una domanda?",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-02-13"
    },
    "tutti-i-colori-della-cultura-kids-mondovi": {
     "anni": [
@@ -18859,6 +19041,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-09-17"
+   },
+   "spettacolo-di-natale-oratorio-di-moretta": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Cascina San Giovanni",
+    "manifest": "",
+    "nome": "Spettacolo di Natale - Oratorio di Moretta",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-22"
    },
    "sport-shop-moretta": {
     "anni": [
@@ -21206,6 +21399,39 @@
  },
  "ostana": {
   "eventi": {
+   "caccia-alle-masche-per-famiglie-ostana": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Rifugio Galaberna",
+    "manifest": "Natale a Ostana",
+    "nome": "Caccia alle Masche per Famiglie",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-02"
+   },
+   "chantar-e-dancar-alla-scoperta-degli-strumenti-occ-ostana": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Lou Pourtoun St. Antonio",
+    "manifest": "Natale a Ostana",
+    "nome": "Chantar e Dançar: Alla Scoperta degli Strumenti Occitani - Laboratorio Musicale di Luca Pellegrino",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-04"
+   },
+   "chapalo-chapalo-tradizionale-festa-della-cattura-d-ostana": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Ala Comunale",
+    "manifest": "Natale a Ostana",
+    "nome": "Chapalo Chapalo - Tradizionale Festa della Cattura di Masca e Mascone",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-02"
+   },
    "halloween-al-rifugio-galaberna-ostana": {
     "anni": [
      2026
@@ -21217,6 +21443,17 @@
     "pagina": true,
     "ultima": "2026-10-31"
    },
+   "laboratorio-di-lettura-animata-per-bambini-ostana": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Rifugio Galaberna",
+    "manifest": "Natale a Ostana",
+    "nome": "Laboratorio di Lettura Animata per Bambini",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-29"
+   },
    "ostana-foliage-rifugio-galaberna-ostana": {
     "anni": [
      2026
@@ -21227,6 +21464,28 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-10-10"
+   },
+   "ostanimata-cartoni-animati-natalizi-con-merenda-ostana": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Lou Pourtoun St. Antonio",
+    "manifest": "Natale a Ostana",
+    "nome": "Ostanimata - Cartoni Animati Natalizi con Merenda",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-28"
+   },
+   "ostanimata-presenta-cartoni-animati-natalizi-con-m-ostana": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Lou Pourtoun St. Antonio",
+    "manifest": "Natale a Ostana",
+    "nome": "Ostanimata presenta Cartoni Animati Natalizi con Merenda",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-05"
    }
   },
   "nome": "Ostana",
@@ -23622,6 +23881,17 @@
     "pagina": true,
     "ultima": "2026-12-12"
    },
+   "babbo-natale-si-ferma-a-priocca-in-biblioteca": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Biblioteca di Priocca",
+    "manifest": "",
+    "nome": "Babbo Natale si ferma a Priocca... in Biblioteca",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-18"
+   },
    "cena-del-contadino-pro-loco-di-priocca": {
     "anni": [
      2026
@@ -25758,6 +26028,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-06"
+   },
+   "cantar-la-stella-sampeyre": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza del paese",
+    "manifest": "Cantar la Stella",
+    "nome": "Cantar la Stella",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-19"
    },
    "fiera-di-san-michele-sagra-delle-raviole-sampeyre": {
     "anni": [
@@ -28526,6 +28807,17 @@
     "pagina": true,
     "ultima": "2026-12-10"
    },
+   "natale-in-musica-scuola-primaria-di-tarantasca": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Salone Polivalente di Tarantasca",
+    "manifest": "",
+    "nome": "Natale in Musica - Scuola Primaria di Tarantasca",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-18"
+   },
    "tara-che-bugia-gruppo-eventi-tarantasca": {
     "anni": [
      2026
@@ -30724,6 +31016,17 @@
  },
  "villafalletto": {
   "eventi": {
+   "cena-di-natale-dei-bambini-pro-loco-villafalletto": {
+    "anni": [
+     2026
+    ],
+    "luogo": "PGF",
+    "manifest": "",
+    "nome": "Cena di Natale dei Bambini - Pro Loco Villafalletto",
+    "organizza": "Pro Loco Villafalletto",
+    "pagina": true,
+    "ultima": "2026-12-22"
+   },
    "hallowvill-il-villaggio-da-brivido-villafalletto": {
     "anni": [
      2026
@@ -30734,6 +31037,28 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-10-30"
+   },
+   "la-fabbrica-delle-ghirlande-villafalletto": {
+    "anni": [
+     2026
+    ],
+    "luogo": "",
+    "manifest": "",
+    "nome": "La Fabbrica delle Ghirlande",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-19"
+   },
+   "xmasvill-villafalletto": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Mazzini",
+    "manifest": "XmasVill",
+    "nome": "XmasVill",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-19"
    }
   },
   "nome": "Villafalletto",
@@ -31077,6 +31402,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-09-19"
+   },
+   "l-accademia-dei-genitori-villanova-mondovi": {
+    "anni": [
+     2027
+    ],
+    "luogo": "",
+    "manifest": "L'Accademia dei Genitori",
+    "nome": "L'Accademia dei Genitori",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-02-26"
    },
    "natale-a-villa-villanova-mondovi": {
     "anni": [
