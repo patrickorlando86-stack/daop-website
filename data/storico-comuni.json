@@ -687,6 +687,17 @@
     "pagina": true,
     "ultima": "2026-11-01"
    },
+   "fun-day-kids-us-alba": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Kids&Us Alba Scuola di Inglese",
+    "manifest": "",
+    "nome": "Fun Day - Kids&Us Alba",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-05"
+   },
    "gallerie-da-brivido-gallerie-del-territorio-alba": {
     "anni": [
      2026
@@ -12543,14 +12554,15 @@
    },
    "capodanno-in-fattoria-musi-di-lana-cuneo": {
     "anni": [
-     2025
+     2025,
+     2026
     ],
     "luogo": "Fattoria per Grandi e Piccini",
     "manifest": "",
     "nome": "Capodanno in Fattoria - Musi di Lana",
     "organizza": "",
     "pagina": true,
-    "ultima": "2025-12-31"
+    "ultima": "2026-12-31"
    },
    "cena-di-natale-con-dj-set-cuneo": {
     "anni": [
