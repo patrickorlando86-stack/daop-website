@@ -8762,7 +8762,7 @@
   "ora": "10:00",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 733,
+  "riga": 731,
   "slug": "caccia-alle-masche-per-famiglie-ostana",
   "updated": "2026-12-15"
  },
@@ -9586,7 +9586,7 @@
   "ora": "21:00",
   "prezzo": "Ingresso libero",
   "prov": "CN",
-  "riga": 724,
+  "riga": 723,
   "slug": "canzoni-sotto-l-albero-ensemble-del-giglio-beinette",
   "updated": "2026-12-15"
  },
@@ -11707,7 +11707,7 @@
   "ora": "19:15-23:30",
   "prezzo": "Ad offerta libera",
   "prov": "CN",
-  "riga": 725,
+  "riga": 724,
   "slug": "cena-di-natale-dei-bambini-pro-loco-villafalletto",
   "updated": "2026-12-15"
  },
@@ -12215,7 +12215,7 @@
   "ora": "14:30",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 734,
+  "riga": 732,
   "slug": "chapalo-chapalo-tradizionale-festa-della-cattura-d-ostana",
   "updated": "2026-12-15"
  },
@@ -35260,6 +35260,7 @@
   "prezzo": "Non indicato",
   "prov": "CN",
   "riga": 723,
+  "ritirata": "2026-12-15",
   "slug": "la-fabbrica-delle-ghirlande-villafalletto",
   "updated": "2026-12-15"
  },
@@ -36886,7 +36887,7 @@
   "ora": "vari",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 728,
+  "riga": 726,
   "slug": "la-via-dei-presepi-esposizione-presepi-artigianali-bagnasco",
   "updated": "2026-12-15"
  },
@@ -38068,7 +38069,7 @@
   "ora": "16:00",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 732,
+  "riga": 730,
   "slug": "laboratorio-di-lettura-animata-per-bambini-ostana",
   "updated": "2026-12-15"
  },
@@ -51563,7 +51564,7 @@
   "ora": "16:00",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 731,
+  "riga": 729,
   "slug": "ostanimata-cartoni-animati-natalizi-con-merenda-ostana",
   "updated": "2026-12-15"
  },
@@ -57933,7 +57934,7 @@
   "ora": "19:30",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 726,
+  "riga": 725,
   "slug": "sacra-rappresentazione-presepe-vivente-di-bagnasco",
   "updated": "2026-12-15"
  },
@@ -62132,7 +62133,7 @@
   "ora": "21:00",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 729,
+  "riga": 727,
   "slug": "spettacolo-di-natale-oratorio-di-moretta",
   "updated": "2026-12-15"
  },
@@ -63170,7 +63171,7 @@
   "ora": "10:30",
   "prezzo": "Ingresso libero",
   "prov": "CN",
-  "riga": 730,
+  "riga": 728,
   "slug": "storie-per-scaldare-le-orecchie-chiusa-di-pesio",
   "updated": "2026-12-15"
  },
