@@ -492,6 +492,23 @@
   "nome": "Acqui Terme",
   "prov": "AL"
  },
+ "aglianoterme": {
+  "eventi": {
+   "grandiosa-tombola-di-natale-circolo-sportivo-aglia-agliano-terme": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Salone Comunale di Agliano Terme",
+    "manifest": "",
+    "nome": "Grandiosa Tombola di Natale - Circolo Sportivo Agliano Terme",
+    "organizza": "Circolo Sportivo Agliano Terme",
+    "pagina": true,
+    "ultima": "2026-12-19"
+   }
+  },
+  "nome": "Agliano Terme",
+  "prov": "AT"
+ },
  "aisone": {
   "eventi": {
    "il-giardino-di-babushka-pro-loco-aisone": {
@@ -4649,10 +4666,21 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-20"
+   },
+   "borghetto-in-festa-pro-loco-persi": {
+    "anni": [
+     2026
+    ],
+    "luogo": "DOCUP",
+    "manifest": "",
+    "nome": "Borghetto in Festa - Pro Loco Persi",
+    "organizza": "Pro Loco Persi",
+    "pagina": true,
+    "ultima": "2026-12-20"
    }
   },
   "nome": "Borghetto",
-  "prov": "CN"
+  "prov": "AL"
  },
  "borghettoborbera": {
   "eventi": {
@@ -6962,6 +6990,17 @@
     "pagina": true,
     "ultima": "2026-12-20"
    },
+   "caccia-al-tesoro-per-le-vie-di-canelli": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Centro storico di Canelli",
+    "manifest": "",
+    "nome": "Caccia al Tesoro per le vie di Canelli",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-20"
+   },
    "casetta-delle-associazioni-ass-alzheimer-asti-canelli": {
     "anni": [
      2026
@@ -7123,6 +7162,17 @@
     "luogo": "Biblioteca Civica G. Monticone di Canelli",
     "manifest": "Le Letture del Sabato in Biblioteca 2026/2027",
     "nome": "La Notte dei Peluches - Biblioteca Civica G. Monticone di Canelli",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-03-19"
+   },
+   "la-notte-dei-peluches-le-letture-del-sabato-in-bib-canelli": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Biblioteca Civica G. Monticone",
+    "manifest": "Le Letture del Sabato in Biblioteca 2026/2027",
+    "nome": "La Notte dei Peluches - Le Letture del Sabato in Biblioteca",
     "organizza": "",
     "pagina": true,
     "ultima": "2027-03-19"
@@ -8635,6 +8685,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-12"
+   },
+   "quel-natale-casalnoceto": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Biblioteca Comunale",
+    "manifest": "Ciak... è Natale!",
+    "nome": "Quel Natale",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-20"
    },
    "serata-astronomica-casalnoceto": {
     "anni": [
@@ -24057,6 +24118,17 @@
     "organizza": "Pro Loco Quattordio",
     "pagina": true,
     "ultima": "2026-12-13"
+   },
+   "concerto-di-natale-pro-loco-quattordio": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Chiesa di San Pietro",
+    "manifest": "",
+    "nome": "Concerto di Natale - Pro Loco Quattordio",
+    "organizza": "Pro Loco Quattordio",
+    "pagina": true,
+    "ultima": "2026-12-19"
    }
   },
   "nome": "Quattordio",
@@ -24575,6 +24647,17 @@
     "organizza": "Pro Loco Refrancore",
     "pagina": true,
     "ultima": "2026-11-15"
+   },
+   "pigiama-party-aspettando-il-natale-pro-loco-refran-refrancore": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Sala Polivalente del Comune di Refrancore",
+    "manifest": "",
+    "nome": "Pigiama Party aspettando il Natale - Pro Loco Refrancore",
+    "organizza": "Pro Loco Refrancore",
+    "pagina": true,
+    "ultima": "2026-12-20"
    }
   },
   "nome": "Refrancore",
@@ -25614,6 +25697,17 @@
  },
  "salamonferrato": {
   "eventi": {
+   "babbo-natale-vi-aspetta-sala-monferrato": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Oratorio",
+    "manifest": "",
+    "nome": "Babbo Natale vi aspetta",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-20"
+   },
    "terra-in-festa-sala-monferrato": {
     "anni": [
      2026
@@ -27986,6 +28080,17 @@
     "pagina": true,
     "ultima": "2026-11-14"
    },
+   "chiamata-alle-arti-suoni-colori-e-natura-aspettand-serravalle-scrivia": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Salone della Chiesa Maria Regina Ca' del Sole",
+    "manifest": "Chiamata alle Arti! Suoni, Colori e Natura... aspettando il Natale",
+    "nome": "Chiamata alle Arti! Suoni, Colori e Natura... aspettando il Natale",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-20"
+   },
    "concerto-gospel-saint-nicholas-gospel-choir-serravalle-scrivia": {
     "anni": [
      2026
@@ -28241,6 +28346,17 @@
  },
  "sezzadio": {
   "eventi": {
+   "consegna-doni-con-babbo-natale-pro-loco-sezzadio": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Giulia Alimentari - sotto i portici del Comune",
+    "manifest": "Una magia speciale - Festa di Natale Sezzadio",
+    "nome": "Consegna doni con Babbo Natale - Pro Loco Sezzadio",
+    "organizza": "Pro Loco Sezzadio",
+    "pagina": true,
+    "ultima": "2026-12-19"
+   },
    "natale-a-sezzadio": {
     "anni": [
      2026
@@ -29211,6 +29327,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-10-19"
+   },
+   "il-natale-delle-meraviglie-tortona": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Centro per le Famiglie di Tortona",
+    "manifest": "Il Natale delle Meraviglie",
+    "nome": "Il Natale delle Meraviglie",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-23"
    },
    "il-teatro-delle-ombre-l-arte-della-luce-tortona": {
     "anni": [
@@ -30849,6 +30976,17 @@
  },
  "vignoleborbera": {
   "eventi": {
+   "babbo-natale-sta-arrivando-comune-di-vignole-borbe-vignole-borbera": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza San Lorenzo",
+    "manifest": "",
+    "nome": "Babbo Natale Sta Arrivando!! - Comune di Vignole Borbera",
+    "organizza": "Comune di Vignole Borbera",
+    "pagina": true,
+    "ultima": "2026-12-19"
+   },
    "festa-dello-sport-comune-di-vignole-borbera": {
     "anni": [
      2026
@@ -31935,6 +32073,17 @@
     "organizza": "Pro Loco Voltaggio / PazzoAnimazione",
     "pagina": true,
     "ultima": "2026-08-20"
+   },
+   "concerto-di-natale-coro-polifonico-di-busalla-voltaggio": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Oratorio di S. Antonio Abate",
+    "manifest": "",
+    "nome": "Concerto di Natale 2026 - Coro Polifonico di Busalla",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-20"
    },
    "festa-d-autunno-pro-loco-voltaggio": {
     "anni": [
