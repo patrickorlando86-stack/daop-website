@@ -265,7 +265,11 @@ module.exports = async function cta(browser) {
   await vai('[data-cta="vicini"]');
   r.ok((await viste('vicini')).length === 1, 'ripassando sul blocco la vista non si ripete');
 
-  const sel = cavia ? '[data-cta="vicini"] a[href^="/corsi"][href*="?comune="]'
+  // Il link ai corsi del comune sta nel riquadro dei corsi quando c'e'
+  // (blocco_corsi_vicini, 18/12/2026), se no in coda agli eventi vicini.
+  const bloccoCorsi = cavia && await pg.locator('[data-cta="corsi"] a[href*="?comune="]').count();
+  const atteso = bloccoCorsi ? 'corsi' : 'vicini';
+  const sel = cavia ? `[data-cta="${atteso}"] a[href^="/corsi"][href*="?comune="]`
     : '[data-cta="vicini"] .ev-vic-all a[href^="/"]';
   const primaDelClic = await segna();
   const href = await pg.evaluate((s) => {
@@ -277,7 +281,7 @@ module.exports = async function cta(browser) {
     .filter((e) => e[1] === 'internal_cta_click').map((e) => e[2]);
   r.ok(clic.length === 1, `un clic nel blocco = un internal_cta_click (${clic.length})`);
   const k = clic[0] || {};
-  r.ok(k.cta_id === 'vicini' && k.destination_url === href,
+  r.ok(k.cta_id === atteso && k.destination_url === href,
     `il clic dice blocco e destinazione (${k.cta_id} -> ${k.destination_url})`);
   if (cavia) r.ok(k.destination_area === 'corsi', `destination_area del link ai corsi: ${k.destination_area}`);
 

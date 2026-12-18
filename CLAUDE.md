@@ -711,6 +711,20 @@ letto da `genera_eventi.py` **al giro dopo** (stesso ritardo di
 registro delle realtà, così `prova_corsi.py` non scrive corsi finti nei link
 veri.
 
+**Dal 18/12/2026 la riga è diventata un riquadro: «Corsi per bambini vicino a
+X»** (`blocco_corsi_vicini()`, sotto «Altri eventi vicini»). Il perché è una
+misura: nei 28 giorni al 16/12 le schede hanno mandato 734 clic interni ad altre
+schede e **zero** ai corsi, con la riga presente su ~900 schede. Un numero in
+mezzo a dieci link grigi non si tocca. Il riquadro mostra **tre corsi col loro
+nome**, entro `CORSI_VICINI_KM` (20: un impegno settimanale, non una gita), uno
+per società prima di ripetere una società, e il link apre la **card** del corso
+(`#c-<codice>`) sulla pagina della società o, se non ce l'ha, su quella della
+provincia. Sotto i due corsi non esce. La riga «N corsi…» esce dalla coda e
+diventa l'ultima riga del riquadro. I singoli corsi viaggiano nella chiave
+`corsi` di `data/corsi-comuni.json` (con coordinate ed età già stampabili).
+Si misura con `cta_id = corsi`: **da rileggere a metà gennaio** (vista contro
+clic), e se resta a zero non si allarga, si toglie.
+
 **Cosa dell'analisi NON era vero, perché non lo si rincorra:**
 
 - *«`apri_corso` scatta sulla pagina del corso, forse più volte».* No:
