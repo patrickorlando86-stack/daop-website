@@ -4587,12 +4587,8 @@ def link_corsi(citta, prov):
     if not prov:
         return ''
     ind = indice_corsi()
-    province = ind.get('province') or {}
-    n = province.get(prov) or 0
-    pagina = href_corsi_prov(prov)
-    sua = (prov in PROVINCE_PUBBLICATE and n >= MIN_LANDING
-           and os.path.exists(os.path.join(ROOT, pagina.lstrip('/'))))
-    base = pagina if sua else '/corsi.html'
+    n = (ind.get('province') or {}).get(prov) or 0
+    base, sua = _base_corsi(prov)
     if citta:
         v = (ind.get('comuni') or {}).get(f"{prov.lower()}-{slugify(citta)}")
         if v and (v.get('n') or 0) >= MIN_CORSI_COMUNE:
@@ -4602,6 +4598,121 @@ def link_corsi(citta, prov):
         return (f'<a href="{base}#co-lista">{n} corsi per bambini in '
                 f'provincia di {esc(PROVINCE_NOMI[prov])}</a>')
     return ''
+
+
+def _base_corsi(prov):
+    """La pagina dei corsi di una provincia, o l'hub se quella non c'e' o sta
+    sotto soglia. Torna (indirizzo, e' la pagina della provincia?)."""
+    n = (indice_corsi().get('province') or {}).get(prov) or 0
+    pagina = href_corsi_prov(prov)
+    sua = (prov in PROVINCE_PUBBLICATE and n >= MIN_LANDING
+           and os.path.exists(os.path.join(ROOT, pagina.lstrip('/'))))
+    return (pagina if sua else '/corsi.html'), sua
+
+
+# Il riquadro «Corsi per bambini qui vicino» (18/12/2026). Il raggio e' quello
+# di un impegno di ogni settimana, non di una gita: a 40 km si va una domenica,
+# il martedi' alle 17 no. Stessa ragione per cui l'app taglia i corsi lontani.
+CORSI_VICINI_KM = 20
+CORSI_VICINI_MAX = 3
+CORSI_VICINI_MIN = 2
+
+
+def corsi_vicini(rec):
+    """I corsi piu' vicini a una scheda, al massimo CORSI_VICINI_MAX, gia'
+    pronti da stampare: [(corso, km o None, href)]. Lista vuota se sono meno di
+    CORSI_VICINI_MIN.
+
+    LA DISTANZA, POI LA VARIETA'. Si prende prima UN corso per societa' (il
+    piu' vicino di ognuna), e solo se le societa' sono meno di tre si riempie
+    con gli altri: tre corsi della stessa scuola di musica sono una pubblicita',
+    tre societa' diverse sono una scelta.
+
+    Senza coordinate sull'evento vale il solo comune (0 km); un corso senza
+    coordinate entra solo se e' nello stesso comune. Mai una distanza inventata.
+
+    Il link va alla CARD del corso (ancora c-<codice>): sulla pagina della
+    societa' se ce l'ha, se no sulla pagina della provincia - la stessa scelta
+    di link_corsi(), cosi' non si manda mai su una pagina fuori indice."""
+    if not CORSI_IN_INDICE:
+        return []
+    qui = coord(rec)
+    citta = _key(rec.get('citta'))
+    cand = []
+    for c in indice_corsi().get('corsi') or []:
+        stesso = bool(citta) and _key(c.get('citta')) == citta
+        la = coord(c)
+        if qui and la:
+            km = _km(qui, la)
+        elif stesso:
+            km = 0.0
+        else:
+            continue
+        if km > CORSI_VICINI_KM:
+            continue
+        cand.append((round(km, 1), c.get('nome') or '', c))
+    cand.sort(key=lambda t: t[:2])
+    scelti, visti = [], set()
+    for km, _, c in cand:
+        if c.get('org_slug') not in visti:
+            visti.add(c.get('org_slug'))
+            scelti.append((km, c))
+    for km, _, c in cand:
+        if len(scelti) >= CORSI_VICINI_MAX:
+            break
+        if all(c is not s for _, s in scelti):
+            scelti.append((km, c))
+    scelti = sorted(scelti[:CORSI_VICINI_MAX], key=lambda t: t[0])
+    if len(scelti) < CORSI_VICINI_MIN:
+        return []
+    out = []
+    for km, c in scelti:
+        voce = indice_realta().get(c.get('org_slug') or '')
+        pagina = voce['url'] if voce else _base_corsi(c.get('prov') or '')[0]
+        out.append((c, km if (qui and coord(c)) else None,
+                    f"{pagina}#{c.get('ancora') or 'co-lista'}"))
+    return out
+
+
+def blocco_corsi_vicini(rec, voci=None):
+    """Il riquadro sotto «Altri eventi vicini»: i corsi che chi legge potrebbe
+    fare tutte le settimane, coi loro nomi. Lo stesso disegno della lista degli
+    eventi vicini (classi .ev-vicini), e si misura col suo data-cta="corsi".
+
+    PERCHE' UN RIQUADRO E NON UN ALTRO LINK. Dal 14/09 in coda alla sezione
+    c'era gia' «4 corsi per bambini a Cuneo» (link_corsi). Nei 28 giorni al
+    16/12/2026 le schede hanno mandato 734 clic ad altre schede evento e zero
+    ai corsi. Con il riquadro quella riga esce dalla coda (lo dice
+    blocco_vicini): due rimandi agli stessi corsi uno sotto l'altro sono la
+    barra che non guarda nessuno. Il numero resta, come ultima riga del
+    riquadro, perche' porta all'elenco intero.
+
+    Mai su una scheda ritirata o spostata: e' la regola di link_sponsor()."""
+    if rec.get('ritirata') or rec.get('spostata'):
+        return ''
+    voci = corsi_vicini(rec) if voci is None else voci
+    if not voci:
+        return ''
+    righe = []
+    for c, km, href in voci:
+        dove = c.get('citta') or ''
+        if km is not None:
+            dove += f" · {km:.0f} km" if km >= 1 else " · qui"
+        righe.append(
+            f'<li><a href="{href}">'
+            + (f'<span class="ev-vic-d">{esc(c["eta"])}</span>' if c.get('eta') else '')
+            + f'<span class="ev-vic-n">{esc(trunc(c.get("nome") or "", 70))}</span>'
+            f'<span class="ev-vic-c">{esc(trunc(c.get("org") or "", 40))} · {esc(dove)}</span>'
+            '</a></li>')
+    citta = rec.get('citta')
+    titolo = (f"Corsi per bambini vicino a {citta}" if citta
+              else "Corsi per bambini qui vicino")
+    tutti = link_corsi(citta, (rec.get('prov') or ''))
+    return ('<section class="ev-vicini ev-corsi" aria-labelledby="ev-corsi-t" data-cta="corsi">'
+            f'<h2 id="ev-corsi-t">{esc(titolo)}</h2>'
+            f'<ul>{"".join(righe)}</ul>'
+            + (f'<p class="ev-vic-all">{tutti}</p>' if tutti else '')
+            + '</section>')
 
 
 # --- Le quattro porte -------------------------------------------------------
@@ -5215,7 +5326,8 @@ def link_mercatini(rec, events, oggi):
             f'in provincia di {esc(nome)}</a>')
 
 
-def blocco_vicini(rec, events, oggi, limite=6, hub=None, salta=()):
+def blocco_vicini(rec, events, oggi, limite=6, hub=None, salta=(),
+                  senza_corsi=False):
     """Altri eventi vicini: stessa citta' prima, poi stessa provincia.
 
     Serve a chi legge (l'evento e' finito, o piove: cosa c'e' invece?) e serve
@@ -5302,7 +5414,10 @@ def blocco_vicini(rec, events, oggi, limite=6, hub=None, salta=()):
     # "cos'altro c'e' qui?" - con la risposta che dura una stagione invece di un
     # pomeriggio. Sta subito dopo, e prima della provincia, per la stessa regola
     # dal piu' vicino al piu' largo.
-    lc = link_corsi(rec.get('citta'), prov)
+    # Con il riquadro dei corsi sotto (blocco_corsi_vicini, 18/12/2026) la riga
+    # esce di qui e diventa l'ultima riga del riquadro: lo stesso rimando due
+    # volte, a dieci centimetri, e' rumore.
+    lc = '' if senza_corsi else link_corsi(rec.get('citta'), prov)
     if lc:
         coda.append(lc)
     if prov in PROVINCE_PUBBLICATE:
@@ -5820,7 +5935,9 @@ def render_pagina(rec, css, nav, foot, oggi, orfano=False, vicini=(), hub=None):
     # "la pagina e' finita", ed e' il punto esatto in cui NN/g misura che la
     # gente smette di scorrere. La firma resta sotto la piega e dopo il corpo,
     # che e' tutto quello che tests/social.js le chiede.
-    altri = (blocco_vicini(rec, vicini, oggi, hub=hub, salta=gia_mostrati)
+    corsi_qui = '' if ritirata else blocco_corsi_vicini(rec)
+    altri = (blocco_vicini(rec, vicini, oggi, hub=hub, salta=gia_mostrati,
+                           senza_corsi=bool(corsi_qui))
              if vicini else '')
 
     # Una ritirata esce dall'indice, e il perche' e' gia' scritto venti righe
@@ -5898,7 +6015,7 @@ def render_pagina(rec, css, nav, foot, oggi, orfano=False, vicini=(), hub=None):
   {famiglie}
   {consiglio}
   {azioni}
-  {altri}
+  {altri}{corsi_qui}
   {firma}
 </article>
 {ginetto_coda}</main>

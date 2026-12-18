@@ -5966,10 +5966,29 @@ def scrivi_indice_corsi(corsi):
     stanotte, e un comune che perde i suoi corsi deve perdere anche il link.
     Quando il foglio non si legge main() esce prima, e resta il file di ieri."""
     comuni, province = {}, {}
+    # I SINGOLI CORSI, dal 18/12/2026, per il riquadro «Corsi per bambini qui
+    # vicino» delle schede evento (blocco_corsi_vicini in genera_eventi.py). La
+    # riga «N corsi per bambini a X» in coda agli eventi vicini c'era dal 14/09
+    # e nei 28 giorni al 16/12 ha preso ZERO clic: un numero in mezzo a dieci
+    # link grigi non e' una ragione per toccare, un corso col suo nome si'.
+    # `ancora` e' l'id della card (c-<codice>), uguale su corsi.html, sulle
+    # pagine provincia e su quella della societa': il link apre la card giusta.
+    elenco = []
     for c in corsi:
         p = (c.get('prov') or '').strip().upper()
         if not p:
             continue
+        elenco.append({
+            'nome': c.get('nome') or '',
+            'org': c.get('org') or '',
+            'org_slug': slug_realta(c.get('org')),
+            'citta': c.get('citta') or '',
+            'prov': p,
+            'lat': (c.get('lat') or '').strip(),
+            'lon': (c.get('lng') or '').strip(),
+            'eta': eta_testo(c) or '',
+            'ancora': f"c-{G.slugify(c.get('codice') or c.get('nome') or '')}",
+        })
         province[p] = province.get(p, 0) + 1
         if not c.get('citta'):
             continue
@@ -5978,7 +5997,7 @@ def scrivi_indice_corsi(corsi):
                               {'nome': c['citta'], 'slug': slug, 'n': 0})
         v['n'] += 1
     with open(indice_corsi_path(), 'w', encoding='utf-8') as fh:
-        json.dump({'comuni': comuni, 'province': province}, fh,
+        json.dump({'comuni': comuni, 'province': province, 'corsi': elenco}, fh,
                   ensure_ascii=False, indent=1, sort_keys=True)
         fh.write('\n')
 
