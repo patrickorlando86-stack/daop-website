@@ -3614,6 +3614,24 @@ PAGINA_CSS = """
 .ev-vic-n{font-weight:600;flex:1 1 220px}
 .ev-vic-c{font-size:.85rem;opacity:.7}
 .ev-vic-all{margin:14px 0 0;font-size:.92rem}
+/* Il libro di Ginetto del paese (blocco_libro, 18/12/2026): copertina a
+   sinistra, testo e due bottoni a destra. padding esplicito per la stessa
+   ragione di .ev-vicini (section{padding:100px 24px} del sito). */
+.ev-libro{display:flex;gap:16px;align-items:flex-start;margin:34px 0 0;padding:16px;
+  border:1px solid rgba(45,74,92,.14);border-radius:14px;background:#fffaf0}
+.ev-libro-cop{flex:0 0 104px;width:104px;height:104px;border-radius:8px;object-fit:cover;
+  box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.ev-libro-txt{flex:1 1 auto;min-width:0}
+.ev-libro-occ{margin:0 0 4px;font-size:.75rem;font-weight:700;text-transform:uppercase;
+  letter-spacing:.03em;color:var(--teal,#6ba5a8)}
+.ev-libro h2{font-size:1.08rem;margin:0 0 6px;line-height:1.3}
+.ev-libro p{margin:0 0 10px;font-size:.92rem}
+.ev-libro .ev-libro-az{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0}
+.ev-libro-btn{display:inline-block;background:var(--navy,#2d4a5c);color:#fff;font-weight:600;
+  padding:9px 14px;border-radius:999px;text-decoration:none}
+.ev-libro-link{color:var(--navy,#2d4a5c);font-weight:600;font-size:.88rem;
+  text-decoration:underline;text-underline-offset:3px}
+@media (max-width:420px){.ev-libro{flex-direction:column}.ev-libro-cop{width:96px;height:96px}}
 .ev-vic-all a{color:var(--navy,#2d4a5c);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 /* Gli eventi vicini in cima a una conclusa (blocco_ora_vicino): stesse righe
    di .ev-vicini, ma subito sotto l'avviso, che ha gia' i suoi 22px. */
@@ -4315,6 +4333,65 @@ def link_libro(citta):
         return ''
     return (f'<a href="/esploratore/{v["id"]}.html">Le {len(v["tappe"])} scoperte di Ginetto'
             f'{a_citta(esc(v["paese"]))}</a>')
+
+
+def volume_ginetto(citta):
+    """Il volume di Ginetto l'Esploratore del comune, o None. Stesso criterio
+    di link_libro(): visibile, con le tappe e con la sua pagina su disco."""
+    link_libro(citta)  # riempie _LIBRI_GINETTO
+    v = (_LIBRI_GINETTO or {}).get(slugify(citta or ""))
+    if not v or not os.path.isfile(os.path.join(ROOT, "esploratore", f"{v['id']}.html")):
+        return None
+    return v
+
+
+def blocco_libro(rec, oggi=None):
+    """Il riquadro del libro del paese, sotto «Altri eventi vicini» (18/12/2026).
+
+    PERCHE'. Dal 30/10 la stessa cosa era una riga di testo in coda agli eventi
+    vicini (link_libro), e nei 28 giorni al 16/12 il libro ha fatto 3 clic su
+    Amazon e 9 utenti su libri.html, contro ~10.000 utenti sulle schede. E' la
+    misura che ha trasformato in riquadro anche i corsi (blocco_corsi_vicini):
+    una riga in mezzo a dieci non si tocca, una copertina si'.
+
+    Solo nei paesi che hanno un volume, e solo il SUO volume: chi legge una
+    sagra a Ovada e' la persona a cui interessa un libro su Ovada. Due bottoni:
+    il libro su Amazon (click_amazon in GA4) e il percorso a piedi sulla nostra
+    pagina. Fino alla vigilia la riga dice che e' un regalo: lo e', ed e' il
+    momento dell'anno in cui la gente lo cerca.
+
+    Mai su una scheda ritirata o spostata (la regola di link_sponsor)."""
+    if rec.get('ritirata') or rec.get('spostata'):
+        return ''
+    v = volume_ginetto(rec.get('citta'))
+    if not v:
+        return ''
+    oggi = oggi or datetime.date.today()
+    natale = oggi.month == 12 and oggi.day <= 24
+    n = len(v.get('tappe') or [])
+    paese = esc(v['paese'])
+    riga = (f"Un libro illustrato per scoprire {paese} coi bambini, "
+            f"in {n} tappe da fare a piedi.")
+    if natale:
+        riga = "Un'idea regalo per Natale. " + riga
+    cop = ''
+    if v.get('copertina'):
+        cop = (f'<img class="ev-libro-cop" src="/{esc(v["copertina"])}" '
+               f'alt="{esc(v.get("copertina_alt") or v["titolo"])}" width="104" '
+               'height="104" loading="lazy" decoding="async">')
+    bottoni = []
+    if v.get('amazon'):
+        bottoni.append(f'<a class="ev-libro-btn" href="{esc(v["amazon"])}" '
+                       'target="_blank" rel="noopener">Il libro su Amazon &rarr;</a>')
+    bottoni.append(f'<a class="ev-libro-link" href="/esploratore/{v["id"]}.html">'
+                   f'Le {n} scoperte di Ginetto{a_citta(paese)}</a>')
+    return ('<section class="ev-libro" aria-labelledby="ev-libro-t" data-cta="libro">'
+            f'{cop}<div class="ev-libro-txt">'
+            f'<p class="ev-libro-occ">Ginetto l\'Esploratore · volume {v.get("numero")}</p>'
+            f'<h2 id="ev-libro-t">{esc(v["titolo"])}</h2>'
+            f'<p>{riga}</p>'
+            f'<p class="ev-libro-az">{"".join(bottoni)}</p>'
+            '</div></section>')
 
 
 def link_caccia(citta, oggi=None):
@@ -5334,7 +5411,7 @@ def link_mercatini(rec, events, oggi):
 
 
 def blocco_vicini(rec, events, oggi, limite=6, hub=None, salta=(),
-                  senza_corsi=False):
+                  senza_corsi=False, senza_libro=False):
     """Altri eventi vicini: stessa citta' prima, poi stessa provincia.
 
     Serve a chi legge (l'evento e' finito, o piove: cosa c'e' invece?) e serve
@@ -5414,7 +5491,8 @@ def blocco_vicini(rec, events, oggi, limite=6, hub=None, salta=(),
     lcc = link_caccia(rec.get('citta'))
     if lcc:
         coda.append(lcc)
-    ll = link_libro(rec.get('citta'))
+    # Col riquadro del libro (blocco_libro, 18/12/2026) la riga esce di qui.
+    ll = '' if senza_libro else link_libro(rec.get('citta'))
     if ll:
         coda.append(ll)
     # I corsi, dal 14/09/2026 (vedi link_corsi): la stessa domanda dei luoghi -
@@ -5943,8 +6021,9 @@ def render_pagina(rec, css, nav, foot, oggi, orfano=False, vicini=(), hub=None):
     # gente smette di scorrere. La firma resta sotto la piega e dopo il corpo,
     # che e' tutto quello che tests/social.js le chiede.
     corsi_qui = '' if ritirata else blocco_corsi_vicini(rec)
+    libro = '' if ritirata else blocco_libro(rec, oggi)
     altri = (blocco_vicini(rec, vicini, oggi, hub=hub, salta=gia_mostrati,
-                           senza_corsi=bool(corsi_qui))
+                           senza_corsi=bool(corsi_qui), senza_libro=bool(libro))
              if vicini else '')
 
     # Una ritirata esce dall'indice, e il perche' e' gia' scritto venti righe
@@ -6022,7 +6101,7 @@ def render_pagina(rec, css, nav, foot, oggi, orfano=False, vicini=(), hub=None):
   {famiglie}
   {consiglio}
   {azioni}
-  {altri}{corsi_qui}
+  {altri}{libro}{corsi_qui}
   {firma}
 </article>
 {ginetto_coda}</main>
