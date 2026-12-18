@@ -1901,7 +1901,7 @@
   "ora": "vari",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 548,
+  "riga": 545,
   "slug": "agnello-treffen-pontechianale",
   "updated": "2026-12-18"
  },
@@ -2776,7 +2776,7 @@
   "ora": "17:30",
   "prezzo": "Gratuito",
   "prov": "CN",
-  "riga": 552,
+  "riga": 549,
   "slug": "alla-scoperta-delle-stelle-con-il-planetario-brossasco",
   "updated": "2026-12-18"
  },
@@ -6453,7 +6453,7 @@
   "ora": "15:30",
   "prezzo": "Ingresso libero",
   "prov": "AL",
-  "riga": 525,
+  "riga": 524,
   "slug": "babbo-natale-sta-arrivando-comune-di-vignole-borbe-vignole-borbera",
   "updated": "2026-12-18"
  },
@@ -6510,7 +6510,7 @@
   "ora": "16:00",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 529,
+  "riga": 528,
   "slug": "babbo-natale-vi-aspetta-sala-monferrato",
   "updated": "2026-12-18"
  },
@@ -7925,7 +7925,7 @@
   "ora": "14:30",
   "prezzo": "Gratuito",
   "prov": "AL",
-  "riga": 530,
+  "riga": 529,
   "slug": "borghetto-in-festa-pro-loco-persi",
   "updated": "2026-12-18"
  },
@@ -8904,6 +8904,7 @@
   "prezzo": "Gratuito",
   "prov": "AT",
   "riga": 532,
+  "ritirata": "2026-12-18",
   "slug": "caccia-al-tesoro-per-le-vie-di-canelli",
   "updated": "2026-12-18"
  },
@@ -12527,7 +12528,7 @@
   "ora": "15:00 e 16:30",
   "prezzo": "2,00 € a partecipante",
   "prov": "CN",
-  "riga": 538,
+  "riga": 536,
   "slug": "chi-c-e-in-quella-grotta-museo-diocesano-cuneo",
   "updated": "2026-12-18"
  },
@@ -12639,7 +12640,7 @@
   "ora": "vari",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 526,
+  "riga": 525,
   "slug": "chiamata-alle-arti-suoni-colori-e-natura-aspettand-serravalle-scrivia",
   "updated": "2026-12-18"
  },
@@ -13370,7 +13371,7 @@
   "ora": "da verificare",
   "prezzo": "Gratuito",
   "prov": "CN",
-  "riga": 545,
+  "riga": 543,
   "slug": "cioccolata-calda-offerta-dal-bar-pineta-nord-pontechianale",
   "updated": "2026-12-18"
  },
@@ -14527,7 +14528,7 @@
   "ora": "16:00",
   "prezzo": "Ingresso libero ad offerta",
   "prov": "AL",
-  "riga": 528,
+  "riga": 527,
   "slug": "concerto-di-natale-coro-polifonico-di-busalla-voltaggio",
   "updated": "2026-12-18"
  },
@@ -14866,6 +14867,7 @@
   "prezzo": "Non indicato",
   "prov": "AL",
   "riga": 524,
+  "ritirata": "2026-12-18",
   "slug": "concerto-di-natale-pro-loco-quattordio",
   "updated": "2026-12-18"
  },
@@ -15318,7 +15320,7 @@
   "ora": "08:30-12:30",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 527,
+  "riga": 526,
   "slug": "consegna-doni-con-babbo-natale-pro-loco-sezzadio",
   "updated": "2026-12-18"
  },
@@ -28028,7 +28030,7 @@
   "ora": "20:30",
   "prezzo": "Non indicato",
   "prov": "AT",
-  "riga": 534,
+  "riga": 532,
   "slug": "grandiosa-tombola-di-natale-circolo-sportivo-aglia-agliano-terme",
   "updated": "2026-12-18"
  },
@@ -31483,7 +31485,7 @@
   "ora": "10:30-12:00",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 539,
+  "riga": 537,
   "slug": "il-dono-piu-bello-workshop-genitori-figli-san-michele-mondovi",
   "updated": "2026-12-18"
  },
@@ -31792,7 +31794,7 @@
   "ora": "16:30",
   "prezzo": "Gratuito",
   "prov": "CN",
-  "riga": 541,
+  "riga": 539,
   "slug": "il-grinch-il-natale-oltre-le-differenze-insieme-pe-roddino",
   "updated": "2026-12-18"
  },
@@ -32190,7 +32192,7 @@
   "ora": "vari",
   "prezzo": "Gratuito",
   "prov": "AL",
-  "riga": 531,
+  "riga": 530,
   "slug": "il-natale-delle-meraviglie-tortona",
   "updated": "2026-12-18"
  },
@@ -35094,6 +35096,7 @@
   "prezzo": "Ingresso libero",
   "prov": "CN",
   "riga": 547,
+  "ritirata": "2026-12-18",
   "slug": "la-befana-a-pontechianale",
   "updated": "2026-12-18"
  },
@@ -35234,7 +35237,7 @@
   "ora": "vari",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 536,
+  "riga": 534,
   "slug": "la-befana-viene-a-ponte-pontechianale",
   "updated": "2026-12-18"
  },
@@ -36564,7 +36567,7 @@
   "ora": "da verificare",
   "prezzo": "Gratuito",
   "prov": "AT",
-  "riga": 533,
+  "riga": 531,
   "slug": "la-notte-dei-peluches-le-letture-del-sabato-in-bib-canelli",
   "updated": "2026-12-18"
  },
@@ -37685,7 +37688,7 @@
   "ora": "10:30-12:30",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 544,
+  "riga": 542,
   "slug": "laboratori-di-natale-in-biblioteca-dronero",
   "updated": "2026-12-18"
  },
@@ -48660,7 +48663,7 @@
   "ora": "10:00-11:00",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 537,
+  "riga": 535,
   "slug": "natale-in-biblioteca-comune-di-revello",
   "updated": "2026-12-18"
  },
@@ -53992,7 +53995,7 @@
   "ora": "17:30",
   "prezzo": "Non indicato",
   "prov": "AT",
-  "riga": 535,
+  "riga": 533,
   "slug": "pigiama-party-aspettando-il-natale-pro-loco-refran-refrancore",
   "updated": "2026-12-18"
  },
@@ -56427,7 +56430,7 @@
   "ora": "21:00",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 542,
+  "riga": 540,
   "slug": "presepio-e-se-gesu-nascesse-oggi-gruppo-catechisti-carru",
   "updated": "2026-12-18"
  },
@@ -60845,7 +60848,7 @@
   "ora": "20:00",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 549,
+  "riga": 546,
   "slug": "scivolandia-pontechianale",
   "updated": "2026-12-18"
  },
@@ -62509,7 +62512,7 @@
   "ora": "17:00",
   "prezzo": "Gratuito",
   "prov": "CN",
-  "riga": 543,
+  "riga": 541,
   "slug": "solo-una-notte-lettura-animata-cuneo",
   "updated": "2026-12-18"
  },
@@ -63713,7 +63716,7 @@
   "ora": "10:30",
   "prezzo": "Gratuito",
   "prov": "CN",
-  "riga": 540,
+  "riga": 538,
   "slug": "storie-di-natale-in-biblioteca-che-stooria-sommariva-perno",
   "updated": "2026-12-18"
  },
@@ -65695,7 +65698,7 @@
   "ora": "21:00",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 546,
+  "riga": 544,
   "slug": "tombolata-presso-bar-monviso-pontechianale",
   "updated": "2026-12-18"
  },
@@ -65923,7 +65926,7 @@
   "ora": "18:00",
   "prezzo": "Tesseramento socio 2027 €10; soci 2027 gratuito",
   "prov": "CN",
-  "riga": 551,
+  "riga": 548,
   "slug": "torneo-di-puzzle-a-coppie-pro-loco-san-giacomo-san-giacomo-di-roburent",
   "updated": "2026-12-18"
  },
@@ -66598,7 +66601,7 @@
   "ora": "da verificare",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 550,
+  "riga": 547,
   "slug": "trofeo-fredo-roux-gara-a-pineta-nord-aperta-a-tutt-pontechianale",
   "updated": "2026-12-18"
  },
