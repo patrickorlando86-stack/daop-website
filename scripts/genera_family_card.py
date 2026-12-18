@@ -51,7 +51,7 @@ SITEMAP = os.path.join(ROOT, "sitemap.xml")
 URL = f"{G.SITE_URL}/family-card.html"
 URL_FOGLIO = (f"https://docs.google.com/spreadsheets/d/{G.SHEET_ID}"
               "/export?format=csv&gid=756052347")
-APP = "https://ginettoapp.it"
+APP = G.GINETTO_URL
 STORE_APPLE = "https://apps.apple.com/it/app/id6814767339"
 STORE_PLAY = "https://play.google.com/store/apps/details?id=it.ginettoapp.app"
 MAIL = "info@daop.it"

@@ -233,7 +233,7 @@ def blocco_footer(assoluto=False, inline=False):
     esplora = [a(f'{r}eventi.html', 'Eventi'), a(f'{r}luoghi.html', 'Luoghi'),
                a(f'{r}centri-estivi.html', 'Centri estivi'),
                a(f'{r}corsi.html', 'Corsi'),
-               a('https://ginettoapp.it', 'Ginetto AI', esterno=True),
+               a(GINETTO_URL, 'Ginetto AI', esterno=True),
                # La pagina della tessera (04/12/2026, genera_family_card.py).
                a(f'{r}family-card.html', 'Family Card')]
     seguici = [f'{ind}<!-- FOOTER-SOCIAL:START -->'
@@ -763,6 +763,13 @@ def bucket(e):
 
 
 SITE_URL = "https://www.daop.it"
+# Il link a Ginetto da tutto il sito (18/12/2026). utm_source=daop finisce nella
+# colonna `arrivo` del Log di Ginetto a ogni visita, e l'app lo toglie
+# dall'indirizzo. NON ?via=: quello l'app lo legge come "arrivato dal link in
+# bio" e apre subito la guida "metti Ginetto nella Home" - a chi viene qui per
+# fare una domanda sarebbe un popup in piu'. daop-track.js riconosce il clic
+# da "ginettoapp.it", quindi apri_ginetto resta uguale.
+GINETTO_URL = "https://ginettoapp.it/?utm_source=daop"
 PAGE_URL = f"{SITE_URL}/eventi.html"
 DEFAULT_IMG = f"{SITE_URL}/assets/images/headerdaop.jpg"
 FREE_KW = ('gratuito', 'gratis', 'libero', 'ingresso libero')
@@ -3759,7 +3766,7 @@ def blocco_ginetto(citta="", alto=False):
         <p>Chiedilo a <strong>Ginetto AI</strong>, la prima intelligenza artificiale pensata per le famiglie di {province_in_elenco(PROVINCE_PUBBLICATE)}: gli scrivi come parleresti a un amico</p>
         <p class="gin-bolla"><em>&laquo;dove andiamo domenica con un bimbo di 4 anni?&raquo;</em></p>
         <p>e ti risponde con luoghi ed eventi veri, scelti a mano.</p>
-        <a class="gin-btn" href="https://ginettoapp.it" target="_blank" rel="noopener">Apri Ginetto &rarr;</a>
+        <a class="gin-btn" href="{GINETTO_URL}" target="_blank" rel="noopener">Apri Ginetto &rarr;</a>
       </div>
     </div>"""
     # data-cta: la vista del blocco e' il denominatore di `apri_ginetto`, che
@@ -3820,7 +3827,7 @@ def blocco_seguici(prov):
     p = PROVINCE_IG.get((prov or '').upper()) or {}
     nome_p = PROVINCE_NOMI.get((prov or '').upper(), '')
     btn = [
-        '<a class="ev-seg-btn ev-seg-gin" href="https://ginettoapp.it" target="_blank" rel="noopener">'
+        f'<a class="ev-seg-btn ev-seg-gin" href="{GINETTO_URL}" target="_blank" rel="noopener">'
         '<span class="ev-seg-ico"><img src="/assets/images/ginetto-faccina.webp" width="112" '
         'height="112" alt=""></span>'
         '<span><b>Scarica Ginetto</b><small>e iscriviti alla newsletter DAOP</small></span></a>'
@@ -3858,7 +3865,7 @@ def blocco_seguici_scelta():
                          'nome': PROVINCE_NOMI.get(c, c)}
              for c in PROVINCE_PUBBLICATE if c in PROVINCE_IG}
     btn = (
-        '<a class="ev-seg-btn ev-seg-gin" href="https://ginettoapp.it" target="_blank" rel="noopener">'
+        f'<a class="ev-seg-btn ev-seg-gin" href="{GINETTO_URL}" target="_blank" rel="noopener">'
         '<span class="ev-seg-ico"><img src="/assets/images/ginetto-faccina.webp" width="112" '
         'height="112" alt=""></span>'
         '<span><b>Scarica Ginetto</b><small>e iscriviti alla newsletter DAOP</small></span></a>'
@@ -8270,7 +8277,7 @@ def _landing_shell(spec, css, nav, foot, oggi):
         ginetto_fascia = (
             '\n    <p class="ev-ginetto-fascia" data-cta="ginetto-fascia">'
             f'{spec["ginetto_fascia"]} '
-            '<a href="https://ginettoapp.it" target="_blank" rel="noopener">'
+            f'<a href="{GINETTO_URL}" target="_blank" rel="noopener">'
             'Chiedilo a Ginetto&nbsp;&rarr;</a></p>')
     # I tre bottoni Ginetto/Instagram/Facebook (12/12/2026, Patrick: «mettili
     # anche nelle pagine provinciali»): sulle pagine che hanno una provincia -
