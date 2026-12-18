@@ -6097,6 +6097,17 @@
  },
  "brossasco": {
   "eventi": {
+   "alla-scoperta-delle-stelle-con-il-planetario-brossasco": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Segnavia - Porta di Valle",
+    "manifest": "",
+    "nome": "Alla scoperta delle stelle con il planetario",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-28"
+   },
    "autunno-a-brossasco-laboratori-ludico-creativi": {
     "anni": [
      2026
@@ -7761,6 +7772,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-10-24"
+   },
+   "presepio-e-se-gesu-nascesse-oggi-gruppo-catechisti-carru": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Dante",
+    "manifest": "",
+    "nome": "Presepio - E se Gesù nascesse oggi? - Gruppo Catechistico di Carrù",
+    "organizza": "Gruppo Catechistico di Carrù",
+    "pagina": true,
+    "ultima": "2026-12-20"
    },
    "sabati-in-oratorio-prove-della-recita-e-giochi-carru": {
     "anni": [
@@ -12741,6 +12763,17 @@
     "pagina": true,
     "ultima": "2026-09-09"
    },
+   "chi-c-e-in-quella-grotta-museo-diocesano-cuneo": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Museo Diocesano San Sebastiano",
+    "manifest": "Natale al Museo 2026",
+    "nome": "Chi c'è in quella grotta - Museo Diocesano Cuneo",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-19"
+   },
    "come-riconoscere-un-innaffiatoio-cuneo": {
     "anni": [
      2026
@@ -13401,6 +13434,17 @@
     "pagina": true,
     "ultima": "2026-11-29"
    },
+   "solo-una-notte-lettura-animata-cuneo": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Biblioteca per Ragazzi di Cuneo sud",
+    "manifest": "",
+    "nome": "Solo una Notte - Lettura animata",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-22"
+   },
    "tipi-da-biblioteca-noau-officina-culturale-cuneo": {
     "anni": [
      2026
@@ -13760,6 +13804,17 @@
     "organizza": "Associazione Fuma che 'nduma",
     "pagina": true,
     "ultima": "2026-08-29"
+   },
+   "laboratori-di-natale-in-biblioteca-dronero": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Biblioteca di Dronero",
+    "manifest": "",
+    "nome": "Laboratori di Natale in Biblioteca",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-23"
    },
    "leggimi-perche-cosi-stiamo-insieme-dronero": {
     "anni": [
@@ -23130,6 +23185,17 @@
  },
  "pontechianale": {
   "eventi": {
+   "agnello-treffen-pontechianale": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Pontechianale",
+    "manifest": "Le Feste a Pontechianale",
+    "nome": "Agnello Treffen",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-15"
+   },
    "caccia-al-tesoro-pro-loco-pontechianale": {
     "anni": [
      2026
@@ -23140,6 +23206,17 @@
     "organizza": "Pro Loco Pontechianale",
     "pagina": false,
     "ultima": "2026-08-12"
+   },
+   "cioccolata-calda-offerta-dal-bar-pineta-nord-pontechianale": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Bar Pineta Nord",
+    "manifest": "Le Feste a Pontechianale",
+    "nome": "Cioccolata Calda offerta dal Bar Pineta Nord",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-01"
    },
    "escursione-invernale-nel-bosco-dell-aleve-pontechianale": {
     "anni": [
@@ -23174,6 +23251,28 @@
     "pagina": false,
     "ultima": "2026-09-05"
    },
+   "la-befana-a-pontechianale": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Pontechianale",
+    "manifest": "Le Feste a Pontechianale",
+    "nome": "La Befana a Pontechianale",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-06"
+   },
+   "la-befana-viene-a-ponte-pontechianale": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Pineta Nord",
+    "manifest": "La Befana Viene a Ponte!",
+    "nome": "La Befana Viene a Ponte!",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-06"
+   },
    "mercatini-di-natale-pro-loco-pontechianale": {
     "anni": [
      2026
@@ -23206,6 +23305,39 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-08-09"
+   },
+   "scivolandia-pontechianale": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Pontechianale",
+    "manifest": "Le Feste a Pontechianale",
+    "nome": "Scivolandia",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-23"
+   },
+   "tombolata-presso-bar-monviso-pontechianale": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Bar Monviso",
+    "manifest": "Le Feste a Pontechianale",
+    "nome": "Tombolata presso Bar Monviso",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-05"
+   },
+   "trofeo-fredo-roux-gara-a-pineta-nord-aperta-a-tutt-pontechianale": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Pineta Nord",
+    "manifest": "Le Feste a Pontechianale",
+    "nome": "Trofeo Fredo Roux - Gara a Pineta Nord aperta a tutti",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-02-21"
    }
   },
   "nome": "Pontechianale",
@@ -24720,6 +24852,17 @@
     "pagina": true,
     "ultima": "2026-10-30"
    },
+   "natale-in-biblioteca-comune-di-revello": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Biblioteca dei Ragazzi di Revello",
+    "manifest": "",
+    "nome": "Natale in Biblioteca! - Comune di Revello",
+    "organizza": "Comune di Revello",
+    "pagina": true,
+    "ultima": "2026-12-19"
+   },
    "octavia-in-movimento-revello": {
     "anni": [
      2026
@@ -25662,6 +25805,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-10-11"
+   },
+   "il-grinch-il-natale-oltre-le-differenze-insieme-pe-roddino": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Salone Parrocchiale",
+    "manifest": "",
+    "nome": "Il Grinch - Il Natale oltre le differenze - Insieme per Crescere Roddino",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-19"
    }
   },
   "nome": "Roddino",
@@ -26625,6 +26779,17 @@
     "organizza": "Pro Loco San Giacomo",
     "pagina": true,
     "ultima": "2026-08-22"
+   },
+   "torneo-di-puzzle-a-coppie-pro-loco-san-giacomo-san-giacomo-di-roburent": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Albergo Nazionale",
+    "manifest": "",
+    "nome": "Torneo di Puzzle a Coppie - Pro Loco San Giacomo",
+    "organizza": "Pro Loco San Giacomo",
+    "pagina": true,
+    "ultima": "2027-01-03"
    }
   },
   "nome": "San Giacomo di Roburent",
@@ -26981,6 +27146,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-12"
+   },
+   "il-dono-piu-bello-workshop-genitori-figli-san-michele-mondovi": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Biblioteca di San Michele Mondovì",
+    "manifest": "",
+    "nome": "Il Dono Più Bello - Workshop Genitori Figli",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-19"
    },
    "vieni-anche-tu-pomeriggi-creativi-nel-monregalese-san-michele-mondovi": {
     "anni": [
@@ -28556,6 +28732,17 @@
     "organizza": "Pro Loco Sommariva Perno",
     "pagina": true,
     "ultima": "2026-12-13"
+   },
+   "storie-di-natale-in-biblioteca-che-stooria-sommariva-perno": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Biblioteca Civica di Sommariva Perno",
+    "manifest": "",
+    "nome": "Storie di Natale in Biblioteca - Che Stooria",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-19"
    }
   },
   "nome": "Sommariva Perno",
