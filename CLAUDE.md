@@ -725,6 +725,15 @@ diventa l'ultima riga del riquadro. I singoli corsi viaggiano nella chiave
 Si misura con `cta_id = corsi`: **da rileggere a metà gennaio** (vista contro
 clic), e se resta a zero non si allarga, si toglie.
 
+**Stesso schema per il libro di Ginetto l'Esploratore (18/12/2026,
+`blocco_libro()`).** Sulle schede dei sette paesi che hanno un volume (~250
+schede, metà a Novi) c'è il riquadro del libro di QUEL paese: copertina, «Il
+libro su Amazon» (`click_amazon`) e il percorso a piedi
+(`/esploratore/<id>.html`). Fino al 24/12 la riga dice «Un'idea regalo per
+Natale», poi si spegne da sola. La riga `link_libro()` esce dalla coda quando
+c'è il riquadro. Prima: 3 clic su Amazon e 9 utenti su `libri.html` in 28
+giorni. Si misura con `cta_id = libro`, insieme ai corsi a metà gennaio.
+
 **Cosa dell'analisi NON era vero, perché non lo si rincorra:**
 
 - *«`apri_corso` scatta sulla pagina del corso, forse più volte».* No:
