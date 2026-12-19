@@ -699,6 +699,24 @@
 .ev-vic-n{font-weight:600;flex:1 1 220px}
 .ev-vic-c{font-size:.85rem;opacity:.7}
 .ev-vic-all{margin:14px 0 0;font-size:.92rem}
+/* Il libro di Ginetto del paese (blocco_libro, 18/12/2026): copertina a
+   sinistra, testo e due bottoni a destra. padding esplicito per la stessa
+   ragione di .ev-vicini (section{padding:100px 24px} del sito). */
+.ev-libro{display:flex;gap:16px;align-items:flex-start;margin:34px 0 0;padding:16px;
+  border:1px solid rgba(45,74,92,.14);border-radius:14px;background:#fffaf0}
+.ev-libro-cop{flex:0 0 104px;width:104px;height:104px;border-radius:8px;object-fit:cover;
+  box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.ev-libro-txt{flex:1 1 auto;min-width:0}
+.ev-libro-occ{margin:0 0 4px;font-size:.75rem;font-weight:700;text-transform:uppercase;
+  letter-spacing:.03em;color:var(--teal,#6ba5a8)}
+.ev-libro h2{font-size:1.08rem;margin:0 0 6px;line-height:1.3}
+.ev-libro p{margin:0 0 10px;font-size:.92rem}
+.ev-libro .ev-libro-az{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0}
+.ev-libro-btn{display:inline-block;background:var(--navy,#2d4a5c);color:#fff;font-weight:600;
+  padding:9px 14px;border-radius:999px;text-decoration:none}
+.ev-libro-link{color:var(--navy,#2d4a5c);font-weight:600;font-size:.88rem;
+  text-decoration:underline;text-underline-offset:3px}
+@media (max-width:420px){.ev-libro{flex-direction:column}.ev-libro-cop{width:96px;height:96px}}
 .ev-vic-all a{color:var(--navy,#2d4a5c);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 /* Gli eventi vicini in cima a una conclusa (blocco_ora_vicino): stesse righe
    di .ev-vicini, ma subito sotto l'avviso, che ha gia' i suoi 22px. */
@@ -1476,7 +1494,7 @@ html{scroll-behavior:auto}
   </ol>
   <p class="gn-briciola"><b>Hai trovato Briciola?</b> Nel libro la topolina si nasconde in ogni illustrazione. <a href="#libro">Guarda il libro &darr;</a></p>
   <h2>In programma a Novi Ligure</h2>
-  <ul class="com-ev"><li style="--cat-color:#4a90b9;--cat-tint:rgba(74,144,185,0.14);--cat-ink:#397293" data-province="al" data-category="cultura" data-start="2026-10-30" data-end="2027-02-28" data-lat="44.7554907" data-lon="8.7758364" data-citta="Novi Ligure"><img class="com-th" src="/assets/miniature/daop_alessandria_4023532313167223213.webp" alt="" loading="lazy" decoding="async" width="56" height="56"><span class="com-b"><span class="com-d">in corso<span class="com-cat">Cultura</span></span><a class="com-go" href="/eventi/leonardo-da-vinci-genio-in-movimento-novi-ligure.html">Leonardo da Vinci - Genio in Movimento</a><span class="com-luogo">Novi Ligure</span></span></li><li style="--cat-color:#4a90b9;--cat-tint:rgba(74,144,185,0.14);--cat-ink:#397293" data-province="al" data-category="cultura" data-start="2026-11-21" data-end="2026-12-19" data-lat="44.76085" data-lon="8.789551" data-citta="Novi Ligure"><img class="com-th" src="/assets/miniature/daop_alessandria_4042567354929063527.webp" alt="" loading="lazy" decoding="async" width="56" height="56"><span class="com-b"><span class="com-d">in corso<span class="com-cat">Cultura</span></span><a class="com-go" href="/eventi/mostra-collettiva-dei-pittori-novesi-novi-ligure.html">Mostra Collettiva dei Pittori Novesi</a><span class="com-luogo">Novi Ligure</span></span></li><li style="--cat-color:#6ba5a8;--cat-tint:rgba(107,165,168,0.16);--cat-ink:#467477" data-province="al" data-category="laboratori" data-start="2026-12-01" data-end="2026-12-31" data-lat="44.76085" data-lon="8.789551" data-citta="Novi Ligure"><img class="com-th" src="/assets/miniature/daop_alessandria_4035215211001965446.webp" alt="" loading="lazy" decoding="async" width="56" height="56"><span class="com-b"><span class="com-d">in corso<span class="com-cat">Laboratorio</span></span><a class="com-go" href="/eventi/caffe-e-laboratori-creativi-popcornkids-novi-ligure.html">Caffè e Laboratori Creativi - PopcornKids</a><span class="com-luogo">Novi Ligure</span></span></li><li style="--cat-color:#c9a227;--cat-tint:rgba(201,162,39,0.16);--cat-ink:#846a1a" data-province="al" data-category="musica" data-start="2026-12-18" data-end="2026-12-18" data-lat="44.76085" data-lon="8.789551" data-citta="Novi Ligure"><img class="com-th" src="/assets/miniature/daop_alessandria_4042812797102942063.webp" alt="" loading="lazy" decoding="async" width="56" height="56"><span class="com-b"><span class="com-d">oggi · 21:00<span class="com-cat">Musica</span></span><a class="com-go" href="/eventi/concerto-di-natale-coro-novincanto-novi-ligure.html">Concerto di Natale - Coro Novincanto</a><span class="com-luogo">Novi Ligure</span></span></li></ul>
+  <ul class="com-ev"><li style="--cat-color:#4a90b9;--cat-tint:rgba(74,144,185,0.14);--cat-ink:#397293" data-province="al" data-category="cultura" data-start="2026-10-30" data-end="2027-02-28" data-lat="44.7554907" data-lon="8.7758364" data-citta="Novi Ligure"><img class="com-th" src="/assets/miniature/daop_alessandria_4023532313167223213.webp" alt="" loading="lazy" decoding="async" width="56" height="56"><span class="com-b"><span class="com-d">in corso<span class="com-cat">Cultura</span></span><a class="com-go" href="/eventi/leonardo-da-vinci-genio-in-movimento-novi-ligure.html">Leonardo da Vinci - Genio in Movimento</a><span class="com-luogo">Novi Ligure</span></span></li><li style="--cat-color:#4a90b9;--cat-tint:rgba(74,144,185,0.14);--cat-ink:#397293" data-province="al" data-category="cultura" data-start="2026-11-21" data-end="2026-12-19" data-lat="44.76085" data-lon="8.789551" data-citta="Novi Ligure"><img class="com-th" src="/assets/miniature/daop_alessandria_4042567354929063527.webp" alt="" loading="lazy" decoding="async" width="56" height="56"><span class="com-b"><span class="com-d">in corso<span class="com-cat">Cultura</span></span><a class="com-go" href="/eventi/mostra-collettiva-dei-pittori-novesi-novi-ligure.html">Mostra Collettiva dei Pittori Novesi</a><span class="com-luogo">Novi Ligure</span></span></li><li style="--cat-color:#6ba5a8;--cat-tint:rgba(107,165,168,0.16);--cat-ink:#467477" data-province="al" data-category="laboratori" data-start="2026-12-01" data-end="2026-12-31" data-lat="44.76085" data-lon="8.789551" data-citta="Novi Ligure"><img class="com-th" src="/assets/miniature/daop_alessandria_4035215211001965446.webp" alt="" loading="lazy" decoding="async" width="56" height="56"><span class="com-b"><span class="com-d">in corso<span class="com-cat">Laboratorio</span></span><a class="com-go" href="/eventi/caffe-e-laboratori-creativi-popcornkids-novi-ligure.html">Caffè e Laboratori Creativi - PopcornKids</a><span class="com-luogo">Novi Ligure</span></span></li><li style="--cat-color:#7e8c99;--cat-tint:rgba(126,140,153,0.16);--cat-ink:#606d7a" data-province="al" data-category="altro" data-start="2026-12-19" data-end="2026-12-19" data-lat="44.76085" data-lon="8.789551" data-citta="Novi Ligure"><img class="com-th" src="/assets/miniature/daop_alessandria_4043440529079964036.webp" alt="" loading="lazy" decoding="async" width="56" height="56"><span class="com-b"><span class="com-d">oggi · dalle 21<span class="com-cat">Evento</span></span><a class="com-go" href="/eventi/board-games-serata-giochi-da-tavolo-oltre-gioco-novi-ligure.html">Board Games - Serata Giochi da Tavolo - Oltre Gioco</a><span class="com-luogo">Novi Ligure</span></span></li></ul>
   <p class="gn-tutti"><a href="/eventi/comune/novi-ligure.html">Tutti gli eventi a Novi Ligure &rarr;</a></p>
   <h2>Posti per famiglie a Novi Ligure</h2>
   <p class="gn-nota">Tocca una riga per indirizzo, orari e attività. Prima quelli con la foto e con appuntamenti in programma.</p>
@@ -1489,7 +1507,7 @@ html{scroll-behavior:auto}
   <h2>Altro a Novi Ligure</h2>
   <div class="com-link"><a href="/esploratore/caccia-di-natale-novi-ligure.html">🎄 La caccia al tesoro di Natale di Ginetto a Novi Ligure</a><a href="/esploratore.html">Tutta la collana di Ginetto</a></div>
   <h2>Gli altri paesi di Ginetto</h2><div class="com-link"><a href="/esploratore/casale-monferrato.html">Casale Monferrato</a><a href="/esploratore/castelnuovo-scrivia.html">Castelnuovo Scrivia</a><a href="/esploratore/garbagna.html">Garbagna</a><a href="/esploratore/ovada.html">Ovada</a><a href="/esploratore/valenza.html">Valenza</a><a href="/esploratore/fresonara.html">Fresonara</a></div>
-  <p class="ev-firma-nota">Pagina aggiornata il 18 dicembre 2026.</p>
+  <p class="ev-firma-nota">Pagina aggiornata il 19 dicembre 2026.</p>
 </article>
 <section class="bg-cream ev-ginetto" data-cta="ginetto">
   <div class="section-inner">
