@@ -145,6 +145,17 @@
     "pagina": true,
     "ultima": "2026-11-21"
    },
+   "casetta-di-babbo-natale-acqui-terme": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Bollente",
+    "manifest": "",
+    "nome": "Casetta di Babbo Natale",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-24"
+   },
    "casetta-di-babbo-natale-dolce-natale-ad-acqui-term-acqui-terme": {
     "anni": [
      2026
@@ -260,11 +271,11 @@
      2026
     ],
     "luogo": "Piazza Bollente",
-    "manifest": "Dolce Natale ad Acqui Terme",
-    "nome": "La Tana del Grinch",
+    "manifest": "",
+    "nome": "Tana del Grinch",
     "organizza": "",
     "pagina": true,
-    "ultima": "2026-12-19"
+    "ultima": "2026-12-24"
    },
    "la-tana-del-grinch-vigilia-di-natale-acqui-terme": {
     "anni": [
@@ -299,6 +310,17 @@
     "pagina": true,
     "ultima": "2026-10-11"
    },
+   "lo-spirito-del-natale-detto-nat-acqui-terme": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Sala Ex Kaimano",
+    "manifest": "",
+    "nome": "Lo spirito del Natale detto Nat",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-03"
+   },
    "luna-park-acqui-terme-fiera-di-santa-caterina": {
     "anni": [
      2026
@@ -329,8 +351,8 @@
     "manifest": "",
     "nome": "Mercatino degli Sgaientò",
     "organizza": "",
-    "pagina": false,
-    "ultima": "2026-08-23"
+    "pagina": true,
+    "ultima": "2026-12-27"
    },
    "mercatino-del-bambino-giocando-si-impara-acqui-terme": {
     "anni": [
@@ -353,6 +375,17 @@
     "organizza": "",
     "pagina": false,
     "ultima": "2026-08-08"
+   },
+   "mostra-internazionale-del-presepio-acqui-terme": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Movicentro",
+    "manifest": "",
+    "nome": "37ª Mostra Internazionale del Presepio",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-24"
    },
    "mostra-personale-di-pierangelo-bertolo-pittura-e-s-acqui-terme": {
     "anni": [
@@ -421,6 +454,17 @@
     "pagina": true,
     "ultima": "2026-11-21"
    },
+   "passeggiata-con-i-pony-acqui-terme": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Italia",
+    "manifest": "",
+    "nome": "Passeggiata con i pony",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-24"
+   },
    "pigiama-walk-acqui-terme": {
     "anni": [
      2026
@@ -443,6 +487,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-07"
+   },
+   "pista-di-pattinaggio-sul-ghiaccio-acqui-terme": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Italia",
+    "manifest": "",
+    "nome": "Pista di pattinaggio sul ghiaccio",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-21"
    },
    "presentazione-del-libro-la-caramella-del-coraggio-acqui-terme": {
     "anni": [
@@ -487,6 +542,17 @@
     "organizza": "",
     "pagina": false,
     "ultima": "2026-08-07"
+   },
+   "trenino-di-natale-acqui-terme": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Vie del centro, itinerante",
+    "manifest": "",
+    "nome": "Trenino di Natale",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-24"
    }
   },
   "nome": "Acqui Terme",
@@ -1345,6 +1411,17 @@
     "pagina": true,
     "ultima": "2026-08-24"
    },
+   "a-casa-di-una-stella-alessandria": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Ludoteca C'è Sole e Luna",
+    "manifest": "",
+    "nome": "A casa di una stella",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-22"
+   },
    "accensione-dell-albero-di-natale-alessandria": {
     "anni": [
      2026
@@ -1421,6 +1498,17 @@
     "organizza": "Associazione il Contastorie",
     "pagina": true,
     "ultima": "2026-11-29"
+   },
+   "arriva-la-befana-alessandria": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Grande Chapiteau area scuola Morbelli",
+    "manifest": "",
+    "nome": "Arriva la Befana!",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-06"
    },
    "arrivo-della-befana-con-caramelle-e-sorprese-alessandria": {
     "anni": [
@@ -1510,6 +1598,17 @@
     "pagina": true,
     "ultima": "2026-08-31"
    },
+   "capodanno-in-piazza-dj-set-con-angelino-alessandria": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Ceriana",
+    "manifest": "Capodanno al Cristo",
+    "nome": "Capodanno in piazza - DJ set con Angelino",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-31"
+   },
    "cenerentola-sottosopra-alessandria": {
     "anni": [
      2026
@@ -1553,6 +1652,40 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-11-07"
+   },
+   "christmas-show-alessandria": {
+    "anni": [
+     2026,
+     2027
+    ],
+    "luogo": "Grande Chapiteau, area scuola Morbelli – Quartiere Cristo",
+    "manifest": "",
+    "nome": "Christmas Show",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-09"
+   },
+   "christmas-show-circo-anni-90-alessandria": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Grande Chapiteau, area scuola Morbelli – Quartiere Cristo",
+    "manifest": "",
+    "nome": "Christmas Show – Circo anni '90",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-05"
+   },
+   "christmas-show-festa-dei-nonni-alessandria": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Grande Chapiteau area scuola Morbelli",
+    "manifest": "",
+    "nome": "Christmas Show - Festa dei Nonni",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-08"
    },
    "ciclo-caccia-al-tesoro-ruote-in-pista-la-ruota-alessandria": {
     "anni": [
@@ -1631,6 +1764,17 @@
     "pagina": true,
     "ultima": "2026-12-27"
    },
+   "concerto-live-con-gli-explosion-alessandria": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Ceriana",
+    "manifest": "Capodanno al Cristo",
+    "nome": "Concerto live con gli Explosion",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-31"
+   },
    "dolcetto-o-scherzetto-festa-di-halloween-punto-di-alessandria": {
     "anni": [
      2026
@@ -1641,6 +1785,18 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-10-29"
+   },
+   "elfo-point-alessandria": {
+    "anni": [
+     2026,
+     2027
+    ],
+    "luogo": "Piazzetta della Lega",
+    "manifest": "",
+    "nome": "Elfo Point",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-06"
    },
    "entriamo-nel-mondo-dei-libri-con-nat-associazione-alessandria": {
     "anni": [
@@ -1774,6 +1930,18 @@
     "pagina": true,
     "ultima": "2026-09-19"
    },
+   "gelindo-la-divota-cumedia-alessandria": {
+    "anni": [
+     2026,
+     2027
+    ],
+    "luogo": "Teatro San Francesco",
+    "manifest": "",
+    "nome": "Gelindo - La Divota Cumedia",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-10"
+   },
    "giocare-per-crescere-giochi-motori-e-creativi-yo-y-alessandria": {
     "anni": [
      2026
@@ -1784,6 +1952,28 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-11-21"
+   },
+   "giostra-e-trenino-di-natale-alessandria": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Barrera; trenino lungo via Genova",
+    "manifest": "",
+    "nome": "Giostra e trenino di Natale",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-27"
+   },
+   "grande-festa-di-fine-anno-alessandria": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Grande Chapiteau – Quartiere Cristo",
+    "manifest": "",
+    "nome": "Grande festa di fine anno",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-31"
    },
    "grande-inaugurazione-christmas-show-spettacoli-acr-alessandria": {
     "anni": [
@@ -1917,6 +2107,17 @@
     "pagina": true,
     "ultima": "2026-11-15"
    },
+   "il-mistero-della-notte-di-natale-alessandria": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Biblioteca Civica Francesca Calvo - Sale Rosse",
+    "manifest": "",
+    "nome": "Il mistero della notte di Natale",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-22"
+   },
    "il-piccolo-principe-centro-commerciale-panorama-al-alessandria": {
     "anni": [
      2026
@@ -1960,6 +2161,39 @@
     "organizza": "",
     "pagina": false,
     "ultima": "2026-08-11"
+   },
+   "l-incanto-della-luce-alessandria": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Palatium Vetus",
+    "manifest": "",
+    "nome": "L'Incanto della Luce",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-21"
+   },
+   "l-ultima-missione-prima-di-natale-laboratori-e-ani-alessandria": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Civico 78 ex Caffè Paulista",
+    "manifest": "Natale 2026 - Città di Alessandria",
+    "nome": "L'ultima missione prima di Natale - Laboratori e animazione nella Fabbrica delle Caramelle di Babbo Natale",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-23"
+   },
+   "la-befana-vien-giocando-alessandria": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Locali circoscrizione Fraschetta",
+    "manifest": "",
+    "nome": "La Befana vien giocando",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-06"
    },
    "la-giornata-nazionale-delle-famiglie-al-museo-teat-alessandria": {
     "anni": [
@@ -2093,6 +2327,17 @@
     "pagina": true,
     "ultima": "2026-10-08"
    },
+   "mercatino-di-natale-alessandria": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Via Milano e via Bissati",
+    "manifest": "",
+    "nome": "Mercatino di Natale",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-27"
+   },
    "merry-grinchmas-anima-azione-alessandria": {
     "anni": [
      2026
@@ -2136,6 +2381,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-17"
+   },
+   "moonlight-vie-della-citta-itinerante-alessandria": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Vie della città, itinerante",
+    "manifest": "",
+    "nome": "Moonlight - Vie della città, itinerante",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-23"
    },
    "morning-christmas-magia-di-natale-in-via-bissati-alessandria": {
     "anni": [
@@ -2313,6 +2569,17 @@
     "pagina": true,
     "ultima": "2026-11-20"
    },
+   "piuma-dove-vai-alessandria": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Ludoteca C'è Sole e Luna",
+    "manifest": "",
+    "nome": "Piuma dove vai?",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-21"
+   },
    "primi-passi-di-svezzamento-officina-femminile-alessandria": {
     "anni": [
      2026
@@ -2434,6 +2701,28 @@
     "pagina": false,
     "ultima": "2026-08-25"
    },
+   "tombolaaaaa-22-12-5-7-anni-alessandria": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Centro Gioco Il Bianconiglio",
+    "manifest": "",
+    "nome": "Tombolaaaaa! (22/12 - 5-7 anni)",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-22"
+   },
+   "tombolaaaaa-23-12-8-11-anni-alessandria": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Centro Gioco Il Bianconiglio",
+    "manifest": "",
+    "nome": "Tombolaaaaa! (23/12 - 8-11 anni)",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-23"
+   },
    "torneo-nazionale-citta-di-alessandria-di-tennis-in": {
     "anni": [
      2026
@@ -2522,6 +2811,17 @@
     "pagina": true,
     "ultima": "2026-12-19"
    },
+   "veglione-per-le-famiglie-alessandria": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Tendone riscaldato - Via Campi",
+    "manifest": "Capodanno al Cristo",
+    "nome": "Veglione per le famiglie",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-31"
+   },
    "viaggio-nel-cosmo-centro-commerciale-panorama-ales-alessandria": {
     "anni": [
      2026
@@ -2543,6 +2843,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-04"
+   },
+   "visite-guidate-al-complesso-san-francesco-alessandria": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Ex Complesso Conventuale San Francesco",
+    "manifest": "",
+    "nome": "Visite guidate al Complesso San Francesco",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-21"
    },
    "zampognari-per-le-vie-del-quartiere-quartiere-cris-alessandria": {
     "anni": [
@@ -2971,6 +3282,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-11-19"
+   },
+   "concerto-di-natale-coro-dell-ic3-asti": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Chiesa di San Martino",
+    "manifest": "",
+    "nome": "Concerto di Natale - Coro dell'IC3 Asti",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-22"
    },
    "consulenza-educativa-centro-per-le-famiglie-asti": {
     "anni": [
@@ -6769,6 +7091,17 @@
     "pagina": true,
     "ultima": "2026-09-19"
    },
+   "concerto-i-musici-di-santa-pelagia-calosso": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Parrocchia San Martino",
+    "manifest": "Aspettando il Natale di Gesù...",
+    "nome": "Concerto - i Musici di Santa Pelagia",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-24"
+   },
    "festa-dello-sport-nuova-polisportiva-calossese-calosso": {
     "anni": [
      2026
@@ -7316,6 +7649,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-08"
+   },
+   "presepe-vivente-della-vigilia-capriata-d-orba": {
+    "anni": [
+     2026
+    ],
+    "luogo": "",
+    "manifest": "",
+    "nome": "Presepe vivente della Vigilia",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-24"
    }
   },
   "nome": "Capriata d'Orba",
@@ -9285,6 +9629,17 @@
     "pagina": false,
     "ultima": "2026-08-16"
    },
+   "fiaccolata-di-natale-castagnole-delle-lanze": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Martini",
+    "manifest": "",
+    "nome": "Fiaccolata di Natale",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-22"
+   },
    "fiaccolata-tra-i-presepi-castagnole-delle-lanze": {
     "anni": [
      2026
@@ -9627,6 +9982,17 @@
     "organizza": "Comitato Parrocchiale",
     "pagina": true,
     "ultima": "2026-11-22"
+   },
+   "presepe-vivente-castelceriolo": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza della Chiesa",
+    "manifest": "",
+    "nome": "Presepe Vivente",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-24"
    }
   },
   "nome": "Castelceriolo",
@@ -10138,6 +10504,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-13"
+   },
+   "presepe-di-san-rocco-castelletto-d-orba": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Chiesa San Rocco",
+    "manifest": "I presepi dell'Ovadese",
+    "nome": "Presepe di San Rocco",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-21"
    },
    "sagra-campagnola-crebini-cazzuli-passaronda-castelletto-d-orba": {
     "anni": [
@@ -12328,14 +12705,15 @@
    },
    "un-borgo-di-presepi-cremolino": {
     "anni": [
-     2026
+     2026,
+     2027
     ],
-    "luogo": "Centro Storico di Cremolino",
-    "manifest": "Un Borgo di Presepi",
-    "nome": "Un Borgo di Presepi",
+    "luogo": "Borgo e convento carmelitano",
+    "manifest": "I presepi dell'Ovadese",
+    "nome": "Un borgo di presepi",
     "organizza": "",
     "pagina": true,
-    "ultima": "2026-12-12"
+    "ultima": "2027-01-06"
    }
   },
   "nome": "Cremolino",
@@ -15067,6 +15445,17 @@
  },
  "fresonara": {
   "eventi": {
+   "e-arrivata-la-befana-fresonara": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Teatro Comunale",
+    "manifest": "È Arrivata la Befana?",
+    "nome": "È Arrivata la Befana?",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-05"
+   },
    "festa-d-autunno-pro-loco-fresonara": {
     "anni": [
      2026
@@ -15384,6 +15773,17 @@
     "organizza": "Pro Loco di Gavi",
     "pagina": true,
     "ultima": "2026-12-08"
+   },
+   "mostra-dei-presepi-al-forte-gavi": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Forte di Gavi",
+    "manifest": "",
+    "nome": "Mostra dei presepi al Forte",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-21"
    }
   },
   "nome": "Gavi",
@@ -15936,6 +16336,17 @@
     "organizza": "Associazione Culturale 'Un Libro per Amico' e Biblioteca Civica di Lerma",
     "pagina": true,
     "ultima": "2026-10-30"
+   },
+   "la-via-dei-presepi-lerma": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Vie del paese",
+    "manifest": "I presepi dell'Ovadese",
+    "nome": "La via dei presepi",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-21"
    }
   },
   "nome": "Lerma",
@@ -16931,6 +17342,23 @@
   "nome": "Melazzo",
   "prov": "AL"
  },
+ "merana": {
+  "eventi": {
+   "brindisi-di-natale-merana": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Chiesa Parrocchiale di Merana",
+    "manifest": "Brindisi di Natale",
+    "nome": "Brindisi di Natale",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-24"
+   }
+  },
+  "nome": "Merana",
+  "prov": "AL"
+ },
  "migliandolo": {
   "eventi": {
    "festa-di-natale-pro-loco-migliandolo": {
@@ -17133,6 +17561,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-13"
+   },
+   "borgo-dei-presepi-mombello-monferrato": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Frazione Casalino",
+    "manifest": "",
+    "nome": "Borgo dei Presepi",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-21"
    },
    "cena-al-palachristmas-riscaldato-mombello-monferrato": {
     "anni": [
@@ -18369,6 +18808,17 @@
  },
  "montaldoscarampi": {
   "eventi": {
+   "concerto-di-natale-pro-loco-montaldo-scarampi": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Parrocchia SS. Annunziata",
+    "manifest": "",
+    "nome": "Concerto di Natale - Pro Loco Montaldo Scarampi",
+    "organizza": "Pro Loco Montaldo Scarampi",
+    "pagina": true,
+    "ultima": "2026-12-23"
+   },
    "natale-montaldese-pro-loco-montaldo-scarampi": {
     "anni": [
      2026
@@ -19240,6 +19690,18 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-09-05"
+   },
+   "presepe-di-san-silvestro-mornese": {
+    "anni": [
+     2026,
+     2027
+    ],
+    "luogo": "San Silvestro",
+    "manifest": "I presepi dell'Ovadese",
+    "nome": "Presepe di San Silvestro",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-01"
    }
   },
   "nome": "Mornese",
@@ -19739,6 +20201,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-10-07"
+   },
+   "presepe-vivente-nizza-monferrato": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Palestra dell'Istituto Nostra Signora delle Grazie",
+    "manifest": "Presepe Vivente - Nizza Monferrato",
+    "nome": "Presepe Vivente - Nizza Monferrato",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-24"
    },
    "puntini-e-virgolette-incontro-informativo-nizza-monferrato": {
     "anni": [
@@ -21747,6 +22220,17 @@
     "pagina": true,
     "ultima": "2026-12-19"
    },
+   "esposizione-di-nativita-di-asili-scuole-e-associaz-ovada": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Sala Esposizioni",
+    "manifest": "I presepi dell'Ovadese",
+    "nome": "Esposizione di Natività di asili, scuole e associazioni",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-23"
+   },
    "fiera-di-sant-andrea-ovada": {
     "anni": [
      2026
@@ -21878,6 +22362,40 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-19"
+   },
+   "presepe-meccanizzato-del-gnocchetto-ovada": {
+    "anni": [
+     2026,
+     2027
+    ],
+    "luogo": "Chiesa Santissimo Crocifisso",
+    "manifest": "I presepi dell'Ovadese",
+    "nome": "Presepe meccanizzato del Gnocchetto",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-06"
+   },
+   "presepe-storico-di-costa-d-ovada-inaugurazione": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Chiesa San Rocco",
+    "manifest": "I presepi dell'Ovadese",
+    "nome": "Presepe storico di Costa d'Ovada - Inaugurazione",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-23"
+   },
+   "presepe-storico-di-costa-d-ovada-visite": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Chiesa San Rocco",
+    "manifest": "I presepi dell'Ovadese",
+    "nome": "Presepe storico di Costa d'Ovada - Visite",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-25"
    },
    "ritorno-al-bosco-delle-acacie-esperienza-di-yoga-p-ovada": {
     "anni": [
@@ -23733,6 +24251,17 @@
     "pagina": false,
     "ultima": "2026-08-22"
    },
+   "le-quattro-stagioni-un-viaggio-musicale-concerto-d-portacomaro": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Palestra Comunale",
+    "manifest": "",
+    "nome": "Le Quattro Stagioni: Un Viaggio Musicale - Concerto di Natale - Banda Musicale Comunale di Portacomaro",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-23"
+   },
    "maratona-di-tambass-rossi-vs-blu-memorial-marco-di-portacomaro": {
     "anni": [
      2026
@@ -23798,6 +24327,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-08-20"
+   },
+   "tombola-delle-befane-biblioteca-comunale-portacomaro": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Salone di Casa Pozzi",
+    "manifest": "",
+    "nome": "Tombola delle Befane - Biblioteca Comunale",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-06"
    },
    "tradizionale-concerto-di-san-bartolomeo-banda-musi-portacomaro": {
     "anni": [
@@ -24780,6 +25320,17 @@
     "pagina": true,
     "ultima": "2026-11-15"
    },
+   "in-canto-di-natale-refrancore": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Chiesa di Refrancore",
+    "manifest": "",
+    "nome": "In...canto di Natale",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-21"
+   },
    "pigiama-party-aspettando-il-natale-pro-loco-refran-refrancore": {
     "anni": [
      2026
@@ -24912,6 +25463,28 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-09-20"
+   },
+   "raccontami-il-natale-revigliasco-d-asti": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Sala consiliare del Municipio",
+    "manifest": "Avvento Revigliaschese 2026",
+    "nome": "Raccontami il Natale",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-02"
+   },
+   "sacra-rappresentazione-della-nativita-revigliasco-d-asti": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Centro storico",
+    "manifest": "Avvento Revigliaschese 2026",
+    "nome": "Sacra Rappresentazione della Nativita'",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-27"
    }
   },
   "nome": "Revigliasco d'Asti",
@@ -25384,6 +25957,17 @@
  },
  "roccagrimalda": {
   "eventi": {
+   "carnevale-rocca-grimalda": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Cascine di Rocca Grimalda",
+    "manifest": "Carnevale Rocca Grimalda 2027",
+    "nome": "Carnevale Rocca Grimalda 2027",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-30"
+   },
    "castagne-e-vino-rocca-grimalda": {
     "anni": [
      2026
@@ -25823,6 +26407,17 @@
  },
  "rosignanomonferrato": {
   "eventi": {
+   "camminando-nel-presepe-rosignano-monferrato": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Roveto, Garriano, Cappelletta e Colma",
+    "manifest": "",
+    "nome": "Camminando nel Presepe",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-21"
+   },
    "castelli-aperti-a-ferragosto-visite-del-borgo-rosignano-monferrato": {
     "anni": [
      2026
@@ -28166,6 +28761,17 @@
  },
  "serralungadicrea": {
   "eventi": {
+   "mostra-di-arte-presepiale-serralunga-di-crea": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Santuario di Crea, Salone San Giuseppe",
+    "manifest": "",
+    "nome": "Mostra di arte presepiale",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-21"
+   },
    "open-day-infanzia-serralunga-di-crea": {
     "anni": [
      2026,
@@ -28783,6 +29389,17 @@
     "pagina": true,
     "ultima": "2026-12-07"
    },
+   "festa-della-vigilia-di-natale-spigno-monferrato": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Salone Polivalente",
+    "manifest": "Festa della Vigilia di Natale - Spigno Monferrato",
+    "nome": "Festa della Vigilia di Natale - Spigno Monferrato",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-24"
+   },
    "halloween-truccabimbi-e-merenda-pro-loco-spigno-mo-spigno-monferrato": {
     "anni": [
      2026
@@ -29071,6 +29688,17 @@
     "pagina": true,
     "ultima": "2026-10-03"
    },
+   "presepe-meccanizzato-di-san-benedetto-tagliolo-monferrato": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Chiesa San Benedetto",
+    "manifest": "I presepi dell'Ovadese",
+    "nome": "Presepe meccanizzato di San Benedetto",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-21"
+   },
    "sapori-d-autunno-e-castagnata-tagliolo-monferrato": {
     "anni": [
      2026
@@ -29233,6 +29861,17 @@
     "pagina": true,
     "ultima": "2027-01-06"
    },
+   "presepi-dal-mondo-terruggia": {
+    "anni": [
+     2026
+    ],
+    "luogo": "",
+    "manifest": "",
+    "nome": "Presepi dal mondo",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-21"
+   },
    "terruggia-halloween": {
     "anni": [
      2026
@@ -29382,6 +30021,17 @@
     "organizza": "Associazione Percorrere",
     "pagina": true,
     "ultima": "2026-09-26"
+   },
+   "befana-in-baracca-tortona": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Teatro Civico",
+    "manifest": "",
+    "nome": "Befana in baracca",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-03"
    },
    "brindisi-natalizio-con-il-malabrocca-fiab-tortona": {
     "anni": [
@@ -29790,6 +30440,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-11-05"
+   },
+   "presepio-artistico-centro-mater-dei-opera-don-orio-tortona": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Centro Mater Dei - Opera Don Orione",
+    "manifest": "",
+    "nome": "Presepio Artistico - Centro Mater Dei Opera Don Orione",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-05"
    },
    "raccontami-una-storia-che-fa-paura-percorrere-aps-tortona": {
     "anni": [
