@@ -382,7 +382,7 @@
   "ora": "17:00",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 573,
+  "riga": 563,
   "slug": "a-casa-di-una-stella-alessandria",
   "updated": "2026-12-21"
  },
@@ -4528,6 +4528,7 @@
   "prezzo": "Non indicato",
   "prov": "AL",
   "riga": 557,
+  "ritirata": "2026-12-21",
   "slug": "arriva-la-befana-alessandria",
   "updated": "2026-12-21"
  },
@@ -4638,7 +4639,7 @@
   "luogo": "Parco Scuola Morbelli",
   "manifest": "Christmas Show - Quartiere Cristo Alessandria",
   "nome": "Arrivo della Befana con caramelle e sorprese",
-  "ora": "da verificare",
+  "ora": "15:30 e 18:00",
   "prezzo": "Non indicato",
   "prov": "AL",
   "riga": 82,
@@ -7071,6 +7072,7 @@
   "prezzo": "Non indicato",
   "prov": "AL",
   "riga": 570,
+  "ritirata": "2026-12-21",
   "slug": "befana-in-baracca-tortona",
   "updated": "2026-12-21"
  },
@@ -8038,6 +8040,7 @@
   "prezzo": "Non indicato",
   "prov": "AL",
   "riga": 571,
+  "ritirata": "2026-12-21",
   "slug": "borgo-dei-presepi-mombello-monferrato",
   "updated": "2026-12-21"
  },
@@ -9158,7 +9161,7 @@
   "ora": "da verificare",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 522,
+  "riga": 521,
   "slug": "camminando-nel-presepe-rosignano-monferrato",
   "updated": "2026-12-21"
  },
@@ -10097,7 +10100,7 @@
   "ora": "21:30",
   "prezzo": "Ingresso libero",
   "prov": "AL",
-  "riga": 582,
+  "riga": 571,
   "slug": "capodanno-in-piazza-dj-set-con-angelino-alessandria",
   "updated": "2026-12-21"
  },
@@ -10268,7 +10271,7 @@
   "ora": "vari",
   "prezzo": "Ingresso libero",
   "prov": "AL",
-  "riga": 586,
+  "riga": 574,
   "slug": "carnevale-rocca-grimalda",
   "updated": "2026-12-21"
  },
@@ -10885,6 +10888,7 @@
   "prezzo": "Non indicato",
   "prov": "AL",
   "riga": 534,
+  "ritirata": "2026-12-21",
   "slug": "casetta-di-babbo-natale-acqui-terme",
   "updated": "2026-12-21"
  },
@@ -13179,30 +13183,30 @@
   "updated": "2026-12-21"
  },
  "christmas-show-alessandria": {
-  "anchor": "ev-2026-12-18-christmas-show",
+  "anchor": "ev-2026-12-25-christmas-show",
   "categoria": "Spettacolo",
   "citta": "Alessandria",
   "consigliato": "No",
-  "d_end": "2027-01-10",
-  "d_start": "2026-12-18",
-  "descr": "Christmas Show al Quartiere Cristo di Alessandria: spettacoli, musical, animazione e appuntamenti per bambini e adulti dal 18 dicembre 2026 al 10 gennaio 2027.",
-  "df": "10/01/2027",
-  "di": "18/12/2026",
+  "d_end": "2027-01-04",
+  "d_start": "2026-12-25",
+  "descr": "Spettacoli e arti performative per tutte le età. Il Christmas Show si svolge con più repliche giornaliere: 25–26/12 ore 16:30 e 18:30; 27/12 ore 15:30 e 18:00; 28–30/12, 1–2/01 e 4/01 ore 16:30; 31/12 e 10/01 ore 15:30; 3/01 ore 15:30 e 17:30; 9/01 ore 15:30 e 18:00. Pausa dal 5 all'8 gennaio.",
+  "df": "04/01/2027",
+  "di": "25/12/2026",
   "eta": "Tutte le età (famiglie)",
   "festa": "natale",
   "first_seen": "2026-12-21",
-  "indirizzo": "Quartiere Cristo - Alessandria (AL)",
+  "indirizzo": "Grande Chapiteau, area scuola Morbelli – Quartiere Cristo - Alessandria (AL)",
   "last_seen": "2026-12-21",
   "lat": "44.9110327",
-  "loc": "daop_alessandria_4055008546218403495.webp",
+  "loc": "daop_alessandria_4056899517300334333.webp",
   "lon": "8.6148186",
-  "luogo": "Quartiere Cristo",
-  "manifest": "Capodanno al Cristo",
+  "luogo": "Grande Chapiteau, area scuola Morbelli – Quartiere Cristo",
+  "manifest": "",
   "nome": "Christmas Show",
   "ora": "vari",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 585,
+  "riga": 559,
   "slug": "christmas-show-alessandria",
   "updated": "2026-12-21"
  },
@@ -13230,7 +13234,7 @@
   "ora": "21:30",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 568,
+  "riga": 561,
   "slug": "christmas-show-circo-anni-90-alessandria",
   "updated": "2026-12-21"
  },
@@ -13258,7 +13262,7 @@
   "ora": "17:00",
   "prezzo": "Gratuito",
   "prov": "AL",
-  "riga": 558,
+  "riga": 552,
   "slug": "christmas-show-festa-dei-nonni-alessandria",
   "updated": "2026-12-21"
  },
@@ -14836,7 +14840,7 @@
   "ora": "15:00",
   "prezzo": "Ingresso libero",
   "prov": "AT",
-  "riga": 592,
+  "riga": 579,
   "slug": "concerto-di-natale-coro-dell-ic3-asti",
   "updated": "2026-12-21"
  },
@@ -15231,7 +15235,7 @@
   "ora": "21:00",
   "prezzo": "Ingresso libero",
   "prov": "AT",
-  "riga": 588,
+  "riga": 576,
   "slug": "concerto-di-natale-pro-loco-montaldo-scarampi",
   "updated": "2026-12-21"
  },
@@ -15487,7 +15491,7 @@
   "ora": "20:00",
   "prezzo": "Ingresso libero",
   "prov": "AT",
-  "riga": 593,
+  "riga": 580,
   "slug": "concerto-i-musici-di-santa-pelagia-calosso",
   "updated": "2026-12-21"
  },
@@ -15515,7 +15519,7 @@
   "ora": "23:00",
   "prezzo": "Ingresso libero",
   "prov": "AL",
-  "riga": 583,
+  "riga": 572,
   "slug": "concerto-live-con-gli-explosion-alessandria",
   "updated": "2026-12-21"
  },
@@ -18389,7 +18393,7 @@
   "ora": "vari",
   "prezzo": "Ingresso libero",
   "prov": "AL",
-  "riga": 587,
+  "riga": 575,
   "slug": "e-arrivata-la-befana-fresonara",
   "updated": "2026-12-21"
  },
@@ -18528,7 +18532,7 @@
   "ora": "16:30-19:30",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 574,
+  "riga": 564,
   "slug": "elfo-point-alessandria",
   "updated": "2026-12-21"
  },
@@ -19172,7 +19176,7 @@
   "ora": "17:15",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 535,
+  "riga": 533,
   "slug": "esposizione-di-nativita-di-asili-scuole-e-associaz-ovada",
   "updated": "2026-12-21"
  },
@@ -24526,6 +24530,7 @@
   "prezzo": "Gratuito",
   "prov": "AT",
   "riga": 589,
+  "ritirata": "2026-12-21",
   "slug": "fiaccolata-di-natale-castagnole-delle-lanze",
   "updated": "2026-12-21"
  },
@@ -26820,7 +26825,7 @@
   "ora": "21:00",
   "prezzo": "A pagamento (da verificare)",
   "prov": "AL",
-  "riga": 559,
+  "riga": 553,
   "slug": "gelindo-la-divota-cumedia-alessandria",
   "updated": "2026-12-21"
  },
@@ -28086,7 +28091,7 @@
   "ora": "fino alle 18:00",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 580,
+  "riga": 569,
   "slug": "giostra-e-trenino-di-natale-alessandria",
   "updated": "2026-12-21"
  },
@@ -28566,6 +28571,7 @@
   "prezzo": "Non indicato",
   "prov": "AL",
   "riga": 567,
+  "ritirata": "2026-12-21",
   "slug": "grande-festa-di-fine-anno-alessandria",
   "updated": "2026-12-21"
  },
@@ -32779,7 +32785,7 @@
   "ora": "16:30-17:45",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 548,
+  "riga": 546,
   "slug": "il-mistero-della-notte-di-natale-alessandria",
   "updated": "2026-12-21"
  },
@@ -34045,7 +34051,7 @@
   "ora": "16:00",
   "prezzo": "Gratuito",
   "prov": "AT",
-  "riga": 597,
+  "riga": 584,
   "slug": "in-canto-di-natale-refrancore",
   "updated": "2026-12-21"
  },
@@ -35683,7 +35689,7 @@
   "ora": "09:00-13:00 e 15:00-19:00",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 554,
+  "riga": 549,
   "slug": "l-incanto-della-luce-alessandria",
   "updated": "2026-12-21"
  },
@@ -35995,7 +36001,7 @@
   "ora": "15:00-18:30",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 556,
+  "riga": 551,
   "slug": "la-befana-vien-giocando-alessandria",
   "updated": "2026-12-21"
  },
@@ -38135,6 +38141,7 @@
   "prezzo": "Non indicato",
   "prov": "AL",
   "riga": 549,
+  "ritirata": "2026-12-21",
   "slug": "la-tana-del-grinch-acqui-terme",
   "updated": "2026-12-21"
  },
@@ -38274,7 +38281,7 @@
   "ora": "da verificare",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 524,
+  "riga": 523,
   "slug": "la-via-dei-presepi-lerma",
   "updated": "2026-12-21"
  },
@@ -41192,7 +41199,7 @@
   "ora": "21:00",
   "prezzo": "Ingresso libero",
   "prov": "AT",
-  "riga": 594,
+  "riga": 581,
   "slug": "le-quattro-stagioni-un-viaggio-musicale-concerto-d-portacomaro",
   "updated": "2026-12-21"
  },
@@ -42857,7 +42864,7 @@
   "ora": "17:00",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 553,
+  "riga": 548,
   "slug": "lo-spirito-del-natale-detto-nat-acqui-terme",
   "updated": "2026-12-21"
  },
@@ -45585,7 +45592,7 @@
   "ora": "09:00-19:00",
   "prezzo": "Ingresso libero",
   "prov": "AL",
-  "riga": 552,
+  "riga": 547,
   "slug": "mercatino-degli-sgaiento-acqui-terme",
   "updated": "2026-12-21"
  },
@@ -45783,7 +45790,7 @@
   "ora": "10:00-18:00",
   "prezzo": "Ingresso libero",
   "prov": "AL",
-  "riga": 579,
+  "riga": 568,
   "slug": "mercatino-di-natale-alessandria",
   "updated": "2026-12-21"
  },
@@ -47711,7 +47718,7 @@
   "ora": "17:30",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 577,
+  "riga": 567,
   "slug": "moonlight-vie-della-citta-itinerante-alessandria",
   "updated": "2026-12-21"
  },
@@ -47850,7 +47857,7 @@
   "ora": "da verificare",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 523,
+  "riga": 522,
   "slug": "mostra-dei-presepi-al-forte-gavi",
   "updated": "2026-12-21"
  },
@@ -47961,7 +47968,7 @@
   "ora": "vari",
   "prezzo": "Gratuito",
   "prov": "AL",
-  "riga": 572,
+  "riga": 562,
   "slug": "mostra-di-arte-presepiale-serralunga-di-crea",
   "updated": "2026-12-21"
  },
@@ -48019,6 +48026,7 @@
   "prezzo": "Non indicato",
   "prov": "AL",
   "riga": 550,
+  "ritirata": "2026-12-21",
   "slug": "mostra-internazionale-del-presepio-acqui-terme",
   "updated": "2026-12-21"
  },
@@ -48087,7 +48095,7 @@
   "contatto": "IAT 0144 322142 - iat@comune.acquiterme.al.it",
   "d_end": "2027-01-06",
   "d_start": "2026-12-05",
-  "descr": "Per tutto il periodo delle feste, dal 5 dicembre al 6 gennaio, il Movicentro di Acqui Terme ospita la mostra dei presepi.",
+  "descr": "Per tutto il periodo delle feste, dal 5 dicembre al 6 gennaio, il Movicentro di Acqui Terme ospita la mostra dei presepi. Orari: feriali 16:00-18:00, festivi 15:30-19:00; il 25 dicembre 17:00-19:00.",
   "df": "06/01/2027",
   "di": "05/12/2026",
   "eta": "Tutte le età (famiglie)",
@@ -54128,7 +54136,7 @@
   "ora": "15:30-18:30",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 533,
+  "riga": 532,
   "slug": "passeggiata-con-i-pony-acqui-terme",
   "updated": "2026-12-21"
  },
@@ -55484,6 +55492,7 @@
   "prezzo": "Non indicato",
   "prov": "AL",
   "riga": 551,
+  "ritirata": "2026-12-21",
   "slug": "pista-di-pattinaggio-sul-ghiaccio-acqui-terme",
   "updated": "2026-12-21"
  },
@@ -55597,7 +55606,7 @@
   "ora": "16:30",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 545,
+  "riga": 543,
   "slug": "piuma-dove-vai-alessandria",
   "updated": "2026-12-21"
  },
@@ -56841,7 +56850,7 @@
   "ora": "vari",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 526,
+  "riga": 525,
   "slug": "presepe-di-san-rocco-castelletto-d-orba",
   "updated": "2026-12-21"
  },
@@ -56869,7 +56878,7 @@
   "ora": "15:00-18:00",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 542,
+  "riga": 540,
   "slug": "presepe-di-san-silvestro-mornese",
   "updated": "2026-12-21"
  },
@@ -56927,7 +56936,7 @@
   "ora": "21:00",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 539,
+  "riga": 537,
   "slug": "presepe-meccanizzato-del-gnocchetto-ovada",
   "updated": "2026-12-21"
  },
@@ -56955,7 +56964,7 @@
   "ora": "da verificare",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 525,
+  "riga": 524,
   "slug": "presepe-meccanizzato-di-san-benedetto-tagliolo-monferrato",
   "updated": "2026-12-21"
  },
@@ -56983,7 +56992,7 @@
   "ora": "18:00",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 537,
+  "riga": 535,
   "slug": "presepe-storico-di-costa-d-ovada-inaugurazione",
   "updated": "2026-12-21"
  },
@@ -57011,7 +57020,7 @@
   "ora": "14:30-18:00",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 538,
+  "riga": 536,
   "slug": "presepe-storico-di-costa-d-ovada-visite",
   "updated": "2026-12-21"
  },
@@ -57209,6 +57218,7 @@
   "prezzo": "Ingresso libero",
   "prov": "AL",
   "riga": 569,
+  "ritirata": "2026-12-21",
   "slug": "presepe-vivente-della-vigilia-capriata-d-orba",
   "updated": "2026-12-21"
  },
@@ -57466,7 +57476,7 @@
   "ora": "vari",
   "prezzo": "Non indicato",
   "prov": "AT",
-  "riga": 591,
+  "riga": 578,
   "slug": "presepe-vivente-nizza-monferrato",
   "updated": "2026-12-21"
  },
@@ -57722,6 +57732,7 @@
   "prezzo": "Non indicato",
   "prov": "AL",
   "riga": 521,
+  "ritirata": "2026-12-21",
   "slug": "presepi-dal-mondo-terruggia",
   "updated": "2026-12-21"
  },
@@ -58760,7 +58771,7 @@
   "ora": "16:00",
   "prezzo": "Ingresso libero",
   "prov": "AT",
-  "riga": 596,
+  "riga": 583,
   "slug": "raccontami-il-natale-revigliasco-d-asti",
   "updated": "2026-12-21"
  },
@@ -60112,7 +60123,7 @@
   "ora": "17:30",
   "prezzo": "Ingresso libero",
   "prov": "AT",
-  "riga": 595,
+  "riga": 582,
   "slug": "sacra-rappresentazione-della-nativita-revigliasco-d-asti",
   "updated": "2026-12-21"
  },
@@ -66964,7 +66975,7 @@
   "ora": "15:30",
   "prezzo": "Non indicato",
   "prov": "AT",
-  "riga": 590,
+  "riga": 577,
   "slug": "tombola-delle-befane-biblioteca-comunale-portacomaro",
   "updated": "2026-12-21"
  },
@@ -67077,7 +67088,7 @@
   "ora": "16:00-17:30",
   "prezzo": "Gratuito",
   "prov": "AL",
-  "riga": 546,
+  "riga": 544,
   "slug": "tombolaaaaa-22-12-5-7-anni-alessandria",
   "updated": "2026-12-21"
  },
@@ -67106,7 +67117,7 @@
   "ora": "16:00-17:30",
   "prezzo": "Gratuito",
   "prov": "AL",
-  "riga": 547,
+  "riga": 545,
   "slug": "tombolaaaaa-23-12-8-11-anni-alessandria",
   "updated": "2026-12-21"
  },
@@ -68066,7 +68077,7 @@
   "ora": "10:30-18:30",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 532,
+  "riga": 531,
   "slug": "trenino-di-natale-acqui-terme",
   "updated": "2026-12-21"
  },
@@ -68906,7 +68917,7 @@
   "ora": "15:00-18:00",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 527,
+  "riga": 526,
   "slug": "un-borgo-di-presepi-cremolino",
   "updated": "2026-12-21"
  },
@@ -70538,7 +70549,7 @@
   "ora": "21:00",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 584,
+  "riga": 573,
   "slug": "veglione-per-le-famiglie-alessandria",
   "updated": "2026-12-21"
  },
@@ -71575,7 +71586,7 @@
   "ora": "vari",
   "prezzo": "6 euro; gratis fino a 11 anni",
   "prov": "AL",
-  "riga": 555,
+  "riga": 550,
   "slug": "visite-guidate-al-complesso-san-francesco-alessandria",
   "updated": "2026-12-21"
  },

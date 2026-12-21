@@ -2487,6 +2487,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.daop.it/eventi/christmas-show-alessandria.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.daop.it/eventi/christmas-show-festa-dei-nonni-alessandria.html</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
@@ -4317,12 +4323,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.daop.it/eventi/fiaccolata-di-natale-castagnole-delle-lanze.html</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://www.daop.it/eventi/fiaccolata-di-natale-sul-po-casale-monferrato.html</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
@@ -4996,12 +4996,6 @@
   </url>
   <url>
     <loc>https://www.daop.it/eventi/grande-festa-di-ferragosto-pro-loco-crissolo.html</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.daop.it/eventi/grande-festa-di-fine-anno-alessandria.html</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -9688,12 +9682,6 @@
   </url>
   <url>
     <loc>https://www.daop.it/eventi/presepe-vivente-comitato-palio-borgo-viatosto.html</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.daop.it/eventi/presepe-vivente-della-vigilia-capriata-d-orba.html</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
