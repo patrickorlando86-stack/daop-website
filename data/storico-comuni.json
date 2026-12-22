@@ -9556,6 +9556,17 @@
     "pagina": true,
     "ultima": "2026-12-13"
    },
+   "scatolata-natalizia-pro-loco-san-giuseppe-di-casta-castagnito": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Casa San Giuseppe",
+    "manifest": "",
+    "nome": "Scatolata Natalizia - Pro Loco San Giuseppe di Castagnito",
+    "organizza": "Pro Loco San Giuseppe di Castagnito",
+    "pagina": true,
+    "ultima": "2026-12-24"
+   },
    "sport-in-piazza-comune-di-castagnito": {
     "anni": [
      2026
@@ -11543,6 +11554,17 @@
     "pagina": true,
     "ultima": "2026-10-31"
    },
+   "pista-di-pattinaggio-sul-ghiaccio-ceva": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Gandolfi",
+    "manifest": "",
+    "nome": "Pista di Pattinaggio sul Ghiaccio",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-05"
+   },
    "vieni-anche-tu-pomeriggi-creativi-nel-monregalese-ceva": {
     "anni": [
      2026
@@ -13383,6 +13405,17 @@
     "pagina": true,
     "ultima": "2026-08-11"
    },
+   "giornata-aperta-in-fattoria-musi-di-lana-cuneo": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Azienda Agricola Spicanto - Musi di Lana",
+    "manifest": "",
+    "nome": "Giornata Aperta in Fattoria - Musi di Lana",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-02"
+   },
    "halloween-a-casa-galimberti-cuneo": {
     "anni": [
      2026
@@ -13459,6 +13492,28 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-10-07"
+   },
+   "il-pacchetto-rosso-turno-15-30-cuneo": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Casa Galimberti",
+    "manifest": "",
+    "nome": "Il Pacchetto Rosso - turno 15:30",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-06"
+   },
+   "il-pacchetto-rosso-turno-17-00-cuneo": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Casa Galimberti",
+    "manifest": "",
+    "nome": "Il Pacchetto Rosso - turno 17:00",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-06"
    },
    "illuminatale-i-simboli-del-natale-pop-cuneo": {
     "anni": [
@@ -13679,6 +13734,28 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-10-03"
+   },
+   "palaghiaccio-cuneo-famiglia-rainero": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Palaghiaccio Cuneo",
+    "manifest": "",
+    "nome": "Palaghiaccio Cuneo - Famiglia Rainero",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-01"
+   },
+   "palaghiaccio-cuneo-orari-speciali-famiglia-rainero": {
+    "anni": [
+     2025
+    ],
+    "luogo": "Palaghiaccio Cuneo",
+    "manifest": "",
+    "nome": "Palaghiaccio Cuneo - Orari Speciali - Famiglia Rainero",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2025-12-23"
    },
    "passeggiate-nella-natura-per-bambini-e-famiglie-cuneo": {
     "anni": [
@@ -14597,6 +14674,17 @@
  },
  "entraque": {
   "eventi": {
+   "tombola-delle-marittime-la-natura-in-gioco-entraque": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Centro Visita Uomini e Lupi",
+    "manifest": "",
+    "nome": "Tombola delle Marittime - La Natura in gioco!",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-28"
+   },
    "tu-che-animale-sei-montagne-del-mare-entraque": {
     "anni": [
      2026
@@ -15271,6 +15359,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-06"
+   },
+   "presepe-vivente-edizione-moms-frabosa-soprana-pro": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Località Forneri",
+    "manifest": "",
+    "nome": "Presepe Vivente 2° Edizione - MOMS Frabosa Soprana & Pro Loco Frabosa Soprana",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-28"
    }
   },
   "nome": "Frabosa Soprana",
@@ -16324,6 +16423,23 @@
   "nome": "Lagnasco",
   "prov": "CN"
  },
+ "lamorra": {
+  "eventi": {
+   "babbo-natale-in-piazza-la-morra": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Salone Polifunzionale Piazza Vittorio Emanuele",
+    "manifest": "",
+    "nome": "Babbo Natale in Piazza",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-24"
+   }
+  },
+  "nome": "La Morra",
+  "prov": "CN"
+ },
  "lerma": {
   "eventi": {
    "aspettando-halloween-associazione-culturale-un-lib-lerma": {
@@ -16437,6 +16553,28 @@
     "pagina": true,
     "ultima": "2026-08-15"
    },
+   "fiaccolata-dei-bambini-light-music-and-fire-al-man-limone-piemonte": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Maneggio",
+    "manifest": "",
+    "nome": "Fiaccolata dei Bambini - light, music and fire al Maneggio",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-02"
+   },
+   "fiaccolata-in-musica-a-quota-1400-by-limone-for-fa-limone-piemonte": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Quota 1400 Limone",
+    "manifest": "",
+    "nome": "Fiaccolata in Musica a Quota 1400 by Limone for Family",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-30"
+   },
    "foglie-storie-e-colori-letture-e-laboratorio-creat-limone-piemonte": {
     "anni": [
      2026
@@ -16458,6 +16596,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-19"
+   },
+   "la-calza-della-befana-mercatino-del-fatto-a-mano-e-limone-piemonte": {
+    "anni": [
+     2027
+    ],
+    "luogo": "",
+    "manifest": "Mercatini a Limone Piemonte Gennaio 2027",
+    "nome": "La Calza della Befana - mercatino del fatto a mano e della cosmesi",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-05"
    },
    "laboratorio-di-natale-pro-loco-limone-piemonte": {
     "anni": [
@@ -16491,6 +16640,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-08-16"
+   },
+   "mercatino-del-legno-pietra-e-arredamento-di-montag-limone-piemonte": {
+    "anni": [
+     2027
+    ],
+    "luogo": "",
+    "manifest": "Mercatini a Limone Piemonte Gennaio 2027",
+    "nome": "Mercatino del legno, pietra e arredamento di montagna",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-02"
    },
    "piccole-escursioni-per-bambini-forte-pernante-dal-limone-piemonte": {
     "anni": [
@@ -18430,6 +18590,17 @@
     "pagina": true,
     "ultima": "2026-12-08"
    },
+   "pattinaggio-su-ghiaccio-associazione-la-funicolare-mondovi": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Cesare Battisti",
+    "manifest": "",
+    "nome": "Pattinaggio su Ghiaccio - Associazione La Funicolare",
+    "organizza": "Associazione La Funicolare",
+    "pagina": true,
+    "ultima": "2026-11-21"
+   },
    "peccati-di-gola-xxviii-fiera-regionale-del-tartufo-mondovi": {
     "anni": [
      2026
@@ -18459,6 +18630,17 @@
     "luogo": "In Città",
     "manifest": "",
     "nome": "Raduno Aerostatico dell'Epifania - Città di Mondovì",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-04"
+   },
+   "raduno-aerostatico-internazionale-dell-epifania-ae-mondovi": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Mondovì",
+    "manifest": "",
+    "nome": "37° Raduno Aerostatico Internazionale dell'Epifania - Aeroclub Mongolfiere di Mondovì",
     "organizza": "",
     "pagina": true,
     "ultima": "2027-01-04"
@@ -18528,6 +18710,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-10-31"
+   },
+   "the-glow-must-go-on-ballooning-rhapsody-mondovi": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Raie27",
+    "manifest": "",
+    "nome": "The Glow Must Go On - Ballooning Rhapsody",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-04"
    },
    "tutti-a-tavola-posso-fare-una-domanda-mondovi": {
     "anni": [
@@ -23306,6 +23499,29 @@
     "pagina": true,
     "ultima": "2026-09-20"
    },
+   "giochi-di-una-volta-evento-speciale-piasco": {
+    "anni": [
+     2026,
+     2027
+    ],
+    "luogo": "Vie di Piasco",
+    "manifest": "Stradafacendo... Natale",
+    "nome": "Giochi di una Volta - Evento Speciale",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-02"
+   },
+   "il-natale-dell-oratorio-torna-in-scena-piasco": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Sala Polivalente Dott. Francesco Serra",
+    "manifest": "Il Natale dell'Oratorio Torna in Scena!",
+    "nome": "Il Natale dell'Oratorio Torna in Scena!",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-24"
+   },
    "la-notte-dei-pupazzi-consegna-pupazzo-piasco": {
     "anni": [
      2026
@@ -23449,6 +23665,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2027-07-12"
+   },
+   "stradafacendo-natale-presepi-e-alberi-di-natale-piasco": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Vie di Piasco",
+    "manifest": "Stradafacendo... Natale",
+    "nome": "Stradafacendo... Natale - Presepi e Alberi di Natale",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-20"
    },
    "venerdi-dei-giochi-in-scatola-biblioteca-di-piasco": {
     "anni": [
@@ -24408,6 +24635,23 @@
    }
   },
   "nome": "Pradeboni",
+  "prov": "CN"
+ },
+ "pradleves": {
+  "eventi": {
+   "pista-di-pattinaggio-sul-ghiaccio-pradleves": {
+    "anni": [
+     2026
+    ],
+    "luogo": "All'Abrì di Pradleves",
+    "manifest": "",
+    "nome": "Pista di Pattinaggio sul Ghiaccio",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-11-27"
+   }
+  },
+  "nome": "Pradleves",
   "prov": "CN"
  },
  "pratolungo": {
@@ -25726,6 +25970,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-10-31"
+   },
+   "villaggio-di-babbo-natale-pro-loco-robilante": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Michele Olivero",
+    "manifest": "",
+    "nome": "Villaggio di Babbo Natale - Pro Loco Robilante",
+    "organizza": "Pro Loco Robilante",
+    "pagina": true,
+    "ultima": "2026-12-24"
    }
   },
   "nome": "Robilante",
@@ -26816,6 +27071,17 @@
     "pagina": true,
     "ultima": "2026-12-18"
    },
+   "pattinaggio-su-ghiaccio-saluzzo": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Cavour (sotto Ala di Ferro)",
+    "manifest": "",
+    "nome": "Pattinaggio su Ghiaccio",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-11-28"
+   },
    "villaggio-di-natale-il-magico-mondo-di-memole-saluzzo": {
     "anni": [
      2026
@@ -26937,6 +27203,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-11-08"
+   },
+   "pattinaggio-su-ghiaccio-sampeyre": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza della Vittoria",
+    "manifest": "",
+    "nome": "Pattinaggio su Ghiaccio",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-05"
    },
    "serata-cartoni-animati-bar-vittoria-sampeyre": {
     "anni": [
@@ -28433,6 +28710,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-05"
+   },
+   "aspettando-la-befana-al-museo-ferroviario-piemonte-savigliano": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Museo Ferroviario Piemontese",
+    "manifest": "",
+    "nome": "Aspettando la Befana al Museo Ferroviario Piemontese",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-03"
    },
    "cresco-con-te-cura-con-il-cuore-savigliano": {
     "anni": [
