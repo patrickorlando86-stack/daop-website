@@ -382,7 +382,7 @@
   "ora": "17:00",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 537,
+  "riga": 536,
   "slug": "a-casa-di-una-stella-alessandria",
   "updated": "2026-12-22"
  },
@@ -1929,7 +1929,7 @@
   "ora": "vari",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 485,
+  "riga": 484,
   "slug": "agnello-treffen-pontechianale",
   "updated": "2026-12-22"
  },
@@ -2804,7 +2804,7 @@
   "ora": "17:30",
   "prezzo": "Gratuito",
   "prov": "CN",
-  "riga": 489,
+  "riga": 488,
   "slug": "alla-scoperta-delle-stelle-con-il-planetario-brossasco",
   "updated": "2026-12-22"
  },
@@ -5210,7 +5210,7 @@
   "riga": 503,
   "ritirata": "2026-12-11",
   "slug": "aspettando-il-natale-canelli",
-  "updated": "2026-12-21"
+  "updated": "2026-12-22"
  },
  "aspettando-il-natale-castellazzo-bormida": {
   "anchor": "ev-2026-12-08-aspettando-il-natale-2",
@@ -5491,7 +5491,7 @@
   "ora": "15:00",
   "prezzo": "7 euro sia adulti che bambini",
   "prov": "CN",
-  "riga": 579,
+  "riga": 577,
   "slug": "aspettando-la-befana-al-museo-ferroviario-piemonte-savigliano",
   "updated": "2026-12-22"
  },
@@ -6482,7 +6482,7 @@
   "ora": "14:00-18:30",
   "prezzo": "Ingresso libero",
   "prov": "CN",
-  "riga": 566,
+  "riga": 564,
   "slug": "babbo-natale-in-piazza-la-morra",
   "updated": "2026-12-22"
  },
@@ -8320,7 +8320,7 @@
   "ora": "vari",
   "prezzo": "Ingresso libero",
   "prov": "AL",
-  "riga": 490,
+  "riga": 489,
   "slug": "brindisi-di-natale-merana",
   "updated": "2026-12-22"
  },
@@ -9106,7 +9106,7 @@
   "riga": 532,
   "ritirata": "2026-12-18",
   "slug": "caccia-al-tesoro-per-le-vie-di-canelli",
-  "updated": "2026-12-21"
+  "updated": "2026-12-22"
  },
  "caccia-alle-masche-per-famiglie-ostana": {
   "anchor": "ev-2027-01-02-caccia-alle-masche-per-famiglie",
@@ -9218,7 +9218,7 @@
   "ora": "da verificare",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 495,
+  "riga": 494,
   "slug": "camminando-nel-presepe-rosignano-monferrato",
   "updated": "2026-12-22"
  },
@@ -10157,7 +10157,7 @@
   "ora": "21:30",
   "prezzo": "Ingresso libero",
   "prov": "AL",
-  "riga": 545,
+  "riga": 544,
   "slug": "capodanno-in-piazza-dj-set-con-angelino-alessandria",
   "updated": "2026-12-22"
  },
@@ -10328,7 +10328,7 @@
   "ora": "vari",
   "prezzo": "Ingresso libero",
   "prov": "AL",
-  "riga": 548,
+  "riga": 547,
   "slug": "carnevale-rocca-grimalda",
   "updated": "2026-12-22"
  },
@@ -11004,7 +11004,7 @@
   "riga": 673,
   "ritirata": "2026-12-04",
   "slug": "casetta-di-babbo-natale-citta-di-canelli",
-  "updated": "2026-12-21"
+  "updated": "2026-12-22"
  },
  "casetta-di-babbo-natale-corso-garibaldi-valenza": {
   "anchor": "ev-2026-12-13-casetta-di-babbo-natale-corso-garibaldi",
@@ -13263,7 +13263,7 @@
   "ora": "vari",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 533,
+  "riga": 532,
   "slug": "christmas-show-alessandria",
   "updated": "2026-12-22"
  },
@@ -13291,7 +13291,7 @@
   "ora": "21:30",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 535,
+  "riga": 534,
   "slug": "christmas-show-circo-anni-90-alessandria",
   "updated": "2026-12-22"
  },
@@ -13319,7 +13319,7 @@
   "ora": "17:00",
   "prezzo": "Gratuito",
   "prov": "AL",
-  "riga": 526,
+  "riga": 525,
   "slug": "christmas-show-festa-dei-nonni-alessandria",
   "updated": "2026-12-22"
  },
@@ -13769,7 +13769,7 @@
   "ora": "da verificare",
   "prezzo": "Gratuito",
   "prov": "CN",
-  "riga": 483,
+  "riga": 482,
   "slug": "cioccolata-calda-offerta-dal-bar-pineta-nord-pontechianale",
   "updated": "2026-12-22"
  },
@@ -14897,7 +14897,7 @@
   "ora": "15:00",
   "prezzo": "Ingresso libero",
   "prov": "AT",
-  "riga": 553,
+  "riga": 552,
   "slug": "concerto-di-natale-coro-dell-ic3-asti",
   "updated": "2026-12-22"
  },
@@ -15292,7 +15292,7 @@
   "ora": "21:00",
   "prezzo": "Ingresso libero",
   "prov": "AT",
-  "riga": 550,
+  "riga": 549,
   "slug": "concerto-di-natale-pro-loco-montaldo-scarampi",
   "updated": "2026-12-22"
  },
@@ -15548,7 +15548,7 @@
   "ora": "20:00",
   "prezzo": "Ingresso libero",
   "prov": "AT",
-  "riga": 554,
+  "riga": 553,
   "slug": "concerto-i-musici-di-santa-pelagia-calosso",
   "updated": "2026-12-22"
  },
@@ -15576,7 +15576,7 @@
   "ora": "23:00",
   "prezzo": "Ingresso libero",
   "prov": "AL",
-  "riga": 546,
+  "riga": 545,
   "slug": "concerto-live-con-gli-explosion-alessandria",
   "updated": "2026-12-22"
  },
@@ -18450,7 +18450,7 @@
   "ora": "vari",
   "prezzo": "Ingresso libero",
   "prov": "AL",
-  "riga": 549,
+  "riga": 548,
   "slug": "e-arrivata-la-befana-fresonara",
   "updated": "2026-12-22"
  },
@@ -18589,7 +18589,7 @@
   "ora": "16:30-19:30",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 538,
+  "riga": 537,
   "slug": "elfo-point-alessandria",
   "updated": "2026-12-22"
  },
@@ -19233,7 +19233,7 @@
   "ora": "17:15",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 507,
+  "riga": 506,
   "slug": "esposizione-di-nativita-di-asili-scuole-e-associaz-ovada",
   "updated": "2026-12-22"
  },
@@ -22104,7 +22104,7 @@
   "ora": "vari",
   "prezzo": "Gratuito",
   "prov": "AL",
-  "riga": 491,
+  "riga": 490,
   "slug": "festa-della-vigilia-di-natale-spigno-monferrato",
   "updated": "2026-12-22"
  },
@@ -24586,7 +24586,7 @@
   "ora": "17:30",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 585,
+  "riga": 583,
   "slug": "fiaccolata-dei-bambini-light-music-and-fire-al-man-limone-piemonte",
   "updated": "2026-12-22"
  },
@@ -24671,7 +24671,7 @@
   "ora": "20:45",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 584,
+  "riga": 582,
   "slug": "fiaccolata-in-musica-a-quota-1400-by-limone-for-fa-limone-piemonte",
   "updated": "2026-12-22"
  },
@@ -26938,7 +26938,7 @@
   "ora": "21:00",
   "prezzo": "A pagamento (da verificare)",
   "prov": "AL",
-  "riga": 527,
+  "riga": 526,
   "slug": "gelindo-la-divota-cumedia-alessandria",
   "updated": "2026-12-22"
  },
@@ -27471,7 +27471,7 @@
   "ora": "",
   "prezzo": "Ingresso libero",
   "prov": "CN",
-  "riga": 568,
+  "riga": 566,
   "slug": "giochi-di-una-volta-evento-speciale-piasco",
   "updated": "2026-12-22"
  },
@@ -27955,7 +27955,7 @@
   "ora": "10:00-12:00 e 14:00-17:00",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 580,
+  "riga": 578,
   "slug": "giornata-aperta-in-fattoria-musi-di-lana-cuneo",
   "updated": "2026-12-22"
  },
@@ -28261,7 +28261,7 @@
   "ora": "fino alle 18:00",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 543,
+  "riga": 542,
   "slug": "giostra-e-trenino-di-natale-alessandria",
   "updated": "2026-12-22"
  },
@@ -32955,7 +32955,7 @@
   "ora": "16:30-17:45",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 520,
+  "riga": 519,
   "slug": "il-mistero-della-notte-di-natale-alessandria",
   "updated": "2026-12-22"
  },
@@ -33069,7 +33069,7 @@
   "ora": "vari",
   "prezzo": "Gratuito",
   "prov": "CN",
-  "riga": 570,
+  "riga": 568,
   "slug": "il-natale-dell-oratorio-torna-in-scena-piasco",
   "updated": "2026-12-22"
  },
@@ -33211,7 +33211,7 @@
   "ora": "15:30",
   "prezzo": "Gratuito",
   "prov": "CN",
-  "riga": 561,
+  "riga": 560,
   "slug": "il-pacchetto-rosso-turno-15-30-cuneo",
   "updated": "2026-12-22"
  },
@@ -33240,7 +33240,7 @@
   "ora": "17:00",
   "prezzo": "Gratuito",
   "prov": "CN",
-  "riga": 562,
+  "riga": 561,
   "slug": "il-pacchetto-rosso-turno-17-00-cuneo",
   "updated": "2026-12-22"
  },
@@ -35608,6 +35608,34 @@
   "slug": "l-albero-compagnia-il-cerchio-tondo-novello",
   "updated": "2026-12-22"
  },
+ "l-albero-dei-lupi-lettura-con-kamishibai-e-laborat-entracque": {
+  "anchor": "ev-2026-12-30-l-albero-dei-lupi-lettura-con-kamishibai-e-laborat",
+  "categoria": "Laboratorio",
+  "citta": "Entracque",
+  "consigliato": "No",
+  "d_end": "2026-12-30",
+  "d_start": "2026-12-30",
+  "descr": "Lettura animata con Kamishibai del libro 'L'albero dei Lupi' seguita da un laboratorio creativo per bambini. L'evento si svolge al Centro Visita Uomini e Lupi, nell'area delle Alpi Marittime, organizzato da Montagne del Mare cooperativa.",
+  "df": "30/12/2026",
+  "di": "30/12/2026",
+  "eta": "3-10 anni (da verificare)",
+  "festa": "nessuna",
+  "first_seen": "2026-12-22",
+  "indirizzo": "Centro Visita Uomini e Lupi - Entracque (CN)",
+  "last_seen": "2026-12-22",
+  "lat": "44.2505145",
+  "loc": "daop_cuneo_4056949871843661972.webp",
+  "lon": "7.3851235",
+  "luogo": "Centro Visita Uomini e Lupi",
+  "manifest": "",
+  "nome": "L'albero dei Lupi - Lettura con Kamishibai e laboratorio creativo",
+  "ora": "17:30",
+  "prezzo": "Non indicato",
+  "prov": "CN",
+  "riga": 581,
+  "slug": "l-albero-dei-lupi-lettura-con-kamishibai-e-laborat-entracque",
+  "updated": "2026-12-22"
+ },
  "l-albero-dei-lupi-lettura-con-kamishibai-e-laborat-evento": {
   "anchor": "ev-2026-12-30-l-albero-dei-lupi-lettura-con-kamishibai-e-laborat",
   "categoria": "Laboratorio",
@@ -35634,6 +35662,7 @@
   "prov": "CN",
   "riga": 583,
   "slug": "l-albero-dei-lupi-lettura-con-kamishibai-e-laborat-evento",
+  "spostata": "l-albero-dei-lupi-lettura-con-kamishibai-e-laborat-entracque",
   "updated": "2026-12-22"
  },
  "l-albero-del-volontariato-novi-ligure": {
@@ -35973,7 +36002,7 @@
   "ora": "09:00-13:00 e 15:00-19:00",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 523,
+  "riga": 522,
   "slug": "l-incanto-della-luce-alessandria",
   "updated": "2026-12-22"
  },
@@ -36086,7 +36115,7 @@
   "ora": "16:00-19:00",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 494,
+  "riga": 493,
   "slug": "l-ultima-missione-prima-di-natale-laboratori-e-ani-alessandria",
   "updated": "2026-12-22"
  },
@@ -36285,7 +36314,7 @@
   "ora": "15:00-18:30",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 525,
+  "riga": 524,
   "slug": "la-befana-vien-giocando-alessandria",
   "updated": "2026-12-22"
  },
@@ -36341,7 +36370,7 @@
   "ora": "vari",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 474,
+  "riga": 473,
   "slug": "la-befana-viene-a-ponte-pontechianale",
   "updated": "2026-12-22"
  },
@@ -36432,6 +36461,34 @@
   "slug": "la-biblioteca-per-i-piu-piccoli-casalnoceto",
   "updated": "2026-12-22"
  },
+ "la-calza-dei-selvatici-montagne-del-mare-entracque": {
+  "anchor": "ev-2027-01-04-la-calza-dei-selvatici-montagne-del-mare",
+  "categoria": "Natura",
+  "citta": "Entracque",
+  "consigliato": "No",
+  "d_end": "2027-01-04",
+  "d_start": "2027-01-04",
+  "descr": "Passeggiata naturalistica e attività per tutti al Centro Faunistico Uomini e Lupi di Entracque. Organizzata da Montagne del Mare con le Aree Protette Alpi Marittime.",
+  "df": "04/01/2027",
+  "di": "04/01/2027",
+  "eta": "Tutte le età (famiglie)",
+  "festa": "befana",
+  "first_seen": "2026-12-22",
+  "indirizzo": "Centro Faunistico Uomini e Lupi - Entracque (CN)",
+  "last_seen": "2026-12-22",
+  "lat": "44.2505145",
+  "loc": "daop_cuneo_4056949990903136425.webp",
+  "lon": "7.3851235",
+  "luogo": "Centro Faunistico Uomini e Lupi",
+  "manifest": "",
+  "nome": "La calza dei Selvatici - Montagne del Mare",
+  "ora": "16:00",
+  "prezzo": "Non indicato",
+  "prov": "CN",
+  "riga": 585,
+  "slug": "la-calza-dei-selvatici-montagne-del-mare-entracque",
+  "updated": "2026-12-22"
+ },
  "la-calza-della-befana-mercatino-del-fatto-a-mano-e-limone-piemonte": {
   "anchor": "ev-2027-01-05-la-calza-della-befana-mercatino-del-fatto-a-mano-e",
   "categoria": "Mercato",
@@ -36456,7 +36513,7 @@
   "ora": "da verificare",
   "prezzo": "Ingresso libero",
   "prov": "CN",
-  "riga": 560,
+  "riga": 559,
   "slug": "la-calza-della-befana-mercatino-del-fatto-a-mano-e-limone-piemonte",
   "updated": "2026-12-22"
  },
@@ -37667,7 +37724,7 @@
   "luogo": "Biblioteca Civica G. Monticone di Canelli",
   "manifest": "Le Letture del Sabato in Biblioteca 2026/2027",
   "nome": "La Notte dei Peluches - Biblioteca Civica G. Monticone di Canelli",
-  "ora": "10:00",
+  "ora": "da verificare",
   "prezzo": "Gratuito",
   "prov": "AT",
   "riga": 5,
@@ -37700,6 +37757,7 @@
   "prezzo": "Gratuito",
   "prov": "AT",
   "riga": 471,
+  "ritirata": "2026-12-22",
   "slug": "la-notte-dei-peluches-le-letture-del-sabato-in-bib-canelli",
   "updated": "2026-12-22"
  },
@@ -38370,7 +38428,7 @@
   "riga": 208,
   "ritirata": "2026-09-03",
   "slug": "la-settimana-del-palio-di-asti-canelli",
-  "updated": "2026-12-21"
+  "updated": "2026-12-22"
  },
  "la-strada-dei-presepi-camminata-barge": {
   "anchor": "ev-2026-12-27-la-strada-dei-presepi-camminata",
@@ -38593,7 +38651,7 @@
   "ora": "da verificare",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 497,
+  "riga": 496,
   "slug": "la-via-dei-presepi-lerma",
   "updated": "2026-12-22"
  },
@@ -38849,7 +38907,7 @@
   "ora": "10:30-12:30",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 482,
+  "riga": 481,
   "slug": "laboratori-di-natale-in-biblioteca-dronero",
   "updated": "2026-12-22"
  },
@@ -41511,7 +41569,7 @@
   "ora": "21:00",
   "prezzo": "Ingresso libero",
   "prov": "AT",
-  "riga": 555,
+  "riga": 554,
   "slug": "le-quattro-stagioni-un-viaggio-musicale-concerto-d-portacomaro",
   "updated": "2026-12-22"
  },
@@ -43176,7 +43234,7 @@
   "ora": "17:00",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 522,
+  "riga": 521,
   "slug": "lo-spirito-del-natale-detto-nat-acqui-terme",
   "updated": "2026-12-22"
  },
@@ -45904,7 +45962,7 @@
   "ora": "09:00-19:00",
   "prezzo": "Ingresso libero",
   "prov": "AL",
-  "riga": 521,
+  "riga": 520,
   "slug": "mercatino-degli-sgaiento-acqui-terme",
   "updated": "2026-12-22"
  },
@@ -45989,7 +46047,7 @@
   "ora": "da verificare",
   "prezzo": "Ingresso libero",
   "prov": "CN",
-  "riga": 559,
+  "riga": 558,
   "slug": "mercatino-del-legno-pietra-e-arredamento-di-montag-limone-piemonte",
   "updated": "2026-12-22"
  },
@@ -46130,7 +46188,7 @@
   "ora": "10:00-18:00",
   "prezzo": "Ingresso libero",
   "prov": "AL",
-  "riga": 542,
+  "riga": 541,
   "slug": "mercatino-di-natale-alessandria",
   "updated": "2026-12-22"
  },
@@ -48058,7 +48116,7 @@
   "ora": "17:30",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 541,
+  "riga": 540,
   "slug": "moonlight-vie-della-citta-itinerante-alessandria",
   "updated": "2026-12-22"
  },
@@ -48197,7 +48255,7 @@
   "ora": "da verificare",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 496,
+  "riga": 495,
   "slug": "mostra-dei-presepi-al-forte-gavi",
   "updated": "2026-12-22"
  },
@@ -48308,7 +48366,7 @@
   "ora": "vari",
   "prezzo": "Gratuito",
   "prov": "AL",
-  "riga": 536,
+  "riga": 535,
   "slug": "mostra-di-arte-presepiale-serralunga-di-crea",
   "updated": "2026-12-22"
  },
@@ -52560,6 +52618,36 @@
   "prov": "AT",
   "riga": 352,
   "slug": "open-day-scuola-dell-infanzia-statale-di-montemagn-montemagno",
+  "spostata": "open-day-scuola-dell-infanzia-statale-di-montemagn-montemagno-monferrato",
+  "updated": "2026-12-22"
+ },
+ "open-day-scuola-dell-infanzia-statale-di-montemagn-montemagno-monferrato": {
+  "anchor": "ev-2027-01-11-open-day-scuola-dell-infanzia-statale-di-montemagn",
+  "categoria": "Altro",
+  "citta": "Montemagno Monferrato",
+  "consigliato": "No",
+  "contatto": "141163140",
+  "d_end": "2027-01-11",
+  "d_start": "2027-01-11",
+  "descr": "Open Day della Scuola dell'Infanzia Statale di Montemagno: visita degli spazi (salone, dormitorio, mensa, aule), giochi individuali e di gruppo, canti, balli, progetti educativi, attività outdoor e spettacoli teatrali. Un'occasione per le famiglie di conoscere la scuola e i suoi servizi.",
+  "df": "11/01/2027",
+  "di": "11/01/2027",
+  "eta": "3-6 anni (da verificare)",
+  "festa": "nessuna",
+  "first_seen": "2026-12-22",
+  "indirizzo": "Via Don Bosco n. 2 - Montemagno Monferrato (AT)",
+  "last_seen": "2026-12-22",
+  "lat": "44.9830158",
+  "loc": "daop_asti_4047531295652784160.webp",
+  "lon": "8.3242714",
+  "luogo": "Scuola dell'Infanzia Statale di Montemagno",
+  "manifest": "",
+  "nome": "Open Day - Scuola dell'Infanzia Statale di Montemagno",
+  "ora": "17:00-19:00",
+  "prezzo": "Gratuito",
+  "prov": "AT",
+  "riga": 352,
+  "slug": "open-day-scuola-dell-infanzia-statale-di-montemagn-montemagno-monferrato",
   "updated": "2026-12-22"
  },
  "open-day-scuola-primaria-di-bosco-marengo": {
@@ -53860,20 +53948,20 @@
   "ora": "vari",
   "prezzo": "A pagamento (da verificare)",
   "prov": "CN",
-  "riga": 577,
+  "riga": 575,
   "slug": "palaghiaccio-cuneo-famiglia-rainero",
   "updated": "2026-12-22"
  },
  "palaghiaccio-cuneo-orari-speciali-famiglia-rainero": {
-  "anchor": "ev-2025-12-23-palaghiaccio-cuneo-orari-speciali-famiglia-rainero",
+  "anchor": "ev-2026-12-23-palaghiaccio-cuneo-orari-speciali-famiglia-rainero",
   "categoria": "Sport",
   "citta": "Cuneo",
   "consigliato": "No",
   "d_end": "2027-01-06",
-  "d_start": "2025-12-23",
+  "d_start": "2026-12-23",
   "descr": "Il Palaghiaccio di Cuneo apre con orari speciali dal 23 dicembre al 6 gennaio, tutti i giorni con orario continuato dalle 10:00 alle 23:30. Un'occasione perfetta per pattinare sul ghiaccio durante le festività natalizie, gestito dalla Famiglia Rainero.",
   "df": "06/01/2027",
-  "di": "23/12/2025",
+  "di": "23/12/2026",
   "eta": "Tutte le età (famiglie)",
   "festa": "nessuna",
   "first_seen": "2026-12-22",
@@ -53888,7 +53976,7 @@
   "ora": "10:00-23:30",
   "prezzo": "A pagamento (da verificare)",
   "prov": "CN",
-  "riga": 578,
+  "riga": 576,
   "slug": "palaghiaccio-cuneo-orari-speciali-famiglia-rainero",
   "updated": "2026-12-22"
  },
@@ -54532,7 +54620,7 @@
   "ora": "15:30-18:30",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 506,
+  "riga": 505,
   "slug": "passeggiata-con-i-pony-acqui-terme",
   "updated": "2026-12-22"
  },
@@ -54730,7 +54818,7 @@
   "ora": "vari",
   "prezzo": "A pagamento (da verificare)",
   "prov": "CN",
-  "riga": 575,
+  "riga": 573,
   "slug": "pattinaggio-su-ghiaccio-associazione-la-funicolare-mondovi",
   "updated": "2026-12-22"
  },
@@ -54759,7 +54847,7 @@
   "ora": "vari",
   "prezzo": "A pagamento (da verificare)",
   "prov": "CN",
-  "riga": 573,
+  "riga": 571,
   "slug": "pattinaggio-su-ghiaccio-saluzzo",
   "updated": "2026-12-22"
  },
@@ -54788,7 +54876,7 @@
   "ora": "vari",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 576,
+  "riga": 574,
   "slug": "pattinaggio-su-ghiaccio-sampeyre",
   "updated": "2026-12-22"
  },
@@ -56033,7 +56121,7 @@
   "ora": "vari",
   "prezzo": "A pagamento (da verificare)",
   "prov": "CN",
-  "riga": 572,
+  "riga": 570,
   "slug": "pista-di-pattinaggio-sul-ghiaccio-ceva",
   "updated": "2026-12-22"
  },
@@ -56090,7 +56178,7 @@
   "ora": "vari",
   "prezzo": "A pagamento (da verificare)",
   "prov": "CN",
-  "riga": 574,
+  "riga": 572,
   "slug": "pista-di-pattinaggio-sul-ghiaccio-pradleves",
   "updated": "2026-12-22"
  },
@@ -57391,7 +57479,7 @@
   "ora": "vari",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 499,
+  "riga": 498,
   "slug": "presepe-di-san-rocco-castelletto-d-orba",
   "updated": "2026-12-22"
  },
@@ -57419,7 +57507,7 @@
   "ora": "15:00-18:00",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 514,
+  "riga": 513,
   "slug": "presepe-di-san-silvestro-mornese",
   "updated": "2026-12-22"
  },
@@ -57477,7 +57565,7 @@
   "ora": "21:00",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 511,
+  "riga": 510,
   "slug": "presepe-meccanizzato-del-gnocchetto-ovada",
   "updated": "2026-12-22"
  },
@@ -57505,7 +57593,7 @@
   "ora": "da verificare",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 498,
+  "riga": 497,
   "slug": "presepe-meccanizzato-di-san-benedetto-tagliolo-monferrato",
   "updated": "2026-12-22"
  },
@@ -57533,7 +57621,7 @@
   "ora": "18:00",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 509,
+  "riga": 508,
   "slug": "presepe-storico-di-costa-d-ovada-inaugurazione",
   "updated": "2026-12-22"
  },
@@ -57561,7 +57649,7 @@
   "ora": "14:30-18:00",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 510,
+  "riga": 509,
   "slug": "presepe-storico-di-costa-d-ovada-visite",
   "updated": "2026-12-22"
  },
@@ -57701,7 +57789,7 @@
   "ora": "da verificare",
   "prezzo": "Ingresso libero",
   "prov": "AL",
-  "riga": 493,
+  "riga": 492,
   "slug": "presepe-vivente-castelceriolo",
   "updated": "2026-12-22"
  },
@@ -57961,7 +58049,7 @@
   "ora": "18:00-22:00",
   "prezzo": "Ingresso libero",
   "prov": "CN",
-  "riga": 581,
+  "riga": 579,
   "slug": "presepe-vivente-edizione-moms-frabosa-soprana-pro",
   "updated": "2026-12-22"
  },
@@ -58046,7 +58134,7 @@
   "ora": "vari",
   "prezzo": "Non indicato",
   "prov": "AT",
-  "riga": 552,
+  "riga": 551,
   "slug": "presepe-vivente-nizza-monferrato",
   "updated": "2026-12-22"
  },
@@ -58444,7 +58532,7 @@
   "ora": "10:00-12:00 e 14:30-17:30",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 492,
+  "riga": 491,
   "slug": "presepio-artistico-centro-mater-dei-opera-don-orio-tortona",
   "updated": "2026-12-22"
  },
@@ -59341,7 +59429,7 @@
   "ora": "16:00",
   "prezzo": "Ingresso libero",
   "prov": "AT",
-  "riga": 557,
+  "riga": 556,
   "slug": "raccontami-il-natale-revigliasco-d-asti",
   "updated": "2026-12-22"
  },
@@ -59438,7 +59526,7 @@
   "consigliato": "No",
   "d_end": "2027-01-06",
   "d_start": "2027-01-04",
-  "descr": "Raduno di mongolfiere e aerostati nel centro città di Mondovì, in occasione dell'Epifania. L'evento si svolge dal 4 al 6 gennaio 2026, portando colori e spettacolo nei cieli monregalesi durante le festività natalizie.",
+  "descr": "Il 37° Raduno Aerostatico Internazionale dell'Epifania torna a Mondovì dal 4 al 6 gennaio 2027. Mongolfiere da tutto il mondo coloreranno il cielo della città per tre giorni di spettacolo aerostatico, organizzato dall'Aeroclub Mongolfiere di Mondovì.",
   "df": "06/01/2027",
   "di": "04/01/2027",
   "eta": "Tutte le età (famiglie)",
@@ -59484,6 +59572,7 @@
   "prezzo": "Non indicato",
   "prov": "CN",
   "riga": 563,
+  "ritirata": "2026-12-22",
   "slug": "raduno-aerostatico-internazionale-dell-epifania-ae-mondovi",
   "updated": "2026-12-22"
  },
@@ -60721,7 +60810,7 @@
   "ora": "17:30",
   "prezzo": "Ingresso libero",
   "prov": "AT",
-  "riga": 556,
+  "riga": 555,
   "slug": "sacra-rappresentazione-della-nativita-revigliasco-d-asti",
   "updated": "2026-12-22"
  },
@@ -62947,7 +63036,7 @@
   "ora": "dopo le 23:00",
   "prezzo": "Ingresso libero",
   "prov": "CN",
-  "riga": 571,
+  "riga": 569,
   "slug": "scatolata-natalizia-pro-loco-san-giuseppe-di-casta-castagnito",
   "updated": "2026-12-22"
  },
@@ -63004,7 +63093,7 @@
   "ora": "20:00",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 486,
+  "riga": 485,
   "slug": "scivolandia-pontechianale",
   "updated": "2026-12-22"
  },
@@ -64668,7 +64757,7 @@
   "ora": "17:00",
   "prezzo": "Gratuito",
   "prov": "CN",
-  "riga": 481,
+  "riga": 480,
   "slug": "solo-una-notte-lettura-animata-cuneo",
   "updated": "2026-12-22"
  },
@@ -66359,7 +66448,7 @@
   "ora": "vari",
   "prezzo": "Ingresso libero",
   "prov": "CN",
-  "riga": 567,
+  "riga": 565,
   "slug": "stradafacendo-natale-presepi-e-alberi-di-natale-piasco",
   "updated": "2026-12-22"
  },
@@ -67176,7 +67265,7 @@
   "ora": "18:30",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 564,
+  "riga": 562,
   "slug": "the-glow-must-go-on-ballooning-rhapsody-mondovi",
   "updated": "2026-12-22"
  },
@@ -67264,6 +67353,34 @@
   "prov": "CN",
   "riga": 176,
   "slug": "the-messy-playroom-kids-us-alba",
+  "updated": "2026-12-22"
+ },
+ "the-wolf-visita-guidata-in-notturna-entracque": {
+  "anchor": "ev-2027-01-02-the-wolf-visita-guidata-in-notturna",
+  "categoria": "Natura",
+  "citta": "Entracque",
+  "consigliato": "No",
+  "d_end": "2027-01-02",
+  "d_start": "2027-01-02",
+  "descr": "Visita guidata in notturna al Centro Faunistico Uomini e Lupi di Entracque, attività per tutti. Organizzata da Montagne del Mare con le Aree Protette Alpi Marittime.",
+  "df": "02/01/2027",
+  "di": "02/01/2027",
+  "eta": "Tutte le età (famiglie)",
+  "festa": "nessuna",
+  "first_seen": "2026-12-22",
+  "indirizzo": "Centro Faunistico Uomini e Lupi - Entracque (CN)",
+  "last_seen": "2026-12-22",
+  "lat": "44.2505145",
+  "loc": "daop_cuneo_4056949927342626931.webp",
+  "lon": "7.3851235",
+  "luogo": "Centro Faunistico Uomini e Lupi",
+  "manifest": "",
+  "nome": "The Wolf - Visita guidata in notturna",
+  "ora": "17:30",
+  "prezzo": "Non indicato",
+  "prov": "CN",
+  "riga": 584,
+  "slug": "the-wolf-visita-guidata-in-notturna-entracque",
   "updated": "2026-12-22"
  },
  "thomas-edison-e-luce-fu-novi-ligure": {
@@ -67657,8 +67774,36 @@
   "ora": "15:30",
   "prezzo": "Non indicato",
   "prov": "AT",
-  "riga": 551,
+  "riga": 550,
   "slug": "tombola-delle-befane-biblioteca-comunale-portacomaro",
+  "updated": "2026-12-22"
+ },
+ "tombola-delle-marittime-la-natura-in-gioco-entracque": {
+  "anchor": "ev-2026-12-28-tombola-delle-marittime-la-natura-in-gioco",
+  "categoria": "Natura",
+  "citta": "Entracque",
+  "consigliato": "No",
+  "d_end": "2026-12-28",
+  "d_start": "2026-12-28",
+  "descr": "Una tombola a tema naturalistico per famiglie presso il Centro Visita Uomini e Lupi delle Alpi Marittime. Un'attività ludica dedicata a grandi e piccini per scoprire la natura attraverso il gioco, organizzata da Montagne del Mare in collaborazione con le Aree Protette Alpi Marittime.",
+  "df": "28/12/2026",
+  "di": "28/12/2026",
+  "eta": "Tutte le età (famiglie)",
+  "festa": "nessuna",
+  "first_seen": "2026-12-22",
+  "indirizzo": "Centro Visita Uomini e Lupi - Entracque (CN)",
+  "last_seen": "2026-12-22",
+  "lat": "44.2505145",
+  "loc": "daop_cuneo_4056949828172596047.webp",
+  "lon": "7.3851235",
+  "luogo": "Centro Visita Uomini e Lupi",
+  "manifest": "",
+  "nome": "Tombola delle Marittime - La Natura in gioco!",
+  "ora": "17:30",
+  "prezzo": "Non indicato",
+  "prov": "CN",
+  "riga": 580,
+  "slug": "tombola-delle-marittime-la-natura-in-gioco-entracque",
   "updated": "2026-12-22"
  },
  "tombola-delle-marittime-la-natura-in-gioco-entraque": {
@@ -67687,6 +67832,7 @@
   "prov": "CN",
   "riga": 582,
   "slug": "tombola-delle-marittime-la-natura-in-gioco-entraque",
+  "spostata": "tombola-delle-marittime-la-natura-in-gioco-entracque",
   "updated": "2026-12-22"
  },
  "tombola-di-natale-in-biblioteca-bra": {
@@ -67798,7 +67944,7 @@
   "ora": "16:00-17:30",
   "prezzo": "Gratuito",
   "prov": "AL",
-  "riga": 518,
+  "riga": 517,
   "slug": "tombolaaaaa-22-12-5-7-anni-alessandria",
   "updated": "2026-12-22"
  },
@@ -67827,7 +67973,7 @@
   "ora": "16:00-17:30",
   "prezzo": "Gratuito",
   "prov": "AL",
-  "riga": 519,
+  "riga": 518,
   "slug": "tombolaaaaa-23-12-8-11-anni-alessandria",
   "updated": "2026-12-22"
  },
@@ -68024,7 +68170,7 @@
   "ora": "21:00",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 484,
+  "riga": 483,
   "slug": "tombolata-presso-bar-monviso-pontechianale",
   "updated": "2026-12-22"
  },
@@ -68252,7 +68398,7 @@
   "ora": "18:00",
   "prezzo": "Tesseramento socio 2027 €10; soci 2027 gratuito",
   "prov": "CN",
-  "riga": 488,
+  "riga": 487,
   "slug": "torneo-di-puzzle-a-coppie-pro-loco-san-giacomo-san-giacomo-di-roburent",
   "updated": "2026-12-22"
  },
@@ -68787,7 +68933,7 @@
   "ora": "10:30-18:30",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 505,
+  "riga": 504,
   "slug": "trenino-di-natale-acqui-terme",
   "updated": "2026-12-22"
  },
@@ -68955,7 +69101,7 @@
   "ora": "da verificare",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 487,
+  "riga": 486,
   "slug": "trofeo-fredo-roux-gara-a-pineta-nord-aperta-a-tutt-pontechianale",
   "updated": "2026-12-22"
  },
@@ -69627,7 +69773,7 @@
   "ora": "15:00-18:00",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 500,
+  "riga": 499,
   "slug": "un-borgo-di-presepi-cremolino",
   "updated": "2026-12-22"
  },
@@ -71259,7 +71405,7 @@
   "ora": "21:00",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 547,
+  "riga": 546,
   "slug": "veglione-per-le-famiglie-alessandria",
   "updated": "2026-12-22"
  },
@@ -71848,7 +71994,7 @@
   "ora": "15:00",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 565,
+  "riga": 563,
   "slug": "villaggio-di-babbo-natale-pro-loco-robilante",
   "updated": "2026-12-22"
  },
@@ -72325,7 +72471,7 @@
   "ora": "vari",
   "prezzo": "6 euro; gratis fino a 11 anni",
   "prov": "AL",
-  "riga": 524,
+  "riga": 523,
   "slug": "visite-guidate-al-complesso-san-francesco-alessandria",
   "updated": "2026-12-22"
  },

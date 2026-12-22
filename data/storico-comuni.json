@@ -13748,14 +13748,15 @@
    },
    "palaghiaccio-cuneo-orari-speciali-famiglia-rainero": {
     "anni": [
-     2025
+     2025,
+     2026
     ],
     "luogo": "Palaghiaccio Cuneo",
     "manifest": "",
     "nome": "Palaghiaccio Cuneo - Orari Speciali - Famiglia Rainero",
     "organizza": "",
     "pagina": true,
-    "ultima": "2025-12-23"
+    "ultima": "2026-12-23"
    },
    "passeggiate-nella-natura-per-bambini-e-famiglie-cuneo": {
     "anni": [
@@ -14503,6 +14504,28 @@
     "pagina": true,
     "ultima": "2026-10-03"
    },
+   "l-albero-dei-lupi-lettura-con-kamishibai-e-laborat-entracque": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Centro Visita Uomini e Lupi",
+    "manifest": "",
+    "nome": "L'albero dei Lupi - Lettura con Kamishibai e laboratorio creativo",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-30"
+   },
+   "la-calza-dei-selvatici-montagne-del-mare-entracque": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Centro Faunistico Uomini e Lupi",
+    "manifest": "",
+    "nome": "La calza dei Selvatici - Montagne del Mare",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-04"
+   },
    "la-delicatezza-del-silenzio-entracque": {
     "anni": [
      2026
@@ -14612,6 +14635,28 @@
     "organizza": "",
     "pagina": false,
     "ultima": "2026-08-12"
+   },
+   "the-wolf-visita-guidata-in-notturna-entracque": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Centro Faunistico Uomini e Lupi",
+    "manifest": "",
+    "nome": "The Wolf - Visita guidata in notturna",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-02"
+   },
+   "tombola-delle-marittime-la-natura-in-gioco-entracque": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Centro Visita Uomini e Lupi",
+    "manifest": "",
+    "nome": "Tombola delle Marittime - La Natura in gioco!",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-28"
    },
    "tu-che-animale-sei-montagne-del-mare-entracque": {
     "anni": [
@@ -19180,6 +19225,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-20"
+   },
+   "open-day-scuola-dell-infanzia-statale-di-montemagn-montemagno-monferrato": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Scuola dell'Infanzia Statale di Montemagno",
+    "manifest": "",
+    "nome": "Open Day - Scuola dell'Infanzia Statale di Montemagno",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-11"
    },
    "raduno-auto-sportive-e-storiche-memorial-accornero-montemagno-monferrato": {
     "anni": [
