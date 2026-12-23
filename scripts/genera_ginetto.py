@@ -294,6 +294,9 @@ GN_CSS = """
    lasciava vuoto il cielo. Qui il testo va a sinistra, largo al massimo il
    40% (01/12/2026). Sul telefono non cambia niente: il disegno sta sotto. */
 @media(min-width:901px){.gn-hero .page-hero-inner{margin:0 0 0 clamp(24px,6vw,120px);max-width:min(40%,560px)}}
+/* Chiave "fascia_pos" del volume: dove si inquadra il disegno su schermo
+   largo, se i personaggi stanno troppo a destra e al centro si tagliano. */
+@media(min-width:601px){.gn-hero::before{background-position:0 0,var(--fascia-pos,center)}}
 .gn-wrap h2{margin:34px 0 10px;font-size:1.3rem;line-height:1.32}
 .gn-wrap>p{margin:0 0 12px;line-height:1.7;max-width:66ch}
 .gn-wrap>p a{color:var(--navy,#2d4a5c);text-decoration:underline;text-underline-offset:2px}
@@ -648,7 +651,9 @@ def render_tappe(v, volumi, oggi, ctx=None):
     if base and esiste(f"{base}-1600.webp") and esiste(f"{base}-800.webp"):
         hero_cls = " ev-hero--img gn-hero"
         hero_style = (f' style="--fascia:url(/{base}-1600.webp);'
-                      f'--fascia-m:url(/{base}-800.webp)"')
+                      f'--fascia-m:url(/{base}-800.webp)'
+                      + (f';--fascia-pos:{e(v["fascia_pos"])}' if v.get("fascia_pos") else "")
+                      + '"')
     immagine = (f"{G.SITE_URL}/{v['copertina']}" if esiste(v.get("copertina", ""))
                 else f"{G.SITE_URL}/assets/ginetto/og-esploratore.jpg")
 

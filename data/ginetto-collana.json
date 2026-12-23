@@ -376,6 +376,7 @@
    "descrizione": "Una volta a Basaluzzo passava un tram a vapore che andava da Novi a Ovada. Oggi non ci sono più né il tram né i binari, ma Nathan, Matilde e Samuele vogliono farlo ripartire per gioco, tra le vie del paese: manca solo un capotreno. Ginetto sale a bordo con un biglietto di sette caselle, una per fermata, dal mulino al castello fino allo sferisterio. E in ogni tappa si nasconde Briciola, la topolina.",
    "copertina": "assets/ginetto/copertine/vol-8-basaluzzo.webp",
    "fascia": "assets/ginetto/fasce/basaluzzo",
+   "fascia_pos": "84% center",
    "copertina_alt": "Copertina del volume 8 di Ginetto l'Esploratore, dedicato a Basaluzzo",
    "amazon": "https://amzn.eu/d/06qqPFZk",
    "materiali": [],
