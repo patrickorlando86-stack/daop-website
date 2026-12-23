@@ -365,8 +365,55 @@
    ]
   },
   {
-   "id": "prossimo-paese",
+   "id": "basaluzzo",
    "numero": 8,
+   "visibile": true,
+   "stato": "pubblicato",
+   "titolo": "Ginetto alla scoperta di Basaluzzo",
+   "paese": "Basaluzzo",
+   "saluto": "Tutti in fila, il tram di Basaluzzo riparte... a piedi! Si comincia da via Stazione, anche se la stazione non c'è più. Poi cerca la grande ruota del mulino e, davanti al castello, le due lunghe fessure del ponte levatoio.",
+   "provincia": "Alessandria",
+   "descrizione": "Una volta a Basaluzzo passava un tram a vapore che andava da Novi a Ovada. Oggi non ci sono più né il tram né i binari, ma Nathan, Matilde e Samuele vogliono farlo ripartire per gioco, tra le vie del paese: manca solo un capotreno. Ginetto sale a bordo con un biglietto di sette caselle, una per fermata, dal mulino al castello fino allo sferisterio. E in ogni tappa si nasconde Briciola, la topolina.",
+   "copertina": "assets/ginetto/copertine/vol-8-basaluzzo.webp",
+   "fascia": "assets/ginetto/fasce/basaluzzo",
+   "fascia_pos": "84% center",
+   "copertina_alt": "Copertina del volume 8 di Ginetto l'Esploratore, dedicato a Basaluzzo",
+   "amazon": "https://amzn.eu/d/06qqPFZk",
+   "materiali": [],
+   "tappe": [
+    {
+     "nome": "Via Stazione e il tram a vapore",
+     "testo": "La stazione non c'è più, ma il nome della via è rimasto. Qui si fermava il tram a vapore Novi-Ovada, partito il 2 ottobre 1881 e in viaggio fino al 1953. Dal 1887 da Basaluzzo partiva anche un binario verso Frugarolo."
+    },
+    {
+     "nome": "Il mulino e il Bedale",
+     "testo": "La grande ruota gira ancora. L'acqua arriva dal torrente Lemme lungo il Bedale, il canale scavato dagli abitanti: il permesso di prenderla è del 1416 e la pergamena è conservata nell'archivio del Comune. Lungo il canale c'è anche un vecchio lavatoio con il tetto."
+    },
+    {
+     "nome": "Il castello dei Clarafuentes",
+     "testo": "Il nome è spagnolo e vuol dire «fonti chiare»: era il titolo dei marchesi Grillo, nobili genovesi, signori del castello dal 1634. Sulla torre di mattoni si cercano due lunghe fessure: lì si infilavano i bracci di legno del ponte levatoio."
+    },
+    {
+     "nome": "La chiesa di Sant'Andrea",
+     "testo": "È nata nel Quattrocento e ha un campanile con un passato da torre di guardia del castello: la campana suonava forte per dare l'allarme a tutto il paese. Poi il signore del castello donò la torre alla parrocchia."
+    },
+    {
+     "nome": "La filanda",
+     "testo": "Dove oggi c'è il parco accanto all'oratorio di Sant'Antonio, un tempo si svolgevano i bozzoli dei bachi per farne filo di seta. Nel 1840 solo a Novi c'erano 67 filande, e il filo di un solo bozzolo può essere lungo quasi un chilometro."
+    },
+    {
+     "nome": "Il cavallino di San Bovo",
+     "testo": "Nell'oratorio di Sant'Antonio c'è la statua di legno di San Bovo, un cavaliere in sella al suo cavallo, del 1749. A maggio, alla sua festa, la portano in processione per le vie: si dice che quando esce il cavallino arrivi la bella stagione."
+    },
+    {
+     "nome": "Lo sferisterio",
+     "testo": "Il campo lungo davanti alle scuole, dove la domenica tutto il paese veniva a guardare il tamburello. A Basaluzzo c'è ancora una squadra. I punti si contano come nel tennis: quindici, trenta, quaranta!"
+    }
+   ]
+  },
+  {
+   "id": "prossimo-paese",
+   "numero": 9,
    "visibile": false,
    "stato": "in-arrivo",
    "titolo": "Il prossimo paese",
