@@ -330,8 +330,25 @@ async function provaEventiProv(r, page, prov, slug) {
     // tre giorni e' un evento del weekend anche se e' cominciata prima. Se
     // qualcuno cambiasse il confronto in "inizia nel weekend", il weekend
     // perderebbe le sagre lunghe, che sono quelle che la gente cerca.
-    r.ok(esiti.weekend.n >= esiti.oggi.n || esiti.oggi.n === 0,
-      `${prov}: il weekend non e' piu' stretto di oggi`);
+    // Si conta riga per riga, non si confronta con "oggi": fino al 24/12/2026
+    // qui si pretendeva weekend >= oggi, e la Vigilia (un giovedi' con 27
+    // eventi contro i 25 di Santo Stefano e domenica) ha fatto rossa la run
+    // col sito a posto. In settimana un giorno di festa puo' averne di piu'.
+    const attese = await page.evaluate(() => {
+      const iso = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0')
+        + '-' + String(d.getDate()).padStart(2, '0');
+      const sab = new Date(); sab.setHours(0, 0, 0, 0);
+      const g = sab.getDay();
+      sab.setDate(sab.getDate() + (g === 0 ? -1 : 6 - g));
+      const dom = new Date(sab); dom.setDate(sab.getDate() + 1);
+      const [a, b] = [iso(sab), iso(dom)];
+      return [...document.querySelectorAll('.ev-wrap li[data-category]')]
+        .filter((l) => l.dataset.start <= b && l.dataset.end >= a)
+        .map((l) => [l.dataset.start, l.dataset.end]);
+    });
+    r.ok(JSON.stringify(esiti.weekend.righe) === JSON.stringify(attese),
+      `${prov}: con "weekend" restano tutti e soli gli eventi che toccano sabato o domenica `
+      + `(${esiti.weekend.n} su ${attese.length} attesi)`);
     await page.selectOption('#lan-quando', 'all');
     await page.waitForTimeout(200);
   }
