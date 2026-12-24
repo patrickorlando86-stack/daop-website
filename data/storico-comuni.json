@@ -288,6 +288,17 @@
     "pagina": true,
     "ultima": "2026-12-24"
    },
+   "laboratori-del-natale-appuntamenti-extra-acqui-terme": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Zenith Experience",
+    "manifest": "",
+    "nome": "Laboratori del Natale - Appuntamenti Extra",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-29"
+   },
    "letture-sotto-l-albero-con-caff-libro-junior-acqui-terme": {
     "anni": [
      2026
@@ -3013,6 +3024,39 @@
  },
  "arquatascrivia": {
   "eventi": {
+   "diventare-genitori-cerchio-di-parola-mediato-da-al-arquata-scrivia": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Biblioteca Civica Gaetano Poggi",
+    "manifest": "",
+    "nome": "Diventare Genitori: Cerchio di Parola Mediato da Albi Illustrati - Centro per le Famiglie Villa Zucca",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-28"
+   },
+   "diventare-genitori-costruire-il-proprio-stile-educ-arquata-scrivia": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Biblioteca Civica Gaetano Poggi",
+    "manifest": "",
+    "nome": "Diventare Genitori: Costruire il Proprio Stile Educativo - Centro per le Famiglie Villa Zucca",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-07"
+   },
+   "il-villaggio-che-cresce-un-figlio-alleati-consigli-arquata-scrivia": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Biblioteca Civica Gaetano Poggi",
+    "manifest": "",
+    "nome": "Il Villaggio che Cresce un Figlio: Alleati, Consigli e Confini - Centro per le Famiglie Villa Zucca",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-21"
+   },
    "mercatino-di-natale-con-prodotti-artigianali-coro-arquata-scrivia": {
     "anni": [
      2026
@@ -3046,6 +3090,28 @@
     "pagina": true,
     "ultima": "2026-11-24"
    },
+   "parliamone-insieme-spazio-di-consulenza-con-l-oste-arquata-scrivia": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Comune di Arquata Scrivia",
+    "manifest": "",
+    "nome": "Parliamone Insieme - Spazio di consulenza con l'ostetrica - Centro per le famiglie Villa Zucca",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-26"
+   },
+   "parliamone-insieme-spazio-di-consulenza-per-genito-arquata-scrivia": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Comune di Arquata Scrivia",
+    "manifest": "",
+    "nome": "Parliamone Insieme - Spazio di consulenza per genitori con la psicologa - Centro per le famiglie Villa Zucca",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-19"
+   },
    "prepararsi-al-parto-centro-per-le-famiglie-villa-z-arquata-scrivia": {
     "anni": [
      2026
@@ -3056,6 +3122,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-11-12"
+   },
+   "puerperio-emozioni-in-altalena-centro-per-le-famig-arquata-scrivia": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Biblioteca Civica Gaetano Poggi",
+    "manifest": "",
+    "nome": "Puerperio: Emozioni in Altalena - Centro per le Famiglie Villa Zucca / CSP Arquata Scrivia",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-14"
    },
    "sagra-delle-frittelle-arquata-scrivia": {
     "anni": [
@@ -5171,6 +5248,17 @@
     "organizza": "Pro Loco Borgoratto",
     "pagina": true,
     "ultima": "2026-10-25"
+   },
+   "la-magia-del-natale-prende-vita-teatro-del-rimbalz-borgoratto-alessandrino": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Scuola Mazzini",
+    "manifest": "",
+    "nome": "La Magia del Natale Prende Vita - Teatro del Rimbalzo",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-27"
    },
    "mercatini-di-natale-borgoratto-alessandrino": {
     "anni": [
@@ -10415,6 +10503,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-10-02"
+   },
+   "natale-a-castellazzo-bormida": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Chiesa di S. Martino",
+    "manifest": "Natale 2026 a Castellazzo Bormida",
+    "nome": "Natale 2026 a Castellazzo Bormida",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-24"
    },
    "un-piccolo-dono-un-grande-sorriso-castellazzo-socc-castellazzo-bormida": {
     "anni": [
@@ -30884,6 +30983,17 @@
     "pagina": true,
     "ultima": "2026-12-13"
    },
+   "spettacolo-di-burattini-biancaluna-citta-di-torton-tortona": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Santuario della Madonna della Guardia",
+    "manifest": "",
+    "nome": "Spettacolo di Burattini - Biancaluna - Città di Tortona",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-29"
+   },
    "stratortona-croce-rossa-italiana-comitato-di-torto": {
     "anni": [
      2026
@@ -30916,6 +31026,17 @@
     "organizza": "Associazione Pandora",
     "pagina": true,
     "ultima": "2026-09-27"
+   },
+   "visita-al-presepe-artistico-citta-di-tortona": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Centro Mater Dei",
+    "manifest": "",
+    "nome": "Visita al Presepe Artistico - Città di Tortona",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-29"
    }
   },
   "nome": "Tortona",
