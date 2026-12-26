@@ -5918,8 +5918,17 @@ Le decisioni, che è quello che non si ricava dal diff:
   non quando c'è un difetto.** Ora la soglia è il **95% delle righe** e le
   scoperte si stampano come nota: la regressione vera — `geo_attrs()` che smette
   di stampare — fa crollare la copertura, non scendere di due righe.
-- **Sta fuori dalla barra appiccicosa.** Quella è scesa a ~109px sul telefono e
-  una riga in più la farebbe ricrescere per tutto lo scorrimento.
+- **Su `eventi.html` il bottone sta DENTRO la barra appiccicosa, dal
+  26/12/2026** (Patrick: «quando vado giù non rimane fisso»). Prima stava fuori
+  per non far ricrescere una barra da 109px — ma quei 109px valevano solo da
+  ~415px in su: a 320, 360, 390 e 412 «Categorie» andava a capo da sola e la
+  barra era già a **156px**. Ora è una griglia (`#ev-toolbar`, sotto i 600px):
+  ricerca, le tre tendine sempre insieme, poi «Vicino a me» + «Solo gratuiti».
+  **156px**; il prezzo è sui telefoni sopra i ~415px, che ne pagano 47 in più.
+  Nel modulo è l'opzione `fisso`: il bottone non sparisce (col filtro attivo
+  dice «Entro 10 km») e ogni tocco riporta alla riga `#ev-geo`, dove restano
+  km, comune, ✕ e note — se no da metà elenco tutto succederebbe fuori schermo.
+  Le altre pagine non passano `fisso` e restano com'erano.
 
 #### Come sta in pagina, e i quattro difetti che aveva
 
