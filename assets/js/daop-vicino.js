@@ -111,11 +111,13 @@
       /* Da meta' elenco la riga dei km e' sopra lo schermo: senza riportarci
          chi tocca, filtro, errori e scelta del comune succederebbero dove non
          guarda nessuno. Se la riga si vede gia' la pagina non si muove. */
-      function tornaAllaRiga() {
+      function tornaAllaRiga(subito) {
         var barra = go.parentNode.getBoundingClientRect();
         var r = nodo.getBoundingClientRect();
         if (r.top < barra.bottom - 1 || r.bottom > window.innerHeight) {
-          nodo.scrollIntoView({ block: 'start' });
+          /* `subito`: lo scorrimento morbido lo interrompe la tastiera che si
+             apre, e la pagina resta a meta' elenco col campo fuori vista. */
+          nodo.scrollIntoView({ block: 'start', behavior: subito ? 'instant' : 'smooth' });
         }
       }
 
@@ -331,60 +333,151 @@
         }
       }
 
-      function riposa() { vesti(); }
+      /* L'avviso al centro dello schermo (26/12/2026). Prima l'attesa la diceva
+         solo il bottone, e se la posizione non arrivava si apriva da solo il
+         campo del comune, tastiera compresa: chi intanto aveva ripreso a
+         scorrere si trovava la tastiera sopra l'elenco INTERO e lo leggeva come
+         il risultato («mi manda subito su Asti»). Ora si aspetta e si sbaglia
+         qui, dove uno guarda, e la tastiera si apre solo dopo un tocco.
+         Lo stile sta qui e non nelle pagine: il modulo lo usano in quattordici. */
+      var avviso = null;
+      function creaAvviso() {
+        var st = document.createElement('style');
+        st.textContent =
+          '.dv-avviso{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:20px;border:0;box-sizing:border-box;background:rgba(30,50,63,.45);touch-action:none}' +
+          '.dv-avviso[open]{display:flex;align-items:center;justify-content:center}' +
+          '.dv-avviso::backdrop{background:none}' +
+          '.dv-box{box-sizing:border-box;width:100%;max-width:320px;background:#fff;border-radius:22px;padding:26px 22px 18px;text-align:center;font-family:"DM Sans",sans-serif;color:#2D4A5C;box-shadow:0 18px 50px rgba(30,50,63,.28)}' +
+          '.dv-ruota{width:46px;height:46px;margin:0 auto 14px;box-sizing:border-box;border:4px solid rgba(45,74,92,.14);border-top-color:#E8954A;border-radius:50%;animation:dv-gira .9s linear infinite}' +
+          '.dv-ruota[hidden],.dv-btn[hidden]{display:none}' +
+          '@keyframes dv-gira{to{transform:rotate(360deg)}}' +
+          '.dv-tit{margin:0;font-size:1.05rem;font-weight:700;line-height:1.35}' +
+          '.dv-txt{margin:6px 0 18px;font-size:.88rem;line-height:1.5}' +
+          '.dv-btn{display:block;width:100%;min-height:44px;margin-top:8px;padding:10px 14px;border:1px solid rgba(45,74,92,.2);border-radius:100px;background:#fff;color:#2D4A5C;font:600 .9rem "DM Sans",sans-serif;cursor:pointer}' +
+          '.dv-btn.is-pieno{background:#2D4A5C;border-color:#2D4A5C;color:#fff}' +
+          '.dv-btn.is-testo{border-color:transparent;background:none}';
+        document.head.appendChild(st);
+        var d = document.createElement('dialog');
+        d.className = 'dv-avviso';
+        d.setAttribute('aria-labelledby', 'dv-tit');
+        d.innerHTML = '<div class="dv-box"><div class="dv-ruota" aria-hidden="true"></div>' +
+          '<p class="dv-tit" id="dv-tit" role="status"></p><p class="dv-txt"></p>' +
+          '<button type="button" class="dv-btn is-pieno" data-dv="riprova">Riprova</button>' +
+          '<button type="button" class="dv-btn" data-dv="comune">Scegli un comune</button>' +
+          '<button type="button" class="dv-btn is-testo" data-dv="chiudi">Annulla</button></div>';
+        d.addEventListener('click', function (ev) {
+          var cosa = ev.target.getAttribute('data-dv');
+          if (cosa === 'riprova') { chiediPosizione(); return; }
+          if (cosa === 'comune') {
+            smetti();
+            if (fisso) tornaAllaRiga(true);
+            apriComune();
+          }
+          if (cosa === 'chiudi') smetti();
+        });
+        /* Esc, o il tasto indietro di Android. */
+        d.addEventListener('cancel', function (ev) { ev.preventDefault(); smetti(); });
+        document.body.appendChild(d);
+        return d;
+      }
+
+      function mostraAvviso(titolo, testo, gira) {
+        if (!avviso) avviso = creaAvviso();
+        avviso.querySelector('.dv-tit').textContent = titolo;
+        avviso.querySelector('.dv-txt').textContent = testo;
+        avviso.querySelector('.dv-ruota').hidden = !gira;
+        avviso.querySelector('[data-dv="riprova"]').hidden = !!gira;
+        if (avviso.open) return;
+        if (avviso.showModal) avviso.showModal(); else avviso.setAttribute('open', '');
+      }
+
+      function chiudiAvviso() {
+        if (!avviso || !avviso.open) return;
+        if (avviso.close) avviso.close(); else avviso.removeAttribute('open');
+      }
+
+      /* Chi annulla o passa al comune ha gia' scelto: una risposta che arriva
+         dopo non deve cambiargli l'elenco sotto gli occhi. */
+      function smetti() {
+        richiesta++;
+        vesti();
+        chiudiAvviso();
+      }
+
+      /* Il comune dell'elenco piu' vicino al punto: scritto accanto ai km, fa
+         vedere subito se il telefono ha capito male dove sei. */
+      function zona(la, lo) {
+        var meglio = null, min = Infinity;
+        elencoComuni().forEach(function (x) {
+          var d = distanza(la, lo, x.la, x.lo);
+          if (d < min) { min = d; meglio = x; }
+        });
+        return meglio && min <= 15 ? 'dove sei (zona ' + meglio.nome + ')' : 'dove sei';
+      }
 
       function chiediPosizione() {
-        var mio = ++richiesta;
+        var mio = ++richiesta, grezza = null;
         go.disabled = true;
         go.textContent = '📍 Cerco…';
         nota.textContent = '';
+        mostraAvviso('Cerco dove sei…', 'Se il telefono chiede il permesso, tocca «Consenti».', true);
+
         /* La sveglia e' nostra ed e' necessaria: il `timeout` della Geolocation
            API misura solo il tempo per AGGANCIARE la posizione, non l'attesa
-           del permesso. Se l'avviso del browser resta li' senza risposta - che
-           e' il caso piu' comune, non un caso limite - non arriva ne' successo
-           ne' errore, e il bottone resterebbe "Cerco…" per sempre. Provato. */
+           del permesso. Se l'avviso del browser resta li' senza risposta non
+           arriva ne' successo ne' errore. Qui cambia solo il testo: un
+           "consenti" tardivo vale lo stesso, finche' l'avviso e' aperto. */
         var sveglia = setTimeout(function () {
-          if (mio !== richiesta || centro) return;
-          riposa();
-          nota.textContent = 'Non abbiamo ancora la posizione. Intanto puoi scegliere un comune da cui partire.';
-          apriComune();
+          if (mio !== richiesta) return;
+          mostraAvviso('Ci sto mettendo un po\'…', 'Puoi aspettare ancora, oppure partire da un comune.', true);
         }, 10000);
-        navigator.geolocation.getCurrentPosition(
-          function (pos) {
-            clearTimeout(sveglia);
-            /* Un "consenti" arrivato tardi vale lo stesso: la risposta buona
-               non si butta perche' la sveglia era gia' suonata. */
-            if (mio === richiesta) {
-              impostaCentro(pos.coords.latitude, pos.coords.longitude, 'dove sei', 'gps');
-            }
-          },
-          function (err) {
-            clearTimeout(sveglia);
-            if (mio !== richiesta) return;
-            riposa();
-            nota.textContent = (err && err.code === 1)
-              ? 'Non abbiamo la tua posizione. Puoi scegliere un comune da cui partire.'
-              : 'Non siamo riusciti a trovare la posizione. Puoi scegliere un comune da cui partire.';
-            apriComune();
-          },
-          /* enableHighAccuracy resta false: il gradino piu' stretto e' 10 km,
-             quindi un aggancio GPS non aggiunge niente e costa attesa e
-             batteria. E una posizione di cinque minuti fa va benissimo: le
-             sagre non si spostano. */
-          { enableHighAccuracy: false, timeout: 8000, maximumAge: 300000 });
+
+        function trovata(c) {
+          clearTimeout(sveglia);
+          chiudiAvviso();
+          impostaCentro(c.latitude, c.longitude, zona(c.latitude, c.longitude), 'gps');
+          vesti();
+          if (fisso) tornaAllaRiga(true);
+        }
+        function persa(err) {
+          clearTimeout(sveglia);
+          vesti();
+          if (err && err.code === 1) {
+            mostraAvviso('Il telefono non mi dà la posizione',
+              'Il permesso è spento per questo sito: si accende dall\'icona accanto all\'indirizzo, alla voce Posizione. Oppure parti da un comune.', false);
+          } else {
+            mostraAvviso('Non riesco a trovare dove sei',
+              'Controlla che la posizione del telefono sia accesa e riprova, oppure parti da un comune.', false);
+          }
+        }
+
+        /* Primo giro senza GPS: il gradino piu' stretto e' 10 km, quindi di
+           solito basta, ed e' veloce. Se pero' fallisce, o la posizione e'
+           cosi' larga da poter cadere nella citta' accanto, si riprova una volta
+           sola con quella precisa; se nemmeno quella arriva vale la prima. */
+        function giro(preciso) {
+          navigator.geolocation.getCurrentPosition(function (pos) {
+            if (mio !== richiesta) { clearTimeout(sveglia); return; }
+            if (!preciso && pos.coords.accuracy > 5000) { grezza = pos.coords; giro(true); return; }
+            trovata(pos.coords);
+          }, function (err) {
+            if (mio !== richiesta) { clearTimeout(sveglia); return; }
+            if (grezza) { trovata(grezza); return; }
+            if (!preciso && !(err && err.code === 1)) { giro(true); return; }
+            persa(err);
+          }, preciso
+            ? { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 }
+            : { enableHighAccuracy: false, timeout: 8000, maximumAge: 300000 });
+        }
+        giro(false);
       }
 
       var gpsUsabile = !!(navigator.geolocation && window.isSecureContext);
       if (go) {
         go.hidden = !fisso && !gpsUsabile;
         go.addEventListener('click', function () {
-          if (fisso) tornaAllaRiga();
-          if (fisso && centro) return;
-          if (fisso && !gpsUsabile) {
-            nota.textContent = 'Non abbiamo la tua posizione. Puoi scegliere un comune da cui partire.';
-            apriComune();
-            return;
-          }
+          if (fisso && centro) { tornaAllaRiga(); return; }
+          if (fisso && !gpsUsabile) { tornaAllaRiga(true); apriComune(); return; }
           chiediPosizione();
         });
       }
@@ -399,7 +492,8 @@
          portare subito al ripiego che offrire un comando che non fa niente. */
       if (go && navigator.permissions && navigator.permissions.query) {
         navigator.permissions.query({ name: 'geolocation' }).then(function (p) {
-          if (p.state === 'denied' && !centro) { gpsUsabile = false; go.hidden = !fisso; }
+          /* Nella barra il bottone resta, e l'avviso dice come riaccenderlo. */
+          if (p.state === 'denied' && !centro && !fisso) { gpsUsabile = false; go.hidden = true; }
         }).catch(function () {});
       }
 
