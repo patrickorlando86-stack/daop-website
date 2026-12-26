@@ -99,6 +99,33 @@ DEFAULT_CSV = (f"https://docs.google.com/spreadsheets/d/{G.SHEET_ID}"
                f"/export?format=csv&gid={LUOGHI_GID}")
 SUPABASE_FOTO = "https://aaseyjdsldgjerjqlumu.supabase.co"
 
+# Le miniature delle foto (26/12/2026). Il log di Supabase diceva che un terzo
+# della banda erano i BOT che scaricavano le foto dei luoghi: per una persona la
+# riga chiusa non chiede niente, ma l'indirizzo sta nell'HTML e un bot lo segue.
+# Stessa cura delle locandine: in pagina va la miniatura in git, servita da
+# GitHub Pages. Le fa genera_miniature.py; in una cartella a parte, perche' i
+# nomi (`2019`, `comune-valenza`) non sono quelli delle locandine.
+BUCKET_FOTO = SUPABASE_FOTO + "/storage/v1/object/public/luoghi-foto/"
+MINI_FOTO_DIR = os.path.join(G.MINIATURE_DIR, "luoghi")
+MINI_FOTO_HREF = G.MINIATURE_HREF + "/luoghi"
+
+
+def nome_mini_foto(url):
+    """Il nome della miniatura di una foto del bucket, '' se non e' nostra."""
+    url = (url or '').strip()
+    if not url.startswith(BUCKET_FOTO):
+        return ''
+    nome = urllib.parse.unquote(url[len(BUCKET_FOTO):].split('?')[0])
+    return os.path.splitext(os.path.basename(nome))[0] + '.webp'
+
+
+def foto_mini(url):
+    """La miniatura se c'e' su disco, se no la foto com'e' (come loc_path)."""
+    m = nome_mini_foto(url)
+    if m and os.path.exists(os.path.join(MINI_FOTO_DIR, m)):
+        return f"{MINI_FOTO_HREF}/{urllib.parse.quote(m)}"
+    return url
+
 # Quanti eventi passati bastano perche' un posto della sola agenda entri in
 # elenco (cioe' solo quando il catalogo non c'e' per niente). A 1 entrerebbero
 # anche le vie in cui e' passata una sfilata una volta: sono indirizzi, non
@@ -1943,7 +1970,7 @@ def riga(l, oggi):
     corpo = []
     foto = l.get('foto') or []
     if foto:
-        corpo.append(f'<img class="lg-foto" src="{e(foto[0])}" alt="{e(l["nome"])}, '
+        corpo.append(f'<img class="lg-foto" src="{e(foto_mini(foto[0]))}" alt="{e(l["nome"])}, '
                      f'{e(l["comune"])}" loading="lazy" decoding="async" width="360" height="270">')
         # Il credito va ATTACCATO alla foto, non in fondo alla scheda: i termini
         # di Places chiedono l'attribuzione vicino all'immagine, e il paragrafo
@@ -1954,7 +1981,7 @@ def riga(l, oggi):
                                        l.get('foto_licenza')))
     if l.get('premium') and len(foto) > 1:
         corpo.append('<div class="lg-galleria">' + "".join(
-            f'<img src="{e(u)}" alt="" loading="lazy" decoding="async" width="104" height="78">'
+            f'<img src="{e(foto_mini(u))}" alt="" loading="lazy" decoding="async" width="104" height="78">'
             for u in foto[1:5]) + '</div>')
 
     testo = (l.get('descr_premium') if l.get('premium') and l.get('descr_premium')
@@ -2531,11 +2558,6 @@ def _documento(titolo, descr, url, testa, hero, corpo, css_extra='', js=''):
 <link rel="icon" href="/assets/images/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/dm-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-<!-- Le foto dei luoghi stanno su Supabase: il preconnect apre la connessione
-     mentre la pagina si disegna, cosi' la prima riga che si apre non paga DNS
-     e handshake TLS. Non scarica niente: le immagini restano ferme finche' una
-     riga non viene aperta. -->
-<link rel="preconnect" href="{SUPABASE_FOTO}" crossorigin>
 <link rel="stylesheet" href="/assets/css/daop-system.min.css">
 <!-- COMUNE_CSS serve per .com-link, la riga di link in fondo: senza, i tre
      link uscivano attaccati ("Tutta l'agenda DAOPCome verifichiamoLe zone")

@@ -229,5 +229,15 @@ ok("'fotolicenza' e' fra le grafie ammesse",
    'fotolicenza' in L.COLONNE['foto_licenza'])
 
 print()
+print("=== 7) in pagina va la miniatura, e senza miniatura la foto resta ===")
+_c_e = next(f for f in sorted(os.listdir(L.MINI_FOTO_DIR)) if f.endswith('.webp'))
+ok("foto del bucket con miniatura: indirizzo nostro",
+   L.foto_mini(L.BUCKET_FOTO + _c_e[:-5] + '.jpg') == f"{L.MINI_FOTO_HREF}/{_c_e}")
+_nuova = L.BUCKET_FOTO + 'mai-vista-prima.jpg'
+ok("foto arrivata oggi, senza miniatura: l'originale", L.foto_mini(_nuova) == _nuova)
+ok("foto ospitata altrove: com'e'",
+   L.foto_mini('https://esempio.it/a.jpg') == 'https://esempio.it/a.jpg')
+
+print()
 print("ESITO:", "tutto come previsto" if esito else "*** QUALCOSA NON TORNA ***")
 sys.exit(0 if esito else 1)
