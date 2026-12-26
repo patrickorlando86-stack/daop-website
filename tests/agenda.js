@@ -566,7 +566,7 @@ module.exports = async function agenda(browser) {
   for (const esito of ['trovata', 'negata']) {
     ({ ctx, page } = await apri(browser, 'eventi.html', 390, esito === 'trovata'
       ? () => { navigator.geolocation.getCurrentPosition = (ok) =>
-        ok({ coords: { latitude: 44.7633, longitude: 8.7886 } }); }
+        setTimeout(() => ok({ coords: { latitude: 44.7633, longitude: 8.7886, accuracy: 50 } }), 700); }
       : () => { navigator.geolocation.getCurrentPosition = (ok, no) => no({ code: 1 }); }));
     await page.evaluate(() => window.scrollTo({ top: 6000, behavior: 'instant' }));
     await page.waitForTimeout(300);
@@ -577,20 +577,35 @@ module.exports = async function agenda(browser) {
     r.ok(giu.su > 60 && giu.su < 300 && giu.fuori < 0,
       `scorrendo il bottone resta in vista (a ${Math.round(giu.su)}px dall'alto)`);
     await page.locator('#ev-geo-go').click();
+    if (esito === 'trovata') {
+      r.ok(await page.locator('.dv-avviso[open] .dv-ruota').isVisible(),
+        'mentre cerca, la rotellina gira al centro dello schermo');
+    } else {
+      // Il difetto del 26/12/2026: la tastiera si apriva da sola sopra
+      // l'elenco intero, e sembrava il risultato della ricerca.
+      r.ok(await page.locator('.dv-avviso[open]').isVisible()
+        && !(await page.locator('.dv-ruota').isVisible())
+        && await page.evaluate(() => document.activeElement.id !== 'ev-geo-q'),
+        'posizione negata: lo dice l\'avviso, e la tastiera non si apre da sola');
+      await page.locator('[data-dv="comune"]').click();
+    }
     await page.waitForTimeout(1600);
+    r.ok(await page.locator('.dv-avviso[open]').count() === 0, `posizione ${esito}: l'avviso si chiude`);
     const poi = await page.evaluate(() => ({
       riga: document.getElementById('ev-geo').getBoundingClientRect().top,
       barra: document.getElementById('ev-toolbar').getBoundingClientRect().bottom,
       go: document.getElementById('ev-geo-go').textContent,
       acceso: document.getElementById('ev-geo-go').classList.contains('is-on'),
       campo: !document.getElementById('ev-geo-q').hidden,
-      nota: document.getElementById('ev-geo-note').textContent,
+      da: document.getElementById('ev-geo-from').textContent,
+      fuoco: document.activeElement.id,
     }));
     r.ok(poi.riga >= poi.barra - 1 && poi.riga < 500,
       `posizione ${esito}: il tocco riporta alla riga dei km, non coperta dalla barra`);
     r.ok(esito === 'trovata' ? poi.acceso && /Entro \d+ km/.test(poi.go)
-      : !poi.acceso && poi.campo && poi.nota.includes('scegliere un comune'),
+      : !poi.acceso && poi.campo && poi.fuoco === 'ev-geo-q',
       `posizione ${esito}: ${esito === 'trovata' ? `il bottone dice il raggio («${poi.go}»)` : 'si apre la scelta del comune'}`);
+    if (esito === 'trovata') r.ok(/zona .+/.test(poi.da), `si legge dove ti ha trovato: «${poi.da}»`);
     await ctx.close();
   }
 

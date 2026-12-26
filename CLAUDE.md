@@ -5928,7 +5928,15 @@ Le decisioni, che è quello che non si ricava dal diff:
   Nel modulo è l'opzione `fisso`: il bottone non sparisce (col filtro attivo
   dice «Entro 10 km») e ogni tocco riporta alla riga `#ev-geo`, dove restano
   km, comune, ✕ e note — se no da metà elenco tutto succederebbe fuori schermo.
-  Le altre pagine non passano `fisso` e restano com'erano.
+  Le altre pagine non passano `fisso`: lì il bottone sta nella sua riga.
+- **L'attesa e gli errori stanno in un avviso al centro (`.dv-avviso`), e la
+  tastiera non si apre mai da sola** — 26/12/2026, su tutte le pagine col
+  modulo. Prima, se la posizione non arrivava, il campo del comune prendeva il
+  fuoco da sé dopo 8-10 secondi: Patrick intanto scorreva, si è trovato la
+  tastiera sopra l'elenco intero e l'ha letto come il risultato («mi manda
+  subito su Asti»). Se il primo giro fallisce o è più largo di 5 km se ne fa uno
+  solo col GPS (sostituisce la regola «mai `enableHighAccuracy`» qui sopra), e
+  accanto ai km si legge la zona, così un errore si vede.
 
 #### Come sta in pagina, e i quattro difetti che aveva
 
