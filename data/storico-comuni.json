@@ -2294,6 +2294,17 @@
     "pagina": true,
     "ultima": "2026-10-25"
    },
+   "luca-bono-l-illusionista-alessandria": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Teatro Alessandrino",
+    "manifest": "",
+    "nome": "Luca Bono - L'Illusionista",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-27"
+   },
    "ludoteca-c-e-sole-e-luna-alessandria": {
     "anni": [
      2026
@@ -20561,6 +20572,17 @@
     "pagina": true,
     "ultima": "2026-12-24"
    },
+   "presepi-in-mostra-edizione-nizza-monferrato": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Oratorio Don Bosco",
+    "manifest": "",
+    "nome": "Presepi in mostra - 3ª edizione",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-06"
+   },
    "puntini-e-virgolette-incontro-informativo-nizza-monferrato": {
     "anni": [
      2026
@@ -31591,6 +31613,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-19"
+   },
+   "valenza-on-ice-pista-di-pattinaggio-su-ghiaccio": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Gramsci",
+    "manifest": "",
+    "nome": "Valenza on Ice - Pista di pattinaggio su ghiaccio",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-04"
    }
   },
   "nome": "Valenza",
