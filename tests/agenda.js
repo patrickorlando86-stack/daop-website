@@ -545,6 +545,55 @@ module.exports = async function agenda(browser) {
     'in tutto questo la posizione non e\' mai stata chiesta');
   await ctx.close();
 
+  // ── il bottone resta in vista (26/12/2026) ────────────────────────────
+  // «Quando vado giu' non rimane fisso»: sta nella barra appiccicosa, e da
+  // meta' elenco il tocco deve riportare dove si vedono km, comune e note.
+  // Se no il filtro si accende (o fallisce) fuori dallo schermo.
+  r.titolo('eventi.html — "Vicino a me" fisso nella barra');
+  for (const larga of [320, 360, 390, 412]) {
+    ({ ctx, page } = await apri(browser, 'eventi.html', larga));
+    const b = await page.evaluate(() => {
+      const barra = document.getElementById('ev-toolbar');
+      const su = (id) => Math.round(document.getElementById(id).getBoundingClientRect().top);
+      return { alta: Math.round(barra.getBoundingClientRect().height),
+        tendine: [su('f-quando'), su('f-dove'), su('f-tipo')],
+        sborda: document.documentElement.scrollWidth - window.innerWidth };
+    });
+    r.ok(new Set(b.tendine).size === 1 && b.alta <= 160 && b.sborda <= 0,
+      `${larga}px: le tre tendine su una riga sola, barra di ${b.alta}px`);
+    await ctx.close();
+  }
+  for (const esito of ['trovata', 'negata']) {
+    ({ ctx, page } = await apri(browser, 'eventi.html', 390, esito === 'trovata'
+      ? () => { navigator.geolocation.getCurrentPosition = (ok) =>
+        ok({ coords: { latitude: 44.7633, longitude: 8.7886 } }); }
+      : () => { navigator.geolocation.getCurrentPosition = (ok, no) => no({ code: 1 }); }));
+    await page.evaluate(() => window.scrollTo({ top: 6000, behavior: 'instant' }));
+    await page.waitForTimeout(300);
+    const giu = await page.evaluate(() => {
+      const g = document.getElementById('ev-geo-go').getBoundingClientRect();
+      return { su: g.top, fuori: document.getElementById('ev-geo').getBoundingClientRect().bottom };
+    });
+    r.ok(giu.su > 60 && giu.su < 300 && giu.fuori < 0,
+      `scorrendo il bottone resta in vista (a ${Math.round(giu.su)}px dall'alto)`);
+    await page.locator('#ev-geo-go').click();
+    await page.waitForTimeout(1600);
+    const poi = await page.evaluate(() => ({
+      riga: document.getElementById('ev-geo').getBoundingClientRect().top,
+      barra: document.getElementById('ev-toolbar').getBoundingClientRect().bottom,
+      go: document.getElementById('ev-geo-go').textContent,
+      acceso: document.getElementById('ev-geo-go').classList.contains('is-on'),
+      campo: !document.getElementById('ev-geo-q').hidden,
+      nota: document.getElementById('ev-geo-note').textContent,
+    }));
+    r.ok(poi.riga >= poi.barra - 1 && poi.riga < 500,
+      `posizione ${esito}: il tocco riporta alla riga dei km, non coperta dalla barra`);
+    r.ok(esito === 'trovata' ? poi.acceso && /Entro \d+ km/.test(poi.go)
+      : !poi.acceso && poi.campo && poi.nota.includes('scegliere un comune'),
+      `posizione ${esito}: ${esito === 'trovata' ? `il bottone dice il raggio («${poi.go}»)` : 'si apre la scelta del comune'}`);
+    await ctx.close();
+  }
+
   // ── desktop ───────────────────────────────────────────────────────────
   r.titolo('eventi.html — desktop 1280px');
   ({ ctx, page } = await apri(browser, 'eventi.html', 1280));

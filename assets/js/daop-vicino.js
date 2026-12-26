@@ -65,6 +65,10 @@
                      non c'e') devono dire la cosa giusta.
        opz.dove      dove sta l'elenco, nella frase del comune che non c'e':
                      'in agenda' se manca.
+       opz.fisso     il bottone sta in una barra appiccicosa, lontano dalla riga
+                     #ev-geo: non sparisce mai (col filtro attivo dice il
+                     raggio) e ogni tocco riporta alla riga, dove ci sono i km,
+                     il comune e le note. Senza GPS apre il comune.
        Torna null se il controllo non si e' acceso: la pagina prosegue senza. */
     avvia: function (opz) {
       var nodo = document.getElementById('ev-geo');
@@ -90,6 +94,30 @@
       var centro = null, raggio = null, comuni = null, richiesta = 0;
       var dist = new Map();
       var alCambio = opz.alCambio || function () {};
+      var fisso = !!(opz.fisso && go);
+
+      /* Il bottone com'e' adesso: fermo, o acceso col raggio scelto. */
+      function vesti() {
+        if (!go) return;
+        go.disabled = false;
+        var acceso = fisso && centro && raggio !== null;
+        go.textContent = acceso ? '📍 Entro ' + raggio + ' km' : '📍 Vicino a me';
+        if (!fisso) return;
+        go.classList.toggle('is-on', !!acceso);
+        if (acceso) go.setAttribute('aria-label', 'Vicino a me: entro ' + raggio + ' km. Cambia distanza');
+        else go.removeAttribute('aria-label');
+      }
+
+      /* Da meta' elenco la riga dei km e' sopra lo schermo: senza riportarci
+         chi tocca, filtro, errori e scelta del comune succederebbero dove non
+         guarda nessuno. Se la riga si vede gia' la pagina non si muove. */
+      function tornaAllaRiga() {
+        var barra = go.parentNode.getBoundingClientRect();
+        var r = nodo.getBoundingClientRect();
+        if (r.top < barra.bottom - 1 || r.bottom > window.innerHeight) {
+          nodo.scrollIntoView({ block: 'start' });
+        }
+      }
 
       function segnala(quale, extra) {
         var d = { metodo: quale, raggio: raggio };
@@ -152,7 +180,8 @@
            ancora battendo "novi" ha gia' un centro su un prefisso. Chiudergli
            il campo sotto le dita lo lascerebbe con un comune che non ha scelto
            e senza il modo di correggerlo. */
-        if (go) go.hidden = true;
+        if (fisso) vesti();
+        else if (go) go.hidden = true;
         /* Con un centro impostato il ripiego non serve piu' e competerebbe con
            l'etichetta del posto: la ✕ e' li' accanto e rimette tutto. */
         if (alt) alt.hidden = true;
@@ -182,7 +211,7 @@
           campo.hidden = true; campo.value = '';
           if (alt) alt.hidden = false;
         }
-        if (go) { go.hidden = !gpsUsabile; go.disabled = false; go.textContent = '📍 Vicino a me'; }
+        if (go) { go.hidden = !fisso && !gpsUsabile; vesti(); }
         nota.textContent = '';
         alCambio();
       }
@@ -198,6 +227,7 @@
             b.className = 'ev-geo-chip';
             b.addEventListener('click', function () {
               raggio = s;
+              if (fisso) vesti();
               segnala('gradino');
               alCambio();
             });
@@ -272,7 +302,9 @@
         elencoComuni();
         campo.hidden = false;
         if (alt) alt.hidden = true;
-        campo.focus();
+        /* Col bottone nella barra la pagina sta gia' tornando alla riga: il
+           salto del focus si metterebbe di mezzo. */
+        campo.focus(fisso ? { preventScroll: true } : undefined);
       }
 
       function provaComune() {
@@ -299,10 +331,7 @@
         }
       }
 
-      function riposa() {
-        go.disabled = false;
-        go.textContent = '📍 Vicino a me';
-      }
+      function riposa() { vesti(); }
 
       function chiediPosizione() {
         var mio = ++richiesta;
@@ -347,8 +376,17 @@
 
       var gpsUsabile = !!(navigator.geolocation && window.isSecureContext);
       if (go) {
-        go.hidden = !gpsUsabile;
-        go.addEventListener('click', chiediPosizione);
+        go.hidden = !fisso && !gpsUsabile;
+        go.addEventListener('click', function () {
+          if (fisso) tornaAllaRiga();
+          if (fisso && centro) return;
+          if (fisso && !gpsUsabile) {
+            nota.textContent = 'Non abbiamo la tua posizione. Puoi scegliere un comune da cui partire.';
+            apriComune();
+            return;
+          }
+          chiediPosizione();
+        });
       }
       if (alt) alt.addEventListener('click', apriComune);
       azzera.addEventListener('click', function () { togliCentro(false); });
@@ -361,7 +399,7 @@
          portare subito al ripiego che offrire un comando che non fa niente. */
       if (go && navigator.permissions && navigator.permissions.query) {
         navigator.permissions.query({ name: 'geolocation' }).then(function (p) {
-          if (p.state === 'denied' && !centro) { gpsUsabile = false; go.hidden = true; }
+          if (p.state === 'denied' && !centro) { gpsUsabile = false; go.hidden = !fisso; }
         }).catch(function () {});
       }
 

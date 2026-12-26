@@ -191,10 +191,12 @@
      non serve a niente. Trovata dalla prova che misura l'altezza, non dall'HTML. */
   .ev-chk[hidden]{display:none}
   /* ── VICINO A ME ──
-     Fuori dalla barra appiccicosa apposta: quella e' scesa a ~109px sul
-     telefono e una riga in piu' la rifarebbe crescere per tutto lo
-     scorrimento. Da fermo e' un solo bottone; i gradini compaiono quando c'e'
-     un punto di partenza, cioe' quando servono. */
+     Su eventi.html il bottone sta nella barra appiccicosa (26/12/2026), il
+     resto qui sotto; sulle altre pagine sta tutto in questa riga. I gradini
+     compaiono quando c'e' un punto di partenza, cioe' quando servono. */
+  .ev-geo-btn.is-on{background:var(--navy);border-color:var(--navy);color:white}
+  .ev-geo-btn.is-on:hover:not(:disabled){color:white}
+  #ev-geo{scroll-margin-top:calc(var(--ev-sticky,220px) + 10px)}
   .ev-geo{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 0}
   .ev-geo-btn{font-family:'DM Sans',sans-serif;font-size:0.82rem;font-weight:600;color:var(--text-mid);background:white;border:1px solid rgba(45,74,92,0.14);border-radius:100px;padding:9px 14px;min-height:40px;cursor:pointer;transition:var(--transition)}
   .ev-geo-btn:hover:not(:disabled){border-color:var(--orange);color:var(--navy)}
@@ -514,6 +516,19 @@
    occupati per tutto lo scorrimento. Se un domani un'etichetta si allunga
    troppo tornano a capo da sole, cioe' come stavano prima. */
 .ev-select{flex:1 1 auto;min-width:0;font-size:0.8rem;padding:9px 10px;min-height:40px}
+    /* LA BARRA DELL'AGENDA, tre righe decise e non trovate (26/12/2026).
+       La larghezza naturale di una <select> la decide la sua opzione piu'
+       lunga: le tre tendine chiedevano piu' dei 350px di un telefono comune e
+       «Categorie» andava a capo da sola, 156px invece di 109. Con la griglia
+       le tre stanno sempre insieme - una scelta lunga («Cultura & Natura») si
+       accorcia coi puntini - e la terza riga serve a qualcosa: «Vicino a me»
+       e «Solo gratuiti». Solo #ev-toolbar: le altre pagine hanno altre barre. */
+    #ev-toolbar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+    #ev-toolbar .ev-search{grid-column:1/-1}
+    #ev-toolbar .ev-select{grid-column:span 2;width:100%;padding:9px 4px 9px 11px;text-overflow:ellipsis}
+    #ev-toolbar .ev-geo-btn,#ev-toolbar .ev-chk{grid-column:span 3;order:1;justify-content:center;font-size:0.8rem;padding:0 8px;height:40px;min-height:40px}
+    #ev-toolbar .ev-chk{order:2}
+    #ev-toolbar:not(.has-gratis) .ev-geo-btn{grid-column:1/-1}
     /* Solo qui i gradini prendono una riga loro: su schermi larghi ci
        stanno in fila col campo e sarebbero 40px di vuoto per niente. */
     .ev-geo-chips{flex:1 1 100%}
@@ -710,15 +725,19 @@
       <option value="altro">Altro</option>
       <!-- EVENTI-TIPO:END -->
       </select>
+      <!-- Il bottone sta QUI e non nella riga #ev-geo dal 26/12/2026 (Patrick:
+           «quando vado giu' non rimane fisso»). Chi scorre ce l'ha sempre a
+           portata; il comune, i km e le note restano nella riga sotto, dove il
+           tocco riporta. Lo accende daop-vicino.js con `fisso`. -->
+      <button class="ev-geo-btn" id="ev-geo-go" type="button" hidden>📍 Vicino a me</button>
     </div>
 
-    <!-- "Vicino a me". Scritto a mano, come tutto quello che sta fuori dai
+    <!-- "Vicino a me", senza il bottone che sta nella barra. Scritto a mano, come tutto quello che sta fuori dai
          marker. Parte nascosto e lo accende il JS: senza JavaScript sarebbe un
          comando che non fa niente, e la posizione non si chiede MAI al
          caricamento - solo dopo un tocco, che e' la prassi indicata da Chrome
          (Lighthouse ha una prova apposta) e dalla documentazione W3C. -->
     <div class="ev-geo" id="ev-geo" hidden>
-      <button class="ev-geo-btn" id="ev-geo-go" type="button">📍 Vicino a me</button>
       <button class="ev-geo-btn is-alt" id="ev-geo-alt" type="button">oppure parti da un comune</button>
       <input class="ev-geo-in" id="ev-geo-q" list="ev-geo-list" type="text" hidden
              placeholder="Scrivi un comune…" aria-label="Scegli il comune da cui misurare la distanza" autocomplete="off">
@@ -5306,7 +5325,10 @@
       // L'indice della ricerca e' il textContent delle righe, che con un centro
       // impostato contiene anche "a 12 km": se era gia' costruito va rifatto.
       alRitocco: () => { testo = null; },
-      alCambio: () => apply()
+      alCambio: () => apply(),
+      // Il bottone sta nella barra appiccicosa: resta acceso anche col filtro
+      // attivo e riporta alla riga dei km.
+      fisso: true
     }) : null;
     const entroRaggio = c => !vicino || vicino.entro(c);
 
