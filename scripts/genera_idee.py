@@ -241,7 +241,6 @@ def render(idea, voci, oggi):
 <link rel="icon" href="/assets/images/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/dm-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preconnect" href="{L.SUPABASE_FOTO}" crossorigin>
 <link rel="stylesheet" href="/assets/css/daop-system.min.css">
 <style>{css}{G.PAGINA_CSS}{G.COMUNE_CSS}{L.LUOGHI_CSS}{L._css_categorie(luoghi)}{IDEE_CSS}</style>
 <script src="/assets/js/cookie-consent.js"></script>

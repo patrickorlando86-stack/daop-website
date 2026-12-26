@@ -7558,6 +7558,26 @@ si apre. Misurato, non supposto — scorrendo tutta la pagina partono **zero**
 richieste, aprendo una riga ne parte **una**, e `tests/luoghi.js` lo ricontrolla
 a ogni run. È la differenza fra 800 foto per sessione e una manciata.
 
+**Vale per le persone, non per i bot — 26/12/2026.** A dicembre l'organizzazione
+Supabase ha superato i 5 GB e il log delle 24 ore ha detto chi era: un terzo
+circa erano **bot** che scaricavano le foto dei luoghi, perché `lazy` ferma il
+browser ma l'indirizzo sta nell'HTML. Ora anche quelle foto hanno la miniatura:
+`assets/miniature/luoghi/*.webp`, 640px, ~45 KB contro ~167, fatte da
+`genera_miniature.py` e scelte da `foto_mini()` in `genera_luoghi.py`, che
+ripiega sull'originale come `loc_path()`. Due differenze dalle locandine:
+
+- la lista viene da `data/luoghi.json`, cioè dall'istantanea della notte prima:
+  una foto nuova esce una notte con l'originale;
+- le foto si caricano con **upsert** (stesso nome, immagine nuova), quindi
+  `_etag.json` ricorda di quale originale è la miniatura e ogni notte se ne
+  ricontrolla un quattordicesimo. Senza, resterebbe online la foto vecchia col
+  credito dell'autore di quella nuova. Per averla subito: si cancella il `.webp`.
+
+Restano sull'originale la pagina di chi paga (`luoghi/<slug>.html`), la sua
+og:image e il JSON-LD. Anche l'app usa le miniature delle **locandine** da qui
+(`_locandinaMini` in `app.js`): spostare o rinominare `assets/miniature/` la
+rompe, e lei ripiega in silenzio su Supabase.
+
 ## Prestazioni: `eventi.html` è il caso difficile
 
 294 schede, ~11.000 nodi, 1,4 MB. Convenzioni misurate (Chromium, viewport

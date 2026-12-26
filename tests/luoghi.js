@@ -825,7 +825,7 @@ module.exports = async function luoghi(browser) {
   ({ ctx, page } = await apri(browser, LISTA, 412));
   const foto = [];
   page.on('request', (req) => {
-    if (/supabase\.co/.test(req.url())) foto.push(req.url());
+    if (/supabase\.co|\/assets\/miniature\/luoghi\//.test(req.url())) foto.push(req.url());
   });
   await page.evaluate(async () => {
     for (let y = 0; y < document.body.scrollHeight; y += 800) {
@@ -834,6 +834,16 @@ module.exports = async function luoghi(browser) {
     }
   });
   await page.waitForTimeout(800);
+  // I bot non guardano loading="lazy": seguono gli indirizzi scritti nell'HTML,
+  // e il 26/12/2026 erano un terzo della banda di Supabase. Quindi l'originale
+  // non ci deve essere proprio. Tolleranza: le foto aggiunte oggi, che hanno la
+  // miniatura solo dalla notte dopo.
+  const conta = await page.evaluate(() => {
+    const tutte = [...document.querySelectorAll('.lg-foto')];
+    return { tutte: tutte.length, orig: tutte.filter((i) => /supabase\.co/.test(i.src)).length };
+  });
+  r.ok(conta.orig <= Math.max(5, conta.tutte * 0.1),
+    `le foto in pagina sono miniature nostre (${conta.orig} originali su ${conta.tutte})`);
   r.ok(foto.length === 0,
     `scorrendo tutta la pagina non si scarica nessuna foto (${foto.length})`);
 

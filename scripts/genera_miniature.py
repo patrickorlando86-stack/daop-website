@@ -26,12 +26,16 @@ Se un'immagine non si scarica non e' un errore fatale: loc_path() ripiega da
 solo sull'originale e la pagina esce comunque, con una locandina pesante invece
 che con un buco.
 
+DAL 26/12/2026 ANCHE LE FOTO DEI LUOGHI, in assets/miniature/luoghi/. Vedi
+foto_luoghi() e una_foto().
+
     python3 scripts/genera_miniature.py
     python3 scripts/genera_miniature.py --rifai     # rigenera anche le esistenti
 """
 
 import argparse
 import concurrent.futures
+import datetime
 import io
 import json
 import os
@@ -40,11 +44,13 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import zlib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import genera_eventi as G  # noqa: E402  (ROOT deve stare nel path prima)
+import genera_luoghi as L  # noqa: E402
 
 # Lato lungo della miniatura. 400 e' un compromesso misurato sui due usi:
 # il francobollo dell'agenda sta in 52-60 px (400 e' abbondante, ma il file e'
@@ -61,6 +67,14 @@ QUALITA = 72
 METODO = 4
 
 DEST = os.path.join(ROOT, "assets", "miniature")
+# Le foto dei luoghi si guardano a 360px, non sono francobolli: 640 regge gli
+# schermi densi e pesa comunque un terzo dell'originale.
+LATO_FOTO = 640
+# {miniatura: ETag dell'originale}. Sta accanto alle miniature e non in data/
+# perche' la run notturna committa la cartella intera.
+ETAG_PATH = os.path.join(L.MINI_FOTO_DIR, "_etag.json")
+# Ogni quante notti si ricontrolla che l'originale sia ancora quello.
+GIRO_FOTO = 14
 # Per singola immagine. Era 30: troppo, perche' moltiplicato per le immagini
 # che non rispondono diventa il tempo di tutta la run.
 TIMEOUT = 12
@@ -96,6 +110,97 @@ def locandine_citate():
     return nomi
 
 
+def foto_luoghi():
+    """{miniatura: url} delle foto che le pagine dei luoghi mostrano.
+
+    Da data/luoghi.json, l'istantanea del foglio della notte prima: una foto
+    aggiunta oggi esce una notte con l'originale, poi ha la sua miniatura."""
+    try:
+        with open(os.path.join(ROOT, "data", "luoghi.json"), encoding="utf-8") as fh:
+            righe = json.load(fh)
+    except (OSError, ValueError):
+        return {}
+    nomi = {}
+    for riga in righe:
+        if (riga.get("provincia") or "").strip().upper() not in G.PROVINCE_PUBBLICATE:
+            continue
+        # Dalla seconda in poi le stampa solo la galleria di chi paga.
+        quante = 5 if (riga.get("premium") or "").strip() else 1
+        for i in range(1, quante + 1):
+            url = (riga.get(f"foto_{i}") or "").strip()
+            mini = L.nome_mini_foto(url)
+            if mini:
+                nomi[mini] = url
+    return nomi
+
+
+def una_foto(mini, url, vecchio):
+    """(mini, dati, etag, errore). dati None = la miniatura che c'e' va bene.
+
+    `vecchio` e' l'ETag di quando l'abbiamo fatta. Serve perche' le foto si
+    caricano con upsert: stesso nome, immagine nuova. Senza questo controllo
+    resterebbe online la foto di prima, col credito dell'autore di quella
+    nuova. La domanda e' condizionale: se non e' cambiata torna un 304 vuoto."""
+    testate = {"User-Agent": "daop-miniature"}
+    if vecchio:
+        testate["If-None-Match"] = vecchio
+    try:
+        req = urllib.request.Request(url, headers=testate)
+        with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+            return mini, rimpicciolisci(r.read(), LATO_FOTO), r.headers.get("ETag") or "", None
+    except urllib.error.HTTPError as err:
+        return mini, None, vecchio, None if err.code == 304 else err
+    except Exception as err:  # rete, immagine corrotta, formato sconosciuto
+        return mini, None, vecchio, err
+
+
+def fai_foto_luoghi(rifai=False):
+    citate = foto_luoghi()
+    if not citate:
+        print("[miniature] nessuna foto di luoghi nell'istantanea: salto")
+        return
+    os.makedirs(L.MINI_FOTO_DIR, exist_ok=True)
+    try:
+        with open(ETAG_PATH, encoding="utf-8") as fh:
+            etag = json.load(fh)
+    except (OSError, ValueError):
+        etag = {}
+    turno = datetime.date.today().toordinal() % GIRO_FOTO
+    da_fare = []
+    for mini, url in sorted(citate.items()):
+        c_e = os.path.exists(os.path.join(L.MINI_FOTO_DIR, mini))
+        if rifai or not c_e:
+            da_fare.append((mini, url, ""))
+        elif zlib.crc32(mini.encode()) % GIRO_FOTO == turno:
+            da_fare.append((mini, url, etag.get(mini, "")))
+    nuove = uguali = fallite = 0
+    inizio = time.monotonic()
+    with concurrent.futures.ThreadPoolExecutor(max_workers=PARALLELE) as pool:
+        futuri = [pool.submit(una_foto, *v) for v in da_fare]
+        for f in concurrent.futures.as_completed(futuri):
+            if f.cancelled():
+                continue
+            mini, dati, segno, err = f.result()
+            if err:
+                print(f"[miniature] salto la foto {mini}: {err}")
+                fallite += 1
+            elif dati is None:
+                uguali += 1
+            else:
+                with open(os.path.join(L.MINI_FOTO_DIR, mini), "wb") as fh:
+                    fh.write(dati)
+                etag[mini] = segno
+                nuove += 1
+            if time.monotonic() - inizio > BUDGET_SECONDI:
+                for x in futuri:
+                    x.cancel()
+    if nuove:
+        with open(ETAG_PATH, "w", encoding="utf-8") as fh:
+            json.dump(etag, fh, ensure_ascii=False, indent=0, sort_keys=True)
+    print(f"[miniature] foto dei luoghi: {nuove} nuove, {uguali} ricontrollate e "
+          f"uguali, {fallite} non riuscite, su {len(citate)} in pagina")
+
+
 def scarica(loc):
     url = G.loc_path(loc)
     req = urllib.request.Request(url, headers={"User-Agent": "daop-miniature"})
@@ -103,7 +208,7 @@ def scarica(loc):
         return r.read()
 
 
-def rimpicciolisci(dati):
+def rimpicciolisci(dati, lato=LATO):
     """Ridimensiona mantenendo le proporzioni e salva in WebP.
 
     Import di Pillow qui dentro e non in cima: senza la libreria lo script
@@ -121,7 +226,7 @@ def rimpicciolisci(dati):
         pass
     if im.mode not in ("RGB", "RGBA"):
         im = im.convert("RGB")
-    im.thumbnail((LATO, LATO), Image.LANCZOS)
+    im.thumbnail((lato, lato), Image.LANCZOS)
     fuori = io.BytesIO()
     im.save(fuori, "WEBP", quality=QUALITA, method=METODO)
     return fuori.getvalue()
@@ -153,6 +258,7 @@ def main():
         return 1
 
     os.makedirs(DEST, exist_ok=True)
+    fai_foto_luoghi(args.rifai)
     citate = locandine_citate()
     if not citate:
         print("[miniature] nessuna locandina nei dati: non c'e' niente da fare")
