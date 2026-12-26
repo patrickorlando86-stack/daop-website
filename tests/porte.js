@@ -15,6 +15,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { execFileSync } = require('child_process');
 const { apri, esito, RADICE, COPIE_DI_LAVORO } = require('./_aiuto');
 
 // La famiglia, il suo hub, e la chiave che quell'hub NON deve linkare (se
@@ -97,6 +98,19 @@ function tutte() {
     }
   })('');
   return out;
+}
+
+// Il registro dei conteggi com'era PRIMA della run che ha scritto le pagine,
+// cioe' quello che genera_eventi ha letto: la run committa pagine e registro
+// insieme, quindi sta nel commit precedente. Senza git o senza un commit prima
+// torna {} e la prova resta severa.
+function conteggiDiPrima() {
+  try {
+    return JSON.parse(execFileSync('git', ['show', 'HEAD~1:data/conteggi.json'],
+      { cwd: RADICE, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }));
+  } catch (e) {
+    return {};
+  }
 }
 
 module.exports = async function porte(browser) {
@@ -196,6 +210,7 @@ module.exports = async function porte(browser) {
   // nota, perche' resta utile vederlo, ma non e' un difetto.
   const MIN = 5;
   const eventi = html('eventi.html');
+  const prima = conteggiDiPrima();
   for (const [chiave, , proprio] of PORTE) {
     const n = conteggi[chiave] || 0;
     if (chiave === 'eventi' || n < MIN) continue;
@@ -204,6 +219,15 @@ module.exports = async function porte(browser) {
     const card = eventi.match(new RegExp(
       `<a href="${proprio}">[^<]*<span>(\\d+)</span>`));
     const stampato = card && [card[0], card[1]];
+    // Lo stesso ritardo di un giro, sul passaggio della soglia (26/12/2026):
+    // i centri sono passati da 4 a 5 e la pagina, scritta col 4, giustamente
+    // non aveva il numero. Vale solo se PRIMA era sotto soglia e la porta c'e':
+    // dal giro dopo il numero deve esserci, e senza torna rossa.
+    if (!stampato && prima[chiave] < MIN && eventi.includes(`<a href="${proprio}">`)) {
+      console.log(`  --   ${chiave}: da ${prima[chiave]} a ${n} in questo giro, `
+        + 'il numero entra al prossimo (il ritardo di un giro, non un difetto)');
+      continue;
+    }
     r.ok(!!stampato, stampato
       ? `eventi.html: il conteggio di ${chiave} è in pagina (${stampato[1]})`
       : `eventi.html: la card di ${chiave} non stampa un numero`);
