@@ -7442,6 +7442,19 @@ def _quando_breve(e, oggi):
     return f"{GIORNI[d.weekday()][:3]} {d.day} {MESI[d.month - 1]}{anno_se_altro(d, oggi)}"
 
 
+def _quando_periodo(e, oggi):
+    """Come _quando_breve, ma un evento di piu' giorni dice da quando a quando.
+    Sotto "Mercoledì 6 gennaio" una riga con scritto "lun 4 gen" si legge come una
+    data sbagliata (27/12/2026, il raduno di Mondovi' su /befana.html)."""
+    d, f = e['d_start'], e['d_end']
+    if d <= oggi or f <= d:
+        return _quando_breve(e, oggi)
+    mese = '' if (d.month, d.year) == (f.month, f.year) else f" {MESI[d.month - 1]}"
+    al = "all'" if f.day in (8, 11) else "al "
+    dal = "dall'" if d.day in (8, 11) else "dal "
+    return f"{dal}{d.day}{mese} {al}{f.day} {MESI[f.month - 1]}{anno_se_altro(f, oggi)}"
+
+
 def _ricorrenti(archivio):
     """Le feste viste in piu' di un anno: quelle che tornano davvero."""
     out = [(sl, r) for sl, r in archivio.items() if len(r.get('anni') or []) > 1]
@@ -8005,7 +8018,7 @@ def _pill_prenota(e):
     return '<span class="ev-pill is-price">Su prenotazione</span>'
 
 
-def _landing_righe(ev, oggi, eta=False, gratis=False, dettagli=False):
+def _landing_righe(ev, oggi, eta=False, gratis=False, dettagli=False, periodo=False):
     """(righe, nude) di un elenco, nel vocabolario delle pagine comune.
 
     `nude` dice se nessuna riga ha la miniatura: e' la stessa condizione che
@@ -8023,7 +8036,7 @@ def _landing_righe(ev, oggi, eta=False, gratis=False, dettagli=False):
     piu_province = len({(x.get('prov') or '').upper() for x in ev
                         if (x.get('prov') or '').strip()}) > 1
     for e in ev:
-        quando = _quando_breve(e, oggi)
+        quando = _quando_periodo(e, oggi) if periodo else _quando_breve(e, oggi)
         ora = (e.get('ora') or '').strip()
         if any(c.isdigit() for c in ora):
             quando += ' · ' + trunc(ora, 18)
@@ -8208,7 +8221,7 @@ def _apertura_scade(html, giorno):
 
 
 def _landing_sezione(titolo, sotto, ev, oggi, eta=False, gratis=False,
-                     ruolo=None, scade=None, ordine=None, dettagli=False):
+                     ruolo=None, scade=None, ordine=None, dettagli=False, periodo=False):
     """Un blocco di elenco con la sua intestazione. Vuoto se non c'e' niente:
     un titoletto senza righe sotto e' il modo piu' rapido per far sembrare
     generata a macchina una pagina che non lo e'.
@@ -8229,7 +8242,8 @@ def _landing_sezione(titolo, sotto, ev, oggi, eta=False, gratis=False,
     testa = f'<h3>{esc(titolo)}</h3>'
     if sotto:
         testa += f'<p class="com-per">{esc(sotto)}</p>'
-    righe, nude = _landing_righe(ev, oggi, eta=eta, gratis=gratis, dettagli=dettagli)
+    righe, nude = _landing_righe(ev, oggi, eta=eta, gratis=gratis, dettagli=dettagli,
+                                 periodo=periodo)
     extra = (f' data-ruolo="{ruolo}"' if ruolo else '')
     extra += (f' data-scade="{scade:%Y-%m-%d}"' if scade else '')
     extra += (f' data-ordine="{ordine}"' if ordine else '')
@@ -10070,7 +10084,7 @@ def _giorno_per_giorno(finestra, da, a, oggi, etichette=None, chiave=None,
             f"{GIORNI[g.weekday()].capitalize()} {g.day} {MESI_LUNGHI[g.month - 1]}",
             etichette.get((g.month, g.day)),
             _tema_prima(del_giorno, chiave) if chiave else del_giorno, oggi,
-            eta=eta, dettagli=dettagli)
+            eta=eta, dettagli=dettagli, periodo=True)
     if chiave:
         fuori += _lunghi_fuori_tema(finestra, chiave, oggi, quale or '',
                                     eta=eta, dettagli=dettagli)
@@ -10624,9 +10638,11 @@ def _festa_in_cima(finestra, chiave, giorni, oggi, quale, anticipo, resto,
             continue  # un evento del 31-1 non deve riaprire "31 dicembre" il 1°
         fuori += _landing_sezione(
             f"{GIORNI[g.weekday()].capitalize()} {g.day} {MESI_LUNGHI[g.month - 1]}",
-            nome, _tema_prima([e for e in corti if in_corso(e, g)
-                               and (not solo_festa or in_tema(e, chiave))], chiave),
-            oggi, **righe)
+            # Davanti chi comincia quel giorno, dopo chi era gia' cominciato.
+            nome, _tema_prima(sorted((e for e in corti if in_corso(e, g)
+                                      and (not solo_festa or in_tema(e, chiave))),
+                                     key=lambda e: e['d_start'] != g), chiave),
+            oggi, periodo=True, **righe)
     prima = [e for e in corti if e['d_end'] < primo]
     fuori += _landing_sezione(*anticipo, feste_vere(prima, chiave), oggi, **righe)
     fuori += _lunghi_in_tema(finestra, chiave, oggi, quale, **righe)

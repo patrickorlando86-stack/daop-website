@@ -206,6 +206,9 @@ verifica("…nessun evento della finestra resta fuori dalla pagina",
          all(e['nome'] in corpo for e in evs))
 verifica("…sotto il 6 c'e' solo la Befana, il presepe di quel giorno sta piu' in basso",
          corpo.count("Presepe del 6") == 1 and corpo.find("Presepe del 6") > capi[3])
+verifica("…un evento di due giorni dice da quando a quando, e sta dopo quelli del giorno",
+         "dal 5 al 6 gen" in corpo[:capi[1]]
+         and corpo.find("Due giorni con la Befana") > corpo.find("Arriva la Befana 3"))
 verifica(f"…in alto si contano solo gli eventi della Befana ({spec['sotto']})",
          spec['sotto'].startswith("7 eventi della Befana") and "7 eventi della Befana" in spec['descr'])
 verifica("…e il riquadro in home dice lo stesso numero",
