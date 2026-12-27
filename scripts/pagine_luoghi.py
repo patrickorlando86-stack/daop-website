@@ -214,7 +214,7 @@ def pagina(l, elenco, css, nav, foot):
     testo = (l.get('descr_premium') or l.get('descr') or '').strip()
     descr = G.trunc(testo or f"{l['nome']}, {tipo.lower()} {dove}{sigla}.", 160)
     foto = l.get('foto') or []
-    og = foto[0] if foto else G.DEFAULT_IMG
+    og = foto[0] if foto else G.ANTEPRIMA_IMG
 
     corpo = []
     if foto:

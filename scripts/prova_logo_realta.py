@@ -147,7 +147,7 @@ try:
         ok("con un nome sbagliato non esce nessun <img> di logo",
            'class="cr-logo"' not in p2)
         ok("...e l'anteprima torna al banner di DAOP",
-           f'property="og:image" content="{C.G.esc(C.G.DEFAULT_IMG)}"' in p2)
+           f'property="og:image" content="{C.G.esc(C.G.ANTEPRIMA_IMG)}"' in p2)
 finally:
     for p in nati:
         try:

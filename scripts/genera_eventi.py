@@ -772,6 +772,11 @@ SITE_URL = "https://www.daop.it"
 GINETTO_URL = "https://ginettoapp.it/?utm_source=daop"
 PAGE_URL = f"{SITE_URL}/eventi.html"
 DEFAULT_IMG = f"{SITE_URL}/assets/images/headerdaop.jpg"
+# L'anteprima quando si condivide un link senza un'immagine sua (og:image e
+# twitter:image): il logo DA/OP della favicon, 1200x630 col logo al centro
+# perche' WhatsApp ritaglia un quadrato. Il disegno qui sopra resta per il
+# JSON-LD degli eventi, dove un logo non e' la foto dell'evento.
+ANTEPRIMA_IMG = f"{SITE_URL}/assets/images/og-daop.png"
 FREE_KW = ('gratuito', 'gratis', 'libero', 'ingresso libero')
 
 # Le locandine NON stanno piu' nel repo: stanno nel bucket pubblico Supabase
@@ -6057,11 +6062,11 @@ def render_pagina(rec, css, nav, foot, oggi, orfano=False, vicini=(), hub=None):
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="it_IT">
 <meta property="og:site_name" content="DAOP">
-<meta property="og:image" content="{esc(loc_url(e.get('loc')) or DEFAULT_IMG)}">
+<meta property="og:image" content="{esc(loc_url(e.get('loc')) or ANTEPRIMA_IMG)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(trunc(titolo_seo, 60))}">
 <meta name="twitter:description" content="{esc(trunc(meta_d, 120))}">
-<meta name="twitter:image" content="{esc(loc_url(e.get('loc')) or DEFAULT_IMG)}">
+<meta name="twitter:image" content="{esc(loc_url(e.get('loc')) or ANTEPRIMA_IMG)}">
 <meta name="daop:evento" content="{esc(nome)}">
 <meta name="daop:citta" content="{esc(citta)}">
 <meta name="daop:provincia" content="{esc(e['prov'])}">
@@ -6261,11 +6266,11 @@ def render_spostata(rec, nuovo, css, nav, foot):
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="it_IT">
 <meta property="og:site_name" content="DAOP">
-<meta property="og:image" content="{DEFAULT_IMG}">
+<meta property="og:image" content="{ANTEPRIMA_IMG}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(trunc(titolo, 60))}">
 <meta name="twitter:description" content="{esc(trunc(meta_d, 120))}">
-<meta name="twitter:image" content="{DEFAULT_IMG}">
+<meta name="twitter:image" content="{ANTEPRIMA_IMG}">
 <link rel="icon" href="/assets/images/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/css/daop-system.min.css">
@@ -6584,11 +6589,11 @@ def scrivi_metodo(events):
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="it_IT">
 <meta property="og:site_name" content="DAOP">
-<meta property="og:image" content="{DEFAULT_IMG}">
+<meta property="og:image" content="{ANTEPRIMA_IMG}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(titolo)}">
 <meta name="twitter:description" content="{esc(trunc(descr, 120))}">
-<meta name="twitter:image" content="{DEFAULT_IMG}">
+<meta name="twitter:image" content="{ANTEPRIMA_IMG}">
 <link rel="icon" href="/assets/images/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/dm-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -6848,11 +6853,11 @@ def scrivi_zone(events, hub=None):
 <meta property="og:url" content="{ZONE_URL}">
 <meta property="og:locale" content="it_IT">
 <meta property="og:site_name" content="DAOP">
-<meta property="og:image" content="{DEFAULT_IMG}">
+<meta property="og:image" content="{ANTEPRIMA_IMG}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(titolo)}">
 <meta name="twitter:description" content="{esc(trunc(descr, 120))}">
-<meta name="twitter:image" content="{DEFAULT_IMG}">
+<meta name="twitter:image" content="{ANTEPRIMA_IMG}">
 <link rel="icon" href="/assets/images/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/dm-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -7754,11 +7759,11 @@ def render_comune(dati, css, nav, foot, oggi, vicini=None):
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="it_IT">
 <meta property="og:site_name" content="DAOP">
-<meta property="og:image" content="{DEFAULT_IMG}">
+<meta property="og:image" content="{ANTEPRIMA_IMG}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(titolo)}">
 <meta name="twitter:description" content="{esc(trunc(descr, 120))}">
-<meta name="twitter:image" content="{DEFAULT_IMG}">
+<meta name="twitter:image" content="{ANTEPRIMA_IMG}">
 <meta name="daop:citta" content="{esc(citta)}">
 <meta name="daop:provincia" content="{esc(dati['prov'])}">
 <link rel="icon" href="/assets/images/favicon-96.png" type="image/png" sizes="96x96">
@@ -8384,11 +8389,11 @@ def _landing_shell(spec, css, nav, foot, oggi):
     if seguici:
         ginetto_fascia = ''
     fascia = spec.get('fascia')
-    img_og = fascia['og'] if fascia else DEFAULT_IMG
+    img_og = fascia['og'] if fascia else ANTEPRIMA_IMG
     # Le misure si dichiarano solo per l'anteprima della fascia, che e' sempre
     # 1200x630 (i *-og.jpg in assets/images/stagioni/). Senza, Facebook alla
     # PRIMA condivisione di un indirizzo mai visto pubblica il post senza
-    # immagine, perche' la scarica dopo. headerdaop.jpg ha altre misure, e una
+    # immagine, perche' la scarica dopo. Le altre pagine non le dichiarano: una
     # misura sbagliata e' peggio di nessuna.
     dim_og = ('\n<meta property="og:image:width" content="1200">'
               '\n<meta property="og:image:height" content="630">') if fascia else ''

@@ -2869,11 +2869,11 @@ def pagina_realta(org, corsi_org, info, css, nav, foot):
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="it_IT">
 <meta property="og:site_name" content="DAOP">
-<meta property="og:image" content="{G.esc(logo_url(info.get('logo')) or G.DEFAULT_IMG)}">
+<meta property="og:image" content="{G.esc(logo_url(info.get('logo')) or G.ANTEPRIMA_IMG)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{G.esc(G.trunc(titolo, 60))}">
 <meta name="twitter:description" content="{G.esc(G.trunc(descr, 120))}">
-<meta name="twitter:image" content="{G.esc(logo_url(info.get('logo')) or G.DEFAULT_IMG)}">
+<meta name="twitter:image" content="{G.esc(logo_url(info.get('logo')) or G.ANTEPRIMA_IMG)}">
 <meta name="daop:citta" content="{G.esc(citta)}">
 <link rel="icon" href="/assets/images/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
@@ -3207,7 +3207,7 @@ def pagina_servizi(org, servizi, altri, info, css, nav, foot):
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="it_IT">
 <meta property="og:site_name" content="DAOP">
-<meta property="og:image" content="{G.esc(logo_url(info.get('logo')) or G.DEFAULT_IMG)}">
+<meta property="og:image" content="{G.esc(logo_url(info.get('logo')) or G.ANTEPRIMA_IMG)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="daop:citta" content="{G.esc(citta)}">
 <link rel="icon" href="/assets/images/favicon-96.png" type="image/png" sizes="96x96">

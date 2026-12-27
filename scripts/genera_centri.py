@@ -1221,11 +1221,11 @@ def render(chiave, cfg, centri, css, nav, foot, porte_prov=()):
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="it_IT">
 <meta property="og:site_name" content="DAOP">
-<meta property="og:image" content="{G.DEFAULT_IMG}">
+<meta property="og:image" content="{G.ANTEPRIMA_IMG}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{G.esc(G.trunc(cfg['titolo'], 60))}">
 <meta name="twitter:description" content="{G.esc(G.trunc(cfg['descr'], 120))}">
-<meta name="twitter:image" content="{G.DEFAULT_IMG}">
+<meta name="twitter:image" content="{G.ANTEPRIMA_IMG}">
 <link rel="icon" href="/assets/images/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/dm-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>

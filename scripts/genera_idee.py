@@ -213,7 +213,7 @@ def render(idea, voci, oggi):
     jsonld = ('<script type="application/ld+json">\n'
               + json.dumps(ld, ensure_ascii=False, indent=1) + '\n</script>')
     robots = "index, follow" if len(voci) >= MINIMO_IN_INDICE else "noindex, follow"
-    immagine = idea.get("immagine") or G.DEFAULT_IMG
+    immagine = idea.get("immagine") or G.ANTEPRIMA_IMG
 
     return f"""<!DOCTYPE html>
 <!-- PAGINA GENERATA da scripts/genera_idee.py: il testo di questa pagina sta in

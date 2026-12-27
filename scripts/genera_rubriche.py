@@ -29,7 +29,7 @@ HUB_PATH = os.path.join(ROOT, "rubriche.html")
 PAGINE_DIR = os.path.join(ROOT, "rubriche")
 SITEMAP_PATH = os.path.join(ROOT, "sitemap.xml")
 SITE_URL = "https://www.daop.it"
-DEFAULT_IMG = f"{SITE_URL}/assets/images/headerdaop.jpg"
+DEFAULT_IMG = f"{SITE_URL}/assets/images/og-daop.png"
 
 MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio',
         'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre']
