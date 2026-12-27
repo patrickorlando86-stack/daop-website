@@ -7785,6 +7785,23 @@
   "nome": "Canelli",
   "prov": "AT"
  },
+ "cantalupa": {
+  "eventi": {
+   "tombolata-della-befana-pro-loco-e-comune-di-cantal-cantalupa": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Centro Polivalente Silvia Coassolo",
+    "manifest": "",
+    "nome": "Tombolata della Befana - Pro Loco e Comune di Cantalupa",
+    "organizza": "Pro Loco e Comune di Cantalupa",
+    "pagina": true,
+    "ultima": "2027-01-05"
+   }
+  },
+  "nome": "Cantalupa",
+  "prov": "CN"
+ },
  "cantarana": {
   "eventi": {
    "donazioni-ricerca-per-aitc-cantarana": {
@@ -16098,6 +16115,17 @@
     "organizza": "Pro Loco Garbagna",
     "pagina": false,
     "ultima": "2026-08-15"
+   },
+   "la-befana-vien-di-notte-cinema-sotto-la-neve-garbagna": {
+    "anni": [
+     2026
+    ],
+    "luogo": "S.O.M.S. La Fratellanza",
+    "manifest": "Cinema sotto la neve",
+    "nome": "La Befana vien di notte - Cinema sotto la neve",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-27"
    },
    "la-notte-bella-a-garbagna-pro-loco-garbagna": {
     "anni": [
@@ -30779,6 +30807,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2027-01-03"
+   },
+   "biancaluna-presepe-artistico-e-spettacolo-di-burat-tortona": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Santuario della Madonna della Guardia - Centro Mater Dei",
+    "manifest": "",
+    "nome": "Biancaluna - Presepe artistico e spettacolo di burattini",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-29"
    },
    "brindisi-natalizio-con-il-malabrocca-fiab-tortona": {
     "anni": [
