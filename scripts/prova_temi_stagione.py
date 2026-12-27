@@ -178,10 +178,38 @@ verifica(f"…in alto si contano solo le feste di Capodanno ({spec['sotto']})",
          and "7 eventi di Capodanno" in spec['descr'])
 verifica("…e il riquadro in home dice lo stesso numero",
          "7 eventi per bambini" in G.blocco_stagione(evs, OGGI_C))
+il_primo = stagioni['capodanno'].spec(
+    stagioni['capodanno'], [cap_ev("Capodanno in fattoria", G31, G1),
+                            cap_ev("Brindisi di Capodanno", G1)], G1, [])['corpo']
+verifica("…il 1° gennaio il blocco del 31 non c'e' piu'",
+         "31 dicembre</h3>" not in il_primo and "Capodanno in fattoria" in il_primo)
 solo_natale = stagioni['capodanno'].spec(
     stagioni['capodanno'], [cap_ev(f"Presepe {i}", G27) for i in range(6)], OGGI_C, [])
 verifica(f"…senza feste di Capodanno la pagina non ne promette ({solo_natale['sotto']})",
          "eventi di Capodanno" not in solo_natale['sotto'])
+
+# ---- /befana.html: prima il 6 e la vigilia, sotto solo la Befana (27/12/2026) ----
+G3, G5, G6 = (datetime.date(2027, 1, d) for d in (3, 5, 6))
+evs = ([cap_ev(f"Presepe vivente {i}", G3) for i in range(3)]
+       + [cap_ev("Presepe lungo", datetime.date(2026, 12, 8), datetime.date(2027, 1, 10)),
+          cap_ev("Presepe del 6", G6), cap_ev("Aspettando la Befana", G3),
+          cap_ev("Tombola della Befana", G5), cap_ev("Due giorni con la Befana", G5, G6)]
+       + [cap_ev(f"Arriva la Befana {i}", G6) for i in range(4)])
+spec = stagioni['befana'].spec(stagioni['befana'], evs, datetime.date(2027, 1, 2), [])
+corpo = spec['corpo']
+capi = [corpo.find(f"<h3>{t}</h3>") for t in
+        ("Mercoledì 6 gennaio", "Martedì 5 gennaio", "La Befana in anticipo",
+         "Presepi e appuntamenti di Natale", "Anche in quei giorni")]
+verifica(f"befana: 6, 5, anticipo, presepi, lunghi ({capi})",
+         -1 not in capi and capi == sorted(capi))
+verifica("…nessun evento della finestra resta fuori dalla pagina",
+         all(e['nome'] in corpo for e in evs))
+verifica("…sotto il 6 c'e' solo la Befana, il presepe di quel giorno sta piu' in basso",
+         corpo.count("Presepe del 6") == 1 and corpo.find("Presepe del 6") > capi[3])
+verifica(f"…in alto si contano solo gli eventi della Befana ({spec['sotto']})",
+         spec['sotto'].startswith("7 eventi della Befana") and "7 eventi della Befana" in spec['descr'])
+verifica("…e il riquadro in home dice lo stesso numero",
+         "7 eventi per bambini" in G.blocco_stagione(evs, datetime.date(2027, 1, 2)))
 verifica("sotto MIN_LANDING nessun riquadro",
          G.blocco_stagione([fake("Festa di Halloween", datetime.date(2027, 10, 30), 'AL')], datetime.date(2027, 10, 20)) == '')
 

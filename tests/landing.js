@@ -879,18 +879,22 @@ module.exports = async function landing(browser) {
       : `su tutte e ${pagine.length} le pagine di intenzione la data sta in cima e la coda e' corta`);
   }
 
-  // ── Capodanno: prima il 31 e il 1°, poi i giorni prima ────────────────
-  // 27/12/2026: in ordine di data il 31 stava sotto 35 righe di presepi.
-  // Nessun conteggio: si guarda solo l'ordine dei blocchi che ci sono.
-  {
+  // ── Capodanno e Befana: prima il giorno della festa, poi il resto ─────
+  // 27/12/2026: in ordine di data il 31 stava sotto 35 righe di presepi, il 6
+  // gennaio sotto 49. Nessun conteggio: si guarda solo l'ordine dei blocchi.
+  for (const [f, attesi] of [
+    ['capodanno.html', [/ 31 dicembre$/, / 1 gennaio$/, /^Capodanno in anticipo$/,
+      /^Per più giorni$/, /^Nei giorni prima$/, /^Anche in quei giorni$/]],
+    ['befana.html', [/ 6 gennaio$/, / 5 gennaio$/, /^La Befana in anticipo$/,
+      /^Per più giorni$/, /^Presepi e appuntamenti di Natale$/, /^Anche in quei giorni$/]],
+  ]) {
     const html = require('fs').readFileSync(
-      require('path').join(require('./_aiuto').RADICE, 'capodanno.html'), 'utf8');
-    const attesi = [/ 31 dicembre$/, / 1 gennaio$/, /^Capodanno in anticipo$/, /^Per più giorni$/,
-                    /^Nei giorni prima$/, /^Anche in quei giorni$/];
-    const visti = [...html.matchAll(/<h3>([^<]+)<\/h3>/g)].map((m) => m[1]);
-    const posti = visti.map((t) => attesi.findIndex((re) => re.test(t))).filter((i) => i >= 0);
+      require('path').join(require('./_aiuto').RADICE, f), 'utf8');
+    const visti = [...html.matchAll(/<h3>([^<]+)<\/h3>/g)].map((m) => m[1])
+      .filter((t) => attesi.some((re) => re.test(t)));
+    const posti = visti.map((t) => attesi.findIndex((re) => re.test(t)));
     r.ok(posti.every((p, i) => !i || posti[i - 1] < p),
-      `capodanno: il 31 e il 1° vengono prima del resto (${visti.join(' · ') || 'nessun blocco'})`);
+      `${f}: il giorno della festa viene prima del resto (${visti.join(' · ') || 'nessun blocco'})`);
   }
 
   // ── i mercatini di Natale per provincia ───────────────────────────────
