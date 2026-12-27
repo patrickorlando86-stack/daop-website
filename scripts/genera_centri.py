@@ -200,6 +200,70 @@ STAGIONI = {
   tempo pieno una mattina non risolve la giornata, e conviene saperlo prima di
   contare su quel posto.</p>""",
     },
+    # CARNEVALE (27/12/2026). La scuola chiude dal sabato al martedi' grasso, e
+    # certi anni anche il mercoledi' delle Ceneri (nel 2027 dal 6 al 10
+    # febbraio): i giorni feriali da coprire sono due o tre, ed e' il pezzo che
+    # questa pagina ha di suo. Le date NON si scrivono nel testo: le decide la
+    # Regione ogni anno, e qui dentro invecchierebbero in silenzio.
+    # Non e' /carnevale.html (genera_eventi.py): quella elenca sfilate e feste,
+    # questa dice chi tiene i bambini quando la scuola e' chiusa.
+    'carnevale': {
+        'file': 'centri-carnevale.html',
+        'tab': TAB_CENTRI,
+        'h1': 'Centri di Carnevale',
+        'h1_em': ZONA,
+        'singolare': 'centro per le vacanze di Carnevale',
+        'titolo': f'Centri di Carnevale per Bambini {ZONA} | DAOP',
+        'descr': ('Chi tiene i bambini quando la scuola chiude per Carnevale in '
+                  f'{ZONA}: centri con età, orari e costi, '
+                  'e la guida per scegliere.'),
+        'periodo': 'le vacanze di Carnevale',
+        'breve': 'nei giorni di scuola chiusa',
+        'iscrizioni': 'a gennaio',
+        'quando_riaprono': 'a gennaio',
+        # In Google a gennaio e febbraio anche con l'elenco vuoto, come le altre
+        # stagioni: i genitori cercano prima che escano le locandine.
+        'mesi_iscrizioni': (1, 2),
+        'parole': ('carneval',),
+        'p_iscrizioni': """<p>Muovetevi a gennaio, appena riapre la scuola. I
+  primi a cui chiedere sono quelli che vostro figlio conosce già: chi ha tenuto
+  il centro di Natale, l'oratorio, la società sportiva. Fatevi dire anche
+  <strong>quanti iscritti servono per partire</strong> ed entro quando ve lo
+  confermano: con pochi bambini un centro così breve può saltare, e saperlo il
+  venerdì sera per il lunedì è tardi.</p>""",
+        'p_primo_giorno': """<p>Chiedete se si va in maschera e in quale giorno:
+  essere l'unico vestito da pirata, o l'unico senza costume, a sei anni pesa. Il
+  costume deve stare sopra a vestiti caldi e lasciar andare in bagno da soli. Se
+  è previsto il trucco sul viso, avvisate per tempo in caso di pelle delicata o
+  allergie. Nome e cognome anche su maschera, mantello e accessori.</p>""",
+        'b_giornata': ('Maschere, trucco e coriandoli riempiono un pomeriggio, '
+                       'non tre giornate: chiedete cosa si fa il resto del '
+                       'tempo e se c\'è spazio per i compiti.'),
+        'b_meteo': ('<strong>Se la sfilata salta.</strong> Spesso il programma '
+                    'gira intorno a un\'uscita in paese per vedere i carri: '
+                    'chiedete chi accompagna i bambini, con quanti adulti, e '
+                    'cosa si fa se la rinviano.'),
+        'specifico': """
+  <h3>Quanti giorni dovete coprire davvero</h3>
+  <p>Meno di quanti sembrano. La scuola di solito chiude dal sabato al martedì
+  grasso, e certi anni anche il mercoledì: tolto il fine settimana, restano
+  <strong>due o tre giorni di lavoro</strong>. Se vi dividete con l'altro
+  genitore o con i nonni, può bastare un giorno solo. Per questo la prima
+  domanda è se ci si può iscrivere <strong>a giornata</strong> o se si paga
+  tutto il periodo.</p>
+  <p>Prima di prenotare guardate il calendario della vostra scuola, non solo
+  quello della Regione: le date cambiano ogni anno e un istituto può aggiungere
+  un giorno di chiusura. Con due figli in due scuole diverse, controllatele
+  tutte e due.</p>
+
+  <h3>È un centro o è una festa?</h3>
+  <p>A Carnevale i volantini si somigliano. Una <strong>festa</strong> dura un
+  paio d'ore, quasi sempre di pomeriggio, e spesso i genitori restano. Un
+  <strong>centro</strong> tiene i bambini per la mattina o per tutta la
+  giornata, con un'iscrizione. Guardate l'orario di uscita: se non c'è,
+  chiedetelo. Se invece cercate sfilate e feste, sono nella pagina del
+  <a href="/carnevale.html">Carnevale con i bambini</a>.</p>""",
+    },
     # I centri pasquali sono la stagione piu' corta e la piu' incerta: la
     # vacanza dura pochi giorni e molti gestori la saltano del tutto. La pagina
     # esiste lo stesso perche' chi cerca cerca proprio quella - e perche' se un
@@ -300,22 +364,30 @@ COLONNE = {
 # .get(): una stagione senza mesi si fida della sola colonna del foglio, che e'
 # un elenco povero, non un sito fermo.
 # I pasquali stanno in marzo-aprile perche' la Pasqua cade fra il 22 marzo e il
-# 25 aprile: nessun mese si sovrappone alle altre due stagioni.
+# 25 aprile: nessun mese si sovrappone alle altre stagioni.
 MESI_STAGIONE = {
     'estivi': (5, 6, 7, 8, 9),
     # Ottobre (20/11/2026): non era di nessuna stagione. Un centro del ponte
     # d'autunno va con le chiusure scolastiche. Gli stessi mesi stanno in
     # STAGIONE_DEI_MESI_CENTRI nel downloader, che scrive la colonna Stagione.
-    'invernali': (10, 11, 12, 1, 2),
+    'invernali': (10, 11, 12, 1),
+    # Febbraio e' di Carnevale (27/12/2026): in Piemonte e' la sola chiusura
+    # della scuola di quel mese. Stava negli invernali, e un centro di
+    # Carnevale senza la colonna Stagione finiva sulla pagina di Natale.
+    # Quando il Carnevale cade a marzo (martedi' grasso 5 marzo 2030) il mese
+    # dice "pasquali": li' si scrive "carnevale" nella colonna Stagione, che
+    # vince sulle date.
+    'carnevale': (2,),
     'pasquali': (3, 4),
 }
 
 # Tutte le parole riconosciute, di tutte le stagioni. Serve a distinguere due
 # casi che prima finivano nello stesso silenzio: una riga di UN'ALTRA stagione
 # (giusto scartarla, la prendera' la sua pagina) e una riga con una stagione che
-# NON ESISTE - "carnevale", "ponte", "settimana bianca". La seconda non la
+# NON ESISTE - "ponte", "settimana bianca". La seconda non la
 # pubblica nessuno, e il foglio non ha modo di accorgersene: finiva nel
-# conteggio "N di altra stagione" e via. Il calendario scolastico piemontese
+# conteggio "N di altra stagione" e via. Fino al 27/12/2026 era il caso di
+# "carnevale", che oggi ha la sua pagina. Il calendario scolastico piemontese
 # 2026/27 dice quanto e' concreto il caso: il Carnevale vale cinque giorni
 # (6-10 febbraio 2027) e il ponte di Ognissanti quest'anno non esiste, perche'
 # l'1 novembre cade di domenica. Le finestre cambiano ogni anno: e' la ragione
@@ -323,7 +395,7 @@ MESI_STAGIONE = {
 PAROLE_NOTE = tuple(w for cfg in STAGIONI.values() for w in cfg['parole'])
 
 # Una stagione ignota si annuncia una volta per run, non una per stagione: il
-# ciclo di main() chiama leggi_centri() tre volte sulla stessa tab.
+# ciclo di main() chiama leggi_centri() una volta per stagione sulla stessa tab.
 _IGNOTE_VISTE = set()
 
 
@@ -571,6 +643,8 @@ ACCENTO = {
     # verde di primavera per i pasquali: senza la sua voce la pagina ripiegava
     # sull'arancio degli estivi, cioe' due stagioni diverse con la stessa tinta.
     'pasquali': ('#6f9e4e', 'rgba(111,158,78,0.14)', '#4a6d2e'),
+    # prugna, lontano dalle altre tre
+    'carnevale': ('#b0578f', 'rgba(176,87,143,0.14)', '#8a3c6c'),
 }
 # Le etichette del filtro provincia: da genera_eventi, non riscritte qui.
 # Scritte a mano conoscevano solo AL e AT, quindi un centro a Cuneo avrebbe
@@ -880,7 +954,7 @@ def jsonld(cfg, centri, url):
 
 
 def sorelle(chiave):
-    """Le altre due stagioni dei centri.
+    """Le altre stagioni dei centri.
 
     E' il ponte che a queste pagine mancava del tutto. Misurato il 20/08/2026
     con grep su tutto il repo: centri-invernali.html e centri-pasquali.html
@@ -1329,14 +1403,15 @@ def aggiorna_sitemap(cambiate):
 # identiche al 97,7%, cioe' contenuto duplicato. Il blocco che mancava e' stato
 # scritto (`specifico` in STAGIONI, piu' le due voci b_giornata/b_meteo), quindi
 # ora ognuna dice una cosa sua: d'estate "tre mesi non si comprano tutti
-# insieme", d'inverno "il problema non e' scegliere, e' trovare", a Pasqua
+# insieme", d'inverno "il problema non e' scegliere, e' trovare", a Carnevale
+# "quanti giorni dovete coprire davvero", a Pasqua
 # "quattro giorni, e non e' detto che ci siano".
 #
 # Sotto soglia le pagine restano comunque oneste: senza centri in stagione
 # escono con la guida e lo dicono, invece di riempirsi con quelli di un'altra
 # stagione. Una singola stagione si rigenera a mano con
 # "python3 scripts/genera_centri.py invernali".
-ATTIVE = ['estivi', 'invernali', 'pasquali']
+ATTIVE = ['estivi', 'invernali', 'carnevale', 'pasquali']
 
 
 def main(argv):

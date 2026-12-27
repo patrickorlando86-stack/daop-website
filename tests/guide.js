@@ -19,7 +19,8 @@ const fs = require('fs');
 const path = require('path');
 const { esito, RADICE } = require('./_aiuto');
 
-const PAGINE = ['centri-estivi.html', 'centri-invernali.html', 'centri-pasquali.html'];
+const PAGINE = ['centri-estivi.html', 'centri-invernali.html',
+  'centri-carnevale.html', 'centri-pasquali.html'];
 
 const START = '<!-- GUIDA-PDF:START';
 const END = '<!-- GUIDA-PDF:END -->';

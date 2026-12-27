@@ -32,7 +32,8 @@ const HUB = [
 // SOLO perche' nav e footer non le nominano: se un giorno una di queste entra
 // in nav, questa prova diventa verde per il motivo sbagliato e va rifatta
 // guardando il corpo invece del file intero.
-const EX_ORFANE = ['centri-invernali.html', 'centri-pasquali.html'];
+const EX_ORFANE = ['centri-invernali.html', 'centri-carnevale.html',
+  'centri-pasquali.html'];
 // piscine.html era la terza: tolta il 24/09/2026, oggi e' un rimando a luoghi.html.
 
 // Gli hub che la riga delle porte NON la portano, per scelta: vedi sotto.
@@ -60,9 +61,9 @@ function stagioneViva() {
   return vive[0];
 }
 
-// I tre file di stagione, per accorgersi che una nav ne nomina uno qualunque.
+// I file di stagione, per accorgersi che una nav ne nomina uno qualunque.
 const FILE_CENTRI = ['centri-estivi.html', 'centri-invernali.html',
-  'centri-pasquali.html'];
+  'centri-carnevale.html', 'centri-pasquali.html'];
 
 // I corsi hanno un interruttore (CORSI_IN_INDICE in genera_eventi.py): fuori
 // indice la pagina resta online ma esce da nav, sitemap e riga delle quattro

@@ -3031,6 +3031,7 @@ SERVIZI_CSS = """
 # colonna Stagione la scrive il downloader (STAGIONE_DEI_MESI_CENTRI).
 PAGINE_CENTRI = {'estivi': ('centri estivi', '/centri-estivi.html'),
                  'invernali': ('centri invernali', '/centri-invernali.html'),
+                 'carnevale': ('centri di Carnevale', '/centri-carnevale.html'),
                  'pasquali': ('centri pasquali', '/centri-pasquali.html')}
 
 
@@ -3040,7 +3041,7 @@ def _stagioni_centri(centri):
           if any(k in (c.get('stagione') or '').lower() for c in centri)]
     if not st:
         return 'centri per le vacanze'
-    agg = [PAGINE_CENTRI[k][0].split()[1] for k in st]
+    agg = [PAGINE_CENTRI[k][0].split(' ', 1)[1] for k in st]
     return 'centri ' + (agg[0] if len(agg) == 1 else ', '.join(agg[:-1]) + ' e ' + agg[-1])
 
 
