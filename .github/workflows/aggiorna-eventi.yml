@@ -273,7 +273,7 @@ jobs:
                 natale-provincia-*.html befana-provincia-*.html capodanno-provincia-*.html carnevale-provincia-*.html pasqua-provincia-*.html \
                 befana.html capodanno.html carnevale.html ferragosto.html \
                 halloween.html natale.html pasqua.html \
-                centri-estivi.html centri-invernali.html centri-carnevale.html centri-pasquali.html \
+                centri-estivi.html centri-invernali.html centri-carnevale.html centri-pasquali.html centri-*-provincia-*.html \
                 rubriche.html luoghi.html luoghi-provincia-*.html corsi.html corsi-provincia-*.html                 servizi-provincia-*.html                 $(grep -l 'NAV-CENTRI:START' *.html) \
                 esploratore.html libri.html family-card.html data/sconti.json \
                 data/eventi.json data/pagine-evento.json data/pagine-comune.json \
