@@ -137,12 +137,51 @@ for chiave, oggi_f, nome in (('halloween', datetime.date(2027, 10, 20), "Festa d
     verifica(f"{chiave}: riquadro coi colori della festa", r.startswith(f'<aside class="stag stag--{chiave}"'))
     verifica(f"{chiave}: il bottone porta alla pagina della festa",
              f'href="{stagioni[chiave].href}"' in r)
-    if chiave in ('halloween', 'befana'):
+    if chiave in ('halloween', 'befana', 'capodanno'):
         verifica(f"{chiave}: le province col numero della loro pagina",
                  f'href="/{chiave}-provincia-cuneo.html"' in r and '<span>Cuneo</span><b>4</b>' in r)
 r = G.blocco_stagione([fake("Capodanno dei bambini", datetime.date(2026, 12, 31), p) for p in ('AL',) * 6],
                       datetime.date(2026, 12, 28))
 verifica("capodanno: l'anno e' quello della pagina (2027)", 'Capodanno 2027' in r)
+
+# ---- /capodanno.html: prima il 31 e il 1°, e in alto solo le feste (27/12/2026) ----
+OGGI_C = datetime.date(2026, 12, 27)
+def cap_ev(nome, dal, al=None):
+    e = fake(nome, dal, 'CN')
+    al = al or dal
+    e.update(nome=nome, d_end=al, df=al.strftime('%d/%m/%Y'))
+    return e
+G27, G30, G31, G1 = (datetime.date(2026, 12, 27), datetime.date(2026, 12, 30),
+                     datetime.date(2026, 12, 31), datetime.date(2027, 1, 1))
+evs = ([cap_ev(f"Presepe vivente {i}", G27) for i in range(3)]
+       + [cap_ev("Presepe lungo", datetime.date(2026, 12, 8), datetime.date(2027, 1, 6)),
+          cap_ev("Presepe a cavallo", G30, G31),
+          cap_ev("Fiaccolata di fine anno", G30),
+          cap_ev("Presepe del 31", G31)]
+       + [cap_ev(f"Capodanno dei bimbi {i}", G31) for i in range(5)]
+       + [cap_ev("Brindisi di Capodanno", G1)])
+spec = stagioni['capodanno'].spec(stagioni['capodanno'], evs, OGGI_C, [])
+corpo = spec['corpo']
+capi = [corpo.find(f"<h3>{t}</h3>") for t in
+        ("Giovedì 31 dicembre", "Venerdì 1 gennaio", "Capodanno in anticipo",
+         "Nei giorni prima", "Anche in quei giorni")]
+verifica(f"capodanno: 31, 1°, anticipo, giorni prima, lunghi ({capi})",
+         -1 not in capi and capi == sorted(capi))
+verifica("…nessun evento della finestra resta fuori dalla pagina",
+         all(e['nome'] in corpo for e in evs))
+verifica("…chi sta sotto il 31 non si ripete nei giorni prima",
+         "Presepe a cavallo" not in corpo[capi[3]:])
+verifica("…sotto il 31 le feste di Capodanno passano davanti ai presepi",
+         corpo.find("Capodanno dei bimbi 4") < corpo.find("Presepe del 31"))
+verifica(f"…in alto si contano solo le feste di Capodanno ({spec['sotto']})",
+         spec['sotto'].startswith("7 eventi di Capodanno")
+         and "7 eventi di Capodanno" in spec['descr'])
+verifica("…e il riquadro in home dice lo stesso numero",
+         "7 eventi per bambini" in G.blocco_stagione(evs, OGGI_C))
+solo_natale = stagioni['capodanno'].spec(
+    stagioni['capodanno'], [cap_ev(f"Presepe {i}", G27) for i in range(6)], OGGI_C, [])
+verifica(f"…senza feste di Capodanno la pagina non ne promette ({solo_natale['sotto']})",
+         "eventi di Capodanno" not in solo_natale['sotto'])
 verifica("sotto MIN_LANDING nessun riquadro",
          G.blocco_stagione([fake("Festa di Halloween", datetime.date(2027, 10, 30), 'AL')], datetime.date(2027, 10, 20)) == '')
 
