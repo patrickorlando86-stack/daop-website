@@ -924,6 +924,17 @@
     "pagina": true,
     "ultima": "2026-10-13"
    },
+   "il-museo-dei-piccoli-uno-due-tre-reperto-alba": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Museo Civico Federico Eusebio",
+    "manifest": "",
+    "nome": "Il Museo dei Piccoli - Uno, due, tre... reperto!",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-06"
+   },
    "inaugurazione-sede-kids-us-alba-kids-us-alba": {
     "anni": [
      2026
@@ -5419,6 +5430,17 @@
     "organizza": "Associazione Santuario di Monserrato",
     "pagina": true,
     "ultima": "2026-09-26"
+   },
+   "giochi-gonfiabili-e-baby-park-a-palazzo-bertello-borgo-san-dalmazzo": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Palazzo Bertello",
+    "manifest": "",
+    "nome": "Giochi gonfiabili e Baby Park a Palazzo Bertello",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-23"
    },
    "il-gioco-e-una-cosa-seria-edizione-madonna-bruna-a-borgo-san-dalmazzo": {
     "anni": [
@@ -14042,7 +14064,7 @@
     "nome": "Palaghiaccio Cuneo - Famiglia Rainero",
     "organizza": "",
     "pagina": true,
-    "ultima": "2027-01-01"
+    "ultima": "2027-01-07"
    },
    "palaghiaccio-cuneo-orari-speciali-famiglia-rainero": {
     "anni": [
@@ -14703,6 +14725,17 @@
     "pagina": false,
     "ultima": "2026-08-12"
    },
+   "caccia-al-tesoro-sulle-ciaspole-entracque": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Bike House Outdoor Point",
+    "manifest": "",
+    "nome": "Caccia al tesoro sulle ciaspole",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-06"
+   },
    "crocetta-piu-in-tour-entracque": {
     "anni": [
      2026
@@ -14900,6 +14933,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-06"
+   },
+   "merenda-in-piazza-e-musica-con-prismabanda-entracque": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Piazza Giustizia e Libertà",
+    "manifest": "Capodanno e Anno Nuovo Entracque 26/27",
+    "nome": "Merenda in piazza e musica con Prismabanda",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-05"
    },
    "nel-sentiero-del-lupo-guida-tiziana-entracque": {
     "anni": [
@@ -15763,6 +15807,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2027-01-03"
+   },
+   "xmas-cave-natale-nelle-grotte-del-caudano-frabosa-sottana": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Grotte del Caudano",
+    "manifest": "",
+    "nome": "Xmas Cave - Natale nelle Grotte del Caudano",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-10"
    }
   },
   "nome": "Frabosa Sottana",
@@ -16907,6 +16962,17 @@
  },
  "limonepiemonte": {
   "eventi": {
+   "aspettando-la-befana-letture-e-laboratorio-creativ-limone-piemonte": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Biblioteca e Museo dello Sci",
+    "manifest": "",
+    "nome": "Aspettando la Befana - Letture e laboratorio creativo",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-05"
+   },
    "canto-di-natale-lettura-animata-limone-piemonte": {
     "anni": [
      2026
@@ -19021,6 +19087,18 @@
     "pagina": true,
     "ultima": "2026-10-30"
    },
+   "presepe-vivente-di-rifreddo-mondovi": {
+    "anni": [
+     2026,
+     2027
+    ],
+    "luogo": "Chiesa di Rifreddo",
+    "manifest": "",
+    "nome": "Presepe Vivente di Rifreddo",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-03"
+   },
    "qui-casca-l-asino-ludofavole-d-autunno-mondovi": {
     "anni": [
      2026
@@ -19036,7 +19114,7 @@
     "anni": [
      2027
     ],
-    "luogo": "In Città",
+    "luogo": "Corso Milano",
     "manifest": "",
     "nome": "Raduno Aerostatico dell'Epifania - Città di Mondovì",
     "organizza": "",
@@ -19063,7 +19141,7 @@
     "nome": "Re Mercante - Città di Mondovì",
     "organizza": "",
     "pagina": true,
-    "ultima": "2027-01-06"
+    "ultima": "2027-01-04"
    },
    "ruota-panoramica-citta-di-mondovi": {
     "anni": [
@@ -24321,6 +24399,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-08-23"
+   },
+   "presepe-delle-zucche-piozzo": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Chiesa di San Giovanni Decollato",
+    "manifest": "",
+    "nome": "Presepe delle zucche",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-06"
    }
   },
   "nome": "Piozzo",
@@ -24439,6 +24528,17 @@
     "pagina": true,
     "ultima": "2026-12-20"
    },
+   "fiaccolata-dei-maestri-di-sci-a-pineta-nord-pontechianale": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Pineta Nord",
+    "manifest": "Le Feste a Pontechianale",
+    "nome": "Fiaccolata dei maestri di sci a Pineta Nord",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-31"
+   },
    "fiero-dei-seze-ritorno-dall-alpe-pontechianale": {
     "anni": [
      2026
@@ -24526,6 +24626,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2027-01-23"
+   },
+   "tombolata-alla-buca-di-bacco-pontechianale": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Buca di Bacco",
+    "manifest": "Le Feste a Pontechianale",
+    "nome": "Tombolata alla Buca di Bacco",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-29"
    },
    "tombolata-presso-bar-monviso-pontechianale": {
     "anni": [
@@ -25813,6 +25924,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-11-27"
+   },
+   "natale-in-casa-savoia-visita-guidata-al-castello-d-racconigi": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Castello Reale di Racconigi",
+    "manifest": "",
+    "nome": "Natale in Casa Savoia - Visita guidata al Castello di Racconigi",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-03"
    },
    "natale-pop-up-carezza-racconigi": {
     "anni": [
@@ -27625,6 +27747,28 @@
     "pagina": true,
     "ultima": "2026-12-19"
    },
+   "cenerentola-recital-dei-marcido-sampeyre": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Museo Storico Etnografico",
+    "manifest": "Appuntamenti natalizi Sampeyre 2026-2027",
+    "nome": "Cenerentola - Recital dei Marcido",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-04"
+   },
+   "cosa-c-e-nella-calza-della-befana-laboratorio-crea-sampeyre": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Museo Storico Etnografico",
+    "manifest": "Appuntamenti natalizi Sampeyre 2026-2027",
+    "nome": "Cosa c'è nella calza della Befana? - Laboratorio creativo",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-05"
+   },
    "fiera-di-san-michele-sagra-delle-raviole-sampeyre": {
     "anni": [
      2026
@@ -28066,6 +28210,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-08"
+   },
+   "epifania-occitana-a-balma-boves-sanfront": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Borgata Museo Balma Boves, ritrovo a Rocchetta",
+    "manifest": "",
+    "nome": "Epifania occitana a Balma Boves",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-06"
    },
    "fiera-di-s-martino-sanfront": {
     "anni": [
@@ -33240,6 +33395,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-08"
+   },
+   "presepi-in-grotta-grotta-dei-dossi-villanova-mondovi": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Grotta dei Dossi",
+    "manifest": "",
+    "nome": "Presepi in Grotta - Grotta dei Dossi",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-25"
    }
   },
   "nome": "Villanova Mondovì",
