@@ -1554,9 +1554,9 @@ Due cose che questo calendario dice e che non si ricavano dai dati nostri:
   Aggiungerla è una voce in `STAGIONI` col suo testo, una volta.
   **Fatta il 27/12/2026: `centri-carnevale.html`.** Febbraio è passato da
   `invernali` a `carnevale` in `MESI_STAGIONE`; se il Carnevale cade a marzo
-  (2030) si scrive «carnevale» nella colonna Stagione. `mesi_iscrizioni` è
-  vuoto apposta: con zero centri la pagina è sempre `noindex`, mentre le altre
-  tre restano in indice nei mesi in cui si cercano. Non ha ancora la guida in
+  (2030) si scrive «carnevale» nella colonna Stagione. A gennaio
+  e febbraio è in indice anche con zero centri (`mesi_iscrizioni`), come le
+  altre. Non ha ancora la guida in
   PDF (`GUIDE` in `genera_pdf.py`).
 
 **Aprile-maggio e giugno restano vuoti apposta**: lì la domanda è "cosa faccio

@@ -221,11 +221,9 @@ STAGIONI = {
         'breve': 'nei giorni di scuola chiusa',
         'iscrizioni': 'a gennaio',
         'quando_riaprono': 'a gennaio',
-        # Vuoto apposta: qui zero centri vuol dire SEMPRE noindex e fuori
-        # sitemap. Le altre stagioni restano in Google nei mesi delle
-        # iscrizioni anche con l'elenco vuoto; per farlo anche qui si scrive
-        # (1, 2).
-        'mesi_iscrizioni': (),
+        # In Google a gennaio e febbraio anche con l'elenco vuoto, come le altre
+        # stagioni: i genitori cercano prima che escano le locandine.
+        'mesi_iscrizioni': (1, 2),
         'parole': ('carneval',),
         'p_iscrizioni': """<p>Muovetevi a gennaio, appena riapre la scuola. I
   primi a cui chiedere sono quelli che vostro figlio conosce già: chi ha tenuto
