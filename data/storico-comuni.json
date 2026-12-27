@@ -671,6 +671,17 @@
     "pagina": true,
     "ultima": "2026-12-01"
    },
+   "capodanno-dei-bimbi-alba": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Risorgimento",
+    "manifest": "Capodanno di Alba",
+    "nome": "Capodanno dei Bimbi",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-31"
+   },
    "casa-claus-la-casa-di-babbo-natale-alba": {
     "anni": [
      2026
@@ -714,6 +725,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-03"
+   },
+   "depositi-aperti-al-museo-eusebio-alba": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Museo Civico Federico Eusebio",
+    "manifest": "",
+    "nome": "Depositi aperti al Museo Eusebio",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-03"
    },
    "escape-room-at-the-museum-alba": {
     "anni": [
@@ -880,6 +902,17 @@
     "pagina": true,
     "ultima": "2026-10-30"
    },
+   "il-circo-di-babbo-natale-peppino-medini-circus-alba": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Medford",
+    "manifest": "",
+    "nome": "Il Circo di Babbo Natale - Peppino Medini Circus",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-24"
+   },
    "il-libro-della-buonanotte-storie-per-bambine-e-bam-alba": {
     "anni": [
      2026
@@ -934,6 +967,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-11-13"
+   },
+   "mostra-dei-presepi-chiesa-di-san-giuseppe-alba": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Chiesa di San Giuseppe",
+    "manifest": "",
+    "nome": "Mostra dei Presepi - Chiesa di San Giuseppe",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-01"
    },
    "mostra-je-r-masche-misteri-e-memorie-tra-langhe-e-alba": {
     "anni": [
@@ -1132,6 +1176,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-10"
+   },
+   "veglione-di-capodanno-al-circo-di-babbo-natale-alba": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Medford",
+    "manifest": "",
+    "nome": "Veglione di Capodanno al Circo di Babbo Natale",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-31"
    },
    "visita-guidata-a-ritmo-di-musica-hip-hop-ass-cultu-alba": {
     "anni": [
@@ -3371,6 +3426,28 @@
     "pagina": true,
     "ultima": "2026-11-19"
    },
+   "concerto-della-banda-musicale-di-montemarzo-asti": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Chiesa parrocchiale di Montemarzo",
+    "manifest": "",
+    "nome": "Concerto della Banda Musicale di Montemarzo",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-03"
+   },
+   "concerto-di-capodanno-orchestra-sinfonica-di-asti": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Teatro Alfieri",
+    "manifest": "",
+    "nome": "Concerto di Capodanno - Orchestra Sinfonica di Asti",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-01"
+   },
    "concerto-di-natale-coro-dell-ic3-asti": {
     "anni": [
      2026
@@ -3579,6 +3656,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-10-10"
+   },
+   "for-kids-speciale-mucha-visita-guidata-raccontata-asti": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Palazzo Mazzetti",
+    "manifest": "",
+    "nome": "For Kids Speciale Mucha - Visita guidata raccontata",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-03"
    },
    "genitori-alla-riscossa-centro-per-le-famiglie-asti": {
     "anni": [
@@ -6577,6 +6665,23 @@
   "nome": "Brossasco",
   "prov": "CN"
  },
+ "bruno": {
+  "eventi": {
+   "capodanno-alla-pro-loco-di-bruno": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Locali della Pro Loco",
+    "manifest": "",
+    "nome": "Capodanno alla Pro Loco di Bruno",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-31"
+   }
+  },
+  "nome": "Bruno",
+  "prov": "AT"
+ },
  "bubbio": {
   "eventi": {
    "bubbio-festa-delle-figlie": {
@@ -8422,6 +8527,17 @@
     "pagina": true,
     "ultima": "2026-10-18"
    },
+   "capodanno-al-baby-s-island-casale-monferrato": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Baby's Island",
+    "manifest": "",
+    "nome": "Capodanno al Baby's Island",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-31"
+   },
    "casale-citta-aperta-casale-monferrato": {
     "anni": [
      2026
@@ -8542,6 +8658,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-10-12"
+   },
+   "io-sono-moby-dick-mostra-di-guido-rosa-casale-monferrato": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Castello del Monferrato",
+    "manifest": "",
+    "nome": "Io sono Moby Dick - Mostra di Guido Rosa",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-05"
    },
    "kocho-farfalle-a-colori-casale-monferrato": {
     "anni": [
@@ -11703,6 +11830,17 @@
     "pagina": true,
     "ultima": "2026-12-08"
    },
+   "capodanno-a-cherasco-cenone-al-palaexpo": {
+    "anni": [
+     2026
+    ],
+    "luogo": "PalaExpo",
+    "manifest": "",
+    "nome": "Capodanno a Cherasco - Cenone al PalaExpo",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-31"
+   },
    "castagnata-e-festa-di-inizio-anno-catechistico-a-r-cherasco": {
     "anni": [
      2026
@@ -13251,6 +13389,17 @@
     "pagina": true,
     "ultima": "2026-12-31"
    },
+   "capodanno-in-piazza-foro-boario-cuneo": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza Foro Boario",
+    "manifest": "",
+    "nome": "Capodanno in piazza Foro Boario",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-31"
+   },
    "cena-di-natale-con-dj-set-cuneo": {
     "anni": [
      2026
@@ -13294,6 +13443,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-11-14"
+   },
+   "contakids-movimento-e-gioco-per-genitori-e-bambini-cuneo": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Officina Santachiara",
+    "manifest": "",
+    "nome": "ContaKids - Movimento e gioco per genitori e bambini",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-30"
    },
    "corone-di-natura-parco-fluviale-gesso-e-stura-cuneo": {
     "anni": [
@@ -13525,6 +13685,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2027-01-02"
+   },
+   "gretel-hansel-e-la-strega-clodoalda-cuneo": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Officina Santachiara",
+    "manifest": "Domeniche a teatro",
+    "nome": "Gretel, Hansel e la strega Clodoalda",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-03"
    },
    "halloween-a-casa-galimberti-cuneo": {
     "anni": [
@@ -13956,6 +14127,17 @@
     "pagina": true,
     "ultima": "2026-12-12"
    },
+   "quadrotto-tondino-e-la-luna-cuneo": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Officina Santachiara",
+    "manifest": "Teatro a quattro gambe",
+    "nome": "Quadrotto, Tondino e la Luna",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-02"
+   },
    "ritorno-a-scuola-un-incontro-particolare-complesso-cuneo": {
     "anni": [
      2026
@@ -14010,6 +14192,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-22"
+   },
+   "storie-e-musica-nel-sacco-cuneo": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Biblioteca 0-18",
+    "manifest": "",
+    "nome": "Storie e musica nel sacco",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-29"
    },
    "tipi-da-biblioteca-noau-officina-culturale-cuneo": {
     "anni": [
@@ -15532,6 +15725,17 @@
  },
  "frabosasottana": {
   "eventi": {
+   "fiaccolata-di-capodanno-dei-maestri-di-sci-frabosa-sottana": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Prato Nevoso, pista 1",
+    "manifest": "",
+    "nome": "Fiaccolata di Capodanno dei maestri di sci",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-31"
+   },
    "presepe-vivente-di-pianvignale-presepe-per-la-pace-frabosa-sottana": {
     "anni": [
      2027
@@ -15994,6 +16198,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-19"
+   },
+   "domenica-al-museo-al-forte-di-gavi": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Forte di Gavi",
+    "manifest": "",
+    "nome": "Domenica al museo al Forte di Gavi",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-03"
    },
    "falesia-in-festa-prova-gratuita-di-arrampicata-pro-gavi": {
     "anni": [
@@ -16674,6 +16889,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-30"
+   },
+   "capodanno-in-piazza-a-limone-piemonte": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Piazza del Municipio",
+    "manifest": "",
+    "nome": "Capodanno in piazza a Limone Piemonte",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-31"
    },
    "corrado-brignolo-presenta-villa-felice-un-libro-di-limone-piemonte": {
     "anni": [
@@ -18898,6 +19124,28 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-10-31"
+   },
+   "vertigo-gala-di-capodanno-note-de-voyage-mondovi": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Chapiteau Nice - Parco Europa",
+    "manifest": "Vertigo Christmas Festival 2026/2027",
+    "nome": "Vertigo Gala di Capodanno - Note de Voyage",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-31"
+   },
+   "vertigo-gala-note-de-voyage-mondovi": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Chapiteau Nice - Parco Europa",
+    "manifest": "Vertigo Christmas Festival 2026/2027",
+    "nome": "Vertigo Gala - Note de Voyage",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-09"
    },
    "vieni-anche-tu-biblioteca-civica-mondovi": {
     "anni": [
@@ -23821,6 +24069,17 @@
     "pagina": true,
     "ultima": "2026-11-22"
    },
+   "piccola-guida-per-seguire-la-rotta-al-cuore-del-na-piasco": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Biblioteca Comunale di Piasco",
+    "manifest": "Stradafacendo... Natale",
+    "nome": "Piccola guida per seguire la rotta al cuore del Natale - Lettura e laboratorio",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-28"
+   },
    "sagra-circus-una-serata-tra-magia-e-arte-circense-piasco": {
     "anni": [
      2026
@@ -25405,6 +25664,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-16"
+   },
+   "domenica-al-museo-al-castello-reale-di-racconigi": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Castello Reale di Racconigi",
+    "manifest": "",
+    "nome": "Domenica al museo al Castello Reale di Racconigi",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-03"
    },
    "espressione-in-gioco-carezza-racconigi": {
     "anni": [
@@ -29927,6 +30197,17 @@
     "pagina": true,
     "ultima": "2026-11-28"
    },
+   "cenone-di-san-silvestro-hotel-diamante-spinetta-marengo": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Hotel Diamante",
+    "manifest": "",
+    "nome": "Cenone di San Silvestro - Hotel Diamante",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-31"
+   },
    "cinema-di-natale-con-topolino-facciamo-squadra-fra-spinetta-marengo": {
     "anni": [
      2026
@@ -33225,6 +33506,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-10-11"
+   },
+   "la-magia-delle-luci-e-dei-presepi-per-le-vie-di-vi-villa-san-secondo": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Vie del paese",
+    "manifest": "",
+    "nome": "La magia delle luci e dei presepi per le vie di Villa San Secondo",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-27"
    },
    "tradizionale-festa-della-madonna-delle-grazie-villa-san-secondo": {
     "anni": [
