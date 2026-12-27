@@ -9336,8 +9336,12 @@ def _finestra_carnevale(anno):
 
 
 def _finestra_pasqua(anno):
+    """Dal sabato di due settimane prima alla Pasquetta.
+
+    Fino al 27/12/2026 partiva dal Venerdi' Santo, e restavano fuori i laboratori e
+    le cacce alle uova dei weekend prima (Ovada, 20 marzo 2027)."""
     p = pasqua(anno)
-    return (p - datetime.timedelta(days=2),    # venerdi' santo
+    return (p - datetime.timedelta(days=15),   # un sabato
             p,
             p + datetime.timedelta(days=1))    # pasquetta
 
@@ -9879,12 +9883,25 @@ TEMI_PAGINA = {
 }
 
 
+def _della_pagina(e, chiave, clou):
+    """True se la riga sta sulla pagina di quella festa: solo il suo tema.
+
+    Pasqua e' a meta' strada con Ferragosto (27/12/2026): prima conta il tema, ma la
+    domenica e il lunedi' la festa e' la data. Una sagra di Pasquetta che non scrive
+    "Pasqua" sulla locandina e' proprio quello che si cerca quel giorno. Le cose che
+    durano settimane no: una mostra aperta anche a Pasquetta non e' la gita."""
+    temi = TEMI_PAGINA.get(chiave)
+    if not temi or any(in_tema(e, t) for t in temi):
+        return True
+    return (chiave == 'pasqua' and not e_lungo(e) and e['d_end'] >= clou
+            and e['d_start'] <= clou + datetime.timedelta(days=1))
+
+
 def _stagione_dati(st, events, oggi):
     """I conti che servono a tutte: finestra, elenco in finestra, comuni."""
     da, clou, a = prossima_finestra(st.finestra, oggi)
-    temi = TEMI_PAGINA.get(st.chiave)
     finestra = sorted((e for e in events if e['d_start'] <= a and e['d_end'] >= da
-                       and (not temi or any(in_tema(e, t) for t in temi))),
+                       and _della_pagina(e, st.chiave, clou)),
                       key=lambda e: (e['d_start'], (e.get('citta') or '')))
     comuni = len({_key(e.get('citta')) for e in finestra
                   if (e.get('citta') or '').strip()})
@@ -11073,76 +11090,169 @@ def spec_carnevale_prov(prov, events, oggi, altre):
     }
 
 
+def href_pasqua_prov(prov):
+    return f"/pasqua-provincia-{slugify(PROVINCE_NOMI.get(prov, prov))}.html"
+
+
+def _date_pasqua(clou):
+    """("28 marzo", "29 marzo"): fra il 2027 e il 2030 cambia anche il mese."""
+    p = clou + datetime.timedelta(days=1)
+    return (f"{clou.day} {MESI_LUNGHI[clou.month - 1]}",
+            f"{p.day} {MESI_LUNGHI[p.month - 1]}")
+
+
+def _promessa_pasqua(finestra, clou, dove):
+    """La frase d'apertura dice solo quello che c'e': a gennaio i laboratori ci sono
+    gia' e i programmi di Pasquetta no."""
+    if any(e['d_end'] >= clou for e in finestra):
+        return (f"Qui trovi cosa fare in quei due giorni {dove} e, più in basso, i "
+                f"laboratori e le cacce alle uova dei weekend prima.")
+    return (f"I programmi di quei due giorni {dove} non sono ancora usciti: per ora trovi "
+            f"i laboratori e le cacce alle uova dei weekend prima.")
+
+
+def _elenchi_pasqua(finestra, clou, a, oggi, **righe):
+    """Pasqua e Pasquetta davanti, i laboratori e le cacce alle uova di prima sotto."""
+    return _festa_in_cima(
+        finestra, 'pasqua', ((clou, "Pasqua"), (a, "Pasquetta")), oggi, "Pasqua",
+        ("Aspettando la Pasqua", "Laboratori e cacce alle uova dei giorni prima"),
+        ("Nei giorni prima", None), **righe)
+
+
 def spec_pasqua(st, events, oggi, altre):
-    """/pasqua.html — dal venerdi' santo alla pasquetta.
+    """/pasqua.html — dalle due settimane prima alla pasquetta.
 
     Come il Carnevale, le date le calcola pasqua(): fra il 2027 e il 2030 la
     domenica si sposta dal 28 marzo al 21 aprile.
 
     La domanda propria: **Pasqua o Pasquetta?** Sono due giornate opposte - la
     domenica e' il pranzo, il lunedi' e' la gita - e chi cerca "cosa fare a
-    Pasqua con i bambini" quasi sempre intende il lunedi'."""
+    Pasqua con i bambini" quasi sempre intende il lunedi'.
+
+    In indice da UN evento, come /halloween.html e /carnevale.html."""
     da, clou, a, finestra, comuni = _stagione_dati(st, events, oggi)
     anno = clou.year
     prov = province_in_elenco(PROVINCE_PUBBLICATE)
-    pasquetta = clou + datetime.timedelta(days=1)
+    domenica, lunedi = _date_pasqua(clou)
+    n = len(finestra)
 
     titolo = _landing_titolo([f"Pasqua e Pasquetta {anno} con i bambini: {prov}",
                               f"Pasqua e Pasquetta {anno} con i bambini | DAOP",
                               f"Pasqua e Pasquetta {anno} con i bambini"])
     if finestra:
-        sotto = (f"{len(finestra)} eventi fra Pasqua e Pasquetta in {comuni} comuni"
-                 if len(finestra) > 1 else "1 evento fra Pasqua e Pasquetta")
-        apertura = (f"<p>Nel {anno} <strong>Pasqua</strong> è il {clou.day} "
-                    f"{MESI_LUNGHI[clou.month - 1]} e la <strong>Pasquetta</strong> "
-                    f"il {pasquetta.day}. Qui sotto i <strong>{len(finestra)} "
-                    f"eventi</strong> verificati uno per uno in {comuni} comuni fra "
-                    f"le province di {prov}, con l'orario, il paese e chi li "
-                    f"organizza.</p>")
+        quanti = f"{n} eventi di Pasqua" if n > 1 else "1 evento di Pasqua"
+        sotto = f"{quanti} in {comuni} comuni" if comuni > 1 else quanti
+        apertura = (f"<p>Nel {anno} <strong>Pasqua</strong> è domenica {domenica} e "
+                    f"<strong>Pasquetta</strong> lunedì {lunedi}. "
+                    + _promessa_pasqua(finestra, clou, f"nelle province di {prov}")
+                    + " Aggiungiamo i nuovi eventi man mano che vengono pubblicati.</p>")
         descr = trunc(f"Cosa fare a Pasqua e Pasquetta {anno} con i bambini in "
-                      f"provincia di {prov}: "
-                      + (f"{len(finestra)} eventi verificati" if len(finestra) > 1
-                         else "1 evento verificato")
-                      + " uno per uno da DAOP, con orari e comune.", 152)
+                      f"provincia di {prov}: {quanti}, "
+                      + ("verificati uno per uno" if n > 1 else "verificato")
+                      + " da DAOP.", 152)
     else:
         sotto = f"Per la Pasqua {anno} non c'è ancora niente in agenda"
-        apertura = ("<p class=\"lan-vuoto\">Per Pasqua e Pasquetta in agenda non "
-                    "abbiamo ancora niente, e lo scriviamo invece di riempire la "
-                    "pagina. Le sagre di Pasquetta si annunciano tardi e molte "
-                    "dipendono dal tempo. Questa pagina si rifà ogni notte, quindi "
-                    "appena entrano compaiono qui.</p>")
+        apertura = (f"<p class=\"lan-vuoto\">Nel {anno} Pasqua è domenica {domenica} e "
+                    f"Pasquetta lunedì {lunedi}. In agenda non abbiamo ancora niente, e lo "
+                    f"scriviamo invece di riempire la pagina: le sagre di Pasquetta si "
+                    f"annunciano tardi. Questa pagina si rifà ogni notte, quindi appena "
+                    f"entrano compaiono qui.</p>")
         descr = trunc(f"Cosa fare a Pasqua e Pasquetta {anno} con i bambini in "
                       f"provincia di {prov}: sagre, gite e feste verificate uno per "
                       "uno da DAOP. L'agenda si aggiorna ogni notte.", 152)
 
     corpo = apertura
+    corpo += ('<div class="lan-dopo"><span class="lan-dopo-t">Per provincia:</span>'
+              + ''.join(f'<a href="{href_pasqua_prov(c)}">'
+                        f'{esc(PROVINCE_NOMI.get(c, c))}</a>'
+                        for c in PROVINCE_PUBBLICATE) + '</div>')
+    # Corto come /natale.html (27/12/2026): resta la regola pratica.
     corpo += (
-        '<h2>Pasqua o Pasquetta?</h2>'
-        '<p>Sono due giornate opposte, e chi cerca "cosa fare a Pasqua con i '
-        'bambini" quasi sempre intende <strong>il lunedì</strong>. La '
-        '<strong>domenica</strong> in zona è il pranzo: quasi tutto è chiuso o su '
-        'prenotazione, e gli eventi sono pochi e spesso legati alle funzioni. Il '
-        '<strong>lunedì dell\'Angelo</strong> è l\'opposto — è la giornata della '
-        'gita fuori porta, e le pro loco ci mettono le sagre, le grigliate e i '
-        'giochi in cascina.</p>'
-        '<p>La cosa da mettere in conto è <strong>il tempo</strong>: a Pasquetta '
-        'piove abbastanza spesso da rovinare il programma, e molte sagre di paese '
-        'annullano o spostano al coperto la mattina stessa. Dove c\'è un contatto '
-        'lo pubblichiamo apposta, e vale una telefonata prima di mettersi in '
-        'macchina. Per il pranzo della domenica, gli <a href="/luoghi.html">'
-        'agriturismi e i posti dove si mangia con i bambini</a> stanno nel '
-        'catalogo dei luoghi: lì si prenota con settimane di anticipo, non '
-        'giorni.</p>')
+        '<h2 id="pasqua-o-pasquetta">Pasqua o Pasquetta?</h2>'
+        '<p>La <strong>domenica</strong> è il giorno del pranzo: gli eventi sono pochi, e '
+        '<a href="/luoghi.html">agriturismi e posti dove si mangia con i bambini</a> si '
+        'prenotano con settimane di anticipo. Il <strong>lunedì</strong> è il giorno '
+        'della gita, con le sagre, le grigliate e i giochi all\'aperto. Se il tempo è '
+        'incerto, chiama chi organizza prima di metterti in macchina.</p>')
     corpo += _landing_filtri(finestra)
-    corpo += _giorno_per_giorno(finestra, da, a, oggi,
-                                {(da.month, da.day): "Venerdì Santo",
-                                 (clou.month, clou.day): "Pasqua",
-                                 (pasquetta.month, pasquetta.day): "Pasquetta"},
-                                chiave=st.chiave, quale="Pasqua")
+    corpo += _elenchi_pasqua(finestra, clou, a, oggi)
     corpo += _dopo_stagione(st.nome)
     return _stagione_out(st, oggi, finestra, titolo, descr,
-                         f"Pasqua e Pasquetta {anno}", sotto, corpo,
-                         f"Eventi di Pasqua {anno}")
+                         f"Pasqua e Pasquetta {anno} con i bambini", sotto, corpo,
+                         f"Eventi di Pasqua {anno}", soglia=1)
+
+
+def spec_pasqua_prov(prov, events, oggi, altre):
+    """/pasqua-provincia-<nome>.html — Pasqua e Pasquetta di UNA provincia.
+
+    Stesso schema delle altre feste (vedi spec_halloween_prov): nate il 27/12/2026,
+    tre mesi prima, per invecchiare; sotto MIN_TEMA eventi fuori indice e fuori
+    sitemap; "Pasqua o Pasquetta?" sta nella generale e qui c'e' una riga."""
+    da, clou, a = prossima_finestra(_finestra_pasqua, oggi)
+    anno = clou.year
+    nome = PROVINCE_NOMI.get(prov, prov)
+    href = href_pasqua_prov(prov)
+    url = f"{SITE_URL}{href}"
+    domenica, lunedi = _date_pasqua(clou)
+    finestra = sorted((e for e in _in_provincia(events, prov, da, a)
+                       if _della_pagina(e, 'pasqua', clou)),
+                      key=lambda e: (e['d_start'], (e.get('citta') or '')))
+    n = len(finestra)
+    comuni = len({_key(e.get('citta')) for e in finestra if (e.get('citta') or '').strip()})
+    poche = n < MIN_TEMA
+
+    titolo = _landing_titolo([
+        f"Pasqua e Pasquetta {anno} in provincia di {nome} con i bambini",
+        f"Pasqua e Pasquetta {anno} in provincia di {nome} | DAOP",
+        f"Pasqua e Pasquetta {anno} in provincia di {nome}"])
+    if finestra:
+        quanti = f"{n} eventi di Pasqua" if n > 1 else "1 evento di Pasqua"
+        sotto = quanti + (f" in {comuni} comuni" if comuni > 1 else "")
+        apertura = (f"<p>Nel {anno} <strong>Pasqua</strong> è domenica {domenica} e "
+                    f"<strong>Pasquetta</strong> lunedì {lunedi}. "
+                    + _promessa_pasqua(finestra, clou, f"in provincia di {nome}")
+                    + " Aggiungiamo i nuovi eventi man mano che vengono pubblicati.</p>")
+        descr = trunc(f"Pasqua e Pasquetta {anno} in provincia di {nome} con i bambini: "
+                      + (f"{quanti} fra sagre, gite e cacce alle uova, verificati da DAOP."
+                         if n > 1 else f"{quanti}, verificato da DAOP."), 152)
+    else:
+        sotto = f"Per la Pasqua {anno} in provincia di {nome} non c'è ancora niente"
+        apertura = (f"<p class=\"lan-vuoto\">Nel {anno} Pasqua è domenica {domenica} e "
+                    f"Pasquetta lunedì {lunedi}. In provincia di {nome} in agenda non "
+                    f"abbiamo ancora niente, e lo scriviamo invece di riempire la pagina: "
+                    f"le sagre di Pasquetta si annunciano tardi. Aggiorniamo questa pagina "
+                    f"ogni giorno, man mano che arrivano.</p>")
+        descr = trunc(f"Pasqua e Pasquetta {anno} in provincia di {nome} con i bambini: "
+                      "sagre, gite e cacce alle uova, verificate una per una da DAOP.", 152)
+
+    corpo = apertura
+    corpo += _landing_filtri(finestra, con_prov=False)
+    corpo += _elenchi_pasqua(finestra, clou, a, oggi, eta=True, dettagli=True)
+    corpo += ('<p class="com-per"><strong>Pasqua o Pasquetta?</strong> <a '
+              'href="/pasqua.html#pasqua-o-pasquetta">Come organizzarsi con i '
+              'bambini</a>.</p>')
+    corpo += _sorelle(href_pasqua_prov, prov, '/pasqua.html', 'Pasqua', nome)
+    corpo += _dopo_stagione("Pasqua")
+    if poche:
+        corpo += blocco_ginetto(alto=True)
+
+    padre = ('/pasqua.html', 'Pasqua')
+    return {
+        'path': href.lstrip('/'), 'url': url,
+        'agg_in_cima': True,
+        'titolo': titolo, 'descr': descr,
+        'h1': f"Pasqua e Pasquetta {anno} in provincia di {nome} con i bambini",
+        'sotto': sotto, 'crumb': nome,
+        'padre': padre,
+        'corpo': corpo,
+        'robots': "noindex, follow" if poche else "index, follow",
+        'prov': prov,
+        'jsonld': _grafo_landing(url, titolo, descr, finestra,
+                                 f"Eventi di Pasqua {anno} in provincia di {nome}",
+                                 nome, oggi, padre=padre),
+        'eventi': n,
+        'ginetto_nel_corpo': poche,
+    }
 
 
 def _sagre_ricorrenti(storico, prov, quante=12):
@@ -11599,6 +11709,7 @@ def scrivi_landing(events, hub, storico, oggi):
     specs += [spec_befana_prov(c, events, oggi, altre) for c in PROVINCE_PUBBLICATE]
     specs += [spec_capodanno_prov(c, events, oggi, altre) for c in PROVINCE_PUBBLICATE]
     specs += [spec_carnevale_prov(c, events, oggi, altre) for c in PROVINCE_PUBBLICATE]
+    specs += [spec_pasqua_prov(c, events, oggi, altre) for c in PROVINCE_PUBBLICATE]
     specs += [spec_sagre(c, events, hub, storico, oggi, altre) for c in PROVINCE_PUBBLICATE]
     # La provincia senza finestra temporale: la quarta cella dell'asse
     # provincia x finestra, che era l'unica vuota. Vedi spec_eventi_prov.
@@ -11728,7 +11839,8 @@ STAGIONI = (
              _finestra_carnevale, apre=8, avviso=0,
              quale="di gennaio e febbraio", spec=spec_carnevale),
     Stagione('pasqua', "Pasqua", "/pasqua.html", "Pasqua",
-             _finestra_pasqua, apre=25, avviso=7,
+             # La finestra comincia gia' due settimane prima.
+             _finestra_pasqua, apre=14, avviso=0,
              quale="di Pasqua e Pasquetta", spec=spec_pasqua),
     Stagione('ferragosto', "Ferragosto", "/ferragosto.html", "Ferragosto",
              _finestra_ferragosto, apre=35, avviso=9,
@@ -11964,6 +12076,9 @@ def _card_festa(st, quanti, centro, events, oggi):
     elif st.chiave == 'carnevale':
         pillole = _pillole_prov(spec_carnevale_prov, href_carnevale_prov, events, oggi,
                                 "eventi di Carnevale")
+    elif st.chiave == 'pasqua':
+        pillole = _pillole_prov(spec_pasqua_prov, href_pasqua_prov, events, oggi,
+                                "eventi di Pasqua e Pasquetta")
     cosa = "feste per bambini" if st.chiave == 'halloween' else "eventi per bambini"
     sotto = (f"{quanti} {cosa} già in programma"
              + (". Scegli la provincia:" if pillole else "."))

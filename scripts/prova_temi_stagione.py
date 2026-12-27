@@ -130,6 +130,7 @@ for chiave, oggi_f, nome in (('halloween', datetime.date(2027, 10, 20), "Festa d
                              ('befana', datetime.date(2027, 1, 3), "Arriva la Befana"),
                              ('capodanno', datetime.date(2026, 12, 28), "Capodanno dei bambini"),
                              ('carnevale', datetime.date(2027, 1, 20), "Sfilata di Carnevale"),
+                             ('pasqua', datetime.date(2027, 3, 14), "Caccia alle uova di Pasqua"),
                              ('ferragosto', datetime.date(2027, 8, 10), "Festa di Ferragosto")):
     da_f = max(G.prossima_finestra(stagioni[chiave].finestra, oggi_f)[0], oggi_f)
     evs = [fake(f"{nome} {i}", da_f + datetime.timedelta(days=i % 2), p)
@@ -138,7 +139,7 @@ for chiave, oggi_f, nome in (('halloween', datetime.date(2027, 10, 20), "Festa d
     verifica(f"{chiave}: riquadro coi colori della festa", r.startswith(f'<aside class="stag stag--{chiave}"'))
     verifica(f"{chiave}: il bottone porta alla pagina della festa",
              f'href="{stagioni[chiave].href}"' in r)
-    if chiave in ('halloween', 'befana', 'capodanno', 'carnevale'):
+    if chiave in ('halloween', 'befana', 'capodanno', 'carnevale', 'pasqua'):
         verifica(f"{chiave}: le province col numero della loro pagina",
                  f'href="/{chiave}-provincia-cuneo.html"' in r and '<span>Cuneo</span><b>4</b>' in r)
 r = G.blocco_stagione([fake("Capodanno dei bambini", datetime.date(2026, 12, 31), p) for p in ('AL',) * 6],
@@ -236,6 +237,30 @@ verifica("…la provincia senza eventi resta fuori indice",
 dom = stagioni['carnevale'].spec(stagioni['carnevale'], evs, GEN31, [])['corpo']
 verifica("…il 31 il blocco del 30 non c'e' piu'",
          "30 gennaio</h3>" not in dom and "Carnevale di paese" in dom)
+
+# ---- /pasqua.html: due settimane prima, e a Pasquetta conta la data (27/12/2026) ----
+for anno_p in (2027, 2028, 2030):
+    d1, dom_p, lun_p = G._finestra_pasqua(anno_p)
+    verifica(f"pasqua {anno_p}: da sabato {d1}, domenica {dom_p}, lunedi' {lun_p}",
+             (d1.weekday(), dom_p.weekday(), lun_p.weekday()) == (5, 6, 0))
+MAR = lambda g: datetime.date(2027, 3, g)
+evs = [cap_ev("Caccia alle uova di Pasqua", MAR(20)), cap_ev("Pranzo di Pasqua", MAR(28)),
+       cap_ev("Grigliata in cascina", MAR(29)), cap_ev("Sagra di tre giorni", MAR(27), MAR(29)),
+       cap_ev("Laboratorio di pittura", MAR(24)),
+       cap_ev("Mostra lunga", datetime.date(2027, 2, 1), datetime.date(2027, 5, 1))]
+OGGI_P = datetime.date(2027, 3, 14)
+spec = stagioni['pasqua'].spec(stagioni['pasqua'], evs, OGGI_P, [])
+corpo = spec['corpo']
+verifica(f"…a Pasquetta entra anche chi non scrive Pasqua, prima e per settimane no ({spec['sotto']})",
+         spec['eventi'] == 4 and "Grigliata in cascina" in corpo and "Sagra di tre giorni" in corpo
+         and "Laboratorio di pittura" not in corpo and "Mostra lunga" not in corpo)
+capi = [corpo.find(f"<h3>{t}</h3>") for t in
+        ("Domenica 28 marzo", "Lunedì 29 marzo", "Aspettando la Pasqua")]
+verifica(f"…Pasqua, Pasquetta, poi i giorni prima ({capi})", -1 not in capi and capi == sorted(capi))
+verifica("…la provincia mostra gli stessi eventi della generale",
+         G.spec_pasqua_prov('CN', evs, OGGI_P, [])['eventi'] == 4)
+verifica("…la provincia senza eventi resta fuori indice",
+         G.spec_pasqua_prov('AT', evs, OGGI_P, [])['robots'].startswith('noindex'))
 verifica("sotto MIN_LANDING nessun riquadro",
          G.blocco_stagione([fake("Festa di Halloween", datetime.date(2027, 10, 30), 'AL')], datetime.date(2027, 10, 20)) == '')
 
