@@ -848,7 +848,8 @@ module.exports = async function landing(browser) {
     for (const prov of ['alessandria', 'asti', 'cuneo']) {
       for (const f of [`mercatini-di-natale-provincia-${prov}.html`,
                        `natale-provincia-${prov}.html`, `befana-provincia-${prov}.html`,
-                       `capodanno-provincia-${prov}.html`, `carnevale-provincia-${prov}.html`]) {
+                       `capodanno-provincia-${prov}.html`, `carnevale-provincia-${prov}.html`,
+                       `pasqua-provincia-${prov}.html`]) {
         if (fs.existsSync(path.join(RADICE, f))) pagine.push([f, null, null]);
       }
     }
@@ -887,6 +888,8 @@ module.exports = async function landing(browser) {
       /^Per più giorni$/, /^Nei giorni prima$/, /^Anche in quei giorni$/]],
     ['befana.html', [/ 6 gennaio$/, / 5 gennaio$/, /^La Befana in anticipo$/,
       /^Per più giorni$/, /^Presepi e appuntamenti di Natale$/, /^Anche in quei giorni$/]],
+    ['pasqua.html', [/^Domenica .* (marzo|aprile)$/, /^Lunedì .* (marzo|aprile)$/,
+      /^Aspettando la Pasqua$/, /^Per più giorni$/]],
   ]) {
     const html = require('fs').readFileSync(
       require('path').join(require('./_aiuto').RADICE, f), 'utf8');
@@ -973,7 +976,7 @@ module.exports = async function landing(browser) {
   // Nate il 25/09/2026 come le mercatini: si difende la forma, non il numero.
   // In piu', su Natale: nessuna riga compare anche nei mercatini della stessa
   // provincia (i due insiemi sono complementari, se no si fanno concorrenza).
-  r.titolo('Natale, Befana, Capodanno e Carnevale per provincia');
+  r.titolo('Natale, Befana, Capodanno, Carnevale e Pasqua per provincia');
   {
     const fs = require('fs');
     const path = require('path');
@@ -985,7 +988,8 @@ module.exports = async function landing(browser) {
     for (const [festa, generale, parola] of [['natale', 'natale.html', /natale/i],
                                              ['befana', 'befana.html', /befana/i],
                                              ['capodanno', 'capodanno.html', /capodanno/i],
-                                             ['carnevale', 'carnevale.html', /carnevale/i]]) {
+                                             ['carnevale', 'carnevale.html', /carnevale/i],
+                                             ['pasqua', 'pasqua.html', /pasqua/i]]) {
       const gen = fs.readFileSync(path.join(RADICE, generale), 'utf8');
       for (const prov of PROV) {
         const f = `${festa}-provincia-${prov}.html`;
@@ -1004,7 +1008,7 @@ module.exports = async function landing(browser) {
           }
         }
         // le ancore della generale a cui la pagina manda devono esistere
-        for (const [, dove, ancora] of corpo.matchAll(/href="\/(natale|befana|capodanno|carnevale)\.html#([\w-]+)"/g)) {
+        for (const [, dove, ancora] of corpo.matchAll(/href="\/(natale|befana|capodanno|carnevale|pasqua)\.html#([\w-]+)"/g)) {
           const g = fs.readFileSync(path.join(RADICE, `${dove}.html`), 'utf8');
           if (!g.includes(`id="${ancora}"`)) storte.push(`${f}: l'ancora #${ancora} non esiste`);
         }
