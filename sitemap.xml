@@ -1071,12 +1071,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.daop.it/eventi/arlecchino-colombina-e-la-festa-da-ballo-teatro-ci-tortona.html</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://www.daop.it/eventi/arlecchino-e-la-luna-nel-sacco-teatro-civico-torto-tortona.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
@@ -1821,12 +1815,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.daop.it/eventi/caffe-e-laboratori-creativi-popcornkids-novi-ligure.html</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://www.daop.it/eventi/camminata-alla-ricerca-delle-stelle-cadenti-pro-lo-ponzano-monferrato.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
@@ -1870,6 +1858,12 @@
   </url>
   <url>
     <loc>https://www.daop.it/eventi/camminata-tra-piloni-votivi-e-presepi-compagnia-de-castell-alfero.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.daop.it/eventi/camminate-domenicali-a-castagnole-delle-lanze-comu.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -6423,7 +6417,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.daop.it/eventi/la-befana-vien-giocando-alessandria.html</loc>
+    <loc>https://www.daop.it/eventi/la-befana-vien-giocando-spinetta-marengo.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -9669,6 +9663,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.daop.it/eventi/pista-di-pattinaggio-su-ghiaccio-acqui-terme.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.daop.it/eventi/pista-di-pattinaggio-su-ghiaccio-di-asti.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
@@ -10990,12 +10990,6 @@
   </url>
   <url>
     <loc>https://www.daop.it/eventi/spettacolo-di-burattini-biancaluna-citta-di-torton-tortona.html</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.daop.it/eventi/spettacolo-di-capodanno-e-festa-di-capodanno-alessandria.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
