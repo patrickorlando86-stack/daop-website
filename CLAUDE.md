@@ -1556,8 +1556,9 @@ Due cose che questo calendario dice e che non si ricavano dai dati nostri:
   `invernali` a `carnevale` in `MESI_STAGIONE`; se il Carnevale cade a marzo
   (2030) si scrive «carnevale» nella colonna Stagione. A gennaio
   e febbraio è in indice anche con zero centri (`mesi_iscrizioni`), come le
-  altre. Non ha ancora la guida in
-  PDF (`GUIDE` in `genera_pdf.py`).
+  altre. **La guida in PDF non c'è per scelta** (Patrick, 27/12/2026): sono due
+  o tre giorni di scuola chiusa, e la guida è già tutta in pagina. Non
+  aggiungerla a `GUIDE` in `genera_pdf.py`.
 
 **Aprile-maggio e giugno restano vuoti apposta**: lì la domanda è "cosa faccio
 questo weekend", e ha già la pagina che la vince, che è l'agenda.
