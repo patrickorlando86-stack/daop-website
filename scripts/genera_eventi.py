@@ -10598,36 +10598,51 @@ def spec_befana_prov(prov, events, oggi, altre):
     }
 
 
-def feste_capodanno(finestra):
-    """Le feste di Capodanno vere, dentro la finestra della pagina. Il numero sta
-    in un posto solo: lo dicono la pagina e il riquadro in home e in agenda."""
-    return [e for e in finestra if in_tema(e, 'capodanno')]
+def feste_vere(finestra, chiave):
+    """Le feste di Capodanno (o della Befana) dentro la finestra, senza i presepi e
+    il resto del Natale che la pagina tiene piu' in basso. Il numero sta in un posto
+    solo: lo dicono la pagina e il riquadro in home e in agenda."""
+    return [e for e in finestra if in_tema(e, chiave)]
+
+
+def _festa_in_cima(finestra, chiave, giorni, oggi, quale, anticipo, resto,
+                   solo_festa=False, **righe):
+    """Prima il giorno della festa, poi il resto (27/12/2026, Patrick).
+
+    In ordine di data il 31 dicembre cominciava dopo 35 righe di presepi, e il 6
+    gennaio dopo 49: chi arriva da Google ha in testa quel giorno. Nessun evento
+    esce dalla pagina, e chi sta gia' sotto un giorno non si ripete nel resto.
+
+    `giorni`: (data, sottotitolo) nell'ordine in cui si leggono. `anticipo` e
+    `resto`: (titolo, sottotitolo) dei due blocchi sotto. `solo_festa`: sotto i
+    giorni vanno solo le feste, e il Natale di quei giorni scende nel resto."""
+    corti = [e for e in finestra if not e_lungo(e)]
+    primo = min(g for g, _ in giorni)
+    fuori = ''
+    for g, nome in giorni:
+        if g < oggi:
+            continue  # un evento del 31-1 non deve riaprire "31 dicembre" il 1°
+        fuori += _landing_sezione(
+            f"{GIORNI[g.weekday()].capitalize()} {g.day} {MESI_LUNGHI[g.month - 1]}",
+            nome, _tema_prima([e for e in corti if in_corso(e, g)
+                               and (not solo_festa or in_tema(e, chiave))], chiave),
+            oggi, **righe)
+    prima = [e for e in corti if e['d_end'] < primo]
+    fuori += _landing_sezione(*anticipo, feste_vere(prima, chiave), oggi, **righe)
+    fuori += _lunghi_in_tema(finestra, chiave, oggi, quale, **righe)
+    fuori += _landing_sezione(
+        *resto, [e for e in (corti if solo_festa else prima) if not in_tema(e, chiave)],
+        oggi, **righe)
+    fuori += _lunghi_fuori_tema(finestra, chiave, oggi, quale, **righe)
+    return fuori
 
 
 def _elenchi_capodanno(finestra, clou, a, oggi, **righe):
-    """Prima il 31, poi il 1°, poi il resto (27/12/2026, Patrick).
-
-    In ordine di data il 31 cominciava dopo 35 righe di presepi e tombole, e chi
-    cerca "capodanno con bambini" ha in testa quella sera. Nessun evento esce
-    dalla pagina: chi sta gia' sotto il 31 o il 1° non si ripete nei giorni prima."""
-    corti = [e for e in finestra if not e_lungo(e)]
-    fuori = ''
-    for g, nome in ((clou, "San Silvestro"), (a, "Capodanno")):
-        fuori += _landing_sezione(
-            f"{GIORNI[g.weekday()].capitalize()} {g.day} {MESI_LUNGHI[g.month - 1]}",
-            nome, _tema_prima([e for e in corti if in_corso(e, g)], 'capodanno'), oggi,
-            **righe)
-    prima = [e for e in corti if e['d_end'] < clou]
-    fuori += _landing_sezione(
-        "Capodanno in anticipo", "Le feste di Capodanno che si fanno prima del 31",
-        feste_capodanno(prima), oggi, **righe)
-    fuori += _lunghi_in_tema(finestra, 'capodanno', oggi, "Capodanno", **righe)
-    fuori += _landing_sezione(
-        "Nei giorni prima",
-        "Presepi, spettacoli e appuntamenti di Natale prima di San Silvestro",
-        [e for e in prima if not in_tema(e, 'capodanno')], oggi, **righe)
-    fuori += _lunghi_fuori_tema(finestra, 'capodanno', oggi, "Capodanno", **righe)
-    return fuori
+    return _festa_in_cima(
+        finestra, 'capodanno', ((clou, "San Silvestro"), (a, "Capodanno")), oggi, "Capodanno",
+        ("Capodanno in anticipo", "Le feste di Capodanno che si fanno prima del 31"),
+        ("Nei giorni prima",
+         "Presepi, spettacoli e appuntamenti di Natale prima di San Silvestro"), **righe)
 
 
 def href_capodanno_prov(prov):
@@ -10652,7 +10667,7 @@ def spec_capodanno_prov(prov, events, oggi, altre):
     nome = PROVINCE_NOMI.get(prov, prov)
     href = href_capodanno_prov(prov)
     url = f"{SITE_URL}{href}"
-    finestra = sorted(feste_capodanno(_in_provincia(events, prov, da, a)),
+    finestra = sorted(feste_vere(_in_provincia(events, prov, da, a), 'capodanno'),
                       key=lambda e: (e['d_start'], (e.get('citta') or '')))
     n = len(finestra)
     comuni = len({_key(e.get('citta')) for e in finestra if (e.get('citta') or '').strip()})
@@ -10734,7 +10749,7 @@ def spec_capodanno(st, events, oggi, altre):
                               f"Capodanno {anno + 1} con i bambini"])
     # In alto si contano solo le feste di Capodanno (27/12/2026): "102 eventi fra
     # Natale e Capodanno" erano 24 feste e 78 presepi.
-    feste = feste_capodanno(finestra)
+    feste = feste_vere(finestra, 'capodanno')
     if feste:
         n = len(feste)
         quanti = f"{n} eventi di Capodanno" if n > 1 else "1 evento di Capodanno"
@@ -10815,7 +10830,22 @@ def spec_befana(st, events, oggi, altre):
     titolo = _landing_titolo([f"Befana {anno} con i bambini: {prov}",
                               f"Cosa fare per la Befana {anno} | DAOP",
                               f"Befana {anno} con i bambini"])
-    if finestra:
+    # In alto si contano solo gli eventi della Befana (27/12/2026): dei "112 eventi"
+    # ne erano 37, il resto presepi e Natale.
+    feste = feste_vere(finestra, 'befana')
+    if feste:
+        n = len(feste)
+        quanti = f"{n} eventi della Befana" if n > 1 else "1 evento della Befana"
+        c = len({_key(e.get('citta')) for e in feste if (e.get('citta') or '').strip()})
+        sotto = f"{quanti} in {c} comuni" if c > 1 else quanti
+        apertura = (f"<p>Prima il <strong>6 gennaio</strong>, poi la vigilia e i giorni "
+                    f"prima, nelle province di {prov}."
+                    + (" Più in basso, i presepi e gli appuntamenti di Natale ancora "
+                       "aperti in quei giorni." if len(finestra) > n else "")
+                    + "</p>")
+        descr = trunc(f"Cosa fare per la Befana {anno} con i bambini in provincia di "
+                      f"{prov}: {quanti} dal 2 al 6 gennaio, verificati da DAOP.", 152)
+    elif finestra:
         sotto = (f"{len(finestra)} eventi dell'Epifania in {comuni} comuni"
                  if len(finestra) > 1 else "1 evento per l'Epifania")
         apertura = (f"<p>Gli ultimi giorni delle vacanze, dal <strong>2 al 6 "
@@ -10842,33 +10872,31 @@ def spec_befana(st, events, oggi, altre):
     corpo = apertura
     # Le tre province hanno la loro pagina (vedi spec_befana_prov): la
     # generale le annuncia in cima, una riga, come /halloween.html.
-    corpo += ('<p class="com-per">Per provincia: '
-              + ' · '.join(f'<a href="{href_befana_prov(c)}">'
-                           f'{esc(PROVINCE_NOMI.get(c, c))}</a>'
-                           for c in PROVINCE_PUBBLICATE) + '</p>')
+    corpo += ('<div class="lan-dopo"><span class="lan-dopo-t">Per provincia:</span>'
+              + ''.join(f'<a href="{href_befana_prov(c)}">'
+                        f'{esc(PROVINCE_NOMI.get(c, c))}</a>'
+                        for c in PROVINCE_PUBBLICATE) + '</div>')
+    # Accorciato come /natale.html (27/12/2026, Patrick): resta la regola pratica.
     corpo += (
         '<h2 id="a-che-ora">A che ora arriva?</h2>'
-        '<p>È la domanda che conta, e su questa pagina più che su tutte le altre. '
-        'La Befana che scende dal campanile o arriva in piazza è un evento di '
-        '<strong>dieci minuti</strong>, non una giornata: arrivare mezz\'ora dopo '
-        'vuol dire trovare la piazza che si svuota. Dove l\'orario è dichiarato '
-        'lo trovi scritto in riga, e dove non c\'è conviene aprire la scheda e '
-        'leggere il programma, che riportiamo per intero — oppure chiamare chi '
-        'organizza, che indichiamo sempre.</p>'
-        '<p>L\'altra cosa da sapere è che in questi giorni <strong>i presepi '
-        'restano aperti</strong> anche quando gli eventi finiscono: i presepi '
-        'viventi e quelli meccanici di solito vanno avanti fino al 6 gennaio, ed '
-        'è la cosa più semplice da fare con i bambini in una giornata vuota di '
-        'inizio gennaio, quando le feste sono finite e la scuola non è ancora '
-        'ricominciata. Quelli che conosciamo stanno nel <a '
-        'href="/luoghi.html">catalogo dei luoghi</a>, con orari e telefono.</p>')
+        '<p>La Befana che arriva in piazza dura <strong>dieci minuti</strong>: chi '
+        'arriva mezz\'ora dopo trova la piazza vuota. Dove c\'è l\'orario lo trovi in '
+        'riga; se manca, apri la scheda o chiama chi organizza. I <strong>presepi'
+        '</strong> di solito restano aperti fino al 6 gennaio, e per stare al caldo '
+        'ci sono <a href="/luoghi.html">agriturismi, musei e posti al coperto per '
+        'bambini</a>.</p>')
     corpo += _landing_filtri(finestra)
-    corpo += _giorno_per_giorno(finestra, da, a, oggi, {(1, 6): "L'Epifania"},
-                                chiave=st.chiave, quale="Befana")
-    corpo += _dopo_stagione(st.nome)
+    corpo += _festa_in_cima(
+        finestra, 'befana',
+        ((clou, "L'Epifania"), (clou - datetime.timedelta(days=1), "La vigilia")),
+        oggi, "Befana",
+        ("La Befana in anticipo", "Le feste della Befana che si fanno prima del 5"),
+        ("Presepi e appuntamenti di Natale", "Gli altri eventi fra il 2 e il 6 gennaio"),
+        solo_festa=True)
+    corpo += _dopo_stagione("la Befana")
     return _stagione_out(st, oggi, finestra, titolo, descr,
                          f"Cosa fare per la Befana {anno}", sotto, corpo,
-                         f"Eventi della Befana {anno}")
+                         f"Eventi della Befana {anno}", in_lista=feste)
 
 
 def spec_carnevale(st, events, oggi, altre):
@@ -11668,9 +11696,9 @@ def blocco_stagione(events, oggi):
             # Come per Halloween: la pagina elenca solo la festa (TEMI_PAGINA),
             # quindi il numero e' il suo, non quello di tutti gli eventi in finestra.
             quanti = len(_stagione_dati(st, events, oggi)[3])
-        if st.chiave == 'capodanno':
-            # /capodanno.html in alto conta solo le feste di Capodanno.
-            quanti = len(feste_capodanno(_stagione_dati(st, events, oggi)[3]))
+        if st.chiave in ('capodanno', 'befana'):
+            # Le due pagine in alto contano solo la loro festa, non i presepi.
+            quanti = len(feste_vere(_stagione_dati(st, events, oggi)[3], st.chiave))
         if st.chiave == 'halloween':
             # /halloween.html elenca solo le feste a tema, e dal 10 ottobre: il
             # conteggio di tutti gli eventi del 25/10-2/11 diceva un numero che
