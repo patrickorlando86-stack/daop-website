@@ -1816,7 +1816,7 @@
   "ora": "16:00-18:00",
   "prezzo": "Gratuito",
   "prov": "CN",
-  "riga": 243,
+  "riga": 242,
   "slug": "adolescenza-alle-porte-posso-fare-una-domanda-mondovi",
   "updated": "2026-12-27"
  },
@@ -1929,7 +1929,7 @@
   "ora": "vari",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 254,
+  "riga": 253,
   "slug": "agnello-treffen-pontechianale",
   "updated": "2026-12-27"
  },
@@ -2804,7 +2804,7 @@
   "ora": "17:30",
   "prezzo": "Gratuito",
   "prov": "CN",
-  "riga": 258,
+  "riga": 257,
   "slug": "alla-scoperta-delle-stelle-con-il-planetario-brossasco",
   "updated": "2026-12-27"
  },
@@ -3343,7 +3343,7 @@
   "ora": "14:00-16:30",
   "prezzo": "25 euro a bambino a giornata",
   "prov": "CN",
-  "riga": 118,
+  "riga": 117,
   "slug": "amico-cavallo-christmas-edition-lurisia-terme",
   "updated": "2026-12-27"
  },
@@ -3680,7 +3680,7 @@
   "ora": "18:30 e 21:00",
   "prezzo": "Non indicato",
   "prov": "AT",
-  "riga": 158,
+  "riga": 157,
   "slug": "apericinema-casorzo-monferrato",
   "updated": "2026-12-27"
  },
@@ -4165,7 +4165,7 @@
   "ora": "10:30-12:30 / 15:30-17:00",
   "prezzo": "Non indicato",
   "prov": "AT",
-  "riga": 163,
+  "riga": 162,
   "slug": "apertura-straordinaria-dell-abbazia-capodanno-albugnano",
   "updated": "2026-12-27"
  },
@@ -4728,7 +4728,7 @@
   "ora": "21:00",
   "prezzo": "Non indicato",
   "prov": "AT",
-  "riga": 151,
+  "riga": 150,
   "slug": "artaban-la-leggenda-del-quarto-re-mago-castello-di-annone",
   "updated": "2026-12-27"
  },
@@ -5491,7 +5491,7 @@
   "ora": "15:00",
   "prezzo": "7 euro sia adulti che bambini",
   "prov": "CN",
-  "riga": 333,
+  "riga": 332,
   "slug": "aspettando-la-befana-al-museo-ferroviario-piemonte-savigliano",
   "updated": "2026-12-27"
  },
@@ -5520,7 +5520,7 @@
   "ora": "15:30",
   "prezzo": "Non indicato",
   "prov": "AT",
-  "riga": 157,
+  "riga": 156,
   "slug": "aspettando-la-befana-casorzo-monferrato",
   "updated": "2026-12-27"
  },
@@ -7440,6 +7440,7 @@
   "prezzo": "Non indicato",
   "prov": "AL",
   "riga": 388,
+  "ritirata": "2026-12-27",
   "slug": "biancaluna-presepe-artistico-e-spettacolo-di-burat-tortona",
   "updated": "2026-12-27"
  },
@@ -9161,7 +9162,7 @@
   "ora": "10:00",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 249,
+  "riga": 248,
   "slug": "caccia-alle-masche-per-famiglie-ostana",
   "updated": "2026-12-27"
  },
@@ -9218,7 +9219,7 @@
   "ora": "da verificare",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 88,
+  "riga": 87,
   "slug": "caffe-e-laboratori-creativi-popcornkids-novi-ligure",
   "updated": "2026-12-27"
  },
@@ -9246,7 +9247,7 @@
   "ora": "da verificare",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 263,
+  "riga": 262,
   "slug": "camminando-nel-presepe-rosignano-monferrato",
   "updated": "2026-12-27"
  },
@@ -9392,7 +9393,7 @@
   "ora": "8:45",
   "prezzo": "Non indicato",
   "prov": "AT",
-  "riga": 203,
+  "riga": 202,
   "slug": "camminata-della-befana-monale",
   "updated": "2026-12-27"
  },
@@ -9420,7 +9421,7 @@
   "ora": "14:30",
   "prezzo": "Non indicato",
   "prov": "AT",
-  "riga": 195,
+  "riga": 194,
   "slug": "camminata-e-brindisi-di-capodanno-castagnole-delle-castagnole-delle-lanze",
   "updated": "2026-12-27"
  },
@@ -9957,7 +9958,7 @@
   "ora": "16:30",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 143,
+  "riga": 142,
   "slug": "canto-di-natale-lettura-animata-limone-piemonte",
   "updated": "2026-12-27"
  },
@@ -10071,7 +10072,7 @@
   "ora": "vari",
   "prezzo": "Non indicato",
   "prov": "AT",
-  "riga": 192,
+  "riga": 191,
   "slug": "capitan-cocco-e-i-misteri-del-presepe-racconto-a-f-cocconato",
   "updated": "2026-12-27"
  },
@@ -10100,7 +10101,7 @@
   "ora": "17:00-19:00",
   "prezzo": "Adulti 25 euro, Bambini 15 euro",
   "prov": "CN",
-  "riga": 232,
+  "riga": 231,
   "slug": "capodanno-27-asporto-musi-di-lana-cuneo",
   "updated": "2026-12-27"
  },
@@ -10129,7 +10130,7 @@
   "ora": "19:30",
   "prezzo": "Adulti 80 € (vini esclusi) - Bambini fino a 12 anni 30 €",
   "prov": "CN",
-  "riga": 381,
+  "riga": 380,
   "slug": "capodanno-a-cherasco-cenone-al-palaexpo",
   "updated": "2026-12-27"
  },
@@ -10158,7 +10159,7 @@
   "ora": "da verificare",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 373,
+  "riga": 372,
   "slug": "capodanno-al-baby-s-island-casale-monferrato",
   "updated": "2026-12-27"
  },
@@ -10215,7 +10216,7 @@
   "ora": "da verificare",
   "prezzo": "35 € a persona",
   "prov": "AT",
-  "riga": 375,
+  "riga": 374,
   "slug": "capodanno-alla-pro-loco-di-bruno",
   "updated": "2026-12-27"
  },
@@ -10243,7 +10244,7 @@
   "ora": "16:00-18:00",
   "prezzo": "Gratuito",
   "prov": "CN",
-  "riga": 377,
+  "riga": 376,
   "slug": "capodanno-dei-bimbi-alba",
   "updated": "2026-12-27"
  },
@@ -10272,7 +10273,7 @@
   "ora": "da verificare",
   "prezzo": "Adulti € 50,00 - Bambini € 20,00",
   "prov": "CN",
-  "riga": 231,
+  "riga": 230,
   "slug": "capodanno-in-fattoria-musi-di-lana-cuneo",
   "updated": "2026-12-27"
  },
@@ -10301,7 +10302,7 @@
   "ora": "22:30",
   "prezzo": "Gratuito",
   "prov": "CN",
-  "riga": 378,
+  "riga": 377,
   "slug": "capodanno-in-piazza-a-limone-piemonte",
   "updated": "2026-12-27"
  },
@@ -10329,7 +10330,7 @@
   "ora": "21:30",
   "prezzo": "Ingresso libero",
   "prov": "AL",
-  "riga": 304,
+  "riga": 303,
   "slug": "capodanno-in-piazza-dj-set-con-angelino-alessandria",
   "updated": "2026-12-27"
  },
@@ -10357,7 +10358,7 @@
   "ora": "22:30",
   "prezzo": "Ingresso libero",
   "prov": "CN",
-  "riga": 383,
+  "riga": 382,
   "slug": "capodanno-in-piazza-foro-boario-cuneo",
   "updated": "2026-12-27"
  },
@@ -10528,7 +10529,7 @@
   "ora": "vari",
   "prezzo": "Ingresso libero",
   "prov": "AL",
-  "riga": 307,
+  "riga": 306,
   "slug": "carnevale-rocca-grimalda",
   "updated": "2026-12-27"
  },
@@ -10723,7 +10724,7 @@
   "ora": "dalle 10",
   "prezzo": "Non indicato",
   "prov": "AT",
-  "riga": 167,
+  "riga": 166,
   "slug": "casa-di-babbo-natale-laboratorio-degli-elfi-e-lett-villanova-d-asti",
   "updated": "2026-12-27"
  },
@@ -10778,7 +10779,7 @@
   "ora": "da verificare",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 132,
+  "riga": 131,
   "slug": "casalnoceto-c-era-una-volta",
   "updated": "2026-12-27"
  },
@@ -10920,7 +10921,7 @@
   "ora": "9:00-12:00",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 128,
+  "riga": 127,
   "slug": "casalnoceto-kids-winter",
   "updated": "2026-12-27"
  },
@@ -12731,7 +12732,7 @@
   "ora": "da verificare",
   "prezzo": "A pagamento (da verificare)",
   "prov": "AT",
-  "riga": 156,
+  "riga": 155,
   "slug": "cenone-di-capodanno-casorzo-monferrato",
   "updated": "2026-12-27"
  },
@@ -12760,7 +12761,7 @@
   "ora": "20:30",
   "prezzo": "A pagamento (da verificare)",
   "prov": "AL",
-  "riga": 374,
+  "riga": 373,
   "slug": "cenone-di-san-silvestro-hotel-diamante-spinetta-marengo",
   "updated": "2026-12-27"
  },
@@ -12902,7 +12903,7 @@
   "ora": "16:00",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 233,
+  "riga": 232,
   "slug": "chantar-e-dancar-alla-scoperta-degli-strumenti-occ-ostana",
   "updated": "2026-12-27"
  },
@@ -12930,7 +12931,7 @@
   "ora": "14:30",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 250,
+  "riga": 249,
   "slug": "chapalo-chapalo-tradizionale-festa-della-cattura-d-ostana",
   "updated": "2026-12-27"
  },
@@ -13464,7 +13465,7 @@
   "ora": "vari",
   "prezzo": "Ingresso libero",
   "prov": "AL",
-  "riga": 110,
+  "riga": 109,
   "slug": "christmas-polar-magic-vivi-la-magia-del-natale-casale-monferrato",
   "updated": "2026-12-27"
  },
@@ -13492,7 +13493,7 @@
   "ora": "vari",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 295,
+  "riga": 294,
   "slug": "christmas-show-alessandria",
   "updated": "2026-12-27"
  },
@@ -13520,7 +13521,7 @@
   "ora": "21:30",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 297,
+  "riga": 296,
   "slug": "christmas-show-circo-anni-90-alessandria",
   "updated": "2026-12-27"
  },
@@ -13548,7 +13549,7 @@
   "ora": "17:00",
   "prezzo": "Gratuito",
   "prov": "AL",
-  "riga": 288,
+  "riga": 287,
   "slug": "christmas-show-festa-dei-nonni-alessandria",
   "updated": "2026-12-27"
  },
@@ -13998,7 +13999,7 @@
   "ora": "da verificare",
   "prezzo": "Gratuito",
   "prov": "CN",
-  "riga": 252,
+  "riga": 251,
   "slug": "cioccolata-calda-offerta-dal-bar-pineta-nord-pontechianale",
   "updated": "2026-12-27"
  },
@@ -14534,7 +14535,7 @@
   "ora": "16:00",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 127,
+  "riga": 126,
   "slug": "concerto-appennino-4-province-casalnoceto",
   "updated": "2026-12-27"
  },
@@ -14730,7 +14731,7 @@
   "ora": "21:00",
   "prezzo": "Non indicato",
   "prov": "AT",
-  "riga": 228,
+  "riga": 227,
   "slug": "concerto-dell-epifania-complesso-bandistico-costig-costigliole-d-asti",
   "updated": "2026-12-27"
  },
@@ -14759,7 +14760,7 @@
   "ora": "17:00",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 210,
+  "riga": 209,
   "slug": "concerto-dell-epifania-con-i-popglow-pianfei",
   "updated": "2026-12-27"
  },
@@ -14788,7 +14789,7 @@
   "ora": "16:30",
   "prezzo": "Ingresso libero",
   "prov": "AT",
-  "riga": 362,
+  "riga": 361,
   "slug": "concerto-della-banda-musicale-di-montemarzo-asti",
   "updated": "2026-12-27"
  },
@@ -14816,7 +14817,7 @@
   "ora": "21:00",
   "prezzo": "Ingresso libero",
   "prov": "AL",
-  "riga": 125,
+  "riga": 124,
   "slug": "concerto-della-junior-orchestra-giovanile-di-fiati-borghetto-di-borbera",
   "updated": "2026-12-27"
  },
@@ -14845,7 +14846,7 @@
   "ora": "17:00",
   "prezzo": "Da 15 € (loggione) a 35 € (platea)",
   "prov": "AT",
-  "riga": 376,
+  "riga": 375,
   "slug": "concerto-di-capodanno-orchestra-sinfonica-di-asti",
   "updated": "2026-12-27"
  },
@@ -14873,7 +14874,7 @@
   "ora": "15:30",
   "prezzo": "Non indicato",
   "prov": "AT",
-  "riga": 164,
+  "riga": 163,
   "slug": "concerto-di-cornamuse-con-i-calisson-albugnano",
   "updated": "2026-12-27"
  },
@@ -14901,7 +14902,7 @@
   "ora": "21:00",
   "prezzo": "Gratuito",
   "prov": "AL",
-  "riga": 173,
+  "riga": 172,
   "slug": "concerto-di-massimo-marchese-alessandria",
   "updated": "2026-12-27"
  },
@@ -15409,7 +15410,7 @@
   "ora": "21:00",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 112,
+  "riga": 111,
   "slug": "concerto-di-natale-freedom-sisters-gospel-choir-casaleggio-boiro",
   "updated": "2026-12-27"
  },
@@ -15863,7 +15864,7 @@
   "ora": "23:00",
   "prezzo": "Ingresso libero",
   "prov": "AL",
-  "riga": 305,
+  "riga": 304,
   "slug": "concerto-live-con-gli-explosion-alessandria",
   "updated": "2026-12-27"
  },
@@ -16231,7 +16232,7 @@
   "ora": "10:30",
   "prezzo": "8 €",
   "prov": "CN",
-  "riga": 365,
+  "riga": 364,
   "slug": "contakids-movimento-e-gioco-per-genitori-e-bambini-cuneo",
   "updated": "2026-12-27"
  },
@@ -17813,7 +17814,7 @@
   "ora": "15:00-18:00",
   "prezzo": "Non indicato",
   "prov": "AT",
-  "riga": 137,
+  "riga": 136,
   "slug": "degustazione-ruche-e-vini-della-cantina-sociale-castagnole-monferrato",
   "updated": "2026-12-27"
  },
@@ -17925,7 +17926,7 @@
   "ora": "15:30",
   "prezzo": "3 € (ridotto 1 €, gratis under 10) più il biglietto del museo",
   "prov": "CN",
-  "riga": 369,
+  "riga": 368,
   "slug": "depositi-aperti-al-museo-eusebio-alba",
   "updated": "2026-12-27"
  },
@@ -18178,7 +18179,7 @@
   "ora": "10:00-11:00",
   "prezzo": "Gratuito",
   "prov": "AL",
-  "riga": 350,
+  "riga": 349,
   "slug": "diventare-genitori-cerchio-di-parola-mediato-da-al-arquata-scrivia",
   "updated": "2026-12-27"
  },
@@ -18207,7 +18208,7 @@
   "ora": "10:00-11:00",
   "prezzo": "Gratuito",
   "prov": "AL",
-  "riga": 352,
+  "riga": 351,
   "slug": "diventare-genitori-costruire-il-proprio-stile-educ-arquata-scrivia",
   "updated": "2026-12-27"
  },
@@ -18654,7 +18655,7 @@
   "ora": "9:00-19:00",
   "prezzo": "Gratuito",
   "prov": "CN",
-  "riga": 370,
+  "riga": 369,
   "slug": "domenica-al-museo-al-castello-reale-di-racconigi",
   "updated": "2026-12-27"
  },
@@ -18682,7 +18683,7 @@
   "ora": "10:00, 11:30, 14:00 e 15:30",
   "prezzo": "Gratuito",
   "prov": "AL",
-  "riga": 359,
+  "riga": 358,
   "slug": "domenica-al-museo-al-forte-di-gavi",
   "updated": "2026-12-27"
  },
@@ -18881,7 +18882,7 @@
   "ora": "16:00",
   "prezzo": "Gratuito",
   "prov": "AT",
-  "riga": 136,
+  "riga": 135,
   "slug": "duo-violino-pianoforte-concerto-di-natale-castagnole-monferrato",
   "updated": "2026-12-27"
  },
@@ -18909,7 +18910,7 @@
   "ora": "vari",
   "prezzo": "Ingresso libero",
   "prov": "AL",
-  "riga": 308,
+  "riga": 307,
   "slug": "e-arrivata-la-befana-fresonara",
   "updated": "2026-12-27"
  },
@@ -19048,7 +19049,7 @@
   "ora": "16:30-19:30",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 300,
+  "riga": 299,
   "slug": "elfo-point-alessandria",
   "updated": "2026-12-27"
  },
@@ -19692,7 +19693,7 @@
   "ora": "vari",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 275,
+  "riga": 274,
   "slug": "esposizione-di-nativita-di-asili-scuole-e-associaz-ovada",
   "updated": "2026-12-27"
  },
@@ -20140,6 +20141,7 @@
   "prezzo": "Non indicato",
   "prov": "AL",
   "riga": 84,
+  "ritirata": "2026-12-27",
   "slug": "estrazione-lotteria-della-befana-vidalegra-aps-predosa",
   "updated": "2026-12-27"
  },
@@ -25045,7 +25047,7 @@
   "ora": "17:30",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 339,
+  "riga": 338,
   "slug": "fiaccolata-dei-bambini-light-music-and-fire-al-man-limone-piemonte",
   "updated": "2026-12-27"
  },
@@ -25073,7 +25075,7 @@
   "ora": "18:30",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 382,
+  "riga": 381,
   "slug": "fiaccolata-di-capodanno-dei-maestri-di-sci-frabosa-sottana",
   "updated": "2026-12-27"
  },
@@ -25158,7 +25160,7 @@
   "ora": "20:45",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 338,
+  "riga": 337,
   "slug": "fiaccolata-in-musica-a-quota-1400-by-limone-for-fa-limone-piemonte",
   "updated": "2026-12-27"
  },
@@ -26719,7 +26721,7 @@
   "ora": "16:30",
   "prezzo": "10 € a persona",
   "prov": "AT",
-  "riga": 361,
+  "riga": 360,
   "slug": "for-kids-speciale-mucha-visita-guidata-raccontata-asti",
   "updated": "2026-12-27"
  },
@@ -27454,7 +27456,7 @@
   "ora": "21:00",
   "prezzo": "A pagamento (da verificare)",
   "prov": "AL",
-  "riga": 291,
+  "riga": 290,
   "slug": "gelindo-la-divota-cumedia-alessandria",
   "updated": "2026-12-27"
  },
@@ -27987,7 +27989,7 @@
   "ora": "",
   "prezzo": "Ingresso libero",
   "prov": "CN",
-  "riga": 322,
+  "riga": 321,
   "slug": "giochi-di-una-volta-evento-speciale-piasco",
   "updated": "2026-12-27"
  },
@@ -28471,7 +28473,7 @@
   "ora": "10:00-12:00 e 14:00-17:00",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 334,
+  "riga": 333,
   "slug": "giornata-aperta-in-fattoria-musi-di-lana-cuneo",
   "updated": "2026-12-27"
  },
@@ -28777,7 +28779,7 @@
   "ora": "fino alle 18:00",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 303,
+  "riga": 302,
   "slug": "giostra-e-trenino-di-natale-alessandria",
   "updated": "2026-12-27"
  },
@@ -28805,7 +28807,7 @@
   "ora": "vari",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 123,
+  "riga": 122,
   "slug": "giostra-per-bambini-novi-ligure",
   "updated": "2026-12-27"
  },
@@ -29481,7 +29483,7 @@
   "ora": "17:30",
   "prezzo": "Intero 7 € | Ridotto 6 € (4-10 anni) | Gratis 0-3 anni",
   "prov": "CN",
-  "riga": 367,
+  "riga": 366,
   "slug": "gretel-hansel-e-la-strega-clodoalda-cuneo",
   "updated": "2026-12-27"
  },
@@ -32312,7 +32314,7 @@
   "ora": "vari",
   "prezzo": "Gratuito",
   "prov": "AL",
-  "riga": 174,
+  "riga": 173,
   "slug": "il-borgo-dei-presepi-presepi-visitabili-liberament-mombello-monferrato",
   "updated": "2026-12-27"
  },
@@ -32399,7 +32401,7 @@
   "ora": "vari",
   "prezzo": "Non indicato",
   "prov": "AT",
-  "riga": 188,
+  "riga": 187,
   "slug": "il-borgo-e-i-suoi-presepi-mostra-presepi-d-artista-cocconato",
   "updated": "2026-12-27"
  },
@@ -32626,7 +32628,7 @@
   "ora": "vari",
   "prezzo": "A pagamento (da verificare)",
   "prov": "CN",
-  "riga": 372,
+  "riga": 371,
   "slug": "il-circo-di-babbo-natale-peppino-medini-circus-alba",
   "updated": "2026-12-27"
  },
@@ -32853,7 +32855,7 @@
   "ora": "16:00-18:00",
   "prezzo": "Gratuito",
   "prov": "CN",
-  "riga": 241,
+  "riga": 240,
   "slug": "il-diritto-al-tempo-della-rielaborazione-posso-far-mondovi",
   "updated": "2026-12-27"
  },
@@ -33785,7 +33787,7 @@
   "ora": "15:30",
   "prezzo": "Gratuito",
   "prov": "CN",
-  "riga": 316,
+  "riga": 315,
   "slug": "il-pacchetto-rosso-turno-15-30-cuneo",
   "updated": "2026-12-27"
  },
@@ -33814,7 +33816,7 @@
   "ora": "17:00",
   "prezzo": "Gratuito",
   "prov": "CN",
-  "riga": 317,
+  "riga": 316,
   "slug": "il-pacchetto-rosso-turno-17-00-cuneo",
   "updated": "2026-12-27"
  },
@@ -34068,7 +34070,7 @@
   "ora": "vari",
   "prezzo": "Non indicato",
   "prov": "AT",
-  "riga": 191,
+  "riga": 190,
   "slug": "il-presepe-dei-babacci-cocconato",
   "updated": "2026-12-27"
  },
@@ -34097,7 +34099,7 @@
   "ora": "vari",
   "prezzo": "Non indicato",
   "prov": "AT",
-  "riga": 189,
+  "riga": 188,
   "slug": "il-presepe-di-annarosa-nicola-cocconato",
   "updated": "2026-12-27"
  },
@@ -34434,7 +34436,7 @@
   "ora": "16:00-18:00",
   "prezzo": "Gratuito",
   "prov": "CN",
-  "riga": 238,
+  "riga": 237,
   "slug": "il-sonno-autonomo-una-conquista-posso-fare-una-dom-mondovi",
   "updated": "2026-12-27"
  },
@@ -34462,7 +34464,7 @@
   "ora": "15:30",
   "prezzo": "Non indicato",
   "prov": "AT",
-  "riga": 162,
+  "riga": 161,
   "slug": "il-teatro-delle-marionette-di-maurizio-lupi-albugnano",
   "updated": "2026-12-27"
  },
@@ -34687,7 +34689,7 @@
   "ora": "10:00-11:00",
   "prezzo": "Gratuito",
   "prov": "AL",
-  "riga": 345,
+  "riga": 344,
   "slug": "il-villaggio-che-cresce-un-figlio-alleati-consigli-arquata-scrivia",
   "updated": "2026-12-27"
  },
@@ -35811,7 +35813,7 @@
   "ora": "da verificare",
   "prezzo": "Gratuito",
   "prov": "AL",
-  "riga": 358,
+  "riga": 357,
   "slug": "io-sono-moby-dick-mostra-di-guido-rosa-casale-monferrato",
   "updated": "2026-12-27"
  },
@@ -36153,7 +36155,7 @@
   "ora": "20:30",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 235,
+  "riga": 234,
   "slug": "l-accademia-dei-genitori-villanova-mondovi",
   "updated": "2026-12-27"
  },
@@ -36264,7 +36266,7 @@
   "ora": "17:30",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 337,
+  "riga": 336,
   "slug": "l-albero-dei-lupi-lettura-con-kamishibai-e-laborat-entracque",
   "updated": "2026-12-27"
  },
@@ -36634,7 +36636,7 @@
   "ora": "09:00-13:00 e 15:00-19:00",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 285,
+  "riga": 284,
   "slug": "l-incanto-della-luce-alessandria",
   "updated": "2026-12-27"
  },
@@ -36861,7 +36863,7 @@
   "ora": "da verificare",
   "prezzo": "Ingresso libero",
   "prov": "AT",
-  "riga": 134,
+  "riga": 133,
   "slug": "la-befana-premiera-il-borgo-vincitore-asd-cinaglio",
   "updated": "2026-12-27"
  },
@@ -36918,7 +36920,7 @@
   "ora": "15:30",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 97,
+  "riga": 96,
   "slug": "la-befana-tutte-le-feste-porta-via-valenza",
   "updated": "2026-12-27"
  },
@@ -36946,7 +36948,7 @@
   "ora": "20:45",
   "prezzo": "Gratuito",
   "prov": "AL",
-  "riga": 387,
+  "riga": 386,
   "slug": "la-befana-vien-di-notte-cinema-sotto-la-neve-garbagna",
   "updated": "2026-12-27"
  },
@@ -36974,7 +36976,7 @@
   "ora": "15:00-18:30",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 287,
+  "riga": 286,
   "slug": "la-befana-vien-giocando-alessandria",
   "updated": "2026-12-27"
  },
@@ -37002,7 +37004,7 @@
   "ora": "da verificare",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 86,
+  "riga": 85,
   "slug": "la-befana-vien-giocando-facciamo-squadra-fraschett-spinetta-marengo",
   "updated": "2026-12-27"
  },
@@ -37030,7 +37032,7 @@
   "ora": "vari",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 251,
+  "riga": 250,
   "slug": "la-befana-viene-a-ponte-pontechianale",
   "updated": "2026-12-27"
  },
@@ -37145,7 +37147,7 @@
   "ora": "16:00",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 341,
+  "riga": 340,
   "slug": "la-calza-dei-selvatici-montagne-del-mare-entracque",
   "updated": "2026-12-27"
  },
@@ -37173,7 +37175,7 @@
   "ora": "da verificare",
   "prezzo": "Ingresso libero",
   "prov": "CN",
-  "riga": 315,
+  "riga": 314,
   "slug": "la-calza-della-befana-mercatino-del-fatto-a-mano-e-limone-piemonte",
   "updated": "2026-12-27"
  },
@@ -38019,7 +38021,7 @@
   "ora": "17:00",
   "prezzo": "Ingresso libero",
   "prov": "AL",
-  "riga": 347,
+  "riga": 346,
   "slug": "la-magia-del-natale-prende-vita-teatro-del-rimbalz-borgoratto-alessandrino",
   "updated": "2026-12-27"
  },
@@ -38189,7 +38191,7 @@
   "ora": "da verificare",
   "prezzo": "Non indicato",
   "prov": "AT",
-  "riga": 360,
+  "riga": 359,
   "slug": "la-magia-delle-luci-e-dei-presepi-per-le-vie-di-vi-villa-san-secondo",
   "updated": "2026-12-27"
  },
@@ -39171,7 +39173,7 @@
   "ora": "da verificare",
   "prezzo": "Ingresso libero",
   "prov": "CN",
-  "riga": 120,
+  "riga": 119,
   "slug": "la-strada-dei-presepi-camminata-barge",
   "updated": "2026-12-27"
  },
@@ -39340,7 +39342,7 @@
   "ora": "vari",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 245,
+  "riga": 244,
   "slug": "la-via-dei-presepi-esposizione-presepi-artigianali-bagnasco",
   "updated": "2026-12-27"
  },
@@ -39368,7 +39370,7 @@
   "ora": "da verificare",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 265,
+  "riga": 264,
   "slug": "la-via-dei-presepi-lerma",
   "updated": "2026-12-27"
  },
@@ -39569,7 +39571,7 @@
   "ora": "09:30-12:30",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 346,
+  "riga": 345,
   "slug": "laboratori-del-natale-appuntamenti-extra-acqui-terme",
   "updated": "2026-12-27"
  },
@@ -40608,7 +40610,7 @@
   "ora": "16:00",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 248,
+  "riga": 247,
   "slug": "laboratorio-di-lettura-animata-per-bambini-ostana",
   "updated": "2026-12-27"
  },
@@ -40953,7 +40955,7 @@
   "ora": "16:00",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 142,
+  "riga": 141,
   "slug": "laboratorio-di-pittura-per-bambini-pro-loco-limone-piemonte",
   "updated": "2026-12-27"
  },
@@ -42175,7 +42177,7 @@
   "ora": "16:00-18:00",
   "prezzo": "Gratuito",
   "prov": "CN",
-  "riga": 239,
+  "riga": 238,
   "slug": "le-nuove-autonomie-e-le-nuove-liberta-posso-fare-u-mondovi",
   "updated": "2026-12-27"
  },
@@ -43980,7 +43982,7 @@
   "ora": "17:00",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 284,
+  "riga": 283,
   "slug": "lo-spirito-del-natale-detto-nat-acqui-terme",
   "updated": "2026-12-27"
  },
@@ -44038,7 +44040,7 @@
   "ora": "16:00-18:00",
   "prezzo": "Gratuito",
   "prov": "CN",
-  "riga": 242,
+  "riga": 241,
   "slug": "lo-sviluppo-motorio-dai-primi-movimenti-alle-lungh-mondovi",
   "updated": "2026-12-27"
  },
@@ -44124,7 +44126,7 @@
   "ora": "17:30",
   "prezzo": "Da 25 a 40 euro",
   "prov": "AL",
-  "riga": 353,
+  "riga": 352,
   "slug": "luca-bono-l-illusionista-alessandria",
   "updated": "2026-12-27"
  },
@@ -44405,7 +44407,7 @@
   "ora": "vari",
   "prezzo": "Non indicato",
   "prov": "AT",
-  "riga": 190,
+  "riga": 189,
   "slug": "lungo-le-vie-del-borgo-presepi-diffusi-cocconato",
   "updated": "2026-12-27"
  },
@@ -45250,7 +45252,7 @@
   "ora": "da verificare",
   "prezzo": "Ingresso libero",
   "prov": "AL",
-  "riga": 172,
+  "riga": 171,
   "slug": "mercatini-botteghe-storiche-casale-monferrato",
   "updated": "2026-12-27"
  },
@@ -45735,7 +45737,7 @@
   "ora": "09:00-19:00",
   "prezzo": "Ingresso libero",
   "prov": "CN",
-  "riga": 237,
+  "riga": 236,
   "slug": "mercatini-di-natale-e-della-befana-pro-loco-cavall-cavallermaggiore",
   "updated": "2026-12-27"
  },
@@ -46736,7 +46738,7 @@
   "ora": "09:00-19:00",
   "prezzo": "Ingresso libero",
   "prov": "AL",
-  "riga": 283,
+  "riga": 282,
   "slug": "mercatino-degli-sgaiento-acqui-terme",
   "updated": "2026-12-27"
  },
@@ -46821,7 +46823,7 @@
   "ora": "da verificare",
   "prezzo": "Ingresso libero",
   "prov": "CN",
-  "riga": 314,
+  "riga": 313,
   "slug": "mercatino-del-legno-pietra-e-arredamento-di-montag-limone-piemonte",
   "updated": "2026-12-27"
  },
@@ -46962,7 +46964,7 @@
   "ora": "10:00-18:00",
   "prezzo": "Ingresso libero",
   "prov": "AL",
-  "riga": 301,
+  "riga": 300,
   "slug": "mercatino-di-natale-alessandria",
   "updated": "2026-12-27"
  },
@@ -49029,7 +49031,7 @@
   "ora": "da verificare",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 264,
+  "riga": 263,
   "slug": "mostra-dei-presepi-al-forte-gavi",
   "updated": "2026-12-27"
  },
@@ -49057,7 +49059,7 @@
   "ora": "vari",
   "prezzo": "Ingresso libero",
   "prov": "AT",
-  "riga": 225,
+  "riga": 224,
   "slug": "mostra-dei-presepi-bubbio",
   "updated": "2026-12-27"
  },
@@ -49085,7 +49087,7 @@
   "ora": "14:30-18:00",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 371,
+  "riga": 370,
   "slug": "mostra-dei-presepi-chiesa-di-san-giuseppe-alba",
   "updated": "2026-12-27"
  },
@@ -49168,7 +49170,7 @@
   "ora": "vari",
   "prezzo": "Gratuito",
   "prov": "AL",
-  "riga": 298,
+  "riga": 297,
   "slug": "mostra-di-arte-presepiale-serralunga-di-crea",
   "updated": "2026-12-27"
  },
@@ -49197,7 +49199,7 @@
   "ora": "da verificare",
   "prezzo": "Non indicato",
   "prov": "AT",
-  "riga": 193,
+  "riga": 192,
   "slug": "mostra-di-roberto-demarchi-cristo-talismano-dell-u-cocconato",
   "updated": "2026-12-27"
  },
@@ -49754,7 +49756,7 @@
   "ora": "11:00-13:30 / 15:30-17:30",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 149,
+  "riga": 148,
   "slug": "museo-archeologico-apertura-straordinaria-acqui-terme",
   "updated": "2026-12-27"
  },
@@ -50201,7 +50203,7 @@
   "ora": "vari",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 348,
+  "riga": 347,
   "slug": "natale-a-castellazzo-bormida",
   "updated": "2026-12-27"
  },
@@ -50370,7 +50372,7 @@
   "ora": "14:30",
   "prezzo": "Ingresso libero",
   "prov": "CN",
-  "riga": 119,
+  "riga": 118,
   "slug": "natale-a-madonna-della-rocca-esposizione-presepi-a-barge",
   "updated": "2026-12-27"
  },
@@ -50879,7 +50881,7 @@
   "ora": "vari",
   "prezzo": "Gratuito",
   "prov": "CN",
-  "riga": 208,
+  "riga": 207,
   "slug": "natale-e-passato-ma-a-ormea-la-festa-continua",
   "updated": "2026-12-27"
  },
@@ -51589,7 +51591,7 @@
   "ora": "17:00",
   "prezzo": "Gratuito",
   "prov": "AL",
-  "riga": 217,
+  "riga": 216,
   "slug": "nati-per-leggere-con-i-raccontastorie-casale-monferrato",
   "updated": "2026-12-27"
  },
@@ -52065,7 +52067,7 @@
   "ora": "19:00-23:00",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 85,
+  "riga": 84,
   "slug": "notte-al-museo-gran-finale-con-pizzata-novi-ligure",
   "updated": "2026-12-27"
  },
@@ -52853,7 +52855,7 @@
   "ora": "17:00-18:30",
   "prezzo": "Gratuito",
   "prov": "AL",
-  "riga": 100,
+  "riga": 99,
   "slug": "open-day-infanzia-cella-monte",
   "updated": "2026-12-27"
  },
@@ -52909,7 +52911,7 @@
   "ora": "9:00-12:00",
   "prezzo": "Gratuito",
   "prov": "AL",
-  "riga": 98,
+  "riga": 97,
   "slug": "open-day-infanzia-ottiglio-altavilla",
   "updated": "2026-12-27"
  },
@@ -52965,7 +52967,7 @@
   "ora": "17:00-18:30",
   "prezzo": "Gratuito",
   "prov": "AL",
-  "riga": 106,
+  "riga": 105,
   "slug": "open-day-infanzia-ozzano-ozzano-monferrato",
   "updated": "2026-12-27"
  },
@@ -53049,7 +53051,7 @@
   "ora": "17:00-18:30",
   "prezzo": "Gratuito",
   "prov": "AL",
-  "riga": 105,
+  "riga": 104,
   "slug": "open-day-infanzia-san-giorgio-san-giorgio-monferrato",
   "updated": "2026-12-27"
  },
@@ -53077,7 +53079,7 @@
   "ora": "10:30-11:30",
   "prezzo": "Gratuito",
   "prov": "AL",
-  "riga": 101,
+  "riga": 100,
   "slug": "open-day-infanzia-serralunga-di-crea",
   "updated": "2026-12-27"
  },
@@ -53105,7 +53107,7 @@
   "ora": "9:00-12:00",
   "prezzo": "Gratuito",
   "prov": "AL",
-  "riga": 99,
+  "riga": 98,
   "slug": "open-day-infanzia-terruggia",
   "updated": "2026-12-27"
  },
@@ -53476,7 +53478,7 @@
   "ora": "17:00-19:00",
   "prezzo": "Gratuito",
   "prov": "AT",
-  "riga": 187,
+  "riga": 186,
   "slug": "open-day-scuola-dell-infanzia-statale-di-montemagn-montemagno-monferrato",
   "updated": "2026-12-27"
  },
@@ -53736,7 +53738,7 @@
   "ora": "10:00-11:45",
   "prezzo": "Gratuito",
   "prov": "AT",
-  "riga": 89,
+  "riga": 88,
   "slug": "open-school-scuola-dell-infanzia-cattedrale-asti",
   "updated": "2026-12-27"
  },
@@ -54499,7 +54501,7 @@
   "ora": "16:00",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 247,
+  "riga": 246,
   "slug": "ostanimata-cartoni-animati-natalizi-con-merenda-ostana",
   "updated": "2026-12-27"
  },
@@ -54528,7 +54530,7 @@
   "ora": "16:00",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 234,
+  "riga": 233,
   "slug": "ostanimata-presenta-cartoni-animati-natalizi-con-m-ostana",
   "updated": "2026-12-27"
  },
@@ -54778,7 +54780,7 @@
   "ora": "vari",
   "prezzo": "A pagamento (da verificare)",
   "prov": "CN",
-  "riga": 331,
+  "riga": 330,
   "slug": "palaghiaccio-cuneo-famiglia-rainero",
   "updated": "2026-12-27"
  },
@@ -54806,7 +54808,7 @@
   "ora": "10:00-23:30",
   "prezzo": "A pagamento (da verificare)",
   "prov": "CN",
-  "riga": 332,
+  "riga": 331,
   "slug": "palaghiaccio-cuneo-orari-speciali-famiglia-rainero",
   "updated": "2026-12-27"
  },
@@ -55118,7 +55120,7 @@
   "ora": "9:00-13:00",
   "prezzo": "Gratuito",
   "prov": "AL",
-  "riga": 349,
+  "riga": 348,
   "slug": "parliamone-insieme-spazio-di-consulenza-con-l-oste-arquata-scrivia",
   "updated": "2026-12-27"
  },
@@ -55147,7 +55149,7 @@
   "ora": "9:00-13:00",
   "prezzo": "Gratuito",
   "prov": "AL",
-  "riga": 342,
+  "riga": 341,
   "slug": "parliamone-insieme-spazio-di-consulenza-per-genito-arquata-scrivia",
   "updated": "2026-12-27"
  },
@@ -55706,7 +55708,7 @@
   "ora": "vari",
   "prezzo": "A pagamento (da verificare)",
   "prov": "CN",
-  "riga": 329,
+  "riga": 328,
   "slug": "pattinaggio-su-ghiaccio-associazione-la-funicolare-mondovi",
   "updated": "2026-12-27"
  },
@@ -55735,7 +55737,7 @@
   "ora": "vari",
   "prezzo": "A pagamento (da verificare)",
   "prov": "CN",
-  "riga": 327,
+  "riga": 326,
   "slug": "pattinaggio-su-ghiaccio-saluzzo",
   "updated": "2026-12-27"
  },
@@ -55764,7 +55766,7 @@
   "ora": "vari",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 330,
+  "riga": 329,
   "slug": "pattinaggio-su-ghiaccio-sampeyre",
   "updated": "2026-12-27"
  },
@@ -56108,7 +56110,7 @@
   "ora": "10:00",
   "prezzo": "Gratuito",
   "prov": "CN",
-  "riga": 363,
+  "riga": 362,
   "slug": "piccola-guida-per-seguire-la-rotta-al-cuore-del-na-piasco",
   "updated": "2026-12-27"
  },
@@ -56894,7 +56896,7 @@
   "ora": "da verificare",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 150,
+  "riga": 149,
   "slug": "pista-di-pattinaggio-su-ghiaccio-acqui-terme",
   "updated": "2026-12-27"
  },
@@ -56950,7 +56952,7 @@
   "ora": "vari",
   "prezzo": "A pagamento (da verificare)",
   "prov": "AL",
-  "riga": 124,
+  "riga": 123,
   "slug": "pista-di-pattinaggio-su-ghiaccio-novi-ligure",
   "updated": "2026-12-27"
  },
@@ -57037,7 +57039,7 @@
   "ora": "vari",
   "prezzo": "A pagamento (da verificare)",
   "prov": "CN",
-  "riga": 326,
+  "riga": 325,
   "slug": "pista-di-pattinaggio-sul-ghiaccio-ceva",
   "updated": "2026-12-27"
  },
@@ -57065,7 +57067,7 @@
   "ora": "vari",
   "prezzo": "A pagamento (da verificare)",
   "prov": "AL",
-  "riga": 104,
+  "riga": 103,
   "slug": "pista-di-pattinaggio-sul-ghiaccio-natale-sul-ghiac-casale-monferrato",
   "updated": "2026-12-27"
  },
@@ -57094,7 +57096,7 @@
   "ora": "vari",
   "prezzo": "A pagamento (da verificare)",
   "prov": "CN",
-  "riga": 328,
+  "riga": 327,
   "slug": "pista-di-pattinaggio-sul-ghiaccio-pradleves",
   "updated": "2026-12-27"
  },
@@ -58395,7 +58397,7 @@
   "ora": "vari",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 267,
+  "riga": 266,
   "slug": "presepe-di-san-rocco-castelletto-d-orba",
   "updated": "2026-12-27"
  },
@@ -58423,7 +58425,7 @@
   "ora": "15:00-18:00",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 280,
+  "riga": 279,
   "slug": "presepe-di-san-silvestro-mornese",
   "updated": "2026-12-27"
  },
@@ -58452,7 +58454,7 @@
   "ora": "15:00-18:00",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 209,
+  "riga": 208,
   "slug": "presepe-in-crusa-gli-amici-del-presepe-pianfei",
   "updated": "2026-12-27"
  },
@@ -58481,7 +58483,7 @@
   "ora": "16:00",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 278,
+  "riga": 277,
   "slug": "presepe-meccanizzato-del-gnocchetto-ovada",
   "updated": "2026-12-27"
  },
@@ -58509,7 +58511,7 @@
   "ora": "da verificare",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 266,
+  "riga": 265,
   "slug": "presepe-meccanizzato-di-san-benedetto-tagliolo-monferrato",
   "updated": "2026-12-27"
  },
@@ -58565,7 +58567,7 @@
   "ora": "14:30-18:00",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 276,
+  "riga": 275,
   "slug": "presepe-storico-di-costa-d-ovada-visite",
   "updated": "2026-12-27"
  },
@@ -58649,7 +58651,7 @@
   "ora": "15:00-18:30",
   "prezzo": "Ingresso libero",
   "prov": "CN",
-  "riga": 117,
+  "riga": 116,
   "slug": "presepe-vivente-bandito-di-bra",
   "updated": "2026-12-27"
  },
@@ -58878,7 +58880,7 @@
   "ora": "10:00-17:00",
   "prezzo": "Ingresso libero",
   "prov": "CN",
-  "riga": 95,
+  "riga": 94,
   "slug": "presepe-vivente-di-pianvignale-presepe-per-la-pace-frabosa-sottana",
   "updated": "2026-12-27"
  },
@@ -58907,7 +58909,7 @@
   "ora": "20:30",
   "prezzo": "Ingresso libero",
   "prov": "CN",
-  "riga": 94,
+  "riga": 93,
   "slug": "presepe-vivente-di-prea",
   "updated": "2026-12-27"
  },
@@ -58965,7 +58967,7 @@
   "ora": "18:00-22:00",
   "prezzo": "Ingresso libero",
   "prov": "CN",
-  "riga": 335,
+  "riga": 334,
   "slug": "presepe-vivente-edizione-moms-frabosa-soprana-pro",
   "updated": "2026-12-27"
  },
@@ -59191,7 +59193,7 @@
   "ora": "vari",
   "prezzo": "Non indicato",
   "prov": "AT",
-  "riga": 194,
+  "riga": 193,
   "slug": "presepi-a-cielo-aperto-oro-incenso-e-mirra-castagnole-delle-lanze",
   "updated": "2026-12-27"
  },
@@ -59249,7 +59251,7 @@
   "ora": "vari",
   "prezzo": "Non indicato",
   "prov": "AT",
-  "riga": 196,
+  "riga": 195,
   "slug": "presepi-alla-tenuta-la-mercantile-castagnole-monfe-castagnole-monferrato",
   "updated": "2026-12-27"
  },
@@ -59277,7 +59279,7 @@
   "ora": "10:00-12:30 e 15:00-18:00",
   "prezzo": "Gratuito",
   "prov": "AL",
-  "riga": 212,
+  "riga": 211,
   "slug": "presepi-da-tutto-il-mondo-mostra-itinerante-comune-terruggia",
   "updated": "2026-12-27"
  },
@@ -59362,7 +59364,7 @@
   "ora": "da verificare",
   "prezzo": "Non indicato",
   "prov": "AT",
-  "riga": 204,
+  "riga": 203,
   "slug": "presepi-in-borgata-il-magico-paese-di-natale-san-damiano-d-asti",
   "updated": "2026-12-27"
  },
@@ -59391,7 +59393,7 @@
   "ora": "15:00-17:30",
   "prezzo": "Non indicato",
   "prov": "AT",
-  "riga": 355,
+  "riga": 354,
   "slug": "presepi-in-mostra-edizione-nizza-monferrato",
   "updated": "2026-12-27"
  },
@@ -59420,7 +59422,7 @@
   "ora": "da verificare",
   "prezzo": "Non indicato",
   "prov": "AT",
-  "riga": 202,
+  "riga": 201,
   "slug": "presepi-nel-centro-storico-monale",
   "updated": "2026-12-27"
  },
@@ -59477,7 +59479,7 @@
   "ora": "10:00-12:00 e 14:30-17:30",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 261,
+  "riga": 260,
   "slug": "presepio-artistico-centro-mater-dei-opera-don-orio-tortona",
   "updated": "2026-12-27"
  },
@@ -59924,7 +59926,7 @@
   "ora": "10:00-11:00",
   "prezzo": "Gratuito",
   "prov": "AL",
-  "riga": 343,
+  "riga": 342,
   "slug": "puerperio-emozioni-in-altalena-centro-per-le-famig-arquata-scrivia",
   "updated": "2026-12-27"
  },
@@ -60149,7 +60151,7 @@
   "ora": "17:00",
   "prezzo": "5 €",
   "prov": "CN",
-  "riga": 366,
+  "riga": 365,
   "slug": "quadrotto-tondino-e-la-luna-cuneo",
   "updated": "2026-12-27"
  },
@@ -60432,7 +60434,7 @@
   "ora": "16:00",
   "prezzo": "Ingresso libero",
   "prov": "AT",
-  "riga": 313,
+  "riga": 312,
   "slug": "raccontami-il-natale-revigliasco-d-asti",
   "updated": "2026-12-27"
  },
@@ -60546,7 +60548,7 @@
   "ora": "da verificare",
   "prezzo": "Ingresso libero",
   "prov": "CN",
-  "riga": 92,
+  "riga": 91,
   "slug": "raduno-aerostatico-dell-epifania-citta-di-mondovi",
   "updated": "2026-12-27"
  },
@@ -61024,7 +61026,7 @@
   "ora": "da verificare",
   "prezzo": "Ingresso libero",
   "prov": "CN",
-  "riga": 91,
+  "riga": 90,
   "slug": "re-mercante-citta-di-mondovi",
   "updated": "2026-12-27"
  },
@@ -61557,7 +61559,7 @@
   "ora": "vari",
   "prezzo": "Gratuito durante la settimana",
   "prov": "CN",
-  "riga": 96,
+  "riga": 95,
   "slug": "ruota-panoramica-citta-di-mondovi",
   "updated": "2026-12-27"
  },
@@ -61813,7 +61815,7 @@
   "ora": "17:30",
   "prezzo": "Ingresso libero",
   "prov": "AT",
-  "riga": 312,
+  "riga": 311,
   "slug": "sacra-rappresentazione-della-nativita-revigliasco-d-asti",
   "updated": "2026-12-27"
  },
@@ -63110,7 +63112,7 @@
   "ora": "15:00-18:00",
   "prezzo": "Non indicato",
   "prov": "AT",
-  "riga": 199,
+  "riga": 198,
   "slug": "sale-aperte-presepi-al-castello-e-nelle-frazioni-castell-alfero",
   "updated": "2026-12-27"
  },
@@ -63589,7 +63591,7 @@
   "ora": "da verificare",
   "prezzo": "Non indicato",
   "prov": "AT",
-  "riga": 155,
+  "riga": 154,
   "slug": "san-silvestro-a-l-oratorio-casorzo-monferrato",
   "updated": "2026-12-27"
  },
@@ -64096,7 +64098,7 @@
   "ora": "20:00",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 255,
+  "riga": 254,
   "slug": "scivolandia-pontechianale",
   "updated": "2026-12-27"
  },
@@ -65166,7 +65168,7 @@
   "luogo": "Museo della Maschera di Rocca Grimalda",
   "manifest": "Lachera dei bambini",
   "nome": "Sfilata di Carnevale - Lachera dei bambini",
-  "ora": "da verificare",
+  "ora": "15:00",
   "prezzo": "Non indicato",
   "prov": "AL",
   "riga": 39,
@@ -65532,7 +65534,7 @@
   "ora": "10:30-12:30 e 14:30-19:00",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 169,
+  "riga": 168,
   "slug": "slitta-di-babbo-natale-in-realta-virtuale-casale-monferrato",
   "updated": "2026-12-27"
  },
@@ -65560,7 +65562,7 @@
   "ora": "17:00",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 141,
+  "riga": 140,
   "slug": "snow-walk-ciaspolata-limone-piemonte",
   "updated": "2026-12-27"
  },
@@ -65873,7 +65875,7 @@
   "ora": "16:00",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 144,
+  "riga": 143,
   "slug": "spazio-compiti-pro-loco-limone-piemonte",
   "updated": "2026-12-27"
  },
@@ -66042,7 +66044,7 @@
   "ora": "15:15",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 351,
+  "riga": 350,
   "slug": "spettacolo-di-burattini-biancaluna-citta-di-torton-tortona",
   "updated": "2026-12-27"
  },
@@ -67049,7 +67051,7 @@
   "ora": "17:00",
   "prezzo": "Gratuito",
   "prov": "CN",
-  "riga": 364,
+  "riga": 363,
   "slug": "storie-e-musica-nel-sacco-cuneo",
   "updated": "2026-12-27"
  },
@@ -67250,7 +67252,7 @@
   "ora": "10:30",
   "prezzo": "Ingresso libero",
   "prov": "CN",
-  "riga": 246,
+  "riga": 245,
   "slug": "storie-per-scaldare-le-orecchie-chiusa-di-pesio",
   "updated": "2026-12-27"
  },
@@ -67508,7 +67510,7 @@
   "ora": "vari",
   "prezzo": "Ingresso libero",
   "prov": "CN",
-  "riga": 321,
+  "riga": 320,
   "slug": "stradafacendo-natale-presepi-e-alberi-di-natale-piasco",
   "updated": "2026-12-27"
  },
@@ -68325,7 +68327,7 @@
   "ora": "18:30",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 318,
+  "riga": 317,
   "slug": "the-glow-must-go-on-ballooning-rhapsody-mondovi",
   "updated": "2026-12-27"
  },
@@ -68439,7 +68441,7 @@
   "ora": "17:30",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 340,
+  "riga": 339,
   "slug": "the-wolf-visita-guidata-in-notturna-entracque",
   "updated": "2026-12-27"
  },
@@ -68747,7 +68749,7 @@
   "ora": "21:00",
   "prezzo": "Non indicato",
   "prov": "AT",
-  "riga": 166,
+  "riga": 165,
   "slug": "tombola-della-befana-oratorio-e-circolo-filippo-ca-montegrosso-d-asti",
   "updated": "2026-12-27"
  },
@@ -68806,7 +68808,7 @@
   "ora": "da verificare",
   "prezzo": "Non indicato",
   "prov": "AT",
-  "riga": 198,
+  "riga": 197,
   "slug": "tombola-della-befana-tenuta-la-mercantile-castagnole-monferrato",
   "updated": "2026-12-27"
  },
@@ -68834,7 +68836,7 @@
   "ora": "15:30",
   "prezzo": "Non indicato",
   "prov": "AT",
-  "riga": 309,
+  "riga": 308,
   "slug": "tombola-delle-befane-biblioteca-comunale-portacomaro",
   "updated": "2026-12-27"
  },
@@ -68862,7 +68864,7 @@
   "ora": "17:30",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 336,
+  "riga": 335,
   "slug": "tombola-delle-marittime-la-natura-in-gioco-entracque",
   "updated": "2026-12-27"
  },
@@ -69061,7 +69063,7 @@
   "ora": "16:30",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 122,
+  "riga": 121,
   "slug": "tombolata-a-favore-di-aido-san-giorgio-monferrato",
   "updated": "2026-12-27"
  },
@@ -69089,7 +69091,7 @@
   "ora": "21:00",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 145,
+  "riga": 144,
   "slug": "tombolata-benefica-per-prorett-ricerca-pro-loco-limone-piemonte",
   "updated": "2026-12-27"
  },
@@ -69148,6 +69150,7 @@
   "prezzo": "Offerta minima 5€ (apericena), 0,50€ a cartella (tombolata)",
   "prov": "CN",
   "riga": 389,
+  "ritirata": "2026-12-27",
   "slug": "tombolata-della-befana-pro-loco-e-comune-di-cantal-cantalupa",
   "updated": "2026-12-27"
  },
@@ -69259,7 +69262,7 @@
   "ora": "21:00",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 253,
+  "riga": 252,
   "slug": "tombolata-presso-bar-monviso-pontechianale",
   "updated": "2026-12-27"
  },
@@ -69287,7 +69290,7 @@
   "ora": "17:00",
   "prezzo": "Gratuito",
   "prov": "AL",
-  "riga": 218,
+  "riga": 217,
   "slug": "topini-di-biblioteca-christmas-edition-con-jolanda-serravalle-scrivia",
   "updated": "2026-12-27"
  },
@@ -69487,7 +69490,7 @@
   "ora": "18:00",
   "prezzo": "Tesseramento socio 2027 €10; soci 2027 gratuito",
   "prov": "CN",
-  "riga": 257,
+  "riga": 256,
   "slug": "torneo-di-puzzle-a-coppie-pro-loco-san-giacomo-san-giacomo-di-roburent",
   "updated": "2026-12-27"
  },
@@ -69656,7 +69659,7 @@
   "ora": "15:30",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 103,
+  "riga": 102,
   "slug": "toumbula-da-gnepa-tombola-dialettale-pasturana",
   "updated": "2026-12-27"
  },
@@ -70190,7 +70193,7 @@
   "ora": "da verificare",
   "prezzo": "Non indicato",
   "prov": "CN",
-  "riga": 256,
+  "riga": 255,
   "slug": "trofeo-fredo-roux-gara-a-pineta-nord-aperta-a-tutt-pontechianale",
   "updated": "2026-12-27"
  },
@@ -70470,7 +70473,7 @@
   "ora": "16:00-18:00",
   "prezzo": "Gratuito",
   "prov": "CN",
-  "riga": 240,
+  "riga": 239,
   "slug": "tutti-a-tavola-posso-fare-una-domanda-mondovi",
   "updated": "2026-12-27"
  },
@@ -70862,7 +70865,7 @@
   "ora": "15:00-18:00",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 269,
+  "riga": 268,
   "slug": "un-borgo-di-presepi-cremolino",
   "updated": "2026-12-27"
  },
@@ -72382,7 +72385,7 @@
   "ora": "vari",
   "prezzo": "Intero 10 € | Ridotto 7 €",
   "prov": "AL",
-  "riga": 354,
+  "riga": 353,
   "slug": "valenza-on-ice-pista-di-pattinaggio-su-ghiaccio",
   "updated": "2026-12-27"
  },
@@ -72523,7 +72526,7 @@
   "ora": "21:30",
   "prezzo": "A pagamento (da verificare)",
   "prov": "CN",
-  "riga": 380,
+  "riga": 379,
   "slug": "veglione-di-capodanno-al-circo-di-babbo-natale-alba",
   "updated": "2026-12-27"
  },
@@ -72551,7 +72554,7 @@
   "ora": "21:00",
   "prezzo": "Non indicato",
   "prov": "AL",
-  "riga": 306,
+  "riga": 305,
   "slug": "veglione-per-le-famiglie-alessandria",
   "updated": "2026-12-27"
  },
@@ -72718,7 +72721,7 @@
   "ora": "22:30",
   "prezzo": "A pagamento (da verificare)",
   "prov": "CN",
-  "riga": 379,
+  "riga": 378,
   "slug": "vertigo-gala-di-capodanno-note-de-voyage-mondovi",
   "updated": "2026-12-27"
  },
@@ -72747,7 +72750,7 @@
   "ora": "16:30",
   "prezzo": "A pagamento (da verificare)",
   "prov": "CN",
-  "riga": 368,
+  "riga": 367,
   "slug": "vertigo-gala-note-de-voyage-mondovi",
   "updated": "2026-12-27"
  },
@@ -73169,7 +73172,7 @@
   "ora": "vari",
   "prezzo": "Ingresso libero",
   "prov": "AL",
-  "riga": 87,
+  "riga": 86,
   "slug": "villaggio-di-babbo-natale-alessandria",
   "updated": "2026-12-27"
  },
@@ -73621,7 +73624,7 @@
   "ora": "15:00",
   "prezzo": "Gratuito",
   "prov": "AL",
-  "riga": 176,
+  "riga": 175,
   "slug": "visita-guidata-gratuita-ai-presepi-mombello-monferrato",
   "updated": "2026-12-27"
  },
@@ -73705,7 +73708,7 @@
   "ora": "vari",
   "prezzo": "6 euro; gratis fino a 11 anni",
   "prov": "AL",
-  "riga": 286,
+  "riga": 285,
   "slug": "visite-guidate-al-complesso-san-francesco-alessandria",
   "updated": "2026-12-27"
  },
@@ -73733,7 +73736,7 @@
   "ora": "11:00",
   "prezzo": "A pagamento (da verificare)",
   "prov": "AT",
-  "riga": 207,
+  "riga": 206,
   "slug": "visite-guidate-fisse-alla-mostra-mucha-musei-di-as-asti",
   "updated": "2026-12-27"
  },
