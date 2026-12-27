@@ -847,7 +847,8 @@ module.exports = async function landing(browser) {
     }
     for (const prov of ['alessandria', 'asti', 'cuneo']) {
       for (const f of [`mercatini-di-natale-provincia-${prov}.html`,
-                       `natale-provincia-${prov}.html`, `befana-provincia-${prov}.html`]) {
+                       `natale-provincia-${prov}.html`, `befana-provincia-${prov}.html`,
+                       `capodanno-provincia-${prov}.html`]) {
         if (fs.existsSync(path.join(RADICE, f))) pagine.push([f, null, null]);
       }
     }
@@ -876,6 +877,20 @@ module.exports = async function landing(browser) {
     r.ok(storte.length === 0, storte.length
       ? `coda di oggi/weekend: ${storte.length} difetti (es. ${storte[0]})`
       : `su tutte e ${pagine.length} le pagine di intenzione la data sta in cima e la coda e' corta`);
+  }
+
+  // ── Capodanno: prima il 31 e il 1°, poi i giorni prima ────────────────
+  // 27/12/2026: in ordine di data il 31 stava sotto 35 righe di presepi.
+  // Nessun conteggio: si guarda solo l'ordine dei blocchi che ci sono.
+  {
+    const html = require('fs').readFileSync(
+      require('path').join(require('./_aiuto').RADICE, 'capodanno.html'), 'utf8');
+    const attesi = [/ 31 dicembre$/, / 1 gennaio$/, /^Capodanno in anticipo$/, /^Per più giorni$/,
+                    /^Nei giorni prima$/, /^Anche in quei giorni$/];
+    const visti = [...html.matchAll(/<h3>([^<]+)<\/h3>/g)].map((m) => m[1]);
+    const posti = visti.map((t) => attesi.findIndex((re) => re.test(t))).filter((i) => i >= 0);
+    r.ok(posti.every((p, i) => !i || posti[i - 1] < p),
+      `capodanno: il 31 e il 1° vengono prima del resto (${visti.join(' · ') || 'nessun blocco'})`);
   }
 
   // ── i mercatini di Natale per provincia ───────────────────────────────
@@ -954,7 +969,7 @@ module.exports = async function landing(browser) {
   // Nate il 25/09/2026 come le mercatini: si difende la forma, non il numero.
   // In piu', su Natale: nessuna riga compare anche nei mercatini della stessa
   // provincia (i due insiemi sono complementari, se no si fanno concorrenza).
-  r.titolo('Natale e Befana per provincia');
+  r.titolo('Natale, Befana e Capodanno per provincia');
   {
     const fs = require('fs');
     const path = require('path');
@@ -964,7 +979,8 @@ module.exports = async function landing(browser) {
       /<li[^>]*data-category[^>]*>[\s\S]*?href="([^"]+)"/g)].map((m) => m[1]));
     const storte = [];
     for (const [festa, generale, parola] of [['natale', 'natale.html', /natale/i],
-                                             ['befana', 'befana.html', /befana/i]]) {
+                                             ['befana', 'befana.html', /befana/i],
+                                             ['capodanno', 'capodanno.html', /capodanno/i]]) {
       const gen = fs.readFileSync(path.join(RADICE, generale), 'utf8');
       for (const prov of PROV) {
         const f = `${festa}-provincia-${prov}.html`;
@@ -983,7 +999,7 @@ module.exports = async function landing(browser) {
           }
         }
         // le ancore della generale a cui la pagina manda devono esistere
-        for (const [, dove, ancora] of corpo.matchAll(/href="\/(natale|befana)\.html#([\w-]+)"/g)) {
+        for (const [, dove, ancora] of corpo.matchAll(/href="\/(natale|befana|capodanno)\.html#([\w-]+)"/g)) {
           const g = fs.readFileSync(path.join(RADICE, `${dove}.html`), 'utf8');
           if (!g.includes(`id="${ancora}"`)) storte.push(`${f}: l'ancora #${ancora} non esiste`);
         }

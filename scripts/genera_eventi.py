@@ -9871,9 +9871,12 @@ def _stagione_dati(st, events, oggi):
     return da, clou, a, finestra, comuni
 
 
-def _stagione_out(st, oggi, finestra, titolo, descr, h1, sotto, corpo, nome_lista):
+def _stagione_out(st, oggi, finestra, titolo, descr, h1, sotto, corpo, nome_lista,
+                  in_lista=None):
     """Il dizionario di spec. Il noindex sotto soglia e' la regola che tiene
-    sana la pagina i mesi in cui e' vuota, senza mai cambiare indirizzo."""
+    sana la pagina i mesi in cui e' vuota, senza mai cambiare indirizzo.
+
+    `in_lista`: gli eventi dell'ItemList, se non sono tutti quelli in pagina."""
     url = f"{SITE_URL}{st.href}"
     return {
         # Solo le feste che hanno una fascia col vuoto al centro (Natale,
@@ -9884,7 +9887,7 @@ def _stagione_out(st, oggi, finestra, titolo, descr, h1, sotto, corpo, nome_list
         'h1': h1, 'sotto': sotto, 'crumb': st.crumb,
         'corpo': corpo,
         'robots': "index, follow" if len(finestra) >= MIN_LANDING else "noindex, follow",
-        'jsonld': _grafo_landing(url, titolo, descr, finestra, nome_lista,
+        'jsonld': _grafo_landing(url, titolo, descr, in_lista or finestra, nome_lista,
                                  st.crumb, oggi),
         'agg_in_cima': True,  # la data in cima, 25/09/2026
         'eventi': len(finestra),
@@ -10378,11 +10381,9 @@ def spec_mercatini_prov(prov, events, oggi, altre):
 #   provincia e' un doppione che si contende "natale <provincia>" con
 #   "mercatini di natale <provincia>". I due insiemi sono complementari - come
 #   "Non solo sagre" sulle sagre-provincia-* - e qui in cima c'e' il ponte.
-# - CAPODANNO PER PROVINCIA NON SI FA. Le feste di Capodanno per bambini sono
-#   poche (qualche "capodanno dei bambini" a mezzogiorno), quindi tre pagine
-#   resterebbero noindex quasi sempre; e le ricerche che Search Console mostra
-#   al 23/09 ("capodanno alessandrino") sono una festa di fine AGOSTO, non il 31
-#   dicembre. /capodanno.html basta.
+# - CAPODANNO PER PROVINCIA SI FA DAL 27/12/2026: vedi spec_capodanno_prov. A
+#   settembre si era detto di no per mancanza di feste e di ricerche; a dicembre
+#   c'erano tutte e due.
 #
 # L'anno sta nel titolo e nell'H1, mai nell'indirizzo (la regola di
 # /ferragosto.html).
@@ -10597,8 +10598,121 @@ def spec_befana_prov(prov, events, oggi, altre):
     }
 
 
+def feste_capodanno(finestra):
+    """Le feste di Capodanno vere, dentro la finestra della pagina. Il numero sta
+    in un posto solo: lo dicono la pagina e il riquadro in home e in agenda."""
+    return [e for e in finestra if in_tema(e, 'capodanno')]
+
+
+def _elenchi_capodanno(finestra, clou, a, oggi, **righe):
+    """Prima il 31, poi il 1°, poi il resto (27/12/2026, Patrick).
+
+    In ordine di data il 31 cominciava dopo 35 righe di presepi e tombole, e chi
+    cerca "capodanno con bambini" ha in testa quella sera. Nessun evento esce
+    dalla pagina: chi sta gia' sotto il 31 o il 1° non si ripete nei giorni prima."""
+    corti = [e for e in finestra if not e_lungo(e)]
+    fuori = ''
+    for g, nome in ((clou, "San Silvestro"), (a, "Capodanno")):
+        fuori += _landing_sezione(
+            f"{GIORNI[g.weekday()].capitalize()} {g.day} {MESI_LUNGHI[g.month - 1]}",
+            nome, _tema_prima([e for e in corti if in_corso(e, g)], 'capodanno'), oggi,
+            **righe)
+    prima = [e for e in corti if e['d_end'] < clou]
+    fuori += _landing_sezione(
+        "Capodanno in anticipo", "Le feste di Capodanno che si fanno prima del 31",
+        feste_capodanno(prima), oggi, **righe)
+    fuori += _lunghi_in_tema(finestra, 'capodanno', oggi, "Capodanno", **righe)
+    fuori += _landing_sezione(
+        "Nei giorni prima",
+        "Presepi, spettacoli e appuntamenti di Natale prima di San Silvestro",
+        [e for e in prima if not in_tema(e, 'capodanno')], oggi, **righe)
+    fuori += _lunghi_fuori_tema(finestra, 'capodanno', oggi, "Capodanno", **righe)
+    return fuori
+
+
+def href_capodanno_prov(prov):
+    return f"/capodanno-provincia-{slugify(PROVINCE_NOMI.get(prov, prov))}.html"
+
+
+def spec_capodanno_prov(prov, events, oggi, altre):
+    """/capodanno-provincia-<nome>.html — il Capodanno di UNA provincia.
+
+    PERCHE' ESISTONO (27/12/2026, Patrick: «se cerco capodanno in provincia di
+    asti non trovo una minchia»). Fino a quel giorno qui sopra c'era scritto che
+    per provincia non si faceva, perche' le feste sarebbero state poche e le
+    ricerche non c'erano. Nel 2026 le feste sono 5, 6 e 11, e in Search Console
+    (28 giorni al 16/12) le ricerche col nome della citta' ci sono: Cuneo 775
+    impressioni in posizione 6,9, Asti 349 in 7,9, Alessandria 746 in 3,2.
+
+    SOLO LE FESTE DI CAPODANNO: i presepi aperti in quei giorni stanno nella
+    generale e in /natale-provincia-*, e ripeterli qui farebbe un doppione. Il
+    consiglio sull'orario sta nella generale: qui una riga che ci porta."""
+    da, clou, a = prossima_finestra(_finestra_capodanno, oggi)
+    anno = clou.year + 1
+    nome = PROVINCE_NOMI.get(prov, prov)
+    href = href_capodanno_prov(prov)
+    url = f"{SITE_URL}{href}"
+    finestra = sorted(feste_capodanno(_in_provincia(events, prov, da, a)),
+                      key=lambda e: (e['d_start'], (e.get('citta') or '')))
+    n = len(finestra)
+    comuni = len({_key(e.get('citta')) for e in finestra if (e.get('citta') or '').strip()})
+    poche = n < MIN_TEMA
+
+    titolo = _landing_titolo([f"Capodanno {anno} in provincia di {nome} con i bambini",
+                              f"Capodanno {anno} in provincia di {nome} | DAOP",
+                              f"Capodanno {anno} in provincia di {nome}"])
+    if finestra:
+        quanti = f"{n} eventi di Capodanno" if n > 1 else "1 evento di Capodanno"
+        sotto = quanti + (f" in {comuni} comuni" if comuni > 1 else "")
+        apertura = (f"<p>Cosa fare a <strong>Capodanno {anno}</strong> in provincia di "
+                    f"{nome}: la sera del 31 dicembre e il 1° gennaio, con l'orario, il "
+                    f"paese e chi organizza. Aggiungiamo i nuovi eventi man mano che "
+                    f"vengono pubblicati.</p>")
+        descr = trunc(f"Capodanno {anno} in provincia di {nome} con i bambini: {quanti}, "
+                      "il 31 dicembre e il 1° gennaio, verificati da DAOP.", 152)
+    else:
+        sotto = f"Per il Capodanno {anno} in provincia di {nome} non c'è ancora niente"
+        apertura = (f"<p class=\"lan-vuoto\">Per il Capodanno {anno} in provincia di "
+                    f"{nome} in agenda non abbiamo ancora niente, e lo scriviamo invece "
+                    f"di riempire la pagina. Le feste di fine anno si annunciano "
+                    f"tardissimo, spesso dopo Natale. Aggiorniamo questa pagina ogni "
+                    f"giorno, man mano che arrivano.</p>")
+        descr = trunc(f"Capodanno {anno} in provincia di {nome} con i bambini: feste, "
+                      "countdown anticipati e brindisi in piazza, verificati uno per "
+                      "uno da DAOP.", 152)
+
+    corpo = apertura
+    corpo += _landing_filtri(finestra, con_prov=False)
+    corpo += _elenchi_capodanno(finestra, clou, a, oggi, eta=True, dettagli=True)
+    corpo += ('<p class="com-per"><strong>I bambini a mezzanotte non ci arrivano?</strong> '
+              'Cerca le feste del pomeriggio: <a href="/capodanno.html#countdown">come '
+              'regolarsi con i più piccoli</a>.</p>')
+    corpo += _sorelle(href_capodanno_prov, prov, '/capodanno.html', 'Capodanno', nome)
+    corpo += _dopo_stagione("Capodanno")
+    if poche:
+        corpo += blocco_ginetto(alto=True)
+
+    padre = ('/capodanno.html', 'Capodanno')
+    return {
+        'path': href.lstrip('/'), 'url': url,
+        'agg_in_cima': True,
+        'titolo': titolo, 'descr': descr,
+        'h1': f"Capodanno {anno} in provincia di {nome} con i bambini",
+        'sotto': sotto, 'crumb': nome,
+        'padre': padre,
+        'corpo': corpo,
+        'robots': "noindex, follow" if poche else "index, follow",
+        'prov': prov,
+        'jsonld': _grafo_landing(url, titolo, descr, finestra,
+                                 f"Eventi di Capodanno {anno} in provincia di {nome}",
+                                 nome, oggi, padre=padre),
+        'eventi': n,
+        'ginetto_nel_corpo': poche,
+    }
+
+
 def spec_capodanno(st, events, oggi, altre):
-    """/capodanno.html — dal 27 dicembre al 1° gennaio.
+    """/capodanno.html — il 31 e il 1°, poi i giorni dal 27 dicembre.
 
     Pagina sua e non un pezzo di /natale.html: "capodanno con bambini" e
     "mercatini di natale" sono due query diverse, e in mezzo ci sono i giorni
@@ -10618,7 +10732,25 @@ def spec_capodanno(st, events, oggi, altre):
     titolo = _landing_titolo([f"Capodanno {anno + 1} con i bambini: {prov}",
                               f"Capodanno {anno + 1} con i bambini | DAOP",
                               f"Capodanno {anno + 1} con i bambini"])
-    if finestra:
+    # In alto si contano solo le feste di Capodanno (27/12/2026): "102 eventi fra
+    # Natale e Capodanno" erano 24 feste e 78 presepi.
+    feste = feste_capodanno(finestra)
+    if feste:
+        n = len(feste)
+        quanti = f"{n} eventi di Capodanno" if n > 1 else "1 evento di Capodanno"
+        c = len({_key(e.get('citta')) for e in feste if (e.get('citta') or '').strip()})
+        dove = f"in {c} comuni" if c > 1 else "in un comune"
+        sotto = f"{quanti} {dove}"
+        # Il numero e i comuni li dice gia' il sottotitolo: qui non si ripetono.
+        apertura = (f"<p>Prima la sera del <strong>31 dicembre</strong>, poi il "
+                    f"<strong>1° gennaio</strong>, nelle province di {prov}."
+                    + (" Più in basso, i presepi e gli appuntamenti di Natale "
+                       "ancora aperti in quei giorni." if len(finestra) > n else "")
+                    + "</p>")
+        descr = trunc(f"Capodanno {anno + 1} con i bambini in provincia di {prov}: "
+                      f"{quanti}, il 31 dicembre e il 1° gennaio, verificati da DAOP.",
+                      152)
+    elif finestra:
         sotto = (f"{len(finestra)} eventi fra Natale e Capodanno in {comuni} comuni"
                  if len(finestra) > 1 else "1 evento fra Natale e Capodanno")
         apertura = (f"<p>I giorni fra <strong>Natale e Capodanno</strong> sono "
@@ -10643,34 +10775,28 @@ def spec_capodanno(st, events, oggi, altre):
                       "gennaio, verificati uno per uno da DAOP.", 152)
 
     corpo = apertura
+    # Le tre province hanno la loro pagina (vedi spec_capodanno_prov): una riga di
+    # bottoni sotto l'apertura, come su /natale.html.
+    corpo += ('<div class="lan-dopo"><span class="lan-dopo-t">Per provincia:</span>'
+              + ''.join(f'<a href="{href_capodanno_prov(c)}">'
+                        f'{esc(PROVINCE_NOMI.get(c, c))}</a>'
+                        for c in PROVINCE_PUBBLICATE) + '</div>')
+    # Accorciato come /natale.html (27/12/2026, Patrick): resta la regola pratica,
+    # col ponte verso i luoghi. Erano due paragrafi lunghi prima del primo evento.
     corpo += (
-        '<h2>I bambini a mezzanotte non ci arrivano</h2>'
-        '<p>È il problema vero del Capodanno in famiglia, e nessun elenco di '
-        'eventi lo risolve da solo. Il <strong>veglione</strong> comincia quando '
-        'i piccoli crollano, e alle due di notte si torna a casa con un bambino '
-        'in braccio. La risposta che cercano in tanti — e che spesso non sanno '
-        'nemmeno di poter cercare — è il <strong>countdown anticipato</strong>: '
-        'le feste che fanno scoccare la mezzanotte alle sei o alle otto di sera, '
-        'con i brindisi analcolici e i coriandoli, e poi tutti a casa. Dove il '
-        'programma lo dice, l\'orario lo trovi scritto in riga: è la prima cosa '
-        'da guardare su questa pagina.</p>'
-        '<p>L\'altra metà sono <strong>i giorni prima</strong>, il 27, il 28, il '
-        '29. La scuola è chiusa, le feste vere non sono ancora cominciate e sono '
-        'esattamente le giornate in cui non si sa cosa fare: restano aperti i '
-        'presepi, e i musei e le ludoteche fanno le aperture straordinarie. Il '
-        '<strong>1° gennaio</strong> invece in zona è quasi tutto chiuso, e se '
-        'qualcosa c\'è è il pranzo — che si prenota prima di Natale, non dopo. '
-        'Gli <a href="/luoghi.html">agriturismi, i musei e i posti al coperto per '
-        'bambini</a> stanno nel catalogo dei luoghi, con telefono e indirizzo.</p>')
+        '<h2 id="countdown">I bambini a mezzanotte non ci arrivano</h2>'
+        '<p>Con i più piccoli cerca il <strong>countdown anticipato</strong>: le '
+        'feste del pomeriggio o prima di cena, dove si brinda presto e poi tutti a '
+        'casa. Dove c\'è l\'orario lo trovi in riga. Il <strong>1° gennaio</strong> '
+        'quasi tutto è chiuso e il pranzo si prenota: ci sono <a '
+        'href="/luoghi.html">agriturismi, musei e posti al coperto per bambini</a>, '
+        'con telefono e indirizzo.</p>')
     corpo += _landing_filtri(finestra)
-    corpo += _giorno_per_giorno(finestra, da, a, oggi,
-                                {(12, 31): "San Silvestro",
-                                 (1, 1): "Capodanno"},
-                                chiave=st.chiave, quale="Capodanno")
+    corpo += _elenchi_capodanno(finestra, clou, a, oggi)
     corpo += _dopo_stagione(st.nome)
     return _stagione_out(st, oggi, finestra, titolo, descr,
                          f"Capodanno {anno + 1} con i bambini", sotto, corpo,
-                         f"Eventi di Capodanno {anno + 1}")
+                         f"Eventi di Capodanno {anno + 1}", in_lista=feste)
 
 
 def spec_befana(st, events, oggi, altre):
@@ -11335,9 +11461,10 @@ def scrivi_landing(events, hub, storico, oggi):
     # non arrivano i mercatini.
     specs += [spec_mercatini_prov(c, events, oggi, altre) for c in PROVINCE_PUBBLICATE]
     # Natale (senza i mercatini) e Befana per provincia: vedi spec_natale_prov.
-    # Stessa regola, e Capodanno per provincia no, apposta.
+    # Stessa regola; Capodanno per provincia dal 27/12/2026.
     specs += [spec_natale_prov(c, events, oggi, altre) for c in PROVINCE_PUBBLICATE]
     specs += [spec_befana_prov(c, events, oggi, altre) for c in PROVINCE_PUBBLICATE]
+    specs += [spec_capodanno_prov(c, events, oggi, altre) for c in PROVINCE_PUBBLICATE]
     specs += [spec_sagre(c, events, hub, storico, oggi, altre) for c in PROVINCE_PUBBLICATE]
     # La provincia senza finestra temporale: la quarta cella dell'asse
     # provincia x finestra, che era l'unica vuota. Vedi spec_eventi_prov.
@@ -11541,6 +11668,9 @@ def blocco_stagione(events, oggi):
             # Come per Halloween: la pagina elenca solo la festa (TEMI_PAGINA),
             # quindi il numero e' il suo, non quello di tutti gli eventi in finestra.
             quanti = len(_stagione_dati(st, events, oggi)[3])
+        if st.chiave == 'capodanno':
+            # /capodanno.html in alto conta solo le feste di Capodanno.
+            quanti = len(feste_capodanno(_stagione_dati(st, events, oggi)[3]))
         if st.chiave == 'halloween':
             # /halloween.html elenca solo le feste a tema, e dal 10 ottobre: il
             # conteggio di tutti gli eventi del 25/10-2/11 diceva un numero che
@@ -11693,6 +11823,9 @@ def _card_festa(st, quanti, centro, events, oggi):
     elif st.chiave == 'befana':
         pillole = _pillole_prov(spec_befana_prov, href_befana_prov, events, oggi,
                                 "eventi della Befana")
+    elif st.chiave == 'capodanno':
+        pillole = _pillole_prov(spec_capodanno_prov, href_capodanno_prov, events, oggi,
+                                "eventi di Capodanno")
     cosa = "feste per bambini" if st.chiave == 'halloween' else "eventi per bambini"
     sotto = (f"{quanti} {cosa} già in programma"
              + (". Scegli la provincia:" if pillole else "."))
