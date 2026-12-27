@@ -169,10 +169,12 @@
      non serve a niente. Trovata dalla prova che misura l'altezza, non dall'HTML. */
   .ev-chk[hidden]{display:none}
   /* ── VICINO A ME ──
-     Fuori dalla barra appiccicosa apposta: quella e' scesa a ~109px sul
-     telefono e una riga in piu' la rifarebbe crescere per tutto lo
-     scorrimento. Da fermo e' un solo bottone; i gradini compaiono quando c'e'
-     un punto di partenza, cioe' quando servono. */
+     Su eventi.html il bottone sta nella barra appiccicosa (26/12/2026), il
+     resto qui sotto; sulle altre pagine sta tutto in questa riga. I gradini
+     compaiono quando c'e' un punto di partenza, cioe' quando servono. */
+  .ev-geo-btn.is-on{background:var(--navy);border-color:var(--navy);color:white}
+  .ev-geo-btn.is-on:hover:not(:disabled){color:white}
+  #ev-geo{scroll-margin-top:calc(var(--ev-sticky,220px) + 10px)}
   .ev-geo{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 0}
   .ev-geo-btn{font-family:'DM Sans',sans-serif;font-size:0.82rem;font-weight:600;color:var(--text-mid);background:white;border:1px solid rgba(45,74,92,0.14);border-radius:100px;padding:9px 14px;min-height:40px;cursor:pointer;transition:var(--transition)}
   .ev-geo-btn:hover:not(:disabled){border-color:var(--orange);color:var(--navy)}
@@ -492,6 +494,19 @@
    occupati per tutto lo scorrimento. Se un domani un'etichetta si allunga
    troppo tornano a capo da sole, cioe' come stavano prima. */
 .ev-select{flex:1 1 auto;min-width:0;font-size:0.8rem;padding:9px 10px;min-height:40px}
+    /* LA BARRA DELL'AGENDA, tre righe decise e non trovate (26/12/2026).
+       La larghezza naturale di una <select> la decide la sua opzione piu'
+       lunga: le tre tendine chiedevano piu' dei 350px di un telefono comune e
+       «Categorie» andava a capo da sola, 156px invece di 109. Con la griglia
+       le tre stanno sempre insieme - una scelta lunga («Cultura & Natura») si
+       accorcia coi puntini - e la terza riga serve a qualcosa: «Vicino a me»
+       e «Solo gratuiti». Solo #ev-toolbar: le altre pagine hanno altre barre. */
+    #ev-toolbar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+    #ev-toolbar .ev-search{grid-column:1/-1}
+    #ev-toolbar .ev-select{grid-column:span 2;width:100%;padding:9px 4px 9px 11px;text-overflow:ellipsis}
+    #ev-toolbar .ev-geo-btn,#ev-toolbar .ev-chk{grid-column:span 3;order:1;justify-content:center;font-size:0.8rem;padding:0 8px;height:40px;min-height:40px}
+    #ev-toolbar .ev-chk{order:2}
+    #ev-toolbar:not(.has-gratis) .ev-geo-btn{grid-column:1/-1}
     /* Solo qui i gradini prendono una riga loro: su schermi larghi ci
        stanno in fila col campo e sarebbero 40px di vuoto per niente. */
     .ev-geo-chips{flex:1 1 100%}
@@ -1031,7 +1046,7 @@
       "publisher": {
         "@id": "https://www.daop.it/#organization"
       },
-      "dateModified": "2026-12-26"
+      "dateModified": "2026-12-27"
     },
     {
       "@type": "BreadcrumbList",
@@ -1142,7 +1157,7 @@
   <h2>Altri comuni della provincia di Alessandria</h2><div class="com-link"><a href="/eventi/comune/acqui-terme.html">Acqui Terme</a><a href="/eventi/comune/albera-ligure.html">Albera Ligure</a><a href="/eventi/comune/alessandria.html">Alessandria</a><a href="/eventi/comune/arquata-scrivia.html">Arquata Scrivia</a><a href="/eventi/comune/basaluzzo.html">Basaluzzo</a><a href="/eventi/comune/borghetto-di-borbera.html">Borghetto di Borbera</a></div>
   <section class="eco" aria-labelledby="eco-t"><h2 class="eco-t" id="eco-t">Cerchi un&#x27;altra cosa?</h2><div class="eco-g"><a class="eco-c" href="/luoghi.html"><span class="eco-n">Luoghi per famiglie</span><span class="eco-d">732 posti scelti a mano, dal parco al museo</span></a><a class="eco-c" href="/centri-estivi.html"><span class="eco-n">Centri estivi e vacanze</span><span class="eco-d">5 centri con le date e le iscrizioni</span></a><a class="eco-c" href="/corsi.html"><span class="eco-n">Corsi per bambini</span><span class="eco-d">135 corsi, con l&#x27;età e la prova gratuita</span></a></div></section>
   <div class="com-fonte"><div class="fonte-chi">Gli eventi a Gavi arrivano da <a class="ev-ig" href="https://www.instagram.com/daop_alessandria/" target="_blank" rel="noopener">@daop_alessandria</a>, la nostra pagina per la provincia di Alessandria: seguila per gli eventi in arrivo.</div><div class="fonte-zona"><a href="/zone.html">Le pagine della tua zona</a></div></div>
-  <p class="ev-firma-nota">Pagina aggiornata il 26 dicembre 2026.</p>
+  <p class="ev-firma-nota">Pagina aggiornata il 27 dicembre 2026.</p>
 </article>
 </main>
 <footer>
