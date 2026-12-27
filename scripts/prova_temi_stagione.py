@@ -129,6 +129,7 @@ def fake(nome, d, prov):
 for chiave, oggi_f, nome in (('halloween', datetime.date(2027, 10, 20), "Festa di Halloween"),
                              ('befana', datetime.date(2027, 1, 3), "Arriva la Befana"),
                              ('capodanno', datetime.date(2026, 12, 28), "Capodanno dei bambini"),
+                             ('carnevale', datetime.date(2027, 1, 20), "Sfilata di Carnevale"),
                              ('ferragosto', datetime.date(2027, 8, 10), "Festa di Ferragosto")):
     da_f = max(G.prossima_finestra(stagioni[chiave].finestra, oggi_f)[0], oggi_f)
     evs = [fake(f"{nome} {i}", da_f + datetime.timedelta(days=i % 2), p)
@@ -137,7 +138,7 @@ for chiave, oggi_f, nome in (('halloween', datetime.date(2027, 10, 20), "Festa d
     verifica(f"{chiave}: riquadro coi colori della festa", r.startswith(f'<aside class="stag stag--{chiave}"'))
     verifica(f"{chiave}: il bottone porta alla pagina della festa",
              f'href="{stagioni[chiave].href}"' in r)
-    if chiave in ('halloween', 'befana', 'capodanno'):
+    if chiave in ('halloween', 'befana', 'capodanno', 'carnevale'):
         verifica(f"{chiave}: le province col numero della loro pagina",
                  f'href="/{chiave}-provincia-cuneo.html"' in r and '<span>Cuneo</span><b>4</b>' in r)
 r = G.blocco_stagione([fake("Capodanno dei bambini", datetime.date(2026, 12, 31), p) for p in ('AL',) * 6],
@@ -213,6 +214,28 @@ verifica(f"…in alto si contano solo gli eventi della Befana ({spec['sotto']})"
          spec['sotto'].startswith("7 eventi della Befana") and "7 eventi della Befana" in spec['descr'])
 verifica("…e il riquadro in home dice lo stesso numero",
          "7 eventi per bambini" in G.blocco_stagione(evs, datetime.date(2027, 1, 2)))
+
+# ---- /carnevale.html: i weekend prima e la domenica dopo (27/12/2026) ----
+for anno_c in (2027, 2028, 2030):
+    d1, mg, d2 = G._finestra_carnevale(anno_c)
+    verifica(f"carnevale {anno_c}: da sabato {d1} a domenica {d2}, martedi' grasso {mg}",
+             (d1.weekday(), mg.weekday(), d2.weekday()) == (5, 1, 6))
+GEN30, GEN31 = datetime.date(2027, 1, 30), datetime.date(2027, 1, 31)
+evs = [cap_ev("Carnevale di paese", GEN30, GEN31),
+       cap_ev("Sfilata di Carnevale", datetime.date(2027, 2, 9)),
+       cap_ev("Carnevale della domenica dopo", datetime.date(2027, 2, 14)),
+       cap_ev("Laboratorio di pittura", datetime.date(2027, 2, 6))]
+spec = stagioni['carnevale'].spec(stagioni['carnevale'], evs, datetime.date(2027, 1, 10), [])
+verifica(f"…entrano i weekend prima e la domenica dopo, non il resto ({spec['sotto']})",
+         spec['eventi'] == 3 and "Laboratorio di pittura" not in spec['corpo'])
+verifica("…in indice, e la provincia pure con tre eventi",
+         spec['robots'].startswith('index')
+         and G.spec_carnevale_prov('CN', evs, datetime.date(2027, 1, 10), [])['robots'].startswith('index'))
+verifica("…la provincia senza eventi resta fuori indice",
+         G.spec_carnevale_prov('AT', evs, datetime.date(2027, 1, 10), [])['robots'].startswith('noindex'))
+dom = stagioni['carnevale'].spec(stagioni['carnevale'], evs, GEN31, [])['corpo']
+verifica("…il 31 il blocco del 30 non c'e' piu'",
+         "30 gennaio</h3>" not in dom and "Carnevale di paese" in dom)
 verifica("sotto MIN_LANDING nessun riquadro",
          G.blocco_stagione([fake("Festa di Halloween", datetime.date(2027, 10, 30), 'AL')], datetime.date(2027, 10, 20)) == '')
 
