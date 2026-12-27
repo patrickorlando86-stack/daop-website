@@ -1,4 +1,10 @@
 {
+ "carnevale": {
+  "attivi": 0,
+  "file": "centri-carnevale.html",
+  "inizio": null,
+  "voce": "Centri di carnevale"
+ },
  "estivi": {
   "attivi": 0,
   "file": "centri-estivi.html",
