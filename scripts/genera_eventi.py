@@ -9323,10 +9323,16 @@ def pasqua(anno):
 # grasso (Pasqua-47). A Milano - rito ambrosiano - finisce quattro giorni dopo.
 # Se un domani si coprisse la provincia di Milano, questo va gestito.
 def _finestra_carnevale(anno):
-    p = pasqua(anno)
-    return (p - datetime.timedelta(days=52),   # giovedi' grasso
-            p - datetime.timedelta(days=47),   # martedi' grasso
-            p - datetime.timedelta(days=47))
+    """Dal sabato di tre settimane e mezza prima del martedi' grasso alla domenica dopo.
+
+    Fino al 27/12/2026 era solo giovedi'-martedi' grasso, e il Carnevale di Rocca
+    Grimalda (30-31 gennaio 2027) restava fuori: i paesi si dividono i weekend, e
+    qualcuno sfila anche la domenica dopo. Largo non fa danni, perche' la pagina
+    tiene solo le righe di Carnevale (TEMI_PAGINA)."""
+    martedi = pasqua(anno) - datetime.timedelta(days=47)
+    return (martedi - datetime.timedelta(days=24),  # un sabato
+            martedi,
+            martedi + datetime.timedelta(days=5))   # la domenica dopo
 
 
 def _finestra_pasqua(anno):
@@ -9886,7 +9892,7 @@ def _stagione_dati(st, events, oggi):
 
 
 def _stagione_out(st, oggi, finestra, titolo, descr, h1, sotto, corpo, nome_lista,
-                  in_lista=None):
+                  in_lista=None, soglia=MIN_LANDING):
     """Il dizionario di spec. Il noindex sotto soglia e' la regola che tiene
     sana la pagina i mesi in cui e' vuota, senza mai cambiare indirizzo.
 
@@ -9900,7 +9906,7 @@ def _stagione_out(st, oggi, finestra, titolo, descr, h1, sotto, corpo, nome_list
         'titolo': titolo, 'descr': descr,
         'h1': h1, 'sotto': sotto, 'crumb': st.crumb,
         'corpo': corpo,
-        'robots': "index, follow" if len(finestra) >= MIN_LANDING else "noindex, follow",
+        'robots': "index, follow" if len(finestra) >= soglia else "noindex, follow",
         'jsonld': _grafo_landing(url, titolo, descr, in_lista or finestra, nome_lista,
                                  st.crumb, oggi),
         'agg_in_cima': True,  # la data in cima, 25/09/2026
@@ -10079,6 +10085,8 @@ def _giorno_per_giorno(finestra, da, a, oggi, etichette=None, chiave=None,
                                  eta=eta, dettagli=dettagli)
     for i in range((a - da).days + 1):
         g = da + datetime.timedelta(days=i)
+        if g < oggi:
+            continue  # un evento di due giorni non riapre il giorno gia' passato
         del_giorno = [e for e in corti if in_corso(e, g)]
         fuori += _landing_sezione(
             f"{GIORNI[g.weekday()].capitalize()} {g.day} {MESI_LUNGHI[g.month - 1]}",
@@ -10915,8 +10923,23 @@ def spec_befana(st, events, oggi, altre):
                          f"Eventi della Befana {anno}", in_lista=feste)
 
 
+def href_carnevale_prov(prov):
+    return f"/carnevale-provincia-{slugify(PROVINCE_NOMI.get(prov, prov))}.html"
+
+
+def _giorni_carnevale(finestra, da, clou, a, oggi, **righe):
+    """Giorno per giorno in ordine di data: qui, a differenza di Capodanno e Befana,
+    non c'e' una sera sola che tutti cercano, le sfilate si dividono i weekend."""
+    return _giorno_per_giorno(
+        finestra, da, a, oggi,
+        {((clou - datetime.timedelta(days=5)).month,
+          (clou - datetime.timedelta(days=5)).day): "Giovedì grasso",
+         (clou.month, clou.day): "Martedì grasso"},
+        chiave='carnevale', quale="Carnevale", **righe)
+
+
 def spec_carnevale(st, events, oggi, altre):
-    """/carnevale.html — dal giovedi' al martedi' grasso.
+    """/carnevale.html — dai weekend prima del martedi' grasso alla domenica dopo.
 
     Le date le calcola pasqua(): il Carnevale si sposta di un mese pieno da un
     anno all'altro (martedi' grasso 2027 il 9 febbraio, 2030 il 5 marzo), quindi
@@ -10924,64 +10947,130 @@ def spec_carnevale(st, events, oggi, altre):
 
     La domanda propria: **sfilata o festa al chiuso?** Sono due cose diverse -
     una la si guarda per strada al freddo, l'altra si fa in palestra - e con i
-    bambini cambia tutto, il costume compreso."""
+    bambini cambia tutto, il costume compreso.
+
+    In indice da UN evento, come /halloween.html e per la stessa ragione: elenca
+    solo il Carnevale, e i programmi escono a gennaio inoltrato."""
     da, clou, a, finestra, comuni = _stagione_dati(st, events, oggi)
     anno = clou.year
     prov = province_in_elenco(PROVINCE_PUBBLICATE)
+    grasso = f"{clou.day} {MESI_LUNGHI[clou.month - 1]}"
+    n = len(finestra)
 
     titolo = _landing_titolo([f"Carnevale {anno} con i bambini: {prov}",
                               f"Sfilate e feste di Carnevale {anno} | DAOP",
                               f"Carnevale {anno} con i bambini"])
     if finestra:
-        sotto = (f"{len(finestra)} eventi di Carnevale in {comuni} comuni"
-                 if len(finestra) > 1 else "1 evento di Carnevale")
-        apertura = (f"<p>Nel {anno} il <strong>martedì grasso</strong> è il "
-                    f"{clou.day} {MESI_LUNGHI[clou.month - 1]}, e il Carnevale "
-                    f"comincia il giovedì prima. Qui sotto i <strong>"
-                    f"{len(finestra)} eventi</strong> verificati uno per uno in "
-                    f"{comuni} comuni fra le province di {prov}, con la data, il "
-                    f"paese e chi li organizza.</p>")
+        quanti = f"{n} eventi di Carnevale" if n > 1 else "1 evento di Carnevale"
+        sotto = f"{quanti} in {comuni} comuni" if comuni > 1 else quanti
+        apertura = (f"<p>Nel {anno} il <strong>martedì grasso</strong> è il {grasso}, ma "
+                    f"i paesi si dividono i weekend e si comincia già a gennaio. Qui "
+                    f"trovi sfilate e feste in ordine di data nelle province di {prov}; "
+                    f"aggiungiamo le nuove man mano che escono i programmi.</p>")
         descr = trunc(f"Sfilate e feste di Carnevale {anno} con i bambini in provincia "
-                      f"di {prov}: "
-                      + (f"{len(finestra)} appuntamenti" if len(finestra) > 1
-                         else "1 appuntamento")
-                      + " fino al martedì grasso, verificati uno per uno da DAOP.", 152)
+                      f"di {prov}: {quanti}, verificati uno per uno da DAOP.", 152)
     else:
         sotto = f"Per il Carnevale {anno} non c'è ancora niente in agenda"
-        apertura = ("<p class=\"lan-vuoto\">Per il Carnevale in agenda non abbiamo "
-                    "ancora niente, e lo scriviamo invece di riempire la pagina. I "
-                    "programmi dei carri escono tardi, spesso a gennaio inoltrato. "
-                    "Questa pagina si rifà ogni notte, quindi appena entrano "
-                    "compaiono qui.</p>")
+        apertura = (f"<p class=\"lan-vuoto\">Per il Carnevale {anno} in agenda non "
+                    f"abbiamo ancora niente, e lo scriviamo invece di riempire la "
+                    f"pagina. Il martedì grasso è il {grasso} e i programmi dei carri "
+                    f"escono tardi, spesso nelle ultime settimane. Questa pagina si rifà "
+                    f"ogni notte, quindi appena entrano compaiono qui.</p>")
         descr = trunc(f"Sfilate e feste di Carnevale {anno} con i bambini in provincia "
                       f"di {prov}: carri, coriandoli e feste in maschera, "
                       "verificati uno per uno da DAOP.", 152)
 
     corpo = apertura
+    corpo += ('<div class="lan-dopo"><span class="lan-dopo-t">Per provincia:</span>'
+              + ''.join(f'<a href="{href_carnevale_prov(c)}">'
+                        f'{esc(PROVINCE_NOMI.get(c, c))}</a>'
+                        for c in PROVINCE_PUBBLICATE) + '</div>')
+    # Corto come /natale.html (27/12/2026): resta la regola pratica.
     corpo += (
-        '<h2>Sfilata o festa al chiuso?</h2>'
-        '<p>Sono due Carnevali diversi e conviene sapere quale si sta scegliendo. '
-        'La <strong>sfilata dei carri</strong> si guarda per strada, dura un paio '
-        'd\'ore, è gratis e a febbraio fa freddo: con i piccoli si sta sul '
-        'percorso e non alla partenza, e i coriandoli finiscono ovunque. La '
-        '<strong>festa in maschera</strong> — palestra, oratorio, salone della '
-        'pro loco — è al chiuso, spesso con merenda e animazione, di solito si '
-        'paga poco all\'ingresso e regge anche se piove.</p>'
-        '<p>Sul <strong>costume</strong>: alle sfilate non serve, alle feste in '
-        'maschera praticamente sì, e in diversi paesi c\'è la premiazione della '
-        'maschera più bella. Dove il programma lo dice lo riportiamo per intero '
-        'nella scheda. Ultima cosa che vale la pena sapere: nelle nostre zone il '
-        'Carnevale è <strong>rito romano</strong>, quindi finisce al martedì '
-        'grasso — non alla domenica dopo come a Milano.</p>')
+        '<h2 id="sfilata-o-festa">Sfilata o festa al chiuso?</h2>'
+        '<p>La <strong>sfilata dei carri</strong> si guarda per strada, al freddo: ci '
+        'si veste pesante e i coriandoli finiscono ovunque. La <strong>festa in '
+        'maschera</strong> si fa in palestra, in oratorio o in pro loco: regge anche se '
+        'piove, e lì il costume serve davvero. Se il tempo è brutto, prima di partire '
+        'per una sfilata chiama chi organizza; per restare al caldo ci sono <a '
+        'href="/luoghi.html">musei e posti al coperto per bambini</a>.</p>')
     corpo += _landing_filtri(finestra)
-    corpo += _giorno_per_giorno(finestra, da, a, oggi,
-                                {(da.month, da.day): "Giovedì grasso",
-                                 (clou.month, clou.day): "Martedì grasso"},
-                                chiave=st.chiave, quale="Carnevale")
+    corpo += _giorni_carnevale(finestra, da, clou, a, oggi)
     corpo += _dopo_stagione(st.nome)
     return _stagione_out(st, oggi, finestra, titolo, descr,
                          f"Carnevale {anno} con i bambini", sotto, corpo,
-                         f"Eventi di Carnevale {anno}")
+                         f"Eventi di Carnevale {anno}", soglia=1)
+
+
+def spec_carnevale_prov(prov, events, oggi, altre):
+    """/carnevale-provincia-<nome>.html — il Carnevale di UNA provincia.
+
+    Stesso schema delle altre feste (vedi spec_halloween_prov): nate il 27/12/2026,
+    sei settimane prima del martedi' grasso, per invecchiare; sotto MIN_TEMA eventi
+    fuori indice e fuori sitemap; "sfilata o festa?" sta nella generale e qui c'e'
+    una riga che ci porta."""
+    da, clou, a = prossima_finestra(_finestra_carnevale, oggi)
+    anno = clou.year
+    nome = PROVINCE_NOMI.get(prov, prov)
+    href = href_carnevale_prov(prov)
+    url = f"{SITE_URL}{href}"
+    grasso = f"{clou.day} {MESI_LUNGHI[clou.month - 1]}"
+    finestra = sorted((e for e in _in_provincia(events, prov, da, a)
+                       if in_tema(e, 'carnevale')),
+                      key=lambda e: (e['d_start'], (e.get('citta') or '')))
+    n = len(finestra)
+    comuni = len({_key(e.get('citta')) for e in finestra if (e.get('citta') or '').strip()})
+    poche = n < MIN_TEMA
+
+    titolo = _landing_titolo([f"Carnevale {anno} in provincia di {nome} con i bambini",
+                              f"Carnevale {anno} in provincia di {nome} | DAOP",
+                              f"Carnevale {anno} in provincia di {nome}"])
+    if finestra:
+        quanti = f"{n} eventi di Carnevale" if n > 1 else "1 evento di Carnevale"
+        sotto = quanti + (f" in {comuni} comuni" if comuni > 1 else "")
+        apertura = (f"<p>Sfilate e feste di <strong>Carnevale {anno}</strong> in provincia "
+                    f"di {nome}, in ordine di data: il martedì grasso è il {grasso}, ma i "
+                    f"paesi si dividono i weekend. Aggiungiamo i nuovi eventi man mano "
+                    f"che escono i programmi.</p>")
+        descr = trunc(f"Carnevale {anno} in provincia di {nome} con i bambini: {quanti} "
+                      "fra sfilate e feste in maschera, verificati da DAOP.", 152)
+    else:
+        sotto = f"Per il Carnevale {anno} in provincia di {nome} non c'è ancora niente"
+        apertura = (f"<p class=\"lan-vuoto\">Per il Carnevale {anno} in provincia di {nome} "
+                    f"in agenda non abbiamo ancora niente, e lo scriviamo invece di "
+                    f"riempire la pagina. Il martedì grasso è il {grasso} e i programmi dei "
+                    f"carri escono tardi. Aggiorniamo questa pagina ogni giorno, man mano "
+                    f"che arrivano.</p>")
+        descr = trunc(f"Carnevale {anno} in provincia di {nome} con i bambini: sfilate dei "
+                      "carri e feste in maschera, verificate una per una da DAOP.", 152)
+
+    corpo = apertura
+    corpo += _landing_filtri(finestra, con_prov=False)
+    corpo += _giorni_carnevale(finestra, da, clou, a, oggi, eta=True, dettagli=True)
+    corpo += ('<p class="com-per"><strong>Sfilata o festa al chiuso?</strong> <a '
+              'href="/carnevale.html#sfilata-o-festa">Come scegliere con i bambini</a>.</p>')
+    corpo += _sorelle(href_carnevale_prov, prov, '/carnevale.html', 'Carnevale', nome)
+    corpo += _dopo_stagione("Carnevale")
+    if poche:
+        corpo += blocco_ginetto(alto=True)
+
+    padre = ('/carnevale.html', 'Carnevale')
+    return {
+        'path': href.lstrip('/'), 'url': url,
+        'agg_in_cima': True,
+        'titolo': titolo, 'descr': descr,
+        'h1': f"Carnevale {anno} in provincia di {nome} con i bambini",
+        'sotto': sotto, 'crumb': nome,
+        'padre': padre,
+        'corpo': corpo,
+        'robots': "noindex, follow" if poche else "index, follow",
+        'prov': prov,
+        'jsonld': _grafo_landing(url, titolo, descr, finestra,
+                                 f"Eventi di Carnevale {anno} in provincia di {nome}",
+                                 nome, oggi, padre=padre),
+        'eventi': n,
+        'ginetto_nel_corpo': poche,
+    }
 
 
 def spec_pasqua(st, events, oggi, altre):
@@ -11509,6 +11598,7 @@ def scrivi_landing(events, hub, storico, oggi):
     specs += [spec_natale_prov(c, events, oggi, altre) for c in PROVINCE_PUBBLICATE]
     specs += [spec_befana_prov(c, events, oggi, altre) for c in PROVINCE_PUBBLICATE]
     specs += [spec_capodanno_prov(c, events, oggi, altre) for c in PROVINCE_PUBBLICATE]
+    specs += [spec_carnevale_prov(c, events, oggi, altre) for c in PROVINCE_PUBBLICATE]
     specs += [spec_sagre(c, events, hub, storico, oggi, altre) for c in PROVINCE_PUBBLICATE]
     # La provincia senza finestra temporale: la quarta cella dell'asse
     # provincia x finestra, che era l'unica vuota. Vedi spec_eventi_prov.
@@ -11634,8 +11724,9 @@ STAGIONI = (
              _finestra_capodanno, apre=20, avviso=0,
              quale="dal 27 dicembre al 1° gennaio", spec=spec_capodanno),
     Stagione('carnevale', "Carnevale", "/carnevale.html", "Carnevale",
-             _finestra_carnevale, apre=25, avviso=7,
-             quale="dal giovedì al martedì grasso", spec=spec_carnevale),
+             # La finestra comincia gia' tre settimane prima: niente anticipo in piu'.
+             _finestra_carnevale, apre=8, avviso=0,
+             quale="di gennaio e febbraio", spec=spec_carnevale),
     Stagione('pasqua', "Pasqua", "/pasqua.html", "Pasqua",
              _finestra_pasqua, apre=25, avviso=7,
              quale="di Pasqua e Pasquetta", spec=spec_pasqua),
@@ -11870,6 +11961,9 @@ def _card_festa(st, quanti, centro, events, oggi):
     elif st.chiave == 'capodanno':
         pillole = _pillole_prov(spec_capodanno_prov, href_capodanno_prov, events, oggi,
                                 "eventi di Capodanno")
+    elif st.chiave == 'carnevale':
+        pillole = _pillole_prov(spec_carnevale_prov, href_carnevale_prov, events, oggi,
+                                "eventi di Carnevale")
     cosa = "feste per bambini" if st.chiave == 'halloween' else "eventi per bambini"
     sotto = (f"{quanti} {cosa} già in programma"
              + (". Scegli la provincia:" if pillole else "."))
