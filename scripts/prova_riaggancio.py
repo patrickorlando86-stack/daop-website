@@ -281,6 +281,10 @@ for quando, righe in ((datetime.date(2027, 1, 2), [dict(ev("Gelindo", "Alessandr
     ok(sp["robots"].startswith("index") and sp["eventi"] == len(righe)
        and ("non ci sono spettacoli" in sp["corpo"]) == (not righe),
        f"la pagina di Gelindo regge il {quando}")
+ok(g._titolo("Carnevale di Fossano 2027", "Fossano", 2027) == "Carnevale di Fossano 2027 | DAOP",
+   "il titolo non ripete il comune")
+ok(g._titolo("Sagra del Raviolo", "Novi Ligure", 2027).startswith("Sagra del Raviolo 2027 a Novi Ligure"),
+   "se il nome non dice il comune il titolo lo aggiunge")
 nuova = "Carlevé 'd Mondvì 2027"
 _m, ria, _a = g._migliori_e_riagganci([ev(nuova, "Mondovì", "07/02/2027")], {})
 ok([v for _s, v, _n, _v in ria] == ["carnevale-di-mondovi"], "la prima riga nasce gia' all'indirizzo giusto", str(ria))
