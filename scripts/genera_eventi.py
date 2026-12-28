@@ -3264,6 +3264,23 @@ def prepara_riagganci(events):
     _SLUG_RIAGGANCIATI.update({s: vecchio for s, vecchio, _n, _v in riagganci})
 
 
+def riagganci_dal_registro(reg=None):
+    """La stessa mappa di prepara_riagganci(), per i generatori che girano DOPO.
+
+    _SLUG_RIAGGANCIATI vive nel processo di genera_eventi.py e muore con lui:
+    genera_luoghi.py partiva con la mappa vuota e calcolava il link dal nome di
+    oggi. Il 28/12/2026 «Magic English» di Bra, rinominato sul foglio, dava due
+    404 in «In programma qui» della biblioteca. Il registro appena scritto sa
+    gia' tutto: il nome di oggi e lo slug su cui la scheda e' stata scritta.
+
+    Uno slug calcolato che e' lui stesso una pagina non si devia mai."""
+    reg = carica_registro() if reg is None else reg
+    for slug, rec in reg.items():
+        calcolato = _slug_evento(rec.get('nome') or '', rec.get('citta') or '')
+        if calcolato != slug and calcolato not in reg:
+            _SLUG_RIAGGANCIATI[calcolato] = slug
+
+
 def aggiorna_registro(events):
     """Fonde gli eventi correnti nel registro persistente. Non rimuove nulla."""
     reg = carica_registro()

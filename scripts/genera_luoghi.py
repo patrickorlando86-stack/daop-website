@@ -1071,6 +1071,9 @@ def leggi_agenda():
     if os.path.exists(EVENTI_JSON):
         with open(EVENTI_JSON, encoding="utf-8") as fh:
             eventi = json.load(fh)
+        # Un evento rinominato sta ancora alla sua pagina di prima: il link non
+        # si calcola dal solo nome (28/12/2026, i due 404 di Bra).
+        G.riagganci_dal_registro()
         for e in eventi:
             d = tocca(e.get('luogo'), e.get('citta'), e.get('prov'),
                       indirizzo=e.get('indirizzo', ''),

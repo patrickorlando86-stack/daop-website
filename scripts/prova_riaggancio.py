@@ -105,6 +105,18 @@ ok(g.slug_evento(serata) != vecchia, "prima del riaggancio lo slug e' quello del
 g.prepara_riagganci([serata])
 ok(g.slug_evento(serata) == vecchia, "dopo, il link porta alla pagina che esiste", g.slug_evento(serata))
 ok(vecchia in g.aggiorna_registro([serata])[0], "e la scheda si scrive allo stesso indirizzo")
+# genera_luoghi.py e' un altro processo: parte con la mappa vuota e ha solo il
+# registro (28/12/2026: due 404 nella riga della biblioteca di Bra).
+reg_dopo = g.aggiorna_registro([serata])[0]
+g._SLUG_RIAGGANCIATI.clear()
+g.riagganci_dal_registro(reg_dopo)
+ok(g.slug_evento(serata) == vecchia, "anche chi gira dopo, col solo registro, linka la pagina che esiste",
+   g.slug_evento(serata))
+g._SLUG_RIAGGANCIATI.clear()
+nome_nuovo = g.slug_evento(serata)
+g.riagganci_dal_registro(dict(reg_dopo, **{nome_nuovo: dict(serata)}))
+ok(g.slug_evento(serata) == nome_nuovo, "ma se la pagina col nome nuovo esiste, il link resta li'",
+   g.slug_evento(serata))
 g.carica_registro, g.ha_pagina = vero_carica, vero_ha_pagina
 g._SLUG_RIAGGANCIATI.clear()
 
