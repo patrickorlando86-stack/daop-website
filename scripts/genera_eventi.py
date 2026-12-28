@@ -3300,12 +3300,25 @@ def racconti():
     return out
 
 
-def porta_racconto(citta):
-    """Il rimando alle leggende del paese, '' se non ne ha."""
+def storie_del_paese(citta):
+    """[(href, titolo, testo del link)]: la pagina lunga del paese se c'e', sennò la sua
+    storia dentro la raccolta (`"raccolta": true`, una pagina con una storia per paese)."""
+    lunghe = [(f"/eventi/{slug}.html", ra["porta_titolo"], ra["porta_link"])
+              for slug, ra in racconti().items()
+              if not ra.get('raccolta') and _key(ra['comune']) == _key(citta)]
+    return lunghe or [(f"/eventi/{slug}.html#{sez['id']}", ra["porta_titolo"],
+                       sez['titolo'])
+                      for slug, ra in racconti().items() if ra.get('raccolta')
+                      for sez in ra['sezioni']
+                      if sez.get('comune') and _key(sez['comune']) == _key(citta)]
+
+
+def porta_racconto(citta, raccolta=False):
+    """Il rimando alle storie del paese, '' se non ne ha. Sulle schede evento solo le
+    pagine lunghe; sulla pagina del comune (`raccolta=True`) anche la storia breve."""
     return ''.join(
-        f'<p class="ev-porta"><strong>{esc(ra["porta_titolo"])}</strong> '
-        f'<a href="/eventi/{slug}.html">{esc(ra["porta_link"])}</a>.</p>'
-        for slug, ra in racconti().items() if _key(ra['comune']) == _key(citta))
+        f'<p class="ev-porta"><strong>{esc(t)}</strong> <a href="{esc(h)}">{esc(l)}</a>.</p>'
+        for h, t, l in storie_del_paese(citta) if raccolta or '#' not in h)
 
 
 GELINDO_HREF = "/eventi/gelindo.html"
@@ -3778,6 +3791,7 @@ PAGINA_CSS = """
 .ev-storia{margin:34px 0;padding:0;line-height:1.7}
 .ev-storia>h2{font-size:1.3rem;margin:0 0 12px;color:var(--navy,#2d4a5c)}
 .ev-storia>*+h2{margin-top:32px}
+.ev-storia p:not(.ev-storia-f) a{color:var(--navy,#2d4a5c);font-weight:600}
 .ev-cita{margin:4px 0 16px;padding:12px 16px;border-left:4px solid var(--navy,#2d4a5c);
   background:rgba(45,74,92,.06);border-radius:0 12px 12px 0;font-style:italic;font-size:.94rem;line-height:1.55}
 .ev-cita span{display:block;padding-left:1.2em;text-indent:-1.2em;margin:0 0 5px}
@@ -7925,8 +7939,8 @@ def render_comune(dati, css, nav, foot, oggi, vicini=None):
                      + ": i recapiti stanno sulla scheda di ogni evento.</p>")
     if extra:
         blocchi.append(f"<h2>Come funziona{a_citta(citta)}</h2>" + "".join(extra))
-    if porta_racconto(citta):
-        blocchi.append(porta_racconto(citta))
+    if porta_racconto(citta, raccolta=True):
+        blocchi.append(porta_racconto(citta, raccolta=True))
 
     altri = [d for k, d in sorted((vicini or {}).items())
              if d['slug'] != dati['slug'] and d['prov'] == dati['prov']][:6]
@@ -11845,6 +11859,10 @@ def spec_eventi_prov(prov, events, hub, oggi, altre):
     if comuni:
         corpo += (f"<h2>I comuni della provincia di {esc(nome_prov)}</h2>"
                   + _comuni_aperti(comuni))
+    corpo += "".join(f'<p class="ev-porta"><strong>{esc(ra["porta_titolo"])}</strong>: '
+                     f'<a href="/eventi/{s}.html">{esc(ra["porta_link"].lower())}</a>.</p>'
+                     for s, ra in racconti().items()
+                     if ra.get('raccolta') and ra['prov'] == prov)
 
     fonte = fonte_provincia(prov)
     corpo += credito_fonte(
@@ -11912,6 +11930,14 @@ def link_landing(oggi=None):
     return voci
 
 
+def _link_libro(citta):
+    """[(href, testo)] della pagina del volume di Ginetto sul paese, se e' pubblicata."""
+    href = f"/esploratore/{slugify(citta)}.html" if citta else ''
+    if not citta or not os.path.exists(os.path.join(ROOT, href.lstrip('/'))):
+        return []
+    return [(href, f"{citta}: le scoperte di Ginetto")]
+
+
 def spec_racconto(slug, events, oggi):
     """/eventi/<slug>.html — le leggende di un paese (vedi RACCONTI_DIR). Fissa e sempre
     in indice; di nuovo ogni notte ci sono gli eventi del comune, se ce ne sono."""
@@ -11919,9 +11945,11 @@ def spec_racconto(slug, events, oggi):
     citta, url = ra['comune'], f"{SITE_URL}/eventi/{slug}.html"
     testo = lambda t: re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", esc(t))
     corpo = "".join(f"<p>{testo(p)}</p>" for p in ra['intro'])
-    if ra.get('bottoni'):
+    bottoni = ra.get('bottoni') or [(z['id'], z.get('comune') or z['titolo'].split(':')[0])
+                                    for z in ra['sezioni'] if ra.get('raccolta')]
+    if bottoni:
         corpo += ('<div class="lan-dopo">' + "".join(
-            f'<a href="#{esc(i)}">{esc(t)}</a>' for i, t in ra['bottoni']) + '</div>')
+            f'<a href="#{esc(i)}">{esc(t)}</a>' for i, t in bottoni) + '</div>')
     corpo += '<div class="ev-storia">'
     for sez in ra['sezioni']:
         ancora = f' id="{esc(sez["id"])}"' if sez.get('id') else ''
@@ -11939,11 +11967,24 @@ def spec_racconto(slug, events, oggi):
                                       for n, t in sez['voci']) + '</ul>'
         if sez.get('nota'):
             corpo += f'<p class="ev-storia-f">{testo(sez["nota"])}</p>'
+        link = list(sez.get('link') or ()) + (_link_libro(sez.get('comune'))
+                                              if ra.get('raccolta') else [])
+        if link:
+            corpo += '<p>' + " · ".join(f'<a href="{esc(h)}">{esc(t)}</a>'
+                                        for h, t in link) + '</p>'
     corpo += '</div>'
+    if not ra.get('raccolta'):
+        altri = _link_libro(citta) + [(f"/eventi/{s}.html", x['porta_link'])
+                                      for s, x in racconti().items()
+                                      if x.get('raccolta') and x['prov'] == ra['prov']]
+        if altri:
+            corpo += ('<div class="lan-dopo">' + "".join(
+                f'<a href="{esc(h)}">{esc(t)}</a>' for h, t in altri) + '</div>')
     qui = sorted((e for e in events if _key(e.get('citta')) == _key(citta)
                   and e['d_end'] >= oggi), key=lambda e: e['d_start'])[:8]
-    corpo += _landing_sezione(ra.get('eventi_titolo') or f"In programma{a_citta(citta)}",
-                              None, qui, oggi)
+    if not ra.get('raccolta'):
+        corpo += _landing_sezione(ra.get('eventi_titolo') or f"In programma{a_citta(citta)}",
+                                  None, qui, oggi)
     if ra.get('fonti'):
         corpo += ('<p class="ev-storia-f">Fonti: ' + ", ".join(
             f'<a href="{esc(u)}" target="_blank" rel="noopener">{esc(n)}</a>'

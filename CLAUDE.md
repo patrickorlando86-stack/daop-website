@@ -4970,6 +4970,13 @@ del comune. La linkano da sole la pagina del comune e le schede dei suoi eventi
 - Racconti **scritti da noi**, leggende dette come leggende, versioni discordanti dichiarate,
   fonti in fondo. `**cosi'**` fa il grassetto.
 - **La trama dei libri di Ginetto non ci va**: ci va quello che si trova cercando.
+- **La raccolta (28/12/2026)**: `leggende-provincia-di-alessandria.json` ha `"raccolta": true`,
+  una storia breve per paese (campo `comune` nella sezione) con «È vero?» in fondo. La pagina
+  del comune porta alla sua storia; chi ha anche la pagina lunga porta a quella
+  (`storie_del_paese`). **Pagina lunga solo se la storia la regge** (Gavi, il galletto di
+  Casale): una per ogni paese sarebbe un doppione delle pagine dei libri, e pagine quasi
+  uguali per comune Google le tratta da spam. Prima di aggiungerne un'altra, guardare i numeri.
+- **Il galletto sul Municipio di Alessandria e' una COPIA**, l'originale e' nei musei civici.
 - «Da cercare in paese»: cose che un bambino puo' vedere davvero. Se un posto e' pericoloso o
   chiuso si scrive (la targa di Gavi sta su una curva della provinciale).
 
