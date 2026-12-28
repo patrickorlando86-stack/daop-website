@@ -3778,6 +3778,9 @@ PAGINA_CSS = """
 .ev-storia{margin:34px 0;padding:0;line-height:1.7}
 .ev-storia>h2{font-size:1.3rem;margin:0 0 12px;color:var(--navy,#2d4a5c)}
 .ev-storia>*+h2{margin-top:32px}
+.ev-cita{margin:4px 0 16px;padding:12px 16px;border-left:4px solid var(--navy,#2d4a5c);
+  background:rgba(45,74,92,.06);border-radius:0 12px 12px 0;font-style:italic;font-size:.94rem;line-height:1.55}
+.ev-cita span{display:block;padding-left:1.2em;text-indent:-1.2em;margin:0 0 5px}
 .ev-storia h3{font-size:1.02rem;margin:20px 0 8px;color:var(--navy,#2d4a5c)}
 .ev-storia p{margin:0 0 12px}
 .ev-storia ul{margin:0 0 14px;padding-left:20px}
@@ -5962,7 +5965,7 @@ def render_pagina(rec, css, nav, foot, oggi, orfano=False, vicini=(), hub=None):
     con_storia = {} if ritirata else storie_eventi().get(rec['slug']) or {}
     etichetta = esc(con_storia.get('gancio') or elenco_it(attrazioni).capitalize())
     if con_storia:
-        etichetta += '<a href="#storia">Leggi la storia</a>'
+        etichetta += ' <a href="#storia">Leggi la storia</a>'
     gancio_html = f'\n    <p class="ev-gancio">{etichetta}</p>' if etichetta else ''
     # GINETTO NELL'INTESTAZIONE (06/11/2026, Patrick: «questo riquadro in fondo agli
     # eventi... perche' non in alto?»). Una riga, non un riquadro, sotto quando e dove:
@@ -11927,6 +11930,10 @@ def spec_racconto(slug, events, oggi):
         elif sez.get('titolo_piccolo'):
             corpo += f'<h3{ancora}>{esc(sez["titolo_piccolo"])}</h3>'
         corpo += "".join(f"<p>{testo(p)}</p>" for p in sez.get('paragrafi') or ())
+        if sez.get('citazione'):   # una lapide, una filastrocca: riga per riga
+            corpo += ('<blockquote class="ev-cita">'
+                      + "".join(f"<span>{esc(x)}</span> " for x in sez['citazione']) + '</blockquote>')
+        corpo += "".join(f"<p>{testo(p)}</p>" for p in sez.get('dopo') or ())
         if sez.get('voci'):
             corpo += '<ul>' + "".join(f"<li><strong>{esc(n)}</strong>: {testo(t)}</li>"
                                       for n, t in sez['voci']) + '</ul>'
