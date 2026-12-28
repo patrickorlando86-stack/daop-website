@@ -3176,9 +3176,14 @@ def _stesso_periodo(g1, g2, giorni=FINESTRA_RIAGGANCIO):
 #   - L'AGGANCIO. Il nome cambia da un anno all'altro («Carnevale Rocca Grimalda
 #     2027» -> «La Lachera - Carnevale di Rocca Grimalda»: 0,75 contro una soglia di
 #     0,80) e la scheda sarebbe ripartita da un indirizzo nuovo. Il file dice come si
-#     riconosce la festa: comune, mesi, una parola di `nome_con`, nessuna di
-#     `nome_senza` (i sotto-eventi, che hanno la loro scheda).
-# Aggiungere una festa = aggiungere un file.
+#     riconosce la festa: comune, mesi, una frase di `nome_con` (coi trattini, come
+#     in uno slug), nessuna parola di `nome_senza` (i sotto-eventi, che hanno la
+#     loro scheda). In citta' la frase dev'essere intera: «carnevale» da solo lo
+#     porta anche il laboratorio in biblioteca.
+#   - TITOLO E DESCRIZIONE PER GOOGLE (`titolo_seo`, `meta_seo`): {anno} e {quando}
+#     li mette il codice, quindi non scadono.
+# Aggiungere una festa = aggiungere un file, anche PRIMA che la riga arrivi sul
+# foglio: la scheda nascera' con quell'indirizzo.
 # ---------------------------------------------------------------------------
 STORIE_DIR = os.path.join(ROOT, "contenuti", "storie-eventi")
 
@@ -3207,9 +3212,9 @@ def _e_la_festa(e, storia):
     d = e.get('d_start')
     if storia.get('mesi') and (not d or d.month not in storia['mesi']):
         return False
-    parole = set(slugify(e.get('nome') or '').split('-'))
-    return (bool(parole & set(storia['nome_con']))
-            and not parole & set(storia.get('nome_senza') or ()))
+    nome = f"-{slugify(e.get('nome') or '')}-"
+    return (any(f"-{f}-" in nome for f in storia['nome_con'])
+            and not any(f"-{p}-" in nome for p in storia.get('nome_senza') or ()))
 
 
 def _agganci_storie(migliori, reg):
@@ -3237,7 +3242,7 @@ def blocco_storia(slug):
     voci = "".join(f'<li><strong>{esc(n)}</strong>: {esc(t)}</li>' for n, t in st.get('voci') or ())
     if voci:
         voci = f'<h3>{esc(st.get("voci_titolo") or "Da sapere")}</h3><ul>{voci}</ul>'
-    torna = (f'<h3>Quando torna</h3><p>{esc(st["quando_torna"])}</p>'
+    torna = (f'<h3>Quando si fa</h3><p>{esc(st["quando_torna"])}</p>'
              if st.get('quando_torna') else '')
     fonti = ", ".join(f'<a href="{esc(u)}" target="_blank" rel="noopener">{esc(n)}</a>'
                       for n, u in st.get('fonti') or ())
@@ -5886,6 +5891,14 @@ def render_pagina(rec, css, nav, foot, oggi, orfano=False, vicini=(), hub=None):
     ginetto_testa = '' if (concluso or ritirata) else blocco_seguici(e.get('prov'))
     meta_d = trunc(f"{testa}. {descr_txt}" if descr_txt
                    else f"{nome}{a_citta(citta)}: {periodo_esteso(e)}.", 152)
+    # Una festa con la storia ha titolo e descrizione suoi: il nome del foglio
+    # ripeteva il comune due volte e la descrizione apriva su «burattini».
+    st = storie_eventi().get(rec['slug']) or {}
+    if st.get('titolo_seo'):
+        titolo_seo = st['titolo_seo'].replace('{anno}', str(anno)) + " | DAOP"
+    if st.get('meta_seo'):
+        meta_d = trunc(st['meta_seo'].replace('{quando}', periodo_esteso(e))
+                       .replace('{anno}', str(anno)), 155)
     # noindex tiene la scheda ritirata fuori da Google, non fuori da WhatsApp:
     # incollato in chat, il link mostra og:title e og:description, e quelli
     # continuavano a pubblicizzare l'evento. Il titolo lo dice subito.

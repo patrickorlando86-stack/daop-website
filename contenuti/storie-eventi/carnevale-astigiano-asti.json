@@ -1,0 +1,61 @@
+{
+ "citta": "Asti",
+ "mesi": [
+  1,
+  2,
+  3
+ ],
+ "nome_con": [
+  "carnevale-astigiano",
+  "maschere-astigiane"
+ ],
+ "nome_senza": [
+  "laboratorio",
+  "biblioteca",
+  "oratori",
+  "oratorio",
+  "merenda",
+  "pranzo",
+  "cena",
+  "veglione",
+  "aspettando",
+  "mostra"
+ ],
+ "titolo_seo": "Carnevale Astigiano {anno} ad Asti: programma e storia",
+ "meta_seo": "{quando}: il Carnevale Astigiano con le maschere dei borghi di Asti. Programma e orari, cosa c'è per i bambini, storia di Falamoca e Barberina.",
+ "titolo": "Il Carnevale Astigiano: storia e maschere dei borghi",
+ "quando_torna": "Il Carnevale Astigiano si fa ogni anno fra febbraio e l'inizio di marzo, nel centro di Asti. In cima alla pagina trovi la data dell'ultima edizione annunciata.",
+ "paragrafi": [
+  "Ad Asti ogni borgo ha le sue maschere, e a Carnevale si ritrovano in centro. Ricordano i mestieri e i tipi di una volta: barcaioli, lavandaie, osti, ortolane.",
+  "Il carnevale cittadino nella forma di oggi risale al 1960. Nel 1962 sono nate Spumantino e Barberina, dedicate ai vini delle colline astigiane, e nel 1964 le coppie di maschere dei rioni sono diventate ufficiali. Le porta in giro la Famija delle Maschere Astigiane, che va anche a trovare chi è in ospedale o in casa di riposo."
+ ],
+ "voci_titolo": "Le maschere più conosciute",
+ "voci": [
+  [
+   "Falamoca",
+   "il doganiere di porta Sant'Antonio, maschera del rione Santa Caterina."
+  ],
+  [
+   "Gigin la Pölemica",
+   "sua moglie, che ha sempre la risposta pronta."
+  ],
+  [
+   "Spumantino e Barberina",
+   "le maschere del vino."
+  ],
+  [
+   "Gianduja e Giacometta",
+   "di casa a Callianetto, a pochi chilometri da Asti."
+  ]
+ ],
+ "fonti": [
+  [
+   "Wikipedia, Carnevale astigiano",
+   "https://it.wikipedia.org/wiki/Carnevale_astigiano"
+  ],
+  [
+   "La Nuova Provincia",
+   "https://www.lanuovaprovincia.it/news/asti/34946/il-carnevale-e-a-teatro-br-sulle-orme-delle-maschere-astigiane.html"
+  ]
+ ]
+}

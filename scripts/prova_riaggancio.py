@@ -256,12 +256,24 @@ ok(FISSO not in dove_scrive((SFILATA, "Rocca Grimalda", "20/02/2028")).values(),
 ok(FISSO not in dove_scrive(("Lachera - il rogo", "Rocca Grimalda", "19/02/2028"),
                             ("Lachera - le danze", "Rocca Grimalda", "20/02/2028")).values(),
    "due righe che le somigliano: non si sceglie")
-g.ha_pagina = vero_ha_pagina
 n_file = len([f for f in os.listdir(g.STORIE_DIR) if f.endswith(".json")])
 ok(len(g.storie_eventi()) == n_file, "tutti i file delle storie si leggono")
 for s_, st in g.storie_eventi().items():
-    ok(s_ in vero, f"la storia {s_} ha la sua scheda nel registro")
-    ok(st["titolo"] in g.blocco_storia(s_), f"la storia {s_} si stampa")
+    # Il file puo' nascere prima della riga sul foglio: allora la scheda non c'e' ancora.
+    ok(s_ not in vero or g._key(vero[s_].get('citta')) == g._key(st['citta']),
+       f"la storia {s_} sta sulla scheda del suo comune")
+    ok(g.esc(st["titolo"]) in g.blocco_storia(s_), f"la storia {s_} si stampa")
+    ok(len(st["titolo_seo"].replace("{anno}", "2027")) + 7 <= 66, f"il titolo di {s_} sta nei risultati")
+    altre = [x for x, r in vero.items() if x != s_ and r.get('d_start') and g._e_la_festa(
+        dict(r, d_start=datetime.date.fromisoformat(r['d_start'])), st)]
+    ok(not altre, f"nel registro vero nessun altro evento passa per {s_}", str(altre[:3]))
+nuova = "Carlevé 'd Mondvì 2027"
+_m, ria, _a = g._migliori_e_riagganci([ev(nuova, "Mondovì", "07/02/2027")], {})
+ok([v for _s, v, _n, _v in ria] == ["carnevale-di-mondovi"], "la prima riga nasce gia' all'indirizzo giusto", str(ria))
+_m, ria, _a = g._migliori_e_riagganci([ev("Carnevale in biblioteca", "Mondovì", "07/02/2027")], {})
+ok(not ria, "il carnevale in biblioteca di Mondovi' non e' il Carnevale di Mondovi'", str(ria))
+
+g.ha_pagina = vero_ha_pagina
 
 print()
 if errori:

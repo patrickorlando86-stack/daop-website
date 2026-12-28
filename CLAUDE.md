@@ -4936,8 +4936,12 @@ Ogni anno cambiano da sole le parti del foglio (date, programma, locandina); il 
 tiene quello che non scade e resta anche a edizione conclusa.
 
 - **Aggiungere una festa = un file**, col nome uguale allo slug della scheda.
-- **Il file fa anche da aggancio**: `citta`, `mesi`, una parola di `nome_con`, nessuna
-  di `nome_senza` (i sotto-eventi). Serve perche' il riaggancio per somiglianza non
+- **Il file puo' nascere prima della riga**: la scheda nascera' a quell'indirizzo.
+  Pronti dal 28/12: Mondovì, Saluzzo, Valdieri (Orso di Segale), Asti.
+- **`titolo_seo` e `meta_seo`** sono la riga di Google: `{anno}` e `{quando}` li mette
+  il codice.
+- **Il file fa anche da aggancio**: `citta`, `mesi`, una frase di `nome_con`, nessuna
+  parola di `nome_senza` (i sotto-eventi). Serve perche' il riaggancio per somiglianza non
   basta: aggiungere «La Lachera» al nome faceva 0,75 contro una soglia di 0,80, cioe'
   scheda vecchia ritirata e indirizzo nuovo. Se le righe che somigliano sono due, non
   si sceglie e il log lo dice.
