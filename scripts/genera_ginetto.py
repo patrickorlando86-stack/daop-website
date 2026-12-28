@@ -608,6 +608,8 @@ def render_tappe(v, volumi, oggi, ctx=None):
     lg = G.link_luoghi(paese, sigla)
     if lg and lg not in blocco_lg:
         altro.append(lg)
+    # La storia o la leggenda del paese (contenuti/racconti/), se c'e'.
+    altro += [f'<a href="{e(h)}">{e(t)}</a>' for h, _porta, t in G.storie_del_paese(paese)]
     altro.append('<a href="/esploratore.html">Tutta la collana di Ginetto</a>')
 
     altri = [w for w in volumi if w is not v and ha_pagina(w)]

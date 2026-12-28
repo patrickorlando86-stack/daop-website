@@ -1,0 +1,72 @@
+{
+ "comune": "Casale Monferrato",
+ "prov": "AL",
+ "creata": "2026-12-28",
+ "titolo_seo": "Il galletto di Casale Monferrato rubato nel 1215 | DAOP",
+ "meta": "Nel 1215 gli alessandrini portarono via il galletto dal Duomo di Casale, e non l'hanno più restituito. La storia da leggere ai bambini e cosa cercare.",
+ "h1": "Il galletto di Casale",
+ "sotto": "La storia del gallo rubato, dell'angelo sparito e della croce d'argento",
+ "crumb": "Il galletto",
+ "porta_titolo": "Lo sapevate che a Casale hanno rubato un gallo ottocento anni fa?",
+ "porta_link": "La storia del galletto da leggere ai bambini",
+ "bottoni": [["storia", "La storia"], ["da-cercare", "Da cercare in città"], ["aleramo", "Aleramo e il mattone"]],
+ "intro": [
+  "Nel **1215** gli alessandrini portarono via il galletto che stava in cima al Duomo di Casale. Sono passati più di ottocento anni e non l'hanno ancora restituito. È una storia vera, e la potete leggere ai bambini prima di andare a cercarne le tracce."
+ ],
+ "sezioni": [
+  {
+   "id": "storia",
+   "titolo": "Il gallo che non tornò a casa",
+   "paragrafi": [
+    "C'era una volta un galletto di metallo che abitava in cima al Duomo di Casale. Quando soffiava il vento si girava, e tutti capivano che tempo faceva. Vicino a lui, su un'altra torre, c'era un angelo.",
+    "In quegli anni Casale e Alessandria litigavano sempre. Un giorno d'agosto gli alessandrini arrivarono con tanti alleati, vinsero la guerra e si portarono via le cose più preziose. Presero le reliquie di Sant'Evasio, il patrono della città. Poi guardarono in su e presero anche il galletto e l'angelo.",
+    "Ad Alessandria li misero sul loro Duomo, bene in alto, perché si vedessero da lontano. A Casale restarono le torri vuote.",
+    "Passarono quasi duecento anni. Nel 1403 un capitano di Casale, Facino Cane, entrò ad Alessandria con i suoi soldati. «Ridateci Sant'Evasio!» E se lo riportò a casa. Già che c'era, prese anche una grande croce coperta d'argento.",
+    "E il galletto? Il galletto restò lassù. Forse era troppo in alto. Forse, nella fretta, nessuno ci pensò.",
+    "Così ognuno ha tenuto qualcosa dell'altro: ad Alessandria c'è il galletto di Casale, a Casale c'è la croce di Alessandria."
+   ],
+   "nota": "Racconto di DAOP su fatti veri. Perché Facino Cane abbia lasciato lì il galletto non lo sa nessuno: quei «forse» sono nostri."
+  },
+  {
+   "titolo_piccolo": "Dov'è adesso il galletto?",
+   "paragrafi": [
+    "Il vecchio Duomo di Alessandria fu abbattuto ai tempi di Napoleone, e il galletto cambiò casa un'altra volta. Oggi sul Municipio di Alessandria, che si chiama **Palazzo Rosso**, c'è una sua copia, in cima, sopra l'orologio. L'originale è conservato nei musei della città.",
+    "Dal basso sembra grande, invece è alto **31 centimetri** e lungo 43: più o meno come un gatto. Dell'angelo non si sa più niente."
+   ]
+  },
+  {
+   "titolo_piccolo": "Il galletto che si mangia",
+   "paragrafi": [
+    "A Casale non l'hanno dimenticato. Il **12 novembre** è la festa di Sant'Evasio, il giorno in cui si ricorda il suo ritorno, e si distribuiscono i galletti di pasta frolla, con la forma della banderuola."
+   ]
+  },
+  {
+   "id": "da-cercare",
+   "titolo": "Da cercare con i bambini",
+   "voci": [
+    ["La croce d'argento", "è dentro il Duomo di Casale, appesa in alto. È grande quasi tre metri, e prima stava ad Alessandria."],
+    ["Il cielo di stelle", "sempre nel Duomo, alzate gli occhi: le volte sono azzurre, con le stelle dorate."],
+    ["Le torri del Castello", "sono tonde e di mattoni rossi. Provate a contarle girando intorno al fossato."],
+    ["Il re in pigiama", "è la statua a cavallo di piazza Mazzini. È Carlo Alberto vestito da antico romano, ma si racconta che suo figlio, vedendola, disse: «Non ho mai visto mio padre in pigiama»."],
+    ["Il galletto sul tetto", "è ad Alessandria, in piazza della Libertà. Già che ci siete guardate l'orologio di Palazzo Rosso: ha tre quadranti, e uno segna le fasi della luna."]
+   ]
+  },
+  {
+   "id": "aleramo",
+   "titolo": "Perché si chiama Monferrato?",
+   "paragrafi": [
+    "Anche per questo c'è una leggenda. L'imperatore Ottone disse al cavaliere Aleramo: «Ti regalo tutta la terra che riesci a percorrere a cavallo in tre giorni e tre notti».",
+    "Aleramo partì al galoppo e non si fermò mai. A un certo punto il cavallo perse un ferro, e lì intorno non c'era nessuno. Allora Aleramo raccolse un mattone e lo usò al posto del martello. In dialetto il mattone è il «mun» e ferrare si dice «frà»: mun più frà, Monferrato!",
+    "Aleramo è esistito davvero e fu il primo marchese di queste terre. Il mattone invece è una favola: da dove venga il nome, gli studiosi ne discutono ancora."
+   ]
+  }
+ ],
+ "eventi_titolo": "Che cosa c'è a Casale nei prossimi giorni",
+ "fonti": [
+  ["Il Lambello, Palazzo Rosso", "https://www.lambello.org/palazzo-rosso-sede-del-comune-di-alessandria/"],
+  ["Amis ad Lisòndria", "https://alessandrialisondria.altervista.org/la-storia-del-galletto-di-palazzo-rosso-palazzo-comunale/"],
+  ["Il Piccolo, Sant'Evasio", "https://www.ilpiccolo.net/2021/11/12/oggi-12-novembre-e-santevasio-patrono-di-casale-monferrato"],
+  ["Nuove Frontiere", "https://nuovefrontiere.net/il-galletto-e-la-croce-romanica/"],
+  ["e-borghi, Aleramo", "https://www.e-borghi.com/en/?p=231411"]
+ ]
+}

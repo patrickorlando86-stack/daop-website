@@ -290,8 +290,16 @@ for s_, ra in g.racconti().items():
     ok(s_ not in vero, f"{s_} non copre la scheda di un evento")
     ok(all(f'id="{i}"' in sp["corpo"] for i, _t in ra.get("bottoni") or ()),
        f"i bottoni di {s_} portano da qualche parte")
-    ok(s_ in g.porta_racconto(ra["comune"]) and not g.porta_racconto("Nonesiste"),
-       f"{s_} e' linkata dal suo comune")
+    paesi = [z["comune"] for z in ra["sezioni"] if z.get("comune")] if ra.get("raccolta") \
+        else [ra["comune"]]
+    ok(all(g.porta_racconto(c, raccolta=True) for c in paesi)
+       and not g.porta_racconto("Nonesiste", raccolta=True), f"{s_} e' linkata dai suoi comuni")
+    interni = set(re.findall(r'href="/([^"#]+\.html)', sp["corpo"]))
+    ok(all(os.path.exists(os.path.join(g.ROOT, h)) or os.path.basename(h)[:-5] in g.racconti()
+           for h in interni), f"i link interni di {s_} esistono")
+ok("#valenza" in g.porta_racconto("Valenza", raccolta=True) and not g.porta_racconto("Valenza"),
+   "la storia breve sta sulla pagina del comune, non su ogni scheda evento")
+ok("#gavi" not in g.porta_racconto("Gavi", raccolta=True), "chi ha la pagina lunga linka quella")
 ok(g._titolo("Carnevale di Fossano 2027", "Fossano", 2027) == "Carnevale di Fossano 2027 | DAOP",
    "il titolo non ripete il comune")
 ok(g._titolo("Sagra del Raviolo", "Novi Ligure", 2027).startswith("Sagra del Raviolo 2027 a Novi Ligure"),
