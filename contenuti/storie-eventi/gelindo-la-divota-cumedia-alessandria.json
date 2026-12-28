@@ -1,0 +1,28 @@
+{
+ "citta": "Alessandria",
+ "mesi": [12, 1],
+ "nome_con": ["gelindo"],
+ "nome_senza": ["laboratorio", "biblioteca", "lettura", "letture", "monologo", "aspettando", "mostra"],
+ "gancio": "Commedia di Natale in dialetto",
+ "titolo_seo": "Gelindo ad Alessandria {anno}: date, teatro e storia",
+ "meta_seo": "{quando}: la Divota Cumedia dei frati al Teatro San Francesco. Date e orari delle recite, la storia di Gelindo e la pecorella vera sul palco.",
+ "titolo": "Il Gelindo dei frati di Alessandria: una tradizione dal 1924",
+ "quando_torna": "Il Gelindo dei frati va in scena ogni anno nel periodo di Natale, al Teatro San Francesco. In cima alla pagina trovi le date dell'ultima edizione annunciata.",
+ "paragrafi": [
+  "La prima recita al Teatro San Francesco è del Natale 1924. L'idea fu di padre Giacinto, un frate cappuccino che cercava uno spettacolo per i ragazzi dell'associazione, rimasta a corto di attori. Da allora la Divota Cumedia è un appuntamento fisso del Natale in città.",
+  "Gelindo è un pastore testone e dal cuore d'oro. Deve partire per il censimento, lascia casa sua in riva al Tanaro e si ritrova dalle parti di Betlemme, dove aiuta Giuseppe e Maria a trovare un riparo. È lui il primo a fare visita a Gesù Bambino.",
+  "I pastori parlano in dialetto alessandrino e fanno ridere, poi arrivano i momenti seri: la Natività, i Re Magi, il saluto al Bambino. In scena ci sono attori dilettanti, e gli angeli li fanno i bambini."
+ ],
+ "voci_titolo": "Chi c'è sul palco",
+ "voci": [
+  ["Gelindo", "il pastore che vende formaggi, burbero e generoso."],
+  ["Narciso", "il figlio, il primo a capire il messaggio degli angeli."],
+  ["Medoro", "il braccio destro di Gelindo: sembra tonto, ma arriva sempre dove vuole."],
+  ["Tirsi", "il garzone giovane. Gli dicono di restare a casa e lui segue gli altri di nascosto."],
+  ["Mafé", "il garzone vecchio e brontolone, che alla capanna non ci va."],
+  ["La bécia", "la pecorella portata in dono al Bambino. È viva, scorrazza per il palco e per scherzo la chiamano la migliore attrice della compagnia."]
+ ],
+ "fonti": [
+  ["Wikipedia, Il Gelindo dei frati di Alessandria", "https://it.wikipedia.org/wiki/Il_Gelindo_dei_frati_di_Alessandria"]
+ ]
+}

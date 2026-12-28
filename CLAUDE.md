@@ -4947,6 +4947,16 @@ tiene quello che non scade e resta anche a edizione conclusa.
   si sceglie e il log lo dice.
 - **Nel file non ci vanno date ne' programma**: scadrebbero. E una leggenda si scrive
   come leggenda, con le fonti in fondo.
+- **`gancio`** e' l'etichetta sotto il titolo (vince su `richiami()`, che sotto la Lachera
+  scriveva «Burattini»); accanto c'e' «Leggi la storia», perche' la storia comincia tre
+  schermate piu' giu'. Una scheda con la storia **va sempre in indice**, anche se la riga
+  del foglio e' corta.
+- **Gelindo** ha in piu' una pagina fissa, `/eventi/gelindo.html` (`spec_gelindo`): racconto
+  da leggere ai bambini scritto da noi (non copiare quelli in rete), modi di dire, origini e
+  gli spettacoli presi dal foglio. Sempre in indice; fuori stagione dice che si recita a
+  Natale. Sta in `eventi/` perche' la run pubblica quella cartella per intero: nella radice
+  andrebbe aggiunta al workflow. La linkano le schede col nome Gelindo, `/natale.html` e
+  `/befana.html` (`porta_gelindo`).
 - Prova: sezione 9 di `scripts/prova_riaggancio.py`.
 
 ##### Il buco che le aveva lasciate passare: `segnala_doppioni_registro()`
