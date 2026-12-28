@@ -1940,6 +1940,12 @@ def merita_indice(e):
     # Carru' restava fuori per 10 caratteri di descrizione.
     if e_mercatino_natale(e):
         return True
+    # Una scheda con la storia (contenuti/storie-eventi/) il testo ce l'ha, anche se
+    # la riga del foglio e' corta: il Gelindo di Alessandria restava fuori per 40
+    # caratteri di descrizione (28/12/2026).
+    if e.get('slug') in storie_eventi() or any(_e_la_festa(e, st)
+                                               for st in storie_eventi().values()):
+        return True
     # Fuori dalle sagre serve tutto: un nome che si cerca E il testo per
     # riempire la pagina. Uno dei due da solo non basta.
     descr = len((e.get('descr') or '').strip())
@@ -1956,7 +1962,7 @@ def merita_indice(e):
 # Slug che una pagina evento non puo' prendersi: /eventi/oggi.html e
 # /eventi/weekend.html stanno nella stessa cartella, e una sagra che si
 # chiamasse "Oggi" sovrascriverebbe la pagina di intenzione senza un errore.
-SLUG_RISERVATI = {'oggi', 'weekend'}
+SLUG_RISERVATI = {'oggi', 'weekend', 'gelindo'}
 
 
 # Il numero di edizione esiste anche in numeri romani ("XXVII Sagra delle Trofie
@@ -3210,6 +3216,8 @@ def _e_la_festa(e, storia):
     if _key(e.get('citta')) != _key(storia['citta']):
         return False
     d = e.get('d_start')
+    if isinstance(d, str):   # il record del registro ha la data in testo
+        d = datetime.date.fromisoformat(d)
     if storia.get('mesi') and (not d or d.month not in storia['mesi']):
         return False
     nome = f"-{slugify(e.get('nome') or '')}-"
@@ -3250,6 +3258,34 @@ def blocco_storia(slug):
     return (f'<section class="ev-storia" id="storia" aria-labelledby="ev-storia-t">'
             f'<h2 id="ev-storia-t">{esc(st["titolo"])}</h2>'
             f'{par("paragrafi")}{voci}{par("coda")}{torna}{fonti}</section>')
+
+
+GELINDO_HREF = "/eventi/gelindo.html"
+GELINDO_RE = re.compile(r"\bgelindo\b", re.I)
+
+
+def e_gelindo(e):
+    """Uno spettacolo di Gelindo: il nome, e nelle settimane di Natale (d'estate
+    «Gelindo» e' il nome di una persona o di un locale)."""
+    d = e.get('d_start')
+    if isinstance(d, str):
+        d = datetime.date.fromisoformat(d)
+    return bool(GELINDO_RE.search(e.get('nome') or '')) and bool(d) and d.month in (11, 12, 1)
+
+
+def porta_gelindo(e=None):
+    """Il rimando a /eventi/gelindo.html: sulle schede dei Gelindo (`e`), e senza
+    argomento sulle pagine di Natale e della Befana."""
+    if e is None:
+        return ('<h2 id="gelindo">Conoscete Gelindo?</h2><p>È il pastore del presepe '
+                'piemontese, quello che parte per Betlemme e continua a tornare indietro. '
+                f'<a href="{GELINDO_HREF}">La sua storia da leggere ai bambini, e dove '
+                'vederlo a teatro</a>.</p>')
+    if not e_gelindo(e):
+        return ''
+    # Niente «prima di andarci»: la scheda resta online anche a recita finita.
+    return ('<p class="ev-porta"><strong>Chi è Gelindo?</strong> '
+            f'<a href="{GELINDO_HREF}">La storia da leggere ai bambini, e dove vederlo</a>.</p>')
 
 
 def candidati_edizione(e, reg, presi):
@@ -3766,6 +3802,10 @@ PAGINA_CSS = """
    a chi arriva dalla ricerca di essere nel posto giusto. */
 .ev-gancio{margin:6px 0 0;font-size:.95rem;font-weight:600;letter-spacing:.01em;
   opacity:.92}
+.ev-gancio a{display:block;width:fit-content;padding:4px 0;text-decoration:underline;
+  text-underline-offset:3px}
+.ev-porta{margin:22px 0;padding:14px 16px;border:1px solid rgba(45,74,92,.16);
+  border-radius:16px;line-height:1.6}
 /* ── La barra delle azioni, e solo sul telefono ─────────────────────────
    PERCHE' ESISTE, e il conto e' misurato il 28/08/2026 a 412px su una scheda
    viva, non stimato. .ev-actions - "Aggiungi al calendario" e "Come arrivare",
@@ -5867,8 +5907,14 @@ def render_pagina(rec, css, nav, foot, oggi, orfano=False, vicini=(), hub=None):
     # della descrizione: nella descrizione del foglio "fuochi d'artificio" sta
     # scritto "spettacolo pirotecnico" a metà del sesto rigo, e chi arriva dalla
     # ricerca deve vedere subito che è finito nel posto giusto.
-    gancio_html = (f'\n    <p class="ev-gancio">{esc(elenco_it(attrazioni).capitalize())}</p>'
-                   if attrazioni else '')
+    # Dove c'e' la storia l'etichetta la scrive lei ("Burattini" sotto il Carnevale di
+    # Rocca Grimalda diceva la cosa meno importante), e porta alla storia, che
+    # altrimenti comincia tre schermate piu' giu' (28/12/2026).
+    con_storia = {} if ritirata else storie_eventi().get(rec['slug']) or {}
+    etichetta = esc(con_storia.get('gancio') or elenco_it(attrazioni).capitalize())
+    if con_storia:
+        etichetta += '<a href="#storia">Leggi la storia</a>'
+    gancio_html = f'\n    <p class="ev-gancio">{etichetta}</p>' if etichetta else ''
     # GINETTO NELL'INTESTAZIONE (06/11/2026, Patrick: «questo riquadro in fondo agli
     # eventi... perche' non in alto?»). Una riga, non un riquadro, sotto quando e dove:
     # la scheda ha gia' dato orario e posto, quindi chiedere qui non toglie niente a chi
@@ -6134,7 +6180,7 @@ def render_pagina(rec, css, nav, foot, oggi, orfano=False, vicini=(), hub=None):
         corpo = corpo_descrizione(descr_txt)
     famiglie = (blocco_famiglie(rec, vicini, oggi, hub=hub)
                 if vicini and not ritirata else '')
-    storia = '' if ritirata else blocco_storia(rec['slug'])
+    storia = '' if ritirata else blocco_storia(rec['slug']) + porta_gelindo(e)
     consiglio = '' if ritirata else blocco_daop(e)
     # "Consigliato DAOP" nel foglio e' gia' un giudizio, dato riga per riga:
     # tenerlo dentro il database e non mostrarlo era buttarlo via.
@@ -10347,6 +10393,7 @@ def spec_natale(st, events, oggi, altre):
                          and e['d_start'] <= d2 and e['d_end'] >= d1], st.chiave),
             oggi)
     corpo += _lunghi_fuori_tema(finestra, st.chiave, oggi, "Natale")
+    corpo += porta_gelindo()
     corpo += _dopo_stagione(st.nome)
     return _stagione_out(st, oggi, finestra, titolo, descr,
                          f"Natale {anno} con i bambini", sotto, corpo,
@@ -11062,6 +11109,7 @@ def spec_befana(st, events, oggi, altre):
         ("La Befana in anticipo", "Le feste della Befana che si fanno prima del 5"),
         ("Presepi e appuntamenti di Natale", "Gli altri eventi fra il 2 e il 6 gennaio"),
         solo_festa=True)
+    corpo += porta_gelindo()
     corpo += _dopo_stagione("la Befana")
     return _stagione_out(st, oggi, finestra, titolo, descr,
                          f"Cosa fare per la Befana {anno}", sotto, corpo,
@@ -11809,6 +11857,121 @@ def link_landing(oggi=None):
     return voci
 
 
+def spec_gelindo(events, oggi):
+    """/eventi/gelindo.html — chi e' Gelindo, la storia da leggere ai bambini e dove
+    vederlo (28/12/2026, Patrick: «dovresti mettere una pagina sulla storia di Gelindo»).
+
+    Una pagina FISSA, non una stagionale: la storia vale tutto l'anno e resta sempre in
+    indice; a cambiare da solo e' l'elenco degli spettacoli, che viene dal foglio e fuori
+    stagione lo dice. Sta in /eventi/ e non nella radice perche' la run notturna
+    pubblica quella cartella per intero: nella radice andrebbe aggiunta a mano
+    all'elenco del workflow, che dal cloud non si tocca (vedi ferragosto.html).
+
+    IL RACCONTO E' SCRITTO DA NOI sulla trama tradizionale: non copiare quelli in rete."""
+    url = f"{SITE_URL}{GELINDO_HREF}"
+    titolo = "Gelindo: la storia del pastore del Natale piemontese | DAOP"
+    descr = trunc("Chi è Gelindo, il pastore del presepe piemontese: la storia da leggere ai "
+                  "bambini, perché si dice «Gelindo ritorna» e dove vederlo a teatro.", 152)
+    recite = sorted((e for e in events if e_gelindo(e) and e['d_end'] >= oggi),
+                    key=lambda e: (e['d_start'], e.get('citta') or ''))
+
+    corpo = (
+        '<p>Gelindo è il pastore del presepe piemontese, quello con <strong>l\'agnellino '
+        'sulle spalle</strong>. È testone, brontola per tutto e ha il cuore d\'oro. Secondo '
+        'la tradizione è stato il <strong>primo ad arrivare alla capanna</strong> di Gesù '
+        'Bambino. A Natale la sua storia si recita ancora a teatro, un po\' per pregare e un '
+        'po\' per ridere.</p>'
+        '<div class="lan-dopo"><a href="#storia">Leggi la storia</a>'
+        '<a href="#dove">Dove vederlo</a></div>')
+    corpo += (
+        '<section class="ev-storia" id="storia"><h2>La storia di Gelindo da leggere ai bambini</h2>'
+        '<p>C\'era una volta, nel Monferrato, un pastore che si chiamava Gelindo. Aveva le '
+        'scarpe grosse, una moglie di nome Alinda e una pecora a cui raccontava tutto.</p>'
+        '<p>Un giorno arrivò un ordine dell\'imperatore: «Tutti in viaggio! Vi dobbiamo '
+        'contare, uno per uno!». Gelindo sbuffò, si mise l\'agnellino sulle spalle, salutò '
+        'e partì.</p>'
+        '<p>Fece dieci passi e si fermò. «E se non chiudono la porta?». Tornò indietro. '
+        '«Alinda, chiudi la porta!». «Sì, Gelindo».</p>'
+        '<p>Fece venti passi e si fermò. «E se si mangiano le galline?». Tornò indietro. '
+        '«Alinda, le galline non si toccano!». «Sì, Gelindo».</p>'
+        '<p>Fece trenta passi e… indovinate? Tornò indietro. Alinda era già sulla porta, con le '
+        'mani sui fianchi. «Gelindo, <strong>vai</strong>!».</p>'
+        '<p>E questa volta andò. Cammina cammina, tra boschi e colline, arrivò dalle parti di '
+        'Betlemme senza nemmeno sapere come. Era buio e faceva freddo. Sulla strada '
+        'incontrò un uomo e una donna stanchissimi: si chiamavano Giuseppe e Maria, e nessuno '
+        'aveva un letto per loro.</p>'
+        '<p>«Vi porterei a casa mia», disse Gelindo, «ma sta in Monferrato, è un po\' lontana. '
+        'Però laggiù ho visto una capanna. Venite, vi faccio strada».</p>'
+        '<p>Quella notte il cielo si riempì di luce e gli angeli cantarono. Gelindo capì che era '
+        'successa una cosa grande. Chiamò tutti, prese quello che aveva, formaggio e lana, e '
+        'corse alla capanna. Arrivò per primo.</p>'
+        '<p>Dentro c\'era un bambino piccolo piccolo. Gelindo, che aveva sempre qualcosa da '
+        'dire, per una volta restò zitto. Si tolse il cappello e gli mise vicino l\'agnellino, '
+        'perché stesse al caldo.</p>'
+        '<p>Poi si avviò verso casa. Fece dieci passi, si fermò… e tornò indietro. Ma solo per '
+        'guardarlo ancora una volta.</p>'
+        '<p class="ev-storia-f">Racconto di DAOP sulla trama della tradizione. Le versioni '
+        'recitate cambiano da un paese all\'altro.</p></section>')
+    corpo += '<h2 id="dove">Dove vedere Gelindo con i bambini</h2>'
+    if recite:
+        corpo += _landing_sezione("Gli spettacoli in programma", None, recite, oggi)
+    else:
+        corpo += ('<p>Adesso non ci sono spettacoli in agenda: Gelindo si recita nel periodo di '
+                  'Natale. Le date nuove compaiono qui appena le compagnie le annunciano.</p>')
+    corpo += (
+        '<p>La recita più famosa è quella dei <strong>frati di Alessandria</strong>: dal Natale '
+        'del 1924 la <a href="/eventi/gelindo-la-divota-cumedia-alessandria.html">Divota Cumedia</a> '
+        'va in scena al Teatro San Francesco. I pastori parlano in dialetto alessandrino, gli '
+        'angeli li fanno i bambini e sul palco c\'è una pecorella vera, che fa un po\' quello '
+        'che vuole.</p>'
+        '<p>Se i vostri figli non sanno il dialetto, leggete la storia prima di uscire: '
+        'conoscendo la trama si ride lo stesso.</p>'
+        '<h2 id="gelindo-ritorna">Perché si dice «Gelindo ritorna»?</h2>'
+        '<p>In Piemonte si dice a chi non parte mai davvero: saluta, esce e dopo un minuto è di '
+        'nuovo lì, perché ha dimenticato qualcosa o deve fare l\'ultima raccomandazione. '
+        'Proprio come lui.</p>'
+        '<h2 id="presepe">La statuina da mettere per prima</h2>'
+        '<p>Nel presepe Gelindo ha l\'agnello in spalla o in braccio, e per tradizione è la '
+        '<strong>prima statuina</strong> che si mette, vicino alla capanna. Con i bambini può '
+        'diventare un gioco: ogni sera Gelindo fa un passo avanti, e ogni tanto qualcuno lo fa '
+        'tornare indietro.</p>'
+        '<h2 id="origini">Da dove viene la Divota Cumedia</h2>'
+        '<p>«Divota» perché racconta la nascita di Gesù, «cumedia» perché i pastori fanno '
+        'ridere. È nata nel Monferrato e secondo gli studiosi è stata scritta per la prima volta '
+        'nel <strong>Seicento</strong>. Fino alla prima metà del Novecento si recitava un po\' '
+        'ovunque, nelle parrocchie e nelle stalle delle cascine. Nel 1896 Rodolfo Renier ne '
+        'pubblicò il testo, confrontando due versioni popolari dell\'Ottocento, una alessandrina '
+        'e una monferrina. Nel 2001 Roberto Leydi le ha dedicato il libro «Gelindo ritorna», con '
+        'una nota di Umberto Eco.</p>')
+    fonti = (("Storie Piemontesi", "https://www.storiepiemontesi.it/storie-piemontesi-gelindo-il-pastore-monferrino-che-per-primo-arrivo-alla-capanna-di-gesu/"),
+             ("Gran Monferrato", "https://www.granmonferrato.it/la-storia-di-gelindo-il-pastore-monferrino/"),
+             ("Folklore in Piemonte", "https://www.folkloreinpiemonte.it/gelindo-ritorna-storia-di-natale/"),
+             ("Wikipedia", "https://it.wikipedia.org/wiki/Gelindo"))
+    corpo += ('<p class="ev-storia-f">Fonti: '
+              + ", ".join(f'<a href="{esc(u)}" target="_blank" rel="noopener">{esc(n)}</a>'
+                          for n, u in fonti) + '.</p>')
+    corpo += ('<div class="lan-dopo"><a href="/befana.html">Cosa fare per la Befana</a>'
+              '<a href="/natale.html">Natale con i bambini</a></div>'
+              if oggi.month == 1 else
+              '<div class="lan-dopo"><a href="/natale.html">Natale con i bambini</a>'
+              '<a href="/eventi.html">I prossimi eventi</a></div>')
+    grafo = json.loads(_grafo_landing(url, titolo, descr, recite, "Gli spettacoli di Gelindo",
+                                      "Gelindo", oggi))
+    grafo["@graph"].append({
+        "@type": "Article", "headline": "Gelindo, il pastore del Natale piemontese",
+        "description": descr, "inLanguage": "it-IT", "mainEntityOfPage": {"@id": url},
+        "image": ANTEPRIMA_IMG, "datePublished": "2026-12-28", "dateModified": oggi.isoformat(),
+        "author": {"@id": ORG_ID}, "publisher": {"@id": ORG_ID}})
+    return {
+        'path': GELINDO_HREF.lstrip('/'), 'url': url, 'titolo': titolo, 'descr': descr,
+        'h1': "Gelindo, il pastore del Natale piemontese",
+        'sotto': "La storia da leggere ai bambini e dove vederlo a teatro",
+        'crumb': "Gelindo", 'corpo': corpo, 'robots': "index, follow",
+        'jsonld': json.dumps(grafo, ensure_ascii=False, indent=2),
+        'agg_in_cima': True, 'eventi': len(recite),
+    }
+
+
 def scrivi_landing(events, hub, storico, oggi):
     """Genera le pagine di intenzione. Restituisce {path: lastmod} per la
     sitemap, gia' senza quelle finite in noindex."""
@@ -11818,7 +11981,8 @@ def scrivi_landing(events, hub, storico, oggi):
         print(f"[genera_eventi] pagine di intenzione saltate: {err}")
         return {}
     altre = link_landing(oggi)
-    specs = [spec_oggi(events, oggi, altre), spec_weekend(events, oggi, altre)]
+    specs = [spec_oggi(events, oggi, altre), spec_weekend(events, oggi, altre),
+             spec_gelindo(events, oggi)]
     # Tutte le stagionali, dalla tabella. Girano SEMPRE, anche fuori stagione:
     # la pagina deve esistere mesi prima per invecchiare (sotto MIN_LANDING resta
     # in noindex e fuori sitemap da sola). E' il rimpianto scritto su

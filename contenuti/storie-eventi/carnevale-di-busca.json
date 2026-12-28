@@ -3,6 +3,7 @@
  "mesi": [1, 2, 3],
  "nome_con": ["carnevale-di-busca", "carnevale-busca", "carleve-d-busca", "carnevale-storico-di-busca"],
  "nome_senza": ["laboratorio", "biblioteca", "oratori", "oratorio", "merenda", "pranzo", "cena", "veglione", "aspettando", "pomeriggio", "serata"],
+ "gancio": "Carnevale storico con Micon e Miconëtta",
  "titolo_seo": "Carnevale di Busca {anno}: sfilata, programma e storia",
  "meta_seo": "{quando}: il Carlevé 'd Busca con Micon e Miconëtta. Data della sfilata dei carri, cosa c'è per i bambini e la leggenda del pane.",
  "titolo": "Il Carnevale di Busca: Micon, Miconëtta e la leggenda del pane",

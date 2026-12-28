@@ -267,6 +267,20 @@ for s_, st in g.storie_eventi().items():
     altre = [x for x, r in vero.items() if x != s_ and r.get('d_start') and g._e_la_festa(
         dict(r, d_start=datetime.date.fromisoformat(r['d_start'])), st)]
     ok(not altre, f"nel registro vero nessun altro evento passa per {s_}", str(altre[:3]))
+# Gelindo: scheda corta ma con la storia, quindi in indice; e la pagina fissa.
+GEL = "gelindo-la-divota-cumedia-alessandria"
+if GEL in vero:
+    ok(g.merita_indice(dict(vero[GEL], slug=GEL)), "il Gelindo di Alessandria va in Google")
+ok(g.e_gelindo(ev("Gelindo ritorna", "Asti", "20/12/2027")), "un Gelindo di dicembre si riconosce")
+ok(not g.e_gelindo(ev("Cena da Gelindo", "Asti", "20/07/2027")), "un Gelindo di luglio no")
+for quando, righe in ((datetime.date(2027, 1, 2), [dict(ev("Gelindo", "Alessandria", "09/01/2027"),
+                                                      d_end=datetime.date(2027, 1, 9), prov="AL",
+                                                      categoria="Teatro")]),
+                      (datetime.date(2027, 6, 1), [])):
+    sp = g.spec_gelindo(righe, quando)
+    ok(sp["robots"].startswith("index") and sp["eventi"] == len(righe)
+       and ("non ci sono spettacoli" in sp["corpo"]) == (not righe),
+       f"la pagina di Gelindo regge il {quando}")
 nuova = "Carlevé 'd Mondvì 2027"
 _m, ria, _a = g._migliori_e_riagganci([ev(nuova, "Mondovì", "07/02/2027")], {})
 ok([v for _s, v, _n, _v in ria] == ["carnevale-di-mondovi"], "la prima riga nasce gia' all'indirizzo giusto", str(ria))
