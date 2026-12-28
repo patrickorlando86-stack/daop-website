@@ -1,0 +1,81 @@
+{
+ "comune": "Gavi",
+ "prov": "AL",
+ "creata": "2026-12-28",
+ "titolo_seo": "Leggende di Gavi: Gavina e il cappello del diavolo | DAOP",
+ "meta": "La principessa Gavina, il cappello del diavolo e i sette pulcini d'oro: le leggende di Gavi da leggere ai bambini, e i posti da cercare in paese.",
+ "h1": "Le leggende di Gavi",
+ "sotto": "La principessa Gavina, il cappello del diavolo e i sette pulcini d'oro",
+ "crumb": "Leggende",
+ "porta_titolo": "Lo sapevate che a Gavi il diavolo ha perso il cappello?",
+ "porta_link": "Le leggende di Gavi da leggere ai bambini",
+ "bottoni": [["gavina", "La principessa Gavina"], ["cappello-del-diavolo", "Il cappello del diavolo"], ["da-cercare", "Da cercare in paese"]],
+ "intro": [
+  "A Gavi una principessa scappata di casa avrebbe dato il nome al paese, e il diavolo ci ha lasciato il cappello dopo una gran testata. Sono leggende che si tramandano da generazioni. Qui le trovate scritte per leggerle ai bambini, e sotto ci sono le cose da cercare quando ci andate."
+ ],
+ "sezioni": [
+  {
+   "id": "gavina",
+   "titolo": "La principessa Gavina",
+   "paragrafi": [
+    "C'era una volta, alla corte del re dei Franchi, una principessa di nome Gavina. Il re aveva già deciso con chi doveva sposarsi. Lei però era innamorata di un altro, e di carattere non era una che stava zitta.",
+    "Una sera fece i bagagli, si mise d'accordo con lo stalliere e scappò insieme a lui. Passarono le Alpi e viaggiarono a lungo, finché arrivarono in una valle piena di colline. In cima a un'altura c'erano delle vecchie mura, e sotto un paesino che non aveva nemmeno un nome.",
+    "«Qui», disse Gavina. E non si mosse più.",
+    "I cavalieri del re la cercarono dappertutto e alla fine la trovarono. Ma Gavina aveva una zia, Amalasunta, che sapeva parlare ai re. Tanto disse e tanto fece che il padre perdonò la figlia. Le vecchie mura diventarono un castello, e il paese prese il nome della sua principessa: Gavi."
+   ]
+  },
+  {
+   "titolo_piccolo": "Che cosa c'è di vero?",
+   "paragrafi": [
+    "Se Gavina sia esistita, nessuno lo sa. C'è chi la chiama Gavia, e le versioni non vanno d'accordo: in una l'innamorato scappa con i soldi, in un'altra è il Papa a mettere pace.",
+    "Il nome di Gavi, invece, si legge in un documento dell'anno **972**. E la via più vecchia del borgo si chiama **Monserito**: forse viene da «mon chéri», che in francese vuol dire «mio caro»."
+   ]
+  },
+  {
+   "id": "cappello-del-diavolo",
+   "titolo": "Il cappello del diavolo",
+   "paragrafi": [
+    "Una notte un uomo di Gavi fece un patto con il diavolo. In cambio della sua anima voleva un tesoro e una chiesa, costruita tutta in una notte sola. Il diavolo si mise subito al lavoro: martellate, scintille, pietre che volavano.",
+    "L'uomo guardò quel gran fuoco e si pentì. Saltò sul cavallo e scappò. Quando non ce la fece più si fermò a riposare, ma il cavallo tirò dritto fino in paese e si mise a grattare con lo zoccolo davanti alla porta del sacrestano.",
+    "Il sacrestano si svegliò, vide una luce in lontananza e pensò: «È già mattina!». Invece era il fuoco del diavolo. Corse a suonare la campana in piena notte.",
+    "Al primo rintocco il diavolo dovette scappare. Mancava solo il campanile! Era così arrabbiato che picchiò una testata tremenda contro la roccia e sprofondò dentro la montagna. Sulla pietra restarono il segno del cappello e quello di un orecchio.",
+    "Sotto la montagna restò anche il tesoro: un barile di monete d'oro e una **chioccia con sette pulcini**, d'oro pure loro. Chi passava di lì al buio giurava di sentire le monete tintinnare e la chioccia chiamare i piccoli."
+   ],
+   "nota": "Racconti di DAOP sulle leggende del posto. Le versioni sono tante: in una al posto del cavallo c'è un gallo, in un'altra il diavolo litiga con un angelo su un sentiero troppo stretto e lancia il cappello dall'altra parte della valle."
+  },
+  {
+   "titolo_piccolo": "La roccia è saltata in aria davvero",
+   "paragrafi": [
+    "I due segni c'erano, sulla parete lungo il torrente Lemme, sulla strada fra Gavi e Francavilla. Nel **1966** la strada andava allargata e la roccia fu fatta saltare con la dinamite. Un fotografo del paese la fotografò pochi minuti prima.",
+    "Qualcuno protestò, il sasso fu ripescato vicino al torrente e rimesso nel muro. Oggi i segni non si vedono più, ma c'è una targa in dialetto che racconta la storia."
+   ]
+  },
+  {
+   "titolo_piccolo": "Perché proprio sette pulcini?",
+   "paragrafi": [
+    "Galline d'oro nascoste sottoterra ce ne sono nelle leggende di mezza Italia. La più famosa però esiste davvero: è nel tesoro del Duomo di Monza, è legata alla regina Teodolinda e intorno ha sette pulcini. Come a Gavi."
+   ]
+  },
+  {
+   "id": "da-cercare",
+   "titolo": "Da cercare a Gavi con i bambini",
+   "voci": [
+    ["Il rosone sbagliato", "è la finestra rotonda sulla facciata della chiesa di San Giacomo, e non è un cerchio perfetto. Trovate lo spigolo: guardandola, è a sinistra. La leggenda dice che il diavolo si ferma solo dove può girare in tondo per sempre, così i costruttori gli hanno rotto il cerchio."],
+    ["Il campanile che non c'è", "la stessa chiesa non ha un campanile a fianco: le campane stanno nella torretta sopra il tetto. Chissà chi non ha fatto in tempo a finire."],
+    ["Il Portino", "è l'unica porta rimasta delle mura che una volta giravano intorno al paese."],
+    ["Il Forte", "sta dove c'era il castello. L'hanno costruito i genovesi tra il Cinquecento e il Seicento, e si visita."],
+    ["La targa del diavolo", "è in alto sul muraglione della strada per Francavilla, in curva. Cercatela dall'auto, chi non guida: a piedi lì è pericoloso."],
+    ["La vecchia Pieve sul Lemme", "è la chiesa di fronte alla roccia. È abbandonata, quindi si guarda solo da fuori."]
+   ]
+  }
+ ],
+ "eventi_titolo": "Che cosa c'è a Gavi nei prossimi giorni",
+ "fonti": [
+  ["Chieketé, Il cappello del diavolo", "https://www.chiekete.eu/2025/11/17/il-cappello-del-diavolo-2/"],
+  ["Gavi Wine Land", "https://gaviwineland.wixsite.com/website-2/post/il-cappello-del-diavolo-gavi"],
+  ["Il Piccolo", "https://www.ilpiccolo.net/2021/10/12/terre-magiche-il-turismo-tra-storia-e-leggenda"],
+  ["Mediterranea Online", "https://www.mediterraneaonline.eu/2016/10/14/il-gavi-il-suo-territorio-e-le-sue-leggende/"],
+  ["FAI, Pieve di Santa Maria sul Lemme", "https://fondoambiente.it/luoghi/pieve-di-santa-maria-sul-lemme"],
+  ["Wikipedia, Gavi", "https://it.wikipedia.org/wiki/Gavi"]
+ ]
+}

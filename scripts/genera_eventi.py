@@ -2006,7 +2006,7 @@ def _slug_evento(nome_grezzo, citta_grezza):
     if citta and citta not in base:
         base = f"{base}-{citta}"
     base = base.strip('-')[:80].strip('-') or 'evento'
-    return f"{base}-evento" if base in SLUG_RISERVATI else base
+    return f"{base}-evento" if base in SLUG_RISERVATI or base in racconti() else base
 
 
 def pagina_url(e):
@@ -3267,6 +3267,47 @@ def blocco_storia(slug):
             f'{par("paragrafi")}{voci}{par("coda")}{torna}{fonti}</section>')
 
 
+# ---------------------------------------------------------------------------
+# LE LEGGENDE DI UN PAESE (28/12/2026) — contenuti/racconti/<slug>.json
+#
+# Patrick: «e su Gavi le leggende di Gavina e del diavolo?», e subito dopo «sto
+# scrivendo il libro, magari possiamo introdurre cose curiose che troviamo nello
+# scrivere». Ogni volume di Ginetto lascia dietro ricerche che valgono una pagina:
+# un file = una pagina, /eventi/<nome del file>.html, sotto la pagina del comune.
+# La linkano da sole la pagina del comune e le schede dei suoi eventi. Testi nostri,
+# leggende dette come leggende, fonti in fondo; la trama dei libri NON ci va.
+# Nel testo **cosi'** diventa grassetto, il resto e' testo semplice.
+# ---------------------------------------------------------------------------
+RACCONTI_DIR = os.path.join(ROOT, "contenuti", "racconti")
+
+
+@functools.lru_cache(maxsize=None)
+def racconti():
+    """{slug: racconto}. Un file rotto si dice e si salta."""
+    out = {}
+    for path in sorted(glob.glob(os.path.join(RACCONTI_DIR, "*.json"))):
+        slug = os.path.splitext(os.path.basename(path))[0]
+        try:
+            with open(path, encoding="utf-8") as fh:
+                ra = json.load(fh)
+            if not all(ra[k] for k in ("comune", "prov", "creata", "titolo_seo", "meta", "h1",
+                                       "sotto", "crumb", "porta_titolo", "porta_link",
+                                       "intro", "sezioni")):
+                raise ValueError("campi vuoti")
+            out[slug] = ra
+        except (OSError, ValueError, KeyError, TypeError) as err:
+            print(f"[genera_eventi] ATTENZIONE racconto illeggibile {slug}.json: {err}")
+    return out
+
+
+def porta_racconto(citta):
+    """Il rimando alle leggende del paese, '' se non ne ha."""
+    return ''.join(
+        f'<p class="ev-porta"><strong>{esc(ra["porta_titolo"])}</strong> '
+        f'<a href="/eventi/{slug}.html">{esc(ra["porta_link"])}</a>.</p>'
+        for slug, ra in racconti().items() if _key(ra['comune']) == _key(citta))
+
+
 GELINDO_HREF = "/eventi/gelindo.html"
 GELINDO_RE = re.compile(r"\bgelindo\b", re.I)
 
@@ -3736,6 +3777,7 @@ PAGINA_CSS = """
 /* La storia di una festa che torna (contenuti/storie-eventi/). */
 .ev-storia{margin:34px 0;padding:0;line-height:1.7}
 .ev-storia>h2{font-size:1.3rem;margin:0 0 12px;color:var(--navy,#2d4a5c)}
+.ev-storia>*+h2{margin-top:32px}
 .ev-storia h3{font-size:1.02rem;margin:20px 0 8px;color:var(--navy,#2d4a5c)}
 .ev-storia p{margin:0 0 12px}
 .ev-storia ul{margin:0 0 14px;padding-left:20px}
@@ -6187,7 +6229,8 @@ def render_pagina(rec, css, nav, foot, oggi, orfano=False, vicini=(), hub=None):
         corpo = corpo_descrizione(descr_txt)
     famiglie = (blocco_famiglie(rec, vicini, oggi, hub=hub)
                 if vicini and not ritirata else '')
-    storia = '' if ritirata else blocco_storia(rec['slug']) + porta_gelindo(e)
+    storia = '' if ritirata else (blocco_storia(rec['slug']) + porta_gelindo(e)
+                                 + porta_racconto(citta))
     consiglio = '' if ritirata else blocco_daop(e)
     # "Consigliato DAOP" nel foglio e' gia' un giudizio, dato riga per riga:
     # tenerlo dentro il database e non mostrarlo era buttarlo via.
@@ -7879,6 +7922,8 @@ def render_comune(dati, css, nav, foot, oggi, vicini=None):
                      + ": i recapiti stanno sulla scheda di ogni evento.</p>")
     if extra:
         blocchi.append(f"<h2>Come funziona{a_citta(citta)}</h2>" + "".join(extra))
+    if porta_racconto(citta):
+        blocchi.append(porta_racconto(citta))
 
     altri = [d for k, d in sorted((vicini or {}).items())
              if d['slug'] != dati['slug'] and d['prov'] == dati['prov']][:6]
@@ -11864,6 +11909,59 @@ def link_landing(oggi=None):
     return voci
 
 
+def spec_racconto(slug, events, oggi):
+    """/eventi/<slug>.html — le leggende di un paese (vedi RACCONTI_DIR). Fissa e sempre
+    in indice; di nuovo ogni notte ci sono gli eventi del comune, se ce ne sono."""
+    ra = racconti()[slug]
+    citta, url = ra['comune'], f"{SITE_URL}/eventi/{slug}.html"
+    testo = lambda t: re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", esc(t))
+    corpo = "".join(f"<p>{testo(p)}</p>" for p in ra['intro'])
+    if ra.get('bottoni'):
+        corpo += ('<div class="lan-dopo">' + "".join(
+            f'<a href="#{esc(i)}">{esc(t)}</a>' for i, t in ra['bottoni']) + '</div>')
+    corpo += '<div class="ev-storia">'
+    for sez in ra['sezioni']:
+        ancora = f' id="{esc(sez["id"])}"' if sez.get('id') else ''
+        if sez.get('titolo'):
+            corpo += f'<h2{ancora}>{esc(sez["titolo"])}</h2>'
+        elif sez.get('titolo_piccolo'):
+            corpo += f'<h3{ancora}>{esc(sez["titolo_piccolo"])}</h3>'
+        corpo += "".join(f"<p>{testo(p)}</p>" for p in sez.get('paragrafi') or ())
+        if sez.get('voci'):
+            corpo += '<ul>' + "".join(f"<li><strong>{esc(n)}</strong>: {testo(t)}</li>"
+                                      for n, t in sez['voci']) + '</ul>'
+        if sez.get('nota'):
+            corpo += f'<p class="ev-storia-f">{testo(sez["nota"])}</p>'
+    corpo += '</div>'
+    qui = sorted((e for e in events if _key(e.get('citta')) == _key(citta)
+                  and e['d_end'] >= oggi), key=lambda e: e['d_start'])[:8]
+    corpo += _landing_sezione(ra.get('eventi_titolo') or f"In programma{a_citta(citta)}",
+                              None, qui, oggi)
+    if ra.get('fonti'):
+        corpo += ('<p class="ev-storia-f">Fonti: ' + ", ".join(
+            f'<a href="{esc(u)}" target="_blank" rel="noopener">{esc(n)}</a>'
+            for n, u in ra['fonti']) + '.</p>')
+    comune = f"/eventi/comune/{slugify(citta)}.html"
+    padre = ((comune, citta) if os.path.exists(os.path.join(ROOT, comune.lstrip('/')))
+             else (href_eventi_prov(ra['prov']),
+                   f"Provincia di {PROVINCE_NOMI.get(ra['prov'], ra['prov'])}"))
+    grafo = json.loads(_grafo_landing(url, ra['titolo_seo'], ra['meta'], qui,
+                                      f"Eventi{a_citta(citta)}", ra['crumb'], oggi, padre=padre))
+    grafo["@graph"].append({
+        "@type": "Article", "headline": f"{ra['h1']}: {ra['sotto']}",
+        "description": ra['meta'], "inLanguage": "it-IT", "mainEntityOfPage": {"@id": url},
+        "about": {"@type": "Place", "name": citta}, "image": ANTEPRIMA_IMG,
+        "datePublished": ra['creata'], "dateModified": oggi.isoformat(),
+        "author": {"@id": ORG_ID}, "publisher": {"@id": ORG_ID}})
+    return {
+        'path': f"eventi/{slug}.html", 'url': url, 'titolo': ra['titolo_seo'],
+        'descr': ra['meta'], 'h1': ra['h1'], 'sotto': ra['sotto'], 'crumb': ra['crumb'],
+        'padre': padre, 'corpo': corpo, 'robots': "index, follow", 'prov': ra['prov'],
+        'jsonld': json.dumps(grafo, ensure_ascii=False, indent=2),
+        'agg_in_cima': True, 'eventi': len(qui),
+    }
+
+
 def spec_gelindo(events, oggi):
     """/eventi/gelindo.html — chi e' Gelindo, la storia da leggere ai bambini e dove
     vederlo (28/12/2026, Patrick: «dovresti mettere una pagina sulla storia di Gelindo»).
@@ -11990,6 +12088,7 @@ def scrivi_landing(events, hub, storico, oggi):
     altre = link_landing(oggi)
     specs = [spec_oggi(events, oggi, altre), spec_weekend(events, oggi, altre),
              spec_gelindo(events, oggi)]
+    specs += [spec_racconto(slug, events, oggi) for slug in racconti()]
     # Tutte le stagionali, dalla tabella. Girano SEMPRE, anche fuori stagione:
     # la pagina deve esistere mesi prima per invecchiare (sotto MIN_LANDING resta
     # in noindex e fuori sitemap da sola). E' il rimpianto scritto su
