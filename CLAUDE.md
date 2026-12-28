@@ -4959,6 +4959,20 @@ tiene quello che non scade e resta anche a edizione conclusa.
   `/befana.html` (`porta_gelindo`).
 - Prova: sezione 9 di `scripts/prova_riaggancio.py`.
 
+##### Le leggende di un paese: `contenuti/racconti/<slug>.json` — 28/12/2026
+
+Patrick: «e su Gavi le leggende di Gavina e del diavolo?», e «sto scrivendo il libro,
+magari possiamo introdurre cose curiose che troviamo nello scrivere». Un file = una pagina
+fissa `/eventi/<nome del file>.html` (`spec_racconto`), sempre in indice, sotto la pagina
+del comune. La linkano da sole la pagina del comune e le schede dei suoi eventi
+(`porta_racconto`); in fondo elenca gli eventi del paese. La prima e' Gavi.
+
+- Racconti **scritti da noi**, leggende dette come leggende, versioni discordanti dichiarate,
+  fonti in fondo. `**cosi'**` fa il grassetto.
+- **La trama dei libri di Ginetto non ci va**: ci va quello che si trova cercando.
+- «Da cercare in paese»: cose che un bambino puo' vedere davvero. Se un posto e' pericoloso o
+  chiuso si scrive (la targa di Gavi sta su una curva della provinciale).
+
 ##### Il buco che le aveva lasciate passare: `segnala_doppioni_registro()`
 
 Chiuso lo stesso giorno, ed erano **due buchi con una cura sola**.

@@ -281,6 +281,17 @@ for quando, righe in ((datetime.date(2027, 1, 2), [dict(ev("Gelindo", "Alessandr
     ok(sp["robots"].startswith("index") and sp["eventi"] == len(righe)
        and ("non ci sono spettacoli" in sp["corpo"]) == (not righe),
        f"la pagina di Gelindo regge il {quando}")
+ok(len(g.racconti()) == len([f for f in os.listdir(g.RACCONTI_DIR) if f.endswith(".json")]),
+   "tutti i racconti dei paesi si leggono")
+for s_, ra in g.racconti().items():
+    sp = g.spec_racconto(s_, [], datetime.date(2027, 6, 1))
+    ok(len(sp["titolo"]) <= g.MAX_TITLE and len(sp["descr"]) <= 155 and "None" not in sp["corpo"],
+       f"la pagina {s_} regge anche senza eventi")
+    ok(s_ not in vero, f"{s_} non copre la scheda di un evento")
+    ok(all(f'id="{i}"' in sp["corpo"] for i, _t in ra.get("bottoni") or ()),
+       f"i bottoni di {s_} portano da qualche parte")
+    ok(s_ in g.porta_racconto(ra["comune"]) and not g.porta_racconto("Nonesiste"),
+       f"{s_} e' linkata dal suo comune")
 ok(g._titolo("Carnevale di Fossano 2027", "Fossano", 2027) == "Carnevale di Fossano 2027 | DAOP",
    "il titolo non ripete il comune")
 ok(g._titolo("Sagra del Raviolo", "Novi Ligure", 2027).startswith("Sagra del Raviolo 2027 a Novi Ligure"),
