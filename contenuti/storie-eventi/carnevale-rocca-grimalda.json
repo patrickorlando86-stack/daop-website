@@ -1,9 +1,25 @@
 {
  "citta": "Rocca Grimalda",
- "mesi": [1, 2, 3],
- "nome_con": ["lachera", "carnevale"],
- "nome_senza": ["bambini", "laboratorio", "sfilata", "mostra", "museo"],
- "titolo": "La storia della Lachera",
+ "mesi": [
+  1,
+  2,
+  3
+ ],
+ "nome_con": [
+  "lachera",
+  "carnevale"
+ ],
+ "nome_senza": [
+  "bambini",
+  "laboratorio",
+  "sfilata",
+  "mostra",
+  "museo",
+  "biblioteca"
+ ],
+ "titolo_seo": "Carnevale di Rocca Grimalda {anno}, la Lachera: programma",
+ "meta_seo": "{quando}: la Lachera, il carnevale storico di Rocca Grimalda. Programma e orari, cosa c'è per i bambini, storia e maschere.",
+ "titolo": "La Lachera di Rocca Grimalda: storia e personaggi",
  "quando_torna": "La Lachera torna ogni anno nel periodo di Carnevale, un sabato e una domenica. Le date cambiano perché Carnevale è mobile: qui sopra trovi sempre quelle dell'ultima edizione annunciata.",
  "paragrafi": [
   "La Lachera è il carnevale storico di Rocca Grimalda: un corteo nuziale in maschera che balla nelle cascine e per le vie del paese. È insieme danza, rito e teatro, e in paese si tramanda di generazione in generazione.",
@@ -12,20 +28,47 @@
  ],
  "voci_titolo": "Chi c'è nel corteo",
  "voci": [
-  ["Lo Sposo e la Sposa", "sono al centro di tutto: il corteo è il loro."],
-  ["I Lachè", "i servitori che danno il nome alla festa, con gli alti copricapi fioriti che ricordano le mitre dei vescovi."],
-  ["I Trapulin", "parenti di Arlecchino: aprono il corteo con gli schiocchi di frusta."],
-  ["Gli Zuavi", "accompagnano il corteo con la spada."],
-  ["Il Bebè", "il diavolo dispettoso con le corna di capra, che disturba le danze."],
-  ["Il Guerriero", "la figura più misteriosa, già presente nelle fotografie di inizio Novecento."]
+  [
+   "Lo Sposo e la Sposa",
+   "sono al centro di tutto: il corteo è il loro."
+  ],
+  [
+   "I Lachè",
+   "i servitori che danno il nome alla festa, con gli alti copricapi fioriti che ricordano le mitre dei vescovi."
+  ],
+  [
+   "I Trapulin",
+   "parenti di Arlecchino: aprono il corteo con gli schiocchi di frusta."
+  ],
+  [
+   "Gli Zuavi",
+   "accompagnano il corteo con la spada."
+  ],
+  [
+   "Il Bebè",
+   "il diavolo dispettoso con le corna di capra, che disturba le danze."
+  ],
+  [
+   "Il Guerriero",
+   "la figura più misteriosa, già presente nelle fotografie di inizio Novecento."
+  ]
  ],
  "coda": [
   "Le danze sono due: la Giga, ballata dagli sposi con i due Lachè, e il Calisun, ballato dalla Sposa con i Lachè. Al sabato il gruppo gira le cascine e balla nelle aie, e chi ospita offre vino e cibo: è la questua. La sera si accende il rogo di Carnevale e si distribuisce lo zemin, la zuppa di ceci della tradizione.",
   "Per saperne di più c'è il Museo della Maschera, in piazza Vittorio Veneto, nato nel 2000 proprio attorno agli studi sulla Lachera."
  ],
  "fonti": [
-  ["Comune di Rocca Grimalda", "https://www.comune.roccagrimalda.al.it/vivere_il_comune/territorio/territorio_1.html"],
-  ["Museo della Maschera", "https://www.museoroccagrimalda.unito.it/lacher_descrizione.htm"],
-  ["Franco Castelli, Isral", "https://www.isral.it/morfologia-e-storia-di-un-carnevale-monferrino-la-lachera-di-rocca-grimalda/"]
+  [
+   "Comune di Rocca Grimalda",
+   "https://www.comune.roccagrimalda.al.it/vivere_il_comune/territorio/territorio_1.html"
+  ],
+  [
+   "Museo della Maschera",
+   "https://www.museoroccagrimalda.unito.it/lacher_descrizione.htm"
+  ],
+  [
+   "Franco Castelli, Isral",
+   "https://www.isral.it/morfologia-e-storia-di-un-carnevale-monferrino-la-lachera-di-rocca-grimalda/"
+  ]
  ]
 }

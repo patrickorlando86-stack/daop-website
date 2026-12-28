@@ -1,0 +1,59 @@
+{
+ "citta": "Valdieri",
+ "mesi": [
+  1,
+  2,
+  3
+ ],
+ "nome_con": [
+  "orso-di-segale",
+  "carnevale-alpino"
+ ],
+ "nome_senza": [
+  "laboratorio",
+  "biblioteca",
+  "mostra",
+  "aspettando"
+ ],
+ "titolo_seo": "Orso di Segale a Valdieri {anno}: programma e storia",
+ "meta_seo": "{quando}: l'Orso di Segale, il Carnevale alpino di Valdieri in Valle Gesso. Programma e orari, cosa c'è per i bambini, storia e personaggi.",
+ "titolo": "L'Orso di Segale di Valdieri: storia e personaggi",
+ "quando_torna": "L'Orso di Segale esce una domenica d'inverno, nel periodo di Carnevale. La data cambia ogni anno: in cima alla pagina trovi quella dell'ultima edizione annunciata.",
+ "paragrafi": [
+  "L'Orso di Segale è il protagonista del Carnevale alpino di Valdieri, in Valle Gesso: un orso coperto da lunghe corde di paglia di segale attorcigliata che corre per le strade del paese.",
+  "La festa viene dai riti contadini d'inverno, diffusi in mezza Europa. Il ciclo dell'orso comincia l'11 novembre, San Martino, quando va in letargo. In passato si diceva che uscisse dalla tana il 2 febbraio per predire quanto sarebbe durato il freddo.",
+  "Con lo spopolamento delle campagne la tradizione si era persa. È tornata negli anni Duemila, grazie anche ai ricordi degli anziani del posto e al lavoro dell'Ecomuseo della Segale."
+ ],
+ "voci_titolo": "I personaggi",
+ "voci": [
+  [
+   "L'Orso",
+   "vestito di paglia di segale, corre per le strade del paese."
+  ],
+  [
+   "Il Domatore",
+   "prova a tenerlo a bada."
+  ],
+  [
+   "I frà e i peroulìer",
+   "i frati e i personaggi rumorosi con il viso sporco di fuliggine."
+  ],
+  [
+   "La Quaresima",
+   "ammansisce l'orso con una danza."
+  ]
+ ],
+ "coda": [
+  "Alla fine l'orso riesce a fuggire, e al suo posto brucia un fantoccio di paglia: l'inverno se ne va."
+ ],
+ "fonti": [
+  [
+   "Parco Alpi Marittime",
+   "https://www.parcoalpimarittime.it/conosci-il-parco/cultura/il-carnevale-dell-orso-di-segale"
+  ],
+  [
+   "Ecomuseo della Segale",
+   "https://www.ecomuseosegale.it/news/4373/8-febbraio-la-domenica-dell-orso-di-segale"
+  ]
+ ]
+}

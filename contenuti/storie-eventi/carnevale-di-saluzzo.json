@@ -1,0 +1,62 @@
+{
+ "citta": "Saluzzo",
+ "mesi": [
+  1,
+  2,
+  3
+ ],
+ "nome_con": [
+  "carnevale-di-saluzzo",
+  "carnevale-saluzzo",
+  "carnevale-citta-di-saluzzo",
+  "carnevale-storico-di-saluzzo"
+ ],
+ "nome_senza": [
+  "laboratorio",
+  "biblioteca",
+  "oratori",
+  "oratorio",
+  "merenda",
+  "pranzo",
+  "cena",
+  "veglione",
+  "aspettando"
+ ],
+ "titolo_seo": "Carnevale di Saluzzo {anno}: carri, programma e storia",
+ "meta_seo": "{quando}: il Carnevale di Saluzzo con la Castellana e Ciaferlin. Date e orari delle sfilate, cosa c'è per i bambini e la storia delle maschere.",
+ "titolo": "Il Carnevale di Saluzzo: storia della Castellana e di Ciaferlin",
+ "quando_torna": "Il Carnevale di Saluzzo torna ogni anno fra gennaio e febbraio: prima l'investitura della Castellana, poi le sfilate, con i carri nella domenica più vicina al martedì grasso. In cima alla pagina trovi le date dell'ultima edizione annunciata.",
+ "paragrafi": [
+  "È uno dei carnevali più longevi del Piemonte: quella del 2026 è stata l'edizione numero 98. Il momento più atteso è la sfilata dei carri di cartapesta.",
+  "Le due maschere della città sono più giovani della festa. La Castellana è nata nei primi anni Cinquanta e ricorda i secoli in cui Saluzzo era la capitale di un marchesato. Ciaferlin è arrivato nel 1957, per portare in corteo un po' di allegria contadina."
+ ],
+ "voci_titolo": "Le maschere",
+ "voci": [
+  [
+   "La Castellana",
+   "rappresenta la signoria di Saluzzo, capitale del Marchesato. Ogni anno riceve l'investitura."
+  ],
+  [
+   "Ciaferlin",
+   "il contadino delle campagne saluzzesi che viene in città: si riconosce dall'ombrello e dalla cavagna, il cesto."
+  ],
+  [
+   "I Ciaferlinòt e le damigelle",
+   "dal 1963 accompagnano la Castellana."
+  ]
+ ],
+ "fonti": [
+  [
+   "IdeaWebTv",
+   "https://www.ideawebtv.it/2025/02/27/carve-o-carleve-la-storia-delle-maschere-cuneesi/"
+  ],
+  [
+   "SiViaggia",
+   "https://siviaggia.it/idee-di-viaggio/carnevale-saluzzo/518626/"
+  ],
+  [
+   "Visit Cuneese",
+   "https://www.visitcuneese.it/dettaglio-comunicato/-/d/al-via-la-stagione-dei-carnevali-2026"
+  ]
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "citta": "Mondovì",
+ "mesi": [
+  1,
+  2,
+  3
+ ],
+ "nome_con": [
+  "carleve-d-mondvi",
+  "carnevale-di-mondovi",
+  "carnevale-mondovi",
+  "carnevale-storico-di-mondovi"
+ ],
+ "nome_senza": [
+  "laboratorio",
+  "biblioteca",
+  "oratori",
+  "oratorio",
+  "merenda",
+  "pranzo",
+  "cena",
+  "veglione",
+  "aspettando"
+ ],
+ "titolo_seo": "Carnevale di Mondovì {anno}: sfilate, programma e storia",
+ "meta_seo": "{quando}: il Carlevé 'd Mondvì, con il Moro e la sua corte. Date e orari delle sfilate, cosa c'è per i bambini e la leggenda del Moro.",
+ "titolo": "Il Carnevale di Mondovì: storia e leggenda del Moro",
+ "quando_torna": "Il Carlevé 'd Mondvì torna ogni anno nelle settimane prima del martedì grasso, con le sfilate alla domenica. Le date cambiano perché Carnevale è mobile: in cima alla pagina trovi quelle dell'ultima edizione annunciata.",
+ "paragrafi": [
+  "In piemontese si chiama Carlevé 'd Mondvì ed è uno dei carnevali più conosciuti del Cuneese. Nella forma di oggi è nato nel dopoguerra: lo organizza la Famija Monregaleisa, che porta nel nome l'anno 1949, e dal 1950 la maschera ufficiale è il Moro.",
+  "La leggenda riporta alle incursioni saracene del nono secolo. Il Moro sarebbe stato uno dei capi saraceni, il più audace e il meno crudele, rifugiato in una torre che domina la val Tanaro. È un racconto, non un fatto documentato, e ne circolano più versioni."
+ ],
+ "voci_titolo": "Le maschere",
+ "voci": [
+  [
+   "Il Moro",
+   "il capo saraceno della leggenda, maschera ufficiale della città."
+  ],
+  [
+   "La Béla Monregaleisa",
+   "la ragazza del posto che nel racconto condivide con il Moro mille avventure."
+  ],
+  [
+   "La Corte del Moro",
+   "il seguito in costume che li accompagna nelle sfilate."
+  ]
+ ],
+ "fonti": [
+  [
+   "Visit Cuneese",
+   "https://www.visitcuneese.it/dettaglio-esperienza/-/d/allegria-del-carnevale-di-mondovi"
+  ],
+  [
+   "Carnevale di Mondovì",
+   "https://www.carnevaledimondovi.it/"
+  ],
+  [
+   "IdeaWebTv",
+   "https://www.ideawebtv.it/2025/02/27/carve-o-carleve-la-storia-delle-maschere-cuneesi/"
+  ]
+ ]
+}
