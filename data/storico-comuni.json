@@ -18,6 +18,17 @@
  },
  "acceglio": {
   "eventi": {
+   "osservazione-delle-stelle-con-facile-passeggiata-u-acceglio": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Borgo Villa in Piazza Nais",
+    "manifest": "",
+    "nome": "Osservazione delle stelle con facile passeggiata - Unione Montana Valle Maira",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-02"
+   },
    "s-io-fossi-lupo-acceglio": {
     "anni": [
      2026
@@ -693,6 +704,17 @@
     "pagina": true,
     "ultima": "2026-12-08"
    },
+   "che-stooria-il-cinema-proiezione-little-miss-sunsh-alba": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Sala Fenoglio",
+    "manifest": "",
+    "nome": "Che Stooria... Il Cinema! - Proiezione Little Miss Sunshine",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-29"
+   },
    "christmas-party-kids-us-alba": {
     "anni": [
      2026
@@ -1056,6 +1078,17 @@
     "pagina": true,
     "ultima": "2026-11-10"
    },
+   "sensory-time-babies-kids-us-alba": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Kids&Us Alba",
+    "manifest": "",
+    "nome": "Sensory Time Babies - Kids&Us Alba",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-08"
+   },
    "settimana-mondiale-per-l-allattamento-laboratorio-alba": {
     "anni": [
      2026
@@ -1121,6 +1154,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-11-21"
+   },
+   "storytime-kids-kids-us-alba": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Bookeria",
+    "manifest": "",
+    "nome": "StoryTime Kids - Kids&Us Alba",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-09"
    },
    "thanksgiving-party-kids-us-alba": {
     "anni": [
@@ -6072,6 +6116,17 @@
     "pagina": true,
     "ultima": "2026-12-08"
    },
+   "andiamo-a-giocare-una-storia-sulla-neve-associazio-bra": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Biblioteca Civica Giovanni Arpino",
+    "manifest": "Lunedì in Biblioteca - Appuntamenti di Gennaio",
+    "nome": "Andiamo a giocare! Una storia sulla neve - Associazione Donchisciotte Siamo Noi",
+    "organizza": "Associazione Donchisciotte Siamo Noi",
+    "pagina": true,
+    "ultima": "2027-01-19"
+   },
    "auguridanza-ass-il-sole-a-mezzanotte-bra": {
     "anni": [
      2026
@@ -6093,6 +6148,28 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-13"
+   },
+   "biblio-bebe-letture-ad-alta-voce-fascia-19-35-mesi-bra": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Biblioteca Civica Giovanni Arpino",
+    "manifest": "Biblio Bebè",
+    "nome": "Biblio Bebè - letture ad alta voce (fascia 19-35 mesi)",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-03-11"
+   },
+   "biblio-bebe-letture-ad-alta-voce-fascia-9-18-mesi-bra": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Biblioteca Civica Giovanni Arpino",
+    "manifest": "Biblio Bebè",
+    "nome": "Biblio Bebè - letture ad alta voce (fascia 9-18 mesi)",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-02-27"
    },
    "bibliobebe-con-floriana-lovera-bambini-19-35-mesi-bra": {
     "anni": [
@@ -6259,6 +6336,28 @@
     "pagina": true,
     "ultima": "2026-10-25"
    },
+   "giochi-in-biblioteca-dama-bra": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Biblioteca Civica Giovanni Arpino",
+    "manifest": "Giochi in Biblioteca",
+    "nome": "Giochi in Biblioteca - Dama",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-03-18"
+   },
+   "giochi-in-biblioteca-scacchi-bra": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Biblioteca Civica Giovanni Arpino",
+    "manifest": "Giochi in Biblioteca",
+    "nome": "Giochi in Biblioteca - Scacchi",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-03-04"
+   },
    "giorgio-vanni-live-bra": {
     "anni": [
      2026
@@ -6336,6 +6435,17 @@
     "pagina": true,
     "ultima": "2026-11-28"
    },
+   "la-mia-calza-e-scomparsa-associazione-arcobaleno-v-bra": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Biblioteca Civica Giovanni Arpino",
+    "manifest": "Lunedì in Biblioteca - Appuntamenti di Gennaio",
+    "nome": "La mia calza è scomparsa - Associazione Arcobaleno VIP I Nasi Rossi",
+    "organizza": "Associazione Arcobaleno VIP I Nasi Rossi",
+    "pagina": true,
+    "ultima": "2027-01-26"
+   },
    "la-renna-racconta-associazione-nuove-rotte-bra": {
     "anni": [
      2026
@@ -6404,25 +6514,27 @@
    },
    "magic-english-playing-learning-con-elena-f-bra": {
     "anni": [
-     2026
+     2026,
+     2027
     ],
-    "luogo": "Biblioteca civica Giovanni Arpino",
-    "manifest": "Magic English - Biblioteca civica Giovanni Arpino Bra",
-    "nome": "Magic English - Playing & Learning con Elena F.",
+    "luogo": "Biblioteca Civica",
+    "manifest": "Magic English",
+    "nome": "Magic English - Elena F: \"Playing & Learning\"",
     "organizza": "",
     "pagina": true,
-    "ultima": "2026-12-12"
+    "ultima": "2027-03-13"
    },
    "magic-english-words-rhymes-con-elena-a-bra": {
     "anni": [
-     2026
+     2026,
+     2027
     ],
-    "luogo": "Biblioteca civica Giovanni Arpino",
-    "manifest": "Magic English - Biblioteca civica Giovanni Arpino Bra",
-    "nome": "Magic English - Words & Rhymes con Elena A.",
+    "luogo": "Biblioteca Civica",
+    "manifest": "Magic English",
+    "nome": "Magic English - Elena A: \"Words & Rhymes\"",
     "organizza": "",
     "pagina": true,
-    "ultima": "2026-12-12"
+    "ultima": "2027-03-13"
    },
    "mercatino-di-natale-piazza-giolitti-bra": {
     "anni": [
@@ -6599,6 +6711,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-11-13"
+   },
+   "una-scopa-in-soffitta-associazione-officine-z-bra": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Biblioteca Civica Giovanni Arpino",
+    "manifest": "Lunedì in Biblioteca - Appuntamenti di Gennaio",
+    "nome": "Una scopa in soffitta - Associazione Officine Z",
+    "organizza": "Associazione Officine Z",
+    "pagina": true,
+    "ultima": "2027-01-12"
    },
    "visita-guidata-alla-mostra-bra": {
     "anni": [
@@ -7375,6 +7498,23 @@
   },
   "nome": "Calosso",
   "prov": "AT"
+ },
+ "camerana": {
+  "eventi": {
+   "tombola-solidale-pro-loco-camerana": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Camerana Villa",
+    "manifest": "",
+    "nome": "Tombola Solidale - Pro Loco Camerana",
+    "organizza": "Pro Loco Camerana",
+    "pagina": true,
+    "ultima": "2026-12-29"
+   }
+  },
+  "nome": "Camerana",
+  "prov": "CN"
  },
  "canale": {
   "eventi": {
@@ -10896,6 +11036,23 @@
   "nome": "Castelletto Monferrato",
   "prov": "AL"
  },
+ "castellettostura": {
+  "eventi": {
+   "befana-a-chi-castelletto-stura": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Biblioteca Civica",
+    "manifest": "Vacanze al Parco",
+    "nome": "Befana a Chi?",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-05"
+   }
+  },
+  "nome": "Castelletto Stura",
+  "prov": "CN"
+ },
  "castellinaldodalba": {
   "eventi": {
    "festa-d-la-madona-du-ri-castellinaldo-d-alba": {
@@ -13350,6 +13507,17 @@
     "pagina": true,
     "ultima": "2026-12-08"
    },
+   "befana-a-chi-cuneo": {
+    "anni": [
+     2027
+    ],
+    "luogo": "La Casa del Fiume",
+    "manifest": "Vacanze al Parco",
+    "nome": "Befana a Chi?",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-05"
+   },
    "ben-essere-in-movimento-seven-stars-moovement-free-cuneo": {
     "anni": [
      2026
@@ -15786,6 +15954,17 @@
  },
  "frabosasottana": {
   "eventi": {
+   "discesa-con-le-fiaccole-dei-bambini-con-pinky-frabosa-sottana": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Artesina",
+    "manifest": "Programma Attività Periodo Festività '26/'27 - Artesina",
+    "nome": "Discesa con le fiaccole dei bambini con Pinky",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-31"
+   },
    "fiaccolata-di-capodanno-dei-maestri-di-sci-frabosa-sottana": {
     "anni": [
      2026
@@ -15793,6 +15972,28 @@
     "luogo": "Prato Nevoso, pista 1",
     "manifest": "",
     "nome": "Fiaccolata di Capodanno dei maestri di sci",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-31"
+   },
+   "mercatini-di-montagna-frabosa-sottana": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Artesina",
+    "manifest": "Programma Attività Periodo Festività '26/'27 - Artesina",
+    "nome": "Mercatini di Montagna",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-27"
+   },
+   "musica-in-piazza-capodanno-frabosa-sottana": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Artesina",
+    "manifest": "Programma Attività Periodo Festività '26/'27 - Artesina",
+    "nome": "Musica in piazza - Capodanno",
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-31"
@@ -15807,6 +16008,28 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2027-01-03"
+   },
+   "programma-attivita-periodo-festivita-26-27-artesin-frabosa-sottana": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Artesina",
+    "manifest": "Programma Attività Periodo Festività '26/'27 - Artesina",
+    "nome": "Programma Attività Periodo Festività '26/'27 - Artesina",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-02"
+   },
+   "tradizionale-fiaccolata-dei-maestri-di-sci-frabosa-sottana": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Artesina",
+    "manifest": "Programma Attività Periodo Festività '26/'27 - Artesina",
+    "nome": "Tradizionale fiaccolata dei maestri di sci",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-31"
    },
    "xmas-cave-natale-nelle-grotte-del-caudano-frabosa-sottana": {
     "anni": [
@@ -18589,6 +18812,23 @@
   },
   "nome": "Moncucco Torinese",
   "prov": "AT"
+ },
+ "mondole": {
+  "eventi": {
+   "live-music-count-down-di-capodanno-artesina-mondol-mondole": {
+    "anni": [
+     2025
+    ],
+    "luogo": "Artesina",
+    "manifest": "Artesina... Famiglie in...Piazza - Il Capodanno di Tutti!",
+    "nome": "Live Music & Count-Down di Capodanno - Artesina Mondoleski",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2025-12-31"
+   }
+  },
+  "nome": "Mondolè",
+  "prov": "CN"
  },
  "mondovi": {
   "eventi": {
@@ -24209,6 +24449,28 @@
     "pagina": true,
     "ultima": "2027-07-12"
    },
+   "stradafacendo-natale-lettura-e-laboratorio-artisti-piasco": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Biblioteca Comunale di Piasco",
+    "manifest": "",
+    "nome": "Stradafacendo... Natale - Lettura e Laboratorio Artistico",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-28"
+   },
+   "stradafacendo-natale-piasco": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Varie postazioni nel paese (Ala della Pace, Ala del Municipio, Parco della Chiesa del Carmine, Piazzale Parrocchia Sant'Antonio)",
+    "manifest": "Stradafacendo... Natale Piasco",
+    "nome": "Stradafacendo... Natale Piasco",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-02"
+   },
    "stradafacendo-natale-presepi-e-alberi-di-natale-piasco": {
     "anni": [
      2026
@@ -26569,6 +26831,17 @@
     "pagina": true,
     "ultima": "2026-10-31"
    },
+   "tombola-di-natale-pro-loco-robilante": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Confraternita Robilante",
+    "manifest": "",
+    "nome": "Tombola di Natale - Pro Loco Robilante",
+    "organizza": "Pro Loco Robilante",
+    "pagina": true,
+    "ultima": "2026-12-28"
+   },
    "villaggio-di-babbo-natale-pro-loco-robilante": {
     "anni": [
      2026
@@ -27746,6 +28019,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-19"
+   },
+   "cenerentola-i-marcido-sampeyre": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Museo Storico Etnografico",
+    "manifest": "",
+    "nome": "Cenerentola - i Marcido",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-04"
    },
    "cenerentola-recital-dei-marcido-sampeyre": {
     "anni": [
@@ -32424,6 +32708,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-05"
+   },
+   "tradizionale-tombolata-pro-loco-giovani-vernante": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Teatro Ex Confraternita",
+    "manifest": "",
+    "nome": "Tradizionale Tombolata - Pro Loco Giovani Vernante",
+    "organizza": "Pro Loco Giovani Vernante",
+    "pagina": true,
+    "ultima": "2027-01-05"
    }
   },
   "nome": "Vernante",
@@ -33661,6 +33956,17 @@
     "organizza": "A.S.D. Villar CN060 e I Massari di San Costanzo",
     "pagina": false,
     "ultima": "2026-09-22"
+   },
+   "prim-de-gene-bugia-i-pe-a-s-d-podistica-valle-gran-villar-san-costanzo": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Sala Polivalente",
+    "manifest": "",
+    "nome": "Prim de Genè Bugia i Pè - A.S.D. Podistica Valle Grana",
+    "organizza": "A.S.D. Podistica Valle Grana",
+    "pagina": true,
+    "ultima": "2027-01-01"
    },
    "serata-di-magia-blink-circolo-magico-villar-san-costanzo": {
     "anni": [
