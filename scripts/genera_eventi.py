@@ -2200,6 +2200,13 @@ def _titolo(nome, citta, anno=None):
     if anno:
         nome = _scorpora_anno(nome) or nome
     coda = f" {anno}{a_citta(citta)}" if anno else a_citta(citta)
+    # Il comune in fondo al nome non si ripete: «Carnevale di Fossano 2027 a Fossano»
+    # (28/12/2026). Solo se il nome intero ci sta, cosi' il comune non si perde mai.
+    if anno and citta and f"-{slugify(nome)}".endswith(f"-{slugify(citta)}"):
+        for suffisso in (" | DAOP", ""):
+            t = f"{nome} {anno}{suffisso}"
+            if len(t) <= MAX_TITLE:
+                return t
     for base in (nome, ORGANIZZATORE_RE.sub('', nome).strip(' -–—')):
         for suffisso in (" | DAOP", ""):
             t = f"{base}{coda}{suffisso}"
