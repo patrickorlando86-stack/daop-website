@@ -3166,6 +3166,87 @@ def _stesso_periodo(g1, g2, giorni=FINESTRA_RIAGGANCIO):
     return min(d, 365 - d) <= giorni
 
 
+# ---------------------------------------------------------------------------
+# FESTE CON UNA STORIA (28/12/2026, Patrick sulla Lachera di Rocca Grimalda: «fai
+# una bella pagina che si rinnova ogni anno»). La scheda si rinnova gia' da sola,
+# perche' l'indirizzo non porta l'anno: mancavano due cose.
+#   - LA STORIA, che non scade e non sta nella riga del foglio (quella ogni anno e'
+#     nuova). Sta in contenuti/storie-eventi/<slug della scheda>.json e resta in
+#     pagina anche a edizione conclusa.
+#   - L'AGGANCIO. Il nome cambia da un anno all'altro («Carnevale Rocca Grimalda
+#     2027» -> «La Lachera - Carnevale di Rocca Grimalda»: 0,75 contro una soglia di
+#     0,80) e la scheda sarebbe ripartita da un indirizzo nuovo. Il file dice come si
+#     riconosce la festa: comune, mesi, una parola di `nome_con`, nessuna di
+#     `nome_senza` (i sotto-eventi, che hanno la loro scheda).
+# Aggiungere una festa = aggiungere un file.
+# ---------------------------------------------------------------------------
+STORIE_DIR = os.path.join(ROOT, "contenuti", "storie-eventi")
+
+
+@functools.lru_cache(maxsize=None)
+def storie_eventi():
+    """{slug: storia}. Un file rotto si dice e si salta: la scheda esce senza."""
+    out = {}
+    for path in sorted(glob.glob(os.path.join(STORIE_DIR, "*.json"))):
+        slug = os.path.splitext(os.path.basename(path))[0]
+        try:
+            with open(path, encoding="utf-8") as fh:
+                st = json.load(fh)
+            if not (st["citta"] and st["nome_con"] and st["titolo"] and st["paragrafi"]):
+                raise ValueError("campi vuoti")
+            out[slug] = st
+        except (OSError, ValueError, KeyError, TypeError) as err:
+            print(f"[genera_eventi] ATTENZIONE storia illeggibile {slug}.json: {err}")
+    return out
+
+
+def _e_la_festa(e, storia):
+    """True se la riga e' l'edizione di quella festa, comunque sia scritto il nome."""
+    if _key(e.get('citta')) != _key(storia['citta']):
+        return False
+    d = e.get('d_start')
+    if storia.get('mesi') and (not d or d.month not in storia['mesi']):
+        return False
+    parole = set(slugify(e.get('nome') or '').split('-'))
+    return (bool(parole & set(storia['nome_con']))
+            and not parole & set(storia.get('nome_senza') or ()))
+
+
+def _agganci_storie(migliori, reg):
+    """{slug di oggi: slug della scheda con la storia}. Se le righe che somigliano
+    alla festa sono due non si sceglie, come in candidati_edizione()."""
+    out = {}
+    for fisso, storia in storie_eventi().items():
+        if fisso in migliori or (reg.get(fisso) or {}).get('spostata'):
+            continue
+        cand = [s for s, e in migliori.items() if s not in reg and _e_la_festa(e, storia)]
+        if len(cand) == 1:
+            out[cand[0]] = fisso
+        elif cand:
+            print(f"[genera_eventi] ATTENZIONE la festa /eventi/{fisso}.html ha "
+                  f"{len(cand)} righe che le somigliano, non si sceglie: {', '.join(cand)}")
+    return out
+
+
+def blocco_storia(slug):
+    """La storia della festa, uguale tutti gli anni. '' se non c'e' il file."""
+    st = storie_eventi().get(slug)
+    if not st:
+        return ''
+    par = lambda k: "".join(f'<p>{esc(p)}</p>' for p in st.get(k) or ())
+    voci = "".join(f'<li><strong>{esc(n)}</strong>: {esc(t)}</li>' for n, t in st.get('voci') or ())
+    if voci:
+        voci = f'<h3>{esc(st.get("voci_titolo") or "Da sapere")}</h3><ul>{voci}</ul>'
+    torna = (f'<h3>Quando torna</h3><p>{esc(st["quando_torna"])}</p>'
+             if st.get('quando_torna') else '')
+    fonti = ", ".join(f'<a href="{esc(u)}" target="_blank" rel="noopener">{esc(n)}</a>'
+                      for n, u in st.get('fonti') or ())
+    fonti = f'<p class="ev-storia-f">Fonti: {fonti}.</p>' if fonti else ''
+    return (f'<section class="ev-storia" id="storia" aria-labelledby="ev-storia-t">'
+            f'<h2 id="ev-storia-t">{esc(st["titolo"])}</h2>'
+            f'{par("paragrafi")}{voci}{par("coda")}{torna}{fonti}</section>')
+
+
 def candidati_edizione(e, reg, presi):
     """Gli slug in registro che sono, verosimilmente, l'edizione precedente di
     questo evento. Zero, uno o piu' di uno: la scelta la fa chi chiama."""
@@ -3226,14 +3307,15 @@ def _migliori_e_riagganci(events, reg):
     # schede su quattro.
     presi = set(migliori)
     riagganci, ambigui = [], []
+    fissi = _agganci_storie(migliori, reg)
     for s in sorted(migliori):
         if s in reg:
             continue
-        cand = candidati_edizione(migliori[s], reg, presi)
+        cand = [fissi[s]] if s in fissi else candidati_edizione(migliori[s], reg, presi)
         if len(cand) == 1:
             vecchio = cand[0]
             riagganci.append((s, vecchio, migliori[s].get('nome') or '',
-                              reg[vecchio].get('nome') or ''))
+                              (reg.get(vecchio) or {}).get('nome') or ''))
             migliori[vecchio] = migliori.pop(s)
             presi.discard(s)
             presi.add(vecchio)
@@ -3603,6 +3685,15 @@ PAGINA_CSS = """
 .ev-fam-piu{margin:10px 0 0}
 .ev-fam-tutti{font-weight:600;color:var(--navy,#2d4a5c);text-decoration:underline;
   text-underline-offset:3px}
+/* La storia di una festa che torna (contenuti/storie-eventi/). */
+.ev-storia{margin:34px 0;padding:0;line-height:1.7}
+.ev-storia>h2{font-size:1.3rem;margin:0 0 12px;color:var(--navy,#2d4a5c)}
+.ev-storia h3{font-size:1.02rem;margin:20px 0 8px;color:var(--navy,#2d4a5c)}
+.ev-storia p{margin:0 0 12px}
+.ev-storia ul{margin:0 0 14px;padding-left:20px}
+.ev-storia li{margin:0 0 6px}
+.ev-storia-f{font-size:.85rem;opacity:.8}
+.ev-storia-f a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 /* Firma editoriale: chi ha controllato e quando. */
 .ev-firma{border-top:2px solid rgba(45,74,92,.14);margin:30px 0 0;padding:16px 0 0;
   font-size:.92rem;line-height:1.6}
@@ -6030,6 +6121,7 @@ def render_pagina(rec, css, nav, foot, oggi, orfano=False, vicini=(), hub=None):
         corpo = corpo_descrizione(descr_txt)
     famiglie = (blocco_famiglie(rec, vicini, oggi, hub=hub)
                 if vicini and not ritirata else '')
+    storia = '' if ritirata else blocco_storia(rec['slug'])
     consiglio = '' if ritirata else blocco_daop(e)
     # "Consigliato DAOP" nel foglio e' gia' un giudizio, dato riga per riga:
     # tenerlo dentro il database e non mostrarlo era buttarlo via.
@@ -6121,6 +6213,7 @@ def render_pagina(rec, css, nav, foot, oggi, orfano=False, vicini=(), hub=None):
     {corpo}
   </div>
   {famiglie}
+  {storia}
   {consiglio}
   {azioni}
   {altri}{libro}{corsi_qui}

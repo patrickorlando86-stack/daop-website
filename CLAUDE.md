@@ -4927,6 +4927,24 @@ sola per tutte e tre. Su Entracque, dove quel segnale non c'era (tutte e due
 arrivate a fine corsa), ha deciso il traffico: 2.306 impressioni al 9,11% in
 posizione 5,28 contro 886 al 4,29%.
 
+##### Le feste con una storia: `contenuti/storie-eventi/<slug>.json` — 28/12/2026
+
+Patrick, sulla Lachera di Rocca Grimalda: «essendo un carnevale storico… fai una
+bella pagina che si rinnova ogni anno». La pagina e' la scheda dell'evento, che ha
+gia' l'indirizzo senza anno: **niente seconda pagina**, si farebbero concorrenza.
+Ogni anno cambiano da sole le parti del foglio (date, programma, locandina); il file
+tiene quello che non scade e resta anche a edizione conclusa.
+
+- **Aggiungere una festa = un file**, col nome uguale allo slug della scheda.
+- **Il file fa anche da aggancio**: `citta`, `mesi`, una parola di `nome_con`, nessuna
+  di `nome_senza` (i sotto-eventi). Serve perche' il riaggancio per somiglianza non
+  basta: aggiungere «La Lachera» al nome faceva 0,75 contro una soglia di 0,80, cioe'
+  scheda vecchia ritirata e indirizzo nuovo. Se le righe che somigliano sono due, non
+  si sceglie e il log lo dice.
+- **Nel file non ci vanno date ne' programma**: scadrebbero. E una leggenda si scrive
+  come leggenda, con le fonti in fondo.
+- Prova: sezione 9 di `scripts/prova_riaggancio.py`.
+
 ##### Il buco che le aveva lasciate passare: `segnala_doppioni_registro()`
 
 Chiuso lo stesso giorno, ed erano **due buchi con una cura sola**.

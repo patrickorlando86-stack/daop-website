@@ -232,6 +232,37 @@ ok(doppioni([ev("Apertura Stand Gastronomico con Shary Band", "Rocchetta Tanaro"
              ev("Apertura Stand Gastronomico e Luigi Gallia", "Rocchetta Tanaro", "15/08/2026")]) == "",
    "due serate della stessa sagra restano due serate")
 
+print("\n9. Una festa con la storia tiene la sua pagina, comunque la si chiami")
+# contenuti/storie-eventi/: la Lachera di Rocca Grimalda (28/12/2026).
+FISSO = "carnevale-rocca-grimalda"
+g.ha_pagina = lambda _e: True
+reg_lac = {FISSO: rec("Carnevale Rocca Grimalda 2027", "Rocca Grimalda", "30/01/2027")}
+SFILATA = "Sfilata di Carnevale - Lachera dei bambini"
+
+
+def dove_scrive(*righe):
+    _m, ria, _a = g._migliori_e_riagganci([ev(n, c, d) for n, c, d in righe], reg_lac)
+    return {n: v for _s, v, n, _v in ria}
+
+
+for nome in ("La Lachera - Carnevale di Rocca Grimalda 2027", "Lachera 2028",
+             "Carnevale Storico della Lachera"):
+    esito = dove_scrive((nome, "Rocca Grimalda", "19/02/2028"), (SFILATA, "Rocca Grimalda", "20/02/2028"))
+    ok(esito == {nome: FISSO}, f"\"{nome}\" scrive sulla pagina della Lachera", str(esito))
+ok(FISSO not in dove_scrive(("Lachera 2028", "Ovada", "19/02/2028")).values(), "in un altro comune no")
+ok(FISSO not in dove_scrive(("Lachera d'estate", "Rocca Grimalda", "10/07/2028")).values(), "fuori stagione no")
+ok(FISSO not in dove_scrive((SFILATA, "Rocca Grimalda", "20/02/2028")).values(),
+   "la sfilata dei bambini tiene la sua")
+ok(FISSO not in dove_scrive(("Lachera - il rogo", "Rocca Grimalda", "19/02/2028"),
+                            ("Lachera - le danze", "Rocca Grimalda", "20/02/2028")).values(),
+   "due righe che le somigliano: non si sceglie")
+g.ha_pagina = vero_ha_pagina
+n_file = len([f for f in os.listdir(g.STORIE_DIR) if f.endswith(".json")])
+ok(len(g.storie_eventi()) == n_file, "tutti i file delle storie si leggono")
+for s_, st in g.storie_eventi().items():
+    ok(s_ in vero, f"la storia {s_} ha la sua scheda nel registro")
+    ok(st["titolo"] in g.blocco_storia(s_), f"la storia {s_} si stampa")
+
 print()
 if errori:
     print(f"{len(errori)} controlli falliti:")
