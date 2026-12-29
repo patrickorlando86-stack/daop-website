@@ -105,7 +105,14 @@
      "/eventi/leggende-provincia-di-asti.html#asti",
      "E ad Asti, il cavallo che galoppò sull'acqua"
     ]
-   ]
+   ],
+   "foto": {
+    "img": "palio-asini-alba",
+    "w": 1500,
+    "h": 1000,
+    "alt": "Tre fantini in costume corrono in groppa agli asini in una piazza con le torri, e un asino si ferma a ragliare davanti al pubblico",
+    "testo": "C'è sempre un asino che ha altri programmi. Immagine di fantasia."
+   }
   },
   {
    "id": "langhe",
@@ -121,7 +128,14 @@
    "paragrafi": [
     "È notte, e nella cascina dormono tutti. All'improvviso, sotto la finestra, qualcuno comincia a cantare. Sono i ragazzi del paese! Con loro c'è il **fratucin**: sembra un piccolo frate, ma è un amico travestito, con una cesta sulla schiena. Vogliono le uova. Il padrone di casa scende mezzo addormentato e gliene regala qualcuna. E se la finestra resta chiusa? Allora parte una strofa tutta dispetti.",
     "**È vero?** Sì! Si chiama **cantè j'euv**, cantare le uova, e si faceva alla fine della Quaresima, prima di Pasqua. Con le uova raccolte, a Pasquetta, si cucinava una grande frittata. L'usanza era quasi sparita, poi i paesi del Roero l'hanno ripresa: ci si ritrova una sera di primavera e si canta tutti insieme."
-   ]
+   ],
+   "foto": {
+    "img": "cante-jeuv",
+    "w": 1500,
+    "h": 1000,
+    "alt": "Di notte ragazzi e ragazze cantano con la fisarmonica sotto una finestra, accanto a un finto frate con la cesta di uova sulla schiena",
+    "testo": "Il fratucin è quello con la cesta. Immagine di fantasia."
+   }
   },
   {
    "id": "manta",
@@ -166,7 +180,14 @@
    "paragrafi": [
     "Magno era un soldato romano. Quando i suoi compagni furono condannati lui riuscì a scappare, e salì sempre più su, tra le montagne della Valle Grana. Lassù le famiglie avevano poche mucche e qualche pecora, e se una si ammalava era un disastro. Così i pastori cominciarono a chiedere aiuto a lui. Il giorno della sua festa portavano vitelli e pecore più vicino che potevano alla sua chiesa, per essere sicuri che li vedesse.",
     "**È vero?** Che Magno fosse un soldato è una tradizione, e gli studiosi non ne sono sicuri. Il Santuario però c'è, a 1.761 metri, e dentro ha centinaia di quadretti di chi ha detto grazie, spesso per un animale guarito. Sotto l'altare hanno trovato anche una pietra dedicata a Marte, il dio romano della guerra. La festa è il **19 agosto**, con la processione e la Baìa, il gruppo in costume che sfila solo quel giorno."
-   ]
+   ],
+   "foto": {
+    "img": "san-magno",
+    "w": 1500,
+    "h": 1000,
+    "alt": "Processione in montagna con la statua di un soldato romano, davanti a un santuario con i portici e alle mucche al pascolo",
+    "testo": "La processione passa, le mucche mangiano. Immagine di fantasia: il Santuario vero è un po' diverso."
+   }
   }
  ],
  "fonti": [
