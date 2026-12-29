@@ -128,5 +128,16 @@
   ]
  ],
  "carta_riga": "Il diavolo lo costruì, un cagnolino lo fregò",
- "icona": "🌉"
+ "icona": "🌉",
+ "foto": {
+  "img": "dronero",
+  "w": 1000,
+  "h": 750,
+  "alt": "Il Ponte del Diavolo di Dronero, con i merli, sopra il torrente Maira",
+  "testo": "Il ponte con i merli, sopra il Maira.",
+  "credito": [
+   "Castrocane, CC BY-SA 3.0, da Wikimedia Commons",
+   "https://commons.wikimedia.org/wiki/File:Dronero.JPG"
+  ]
+ }
 }

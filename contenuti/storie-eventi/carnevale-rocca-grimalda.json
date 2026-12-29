@@ -75,5 +75,28 @@
    "Franco Castelli, Isral",
    "https://www.isral.it/morfologia-e-storia-di-un-carnevale-monferrino-la-lachera-di-rocca-grimalda/"
   ]
- ]
+ ],
+ "foto": {
+  "img": "lachera",
+  "w": 960,
+  "h": 725,
+  "alt": "Gli Sposi, i Lachè con i cappelli fioriti e gli altri personaggi della Lachera in corteo",
+  "testo": "La Lachera a Rocca Grimalda, nel 2004.",
+  "credito": [
+   "Archivio del gruppo La Lachera, pubblico dominio, da Wikimedia Commons",
+   "https://commons.wikimedia.org/wiki/File:La_Lachera_di_Rocca_Grimalda_2004.jpg"
+  ],
+  "festa": true
+ },
+ "foto2": {
+  "img": "calisun",
+  "w": 836,
+  "h": 900,
+  "alt": "La Sposa balla con un Lachè dal cappello pieno di fiori",
+  "testo": "Il Calisun: la Sposa balla con il Lachè.",
+  "credito": [
+   "Picchio1192, CC0, da Wikimedia Commons",
+   "https://commons.wikimedia.org/wiki/File:Calisun.jpg"
+  ]
+ }
 }

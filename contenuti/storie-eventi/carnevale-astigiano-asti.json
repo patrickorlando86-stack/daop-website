@@ -62,5 +62,16 @@
    "La Nuova Provincia",
    "https://www.lanuovaprovincia.it/news/asti/34946/il-carnevale-e-a-teatro-br-sulle-orme-delle-maschere-astigiane.html"
   ]
- ]
+ ],
+ "foto": {
+  "img": "asti",
+  "w": 960,
+  "h": 816,
+  "alt": "Corso Alfieri ad Asti, in fondo la Torre Rossa",
+  "testo": "Asti, corso Alfieri con la Torre Rossa in fondo.",
+  "credito": [
+   "Jeanne Griffin, CC BY-SA 4.0, da Wikimedia Commons",
+   "https://commons.wikimedia.org/wiki/File:Asti_Corso_Vittorio_Alfieri_08-05-2026.jpg"
+  ]
+ }
 }
