@@ -3411,9 +3411,18 @@ def voci_leggende(raccolte=False):
     return fuori
 
 
+# L'immagine di Gelindo l'ha data Patrick: e' una scena di fantasia, e la didascalia lo
+# dice. Non va sulla scheda della Divota Cumedia: li' ci sono attori veri.
+GELINDO_FOTO = {
+    'img': 'gelindo', 'w': 1500, 'h': 1000,
+    'alt': "Un pastore con il cappello e l'agnellino in braccio lascia la cascina nella neve "
+           "e si volta a guardare indietro",
+    'testo': "Gelindo è appena partito, e si volta già indietro. Immagine di fantasia."}
+
+
 def voce_gelindo():
     return {'slug': 'gelindo', 'tipo': 'natale', 'citta': '', 'prov': 'AL', 'href': GELINDO_HREF,
-            'foto': None, 'icona': '🐑', 'occ': 'Natale in Piemonte',
+            'foto': GELINDO_FOTO, 'icona': '🐑', 'occ': 'Natale in Piemonte',
             'titolo': 'Gelindo, il pastore del presepe',
             'riga': 'Parte per Betlemme e continua a tornare indietro'}
 
@@ -12366,6 +12375,7 @@ def spec_gelindo(events, oggi):
                     key=lambda e: (e['d_start'], e.get('citta') or ''))
 
     corpo = (
+        foto_storia(GELINDO_FOTO, subito=True) +
         '<p>Gelindo è il pastore del presepe piemontese, quello con <strong>l\'agnellino '
         'sulle spalle</strong>. È testone, brontola per tutto e ha il cuore d\'oro. Secondo '
         'la tradizione è stato il <strong>primo ad arrivare alla capanna</strong> di Gesù '
@@ -12450,7 +12460,8 @@ def spec_gelindo(events, oggi):
     grafo["@graph"].append({
         "@type": "Article", "headline": "Gelindo, il pastore del Natale piemontese",
         "description": descr, "inLanguage": "it-IT", "mainEntityOfPage": {"@id": url},
-        "image": ANTEPRIMA_IMG, "datePublished": "2026-12-28", "dateModified": oggi.isoformat(),
+        "image": _fascia_foto(GELINDO_FOTO) or ANTEPRIMA_IMG,
+        "datePublished": "2026-12-28", "dateModified": oggi.isoformat(),
         "author": {"@id": ORG_ID}, "publisher": {"@id": ORG_ID}})
     return {
         'path': GELINDO_HREF.lstrip('/'), 'url': url, 'titolo': titolo, 'descr': descr,
@@ -12458,7 +12469,7 @@ def spec_gelindo(events, oggi):
         'sotto': "La storia da leggere ai bambini e dove vederlo a teatro",
         'crumb': "Gelindo", 'corpo': corpo, 'robots': "index, follow",
         'jsonld': json.dumps(grafo, ensure_ascii=False, indent=2),
-        'agg_in_cima': True, 'eventi': len(recite),
+        'agg_in_cima': True, 'eventi': len(recite), 'og_img': _fascia_foto(GELINDO_FOTO),
     }
 
 
