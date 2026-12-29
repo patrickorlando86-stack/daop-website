@@ -7714,7 +7714,7 @@ rompe, e lei ripiega in silenzio su Supabase.
   tradizione del mese. **In cima c'e' una storia, non i comandi**
   (29/12 sera: prima dell'elenco c'erano 27 pulsanti): `blocco_apertura`, da solo, prende chi e' in agenda entro tre
   settimane, poi il mese, poi il mese che viene. Vuole `esca` (titolo e due righe, in tradizioni.json o nel file del
-  carnevale) e un'immagine: **chi non ha l'immagine salta il turno**. Mesi su una riga, filtri chiusi in «Filtra»,
+  carnevale) e un'immagine: **chi non ha l'immagine salta il turno** (il 29/12 manca solo San Secondo). Mesi su una riga, filtri chiusi in «Filtra»,
   la prima con l'immagine di ogni mese in grande. Una festa entra **solo con una storia da leggere e una fonte** che dice quando si fa; `quando`
   e' la regola, mai una data: la data la porta il foglio. Un mese vuoto si dice (dal 29/12
   resta solo gennaio, quando in agenda non ci sono ancora i carnevali). `"mese": "pasqua"` segue la Quaresima (cantè j'euv). **Poche e fatte bene**, una o due al mese prima che arrivi la festa.

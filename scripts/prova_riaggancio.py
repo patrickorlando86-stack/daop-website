@@ -385,6 +385,8 @@ for q in (D(2026, 12, 29), *(D(2027, m, 10) for m in range(1, 13))):
        and "None" not in ap and 'loading="lazy"' not in ap, f"una storia in apertura il {q}")
 ok("La storia di aprile" in g.blocco_apertura(g.tradizioni([], D(2027, 4, 10)), D(2027, 4, 10)),
    "ad aprile apre il drago")
+ok(all(f"La storia di {g.MESI_LUNGHI[m - 1]}" in g.blocco_apertura(g.tradizioni([], D(2027, m, 10)), D(2027, m, 10))
+       for m in range(2, 13)), "da febbraio a dicembre apre una storia di quel mese")
 ok(all(len(t.get("esca") or ()) == 2 for t in g.tradizioni([], D(2027, 1, 2))), "ogni tradizione ha la sua esca")
 asini = dict(ev("Corsa degli Asini", "Cocconato", "26/09/2027"), d_end=D(2027, 9, 26), prov="AT",
              categoria="Sagra & Festa")

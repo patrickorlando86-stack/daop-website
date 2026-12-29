@@ -130,7 +130,14 @@
    "paragrafi": [
     "A Basaluzzo c'è un cavallino di legno che esce di casa una volta l'anno. In groppa ha San Bovo, un cavaliere, e a maggio lo portano in giro per le strade. I vecchi dicono che quando esce il cavallino arriva la bella stagione.",
     "**È vero?** Il cavallino sì: è del 1749 e abita nell'oratorio di Sant'Antonio. Per il bel tempo bisogna provare."
-   ]
+   ],
+   "foto": {
+    "img": "cavallino-san-bovo",
+    "w": 1500,
+    "h": 1000,
+    "alt": "La statua di un cavaliere su un cavallino grigio portata a spalla in una via del paese in primavera",
+    "testo": "San Bovo in giro per il paese. Immagine di fantasia: quello vero è del 1749."
+   }
   },
   {
    "id": "ovada",
