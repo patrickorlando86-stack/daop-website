@@ -64,14 +64,10 @@
   ]
  ],
  "foto": {
-  "img": "gianduja",
+  "img": "carnevale-asti",
   "w": 1500,
   "h": 1000,
-  "alt": "Gianduja con il tricorno, la giacca marrone bordata di rosso e il codino",
-  "testo": "Gianduja in una stampa dell'Ottocento.",
-  "credito": [
-   "autore sconosciuto, pubblico dominio, da Wikimedia Commons",
-   "https://commons.wikimedia.org/wiki/File:Gianduja_-_stampa_ottocento.jpg"
-  ]
+  "alt": "Quattro persone in costume popolare, con un remo, un cesto di panni e una brocca",
+  "testo": "Barcaiolo, lavandaia, oste e ortolana: i mestieri dei borghi. Immagine di fantasia: i costumi veri sono in corteo."
  }
 }

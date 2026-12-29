@@ -1456,7 +1456,7 @@ La scrive `scripts/genera_family_card.py`, dopo `genera_luoghi.py`.
 - **L'immagine è la tessera vera dell'app** (`assets/ginetto/family-card.webp`,
   copiata da `daop-mobile/ginettoimg/`), col riquadro del codice che dice «Il
   tuo codice è nell'app».
-- **Link**: footer, colonna Esplora. Non è nel menu in cima (sette voci).
+- **Link**: footer, colonna Esplora. Non è nel menu in cima (è già pieno).
 - **Il primo `data/sconti.json` è scritto a mano** dal mockup (Ski Leader,
   −20%): la prima run notturna lo sostituisce col foglio.
 - Prova: `scripts/prova_family_card.py` (scaduti, codice mai in pagina,
@@ -7697,9 +7697,20 @@ rompe, e lei ripiega in silenzio su Supabase.
 - **Le tavole dei libri vanno ingrandite con l'AI (29/12, sera).** Dentro Canva misurano 2500 px e oltre, ma sono
   morbide: portarle a 900 px per pagina, Real-ESRGAN x4 (modello nel wheel `realesrgan-ncnn-py`, si lancia con `ncnn`
   su CPU: 1-2 minuti a tavola), poi 1500 px. Esportarle piu' grandi non basta.
-- **Parlando di carnevali si mettono carnevali** (Patrick), mai la piazza vuota del paese: foto vera libera, stampa
-  d'epoca, o disegno dichiarato («Disegno di fantasia») con Ginetto. Se non c'e' niente resta l'icona. Una foto di un
-  altro posto porta `"senza_carta": true`: sta accanto alla sua didascalia, mai sulla carta. Mancano Mondovi' e Busca.
+- **Parlando di carnevali si mettono carnevali** (Patrick), mai la piazza vuota del paese. Le immagini di Busca,
+  Saluzzo, Mondovi', Asti e Valdieri (e Gelindo) le ha fatte Patrick con l'AI: la didascalia dice sempre «Immagine
+  di fantasia». Una foto vera di un altro posto porta `"senza_carta": true`: resta accanto alla sua didascalia.
+- **Nel menu c'e' «Storie»** (29/12, Patrick), prima di Libri; sul telefono «Storie e leggende». E' scritta a mano
+  nelle pagine col marker NAV-CORSI (le generate la copiano da eventi.html). Le voci sono dieci: fra 901 e 1040px
+  il CSS le stringe, un'undicesima va rimisurata.
+- **Gli indirizzi restano in `/eventi/`** (e' la cartella che la run pubblica), ma le briciole dicono «Storie e
+  leggende» (`RAMO_STORIE`): per chi legge sono un ramo di quella pagina.
+- **Il calendario delle tradizioni** (29/12, Patrick: «se riusciamo a renderle consultabili facilmente… diventiamo un
+  bel posticino») sta in cima a `storie-e-leggende.html`: `blocco_calendario`, dati in `contenuti/tradizioni.json`,
+  carnevali e Gelindo da soli. Parte dal mese in corso, filtra per tipo e provincia, e la porta in home dice la
+  tradizione del mese. Una festa entra **solo con una storia da leggere e una fonte** che dice quando si fa; `quando`
+  e' la regola, mai una data: la data la porta il foglio. Un mese vuoto si dice (oggi aprile, luglio, agosto e
+  ottobre). **Poche e fatte bene**, una o due al mese prima che arrivi la festa.
 
 ## Prestazioni: `eventi.html` è il caso difficile
 
