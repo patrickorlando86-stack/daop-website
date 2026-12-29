@@ -62,7 +62,7 @@
  {"id": "san-giorgio-drago", "citta": "San Giorgio Monferrato", "prov": "AL", "mese": 4, "quando": "il 23 aprile",
   "tipo": "santi", "icona": "🐉", "nome": "San Giorgio e il drago",
   "riga": "Un drago nello stemma e i biscotti della Prima Comunione.",
-  "link": "/eventi/leggende-provincia-di-alessandria.html#san-giorgio-monferrato",
+  "link": "/eventi/leggende-provincia-di-alessandria.html#san-giorgio-monferrato", "foto": "san-giorgio-drago",
   "mesi": [4], "nome_con": ["festa-di-san-giorgio", "festa-patronale", "patronale"],
   "fonte": "https://radiogold.it/news-alessandria/417591-san-giorgio-celebra-ricette-tradizione-de-co-biscotti-prima-comunione-sangiurgin/"},
  {"id": "san-giacomo-gavi", "citta": "Gavi", "prov": "AL", "mese": 7, "quando": "intorno al 25 luglio",
