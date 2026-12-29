@@ -365,7 +365,7 @@ for sp in [g.spec_gelindo([], D(2027, 6, 1)), g.spec_carnevali([], D(2027, 6, 1)
 # Il calendario delle tradizioni.
 TR = json.load(open(g.TRADIZIONI_PATH, encoding="utf-8"))
 ok(len({t["id"] for t in TR}) == len(TR) and all(
-    t["tipo"] in dict(g.TIPI_TRADIZIONE) and t["prov"] in g.PROVINCE_NOMI and t["mese"] in t["mesi"]
+    t["tipo"] in dict(g.TIPI_TRADIZIONE) and t["prov"] in g.PROVINCE_NOMI and (t["mese"] == "pasqua" or t["mese"] in t["mesi"])
     and t["fonte"].startswith("https://") and t["nome_con"] and t["quando"] and t["riga"] for t in TR),
    "ogni tradizione ha tipo, provincia, mese, regola e fonte")
 for t in TR:   # dietro ogni festa c'e' davvero la sua storia
@@ -383,7 +383,12 @@ asini = dict(ev("Corsa degli Asini", "Cocconato", "26/09/2027"), d_end=D(2027, 9
 ok("domenica 26 settembre</a>" in g.blocco_calendario([asini], D(2027, 9, 1))
    and "In agenda" not in g.blocco_calendario([asini], D(2027, 10, 1)),
    "la data esce quando e' in agenda, e sparisce dopo")
-ok(g.tradizione_del_mese(D(2027, 7, 5)).startswith("a settembre: ")
+uova = lambda q, ev_=(): [t["mese"] for t in g.tradizioni(ev_, q) if t["id"] == "cante-jeuv"][0]
+canta = dict(ev("Cantè j'euv del Roche", "Montaldo Roero", "03/04/2027"), d_end=D(2027, 4, 3), prov="CN",
+             categoria="Sagra & Festa")
+ok((uova(D(2026, 12, 29)), uova(D(2027, 6, 1)), uova(D(2027, 3, 1), [canta])) == (3, 4, 4),
+   "il cantè j'euv segue la Quaresima, o la data in agenda in qualunque paese")
+ok(g.tradizione_del_mese(D(2027, 7, 5)).startswith("ad agosto: ")
    and g.tradizione_del_mese(D(2027, 11, 5)).startswith("a novembre: "), "la tradizione del mese in home")
 ok(g.STORIE_HREF in g.blocco_footer() and g.STORIE_HREF in g.blocco_ecosistema()
    and g.STORIE_HREF not in g.blocco_ecosistema("corsi"), "l'indice sta nel footer e in home")
