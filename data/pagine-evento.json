@@ -3233,7 +3233,7 @@
   "prov": "AL",
   "riga": 340,
   "slug": "allestimento-alberi-di-natale-in-piazza-comune-di-castelnuovo-scrivia",
-  "updated": "2026-12-28"
+  "updated": "2026-12-29"
  },
  "allestimento-natalizio-del-for-al-novi-ligure": {
   "anchor": "ev-2026-12-04-allestimento-natalizio-del-for-al",
@@ -5751,7 +5751,7 @@
   "prov": "AL",
   "riga": 368,
   "slug": "aspettando-natale-in-fattoria-castelnuovo-scrivia",
-  "updated": "2026-12-28"
+  "updated": "2026-12-29"
  },
  "ass-sarina-burattini-e-serata-gastronomica-con-dj-villaromagnano": {
   "adatto_famiglie": "Si",
@@ -10679,6 +10679,35 @@
   "riga": 530,
   "slug": "carezza-di-stoffa-carezza-racconigi",
   "updated": "2026-12-28"
+ },
+ "cargo-bike-malabrocca-fiab-tortona-castelnuovo-scrivia": {
+  "anchor": "ev-2027-01-03-cargo-bike-malabrocca-fiab-tortona",
+  "categoria": "Sport",
+  "citta": "Castelnuovo Scrivia",
+  "consigliato": "No",
+  "contatto": "FIAB Tortona",
+  "d_end": "2027-01-03",
+  "d_start": "2027-01-03",
+  "descr": "In piazza, davanti al Castello Podestarile, i volontari di FIAB Tortona fanno conoscere e provare la Cargo Bike Malabrocca, la bici che trasporta bambini fino a 12 anni. Ingresso libero e aperto a tutti. Nel Castello, dalle 15:00 alle 18:30, è aperta la mostra del XVII Memorial Emilio Ghibaudi; alle 16:30 Serena Malabrocca racconta il nonno Luigi, la celebre Maglia Nera del Giro d'Italia.",
+  "df": "03/01/2027",
+  "di": "03/01/2027",
+  "eta": "Tutte le età (famiglie)",
+  "festa": "nessuna",
+  "first_seen": "2026-12-29",
+  "indirizzo": "Piazza Vittorio Emanuele II - Castelnuovo Scrivia (AL)",
+  "last_seen": "2026-12-29",
+  "lat": "44.9807574",
+  "loc": "castelnuovo_scrivia_cargo_bike_malabrocca_20270103.webp",
+  "lon": "8.8806522",
+  "luogo": "Piazza Vittorio Emanuele II, davanti al Castello Podestarile",
+  "manifest": "",
+  "nome": "Cargo Bike Malabrocca - FIAB Tortona",
+  "ora": "15:00-17:30",
+  "prezzo": "Gratuito",
+  "prov": "AL",
+  "riga": 399,
+  "slug": "cargo-bike-malabrocca-fiab-tortona-castelnuovo-scrivia",
+  "updated": "2026-12-29"
  },
  "carne-alla-brace-e-musica-con-dj-schiffer-pro-loco-sant-albano-stura": {
   "anchor": "ev-2026-09-05-carne-alla-brace-e-musica-con-dj-schiffer-pro-loco",
@@ -21000,7 +21029,7 @@
   "prov": "AL",
   "riga": 223,
   "slug": "facciamo-l-albero-insieme-castelnuovo-scrivia",
-  "updated": "2026-12-28"
+  "updated": "2026-12-29"
  },
  "fagiolino-casaro-teatro-medico-ipnotico-arguello": {
   "adatto_famiglie": "Si",
@@ -21978,7 +22007,7 @@
   "prov": "AL",
   "riga": 170,
   "slug": "festa-dei-coscritti-classe-castelnuovo-scrivia",
-  "updated": "2026-12-28"
+  "updated": "2026-12-29"
  },
  "festa-dei-nonni-citta-di-mondovi": {
   "anchor": "ev-2026-10-03-festa-dei-nonni-citta-di-mondovi",
@@ -24684,7 +24713,7 @@
   "prov": "AL",
   "riga": 114,
   "slug": "festa-patronale-di-san-desiderio-castelnuovo-scrivia",
-  "updated": "2026-12-28"
+  "updated": "2026-12-29"
  },
  "festa-patronale-di-san-felice-cinaglio": {
   "adatto_famiglie": "Si",
@@ -32537,7 +32566,7 @@
   "prov": "AL",
   "riga": 351,
   "slug": "i-laboratori-sono-in-biblioteca-il-dolce-dell-amic-castelnuovo-scrivia",
-  "updated": "2026-12-28"
+  "updated": "2026-12-29"
  },
  "i-madrigal-storia-di-un-encanto-compagnia-teatrale-busca": {
   "anchor": "ev-2026-10-24-i-madrigal-storia-di-un-encanto-compagnia-teatrale",
@@ -33155,7 +33184,7 @@
   "prov": "AL",
   "riga": 255,
   "slug": "il-bosco-delle-storie-la-corte-agricola-castelnuovo-scrivia",
-  "updated": "2026-12-28"
+  "updated": "2026-12-29"
  },
  "il-carnevale-degli-animali-laboratorio-musicale-ovada": {
   "anchor": "ev-2027-02-06-il-carnevale-degli-animali-laboratorio-musicale",
@@ -38325,7 +38354,7 @@
   "prov": "AL",
   "riga": 141,
   "slug": "la-domenica-sportiva-castelnuovo-scrivia",
-  "updated": "2026-12-28"
+  "updated": "2026-12-29"
  },
  "la-fabbrica-delle-ghirlande-villafalletto": {
   "anchor": "ev-2026-12-19-la-fabbrica-delle-ghirlande",
@@ -42991,7 +43020,7 @@
   "prov": "AL",
   "riga": 187,
   "slug": "le-perseidi-incontrano-l-eclissi-di-sole-sinoira-c-castelnuovo-scrivia",
-  "updated": "2026-12-28"
+  "updated": "2026-12-29"
  },
  "le-piccole-storie-di-marameo-alba": {
   "anchor": "ev-2026-12-05-le-piccole-storie-di-marameo",
@@ -43613,7 +43642,7 @@
   "prov": "AL",
   "riga": 141,
   "slug": "letture-ad-alta-voce-storie-avvolte-nella-nebbia-d-castelnuovo-scrivia",
-  "updated": "2026-12-28"
+  "updated": "2026-12-29"
  },
  "letture-animate-autunno-in-allegria-ad-opera-dei-n-bra": {
   "anchor": "ev-2026-10-26-letture-animate-autunno-in-allegria-ad-opera-dei-n",
@@ -45028,7 +45057,7 @@
   "prov": "AL",
   "riga": 162,
   "slug": "luna-park-castelnuovo-scrivia",
-  "updated": "2026-12-28"
+  "updated": "2026-12-29"
  },
  "luna-park-fiera-di-santa-caterina-novi-ligure": {
   "anchor": "ev-2026-11-07-luna-park-fiera-di-santa-caterina",
@@ -59246,7 +59275,7 @@
   "prov": "AL",
   "riga": 341,
   "slug": "presentazione-del-libro-ginetto-alla-scoperta-di-c-castelnuovo-scrivia",
-  "updated": "2026-12-28"
+  "updated": "2026-12-29"
  },
  "presentazione-del-libro-la-caramella-del-coraggio-acqui-terme": {
   "anchor": "ev-2026-10-03-presentazione-del-libro-la-caramella-del-coraggio",
@@ -67906,7 +67935,7 @@
   "prov": "AL",
   "riga": 120,
   "slug": "storie-appese-a-un-filo-letture-ad-alta-voce-castelnuovo-scrivia",
-  "updated": "2026-12-28"
+  "updated": "2026-12-29"
  },
  "storie-con-il-cuore-lettura-dedicata-alla-festa-de-ovada": {
   "anchor": "ev-2027-05-08-storie-con-il-cuore-lettura-dedicata-alla-festa-de",
@@ -69080,7 +69109,7 @@
   "prov": "AL",
   "riga": 153,
   "slug": "super-evento-in-fattoria-trucca-bimbi-e-palloncini-castelnuovo-scrivia",
-  "updated": "2026-12-28"
+  "updated": "2026-12-29"
  },
  "svuota-solai-bambini-vignolo": {
   "anchor": "ev-2026-12-20-svuota-solai-bambini",
@@ -69584,7 +69613,7 @@
   "riga": 54,
   "ritirata": "2026-11-27",
   "slug": "the-little-book-club-comune-di-castelnuovo-scrivia",
-  "updated": "2026-12-28"
+  "updated": "2026-12-29"
  },
  "the-messy-playroom-kids-us-alba": {
   "anchor": "ev-2026-10-09-the-messy-playroom-kids-us-alba",
@@ -69697,7 +69726,7 @@
   "prov": "AL",
   "riga": 457,
   "slug": "three-gifts-for-santa-claus-the-little-book-club-castelnuovo-scrivia",
-  "updated": "2026-12-28"
+  "updated": "2026-12-29"
  },
  "ti-presento-il-gatto-comune-di-castelnuovo-scrivia": {
   "anchor": "ev-2026-11-14-ti-presento-il-gatto-comune-di-castelnuovo-scrivia",
@@ -69726,7 +69755,7 @@
   "prov": "AL",
   "riga": 215,
   "slug": "ti-presento-il-gatto-comune-di-castelnuovo-scrivia",
-  "updated": "2026-12-28"
+  "updated": "2026-12-29"
  },
  "ti-racconto-una-storia-celle-enomondo": {
   "anchor": "ev-2026-10-25-ti-racconto-una-storia",
