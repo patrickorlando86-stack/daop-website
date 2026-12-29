@@ -181,13 +181,16 @@ module.exports = async function porte(browser) {
     try {
       serviziPubblici = /name="robots" content="index/.test(html('servizi/index.html'));
     } catch (e) { /* nessun indice dei servizi: nessuna porta */ }
-    const attese = PORTE.length + (serviziPubblici ? 1 : 0);
+    // Piu' le storie dei paesi (29/12/2026), che ci sono sempre.
+    const attese = PORTE.length + (serviziPubblici ? 1 : 0) + 1;
     r.ok(card === attese, card === attese
       ? `index.html: ${card} porte`
       : `index.html: ${card} porte invece di ${attese}`);
     r.ok(fascia[0].includes('href="/servizi/"') === serviziPubblici,
       serviziPubblici ? 'index.html: la fascia porta ai servizi'
         : 'index.html: nessuna porta ai servizi finché il loro indice non è pubblico');
+    r.ok(fascia[0].includes('href="/eventi/storie-e-leggende.html"'),
+      'index.html: la fascia porta alle storie dei paesi');
     for (const [chiave, , proprio] of PORTE) {
       r.ok(fascia[0].includes(`href="${proprio}"`),
         `index.html: la fascia porta a ${chiave}`);

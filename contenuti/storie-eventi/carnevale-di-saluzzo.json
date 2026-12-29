@@ -1,5 +1,9 @@
 {
  "citta": "Saluzzo",
+ "prov": "CN",
+ "carta": "La Castellana e Ciaferlin",
+ "carta_riga": "La signora del castello e il contadino con l'ombrello",
+ "icona": "👑",
  "mesi": [
   1,
   2,

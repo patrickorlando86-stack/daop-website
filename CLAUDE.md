@@ -4959,6 +4959,33 @@ tiene quello che non scade e resta anche a edizione conclusa.
   `/befana.html` (`porta_gelindo`).
 - Prova: sezione 9 di `scripts/prova_riaggancio.py`.
 
+##### Come ci si arriva alle storie, e le foto — 29/12/2026
+
+Patrick: «manca da qualche parte che queste pagine esistono… ci devi arrivare anche dal
+sito», e «puoi mettere foto prese qua e la' o dal libro». Le storie erano linkate solo dalle
+schede e dai paesi loro. Adesso:
+
+- **Due pagine nuove**: `/eventi/storie-e-leggende.html` (`spec_storie`, l'indice di tutto) e
+  `/eventi/carnevali-storici.html` (`spec_carnevali`, una sezione per ogni file di
+  `storie-eventi/` col `gancio` «Carnevale…»). Chi non ha ancora la scheda li' ha la storia
+  intera; appena la scheda nasce la pagina passa al riassunto col link. `/carnevale.html`
+  resta l'agenda.
+- **Dove si trovano**: footer («Esplora»), porta in home, fascia di sei carte in `eventi.html`
+  (marker `EVENTI-STORIE`, `blocco_storie_agenda`: le leggende girano ogni settimana, da Natale a
+  Carnevale davanti ci sono i carnevali), `/carnevale.html` e le tre provinciali,
+  `esploratore.html` (marker `GINETTO:STORIE`) e ogni `esploratore/<paese>.html`, subito dopo
+  le scoperte (`_storia_vera`).
+- **Il riquadro del Carnevale parte il 7 gennaio** (`_avviso_da`), non con la finestra; dal 27
+  dicembre al 6 gennaio sotto Capodanno e Befana c'e' la porta `.stag-poi` sui carnevali storici.
+- **Le carte sono una funzione sola**, `striscia_storie(voci)`; lo stile (`.sto`, `.sto-foto`) sta in
+  `daop-system.css`. Un racconto nuovo entra ovunque da solo: `carta` e `carta_riga` nel JSON sono
+  titolo e riga della carta (senza, valgono `h1` e `sotto`).
+- **Le foto** (`foto` in cima al JSON o dentro una sezione, `foto2` nelle feste) stanno in
+  `assets/images/storie/`: `<nome>.webp`, e per quella principale anche `<nome>-card.webp` (600x400) e
+  `<nome>-og.jpg` (1200x630, l'anteprima su WhatsApp). Solo tavole dei libri pubblicati o foto con
+  licenza libera, con `credito`: `["autore, licenza", link]`. **Mai la tavola con Briciola
+  nascosta** (si ritaglia), mai una foto del paese spacciata per la festa: la didascalia lo dice.
+
 ##### Le leggende di un paese: `contenuti/racconti/<slug>.json` — 28/12/2026
 
 Patrick: «e su Gavi le leggende di Gavina e del diavolo?», e «sto scrivendo il libro,

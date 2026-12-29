@@ -1,5 +1,9 @@
 {
  "citta": "Valdieri",
+ "prov": "CN",
+ "carta": "L'Orso di Segale",
+ "carta_riga": "Un orso di paglia corre per il paese, e l'inverno se ne va",
+ "icona": "🐻",
  "mesi": [
   1,
   2,

@@ -296,6 +296,7 @@ for s_, ra in g.racconti().items():
        and not g.porta_racconto("Nonesiste", raccolta=True), f"{s_} e' linkata dai suoi comuni")
     interni = set(re.findall(r'href="/([^"#]+\.html)', sp["corpo"]))
     ok(all(os.path.exists(os.path.join(g.ROOT, h)) or os.path.basename(h)[:-5] in g.racconti()
+           or f'/{h}' in (g.STORIE_HREF, g.CARNEVALI_HREF)
            for h in interni), f"i link interni di {s_} esistono")
     volume = not ra.get("raccolta") and g.volume_ginetto(ra["comune"])
     libro = f'/{volume["copertina"]}' if volume else "/esploratore.html" if ra["prov"] == "AL" else ""
@@ -314,6 +315,59 @@ _m, ria, _a = g._migliori_e_riagganci([ev(nuova, "Mondovì", "07/02/2027")], {})
 ok([v for _s, v, _n, _v in ria] == ["carnevale-di-mondovi"], "la prima riga nasce gia' all'indirizzo giusto", str(ria))
 _m, ria, _a = g._migliori_e_riagganci([ev("Carnevale in biblioteca", "Mondovì", "07/02/2027")], {})
 ok(not ria, "il carnevale in biblioteca di Mondovi' non e' il Carnevale di Mondovi'", str(ria))
+
+# COME CI SI ARRIVA (29/12/2026): l'indice, i carnevali storici, le carte, le foto.
+D = datetime.date
+def riquadro(q):   # tanti eventi finti di Carnevale: la soglia del riquadro non c'entra qui
+    finti = [dict(ev(f"Carnevale {i}", "Mondovì", "07/02/2027"), d_end=D(2027, 2, 7), prov="CN",
+                  categoria="Sagra & Festa")
+             for i in range(9)]
+    return g.blocco_stagione(finti, q)
+ok("stag-poi" in riquadro(D(2026, 12, 29)) and "stag-poi" in riquadro(D(2027, 1, 6)),
+   "da Natale alla Befana sotto il riquadro c'e' la porta sui carnevali storici")
+ok("stag--carnevale" in riquadro(D(2027, 1, 7)) and "stag-poi" not in riquadro(D(2027, 1, 7))
+   and g.CARNEVALI_HREF in riquadro(D(2027, 1, 7)), "dal 7 gennaio c'e' il riquadro del Carnevale")
+ok(g.CARNEVALI_HREF not in riquadro(D(2027, 6, 1)) + riquadro(D(2026, 12, 20)),
+   "fuori stagione non si parla di Carnevale")
+for q in (D(2026, 12, 29), D(2027, 6, 1)):
+    sc, ss = g.spec_carnevali([], q), g.spec_storie([], q)
+    for sp in (sc, ss):
+        ok(sp["robots"].startswith("index") and len(sp["titolo"]) <= g.MAX_TITLE
+           and len(sp["descr"]) <= 155 and "None" not in sp["corpo"], f"{sp['path']} regge il {q}")
+    ok(all(f'href="/eventi/{s_}.html"' in ss["corpo"] for s_ in g.racconti())
+       and g.CARNEVALI_HREF in ss["corpo"] and g.GELINDO_HREF in ss["corpo"],
+       "dall'indice si arriva a tutte le storie")
+    ok(all(f'id="{s_}"' in sc["corpo"] and any(g.esc(p) in sc["corpo"] for p in st["paragrafi"])
+           for s_, st in g.storie_eventi().items() if g.e_storia_carnevale(st)),
+       "la pagina dei carnevali ha una sezione per ognuno")
+    ag = g.blocco_storie_agenda([], q)
+    ok(ag.count('class="sto-c"') == 6 and g.STORIE_HREF in ag, f"sei carte nell'agenda il {q}")
+ok(g.STORIE_HREF in g.blocco_footer() and g.STORIE_HREF in g.blocco_ecosistema()
+   and g.STORIE_HREF not in g.blocco_ecosistema("corsi"), "l'indice sta nel footer e in home")
+ok(all(st.get("prov") in g.PROVINCE_NOMI for st in g.storie_eventi().values()
+       if g.e_storia_carnevale(st)), "ogni carnevale storico dice la sua provincia")
+
+
+def le_foto(d):
+    """Tutti i dizionari foto di un JSON, a qualunque livello."""
+    for k, v in d.items():
+        if k.startswith("foto") and isinstance(v, dict):
+            yield k, v
+        elif isinstance(v, list):
+            for x in v:
+                if isinstance(x, dict):
+                    yield from le_foto(x)
+
+
+for s_, d in {**g.racconti(), **g.storie_eventi()}.items():
+    for k, f in le_foto(d):
+        base = os.path.join(g.ROOT, g.FOTO_STORIE, f["img"])
+        ok(os.path.isfile(base + ".webp") and os.path.getsize(base + ".webp") < 260000
+           and f["alt"] and f["w"] and f["h"] and g.foto_storia(f), f"{s_}: la foto {f['img']} c'e'")
+        ok(f.get("credito") or "Dal libro" in f.get("testo", ""), f"{s_}: {f['img']} dice di chi e'")
+    if d.get("foto"):
+        ok(all(os.path.isfile(os.path.join(g.ROOT, g.FOTO_STORIE, d["foto"]["img"] + x))
+               for x in ("-card.webp", "-og.jpg")), f"{s_}: la carta e l'anteprima ci sono")
 
 g.ha_pagina = vero_ha_pagina
 

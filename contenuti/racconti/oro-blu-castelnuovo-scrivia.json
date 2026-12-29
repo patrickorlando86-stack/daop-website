@@ -46,7 +46,15 @@
     "«Aspetta.»",
     "La tela gocciolava, e intanto cambiava. Da gialla diventò verde. Da verde diventò azzurra. E poi blu, un blu bellissimo, senza che nessuno la toccasse. Nina si dimenticò perfino di tapparsi il naso."
    ],
-   "nota": "Racconto di DAOP. Nina l'abbiamo inventata noi. La macina, i muli, il mercato, le palle e la pipì invece sono veri."
+   "nota": "Racconto di DAOP. Nina l'abbiamo inventata noi. La macina, i muli, il mercato, le palle e la pipì invece sono veri.",
+   "foto": {
+    "img": "oro-blu-macina",
+    "w": 1000,
+    "h": 550,
+    "alt": "Contadini raccolgono le foglie di gualdo accanto a una grande macina di pietra",
+    "testo": "La raccolta, la macina e le palle di gualdo ad asciugare. Dal libro «Ginetto l'Esploratore» su Castelnuovo Scrivia.",
+    "dopo": 3
+   }
   },
   {
    "titolo": "È vero?",
@@ -62,7 +70,15 @@
    "paragrafi": [
     "Dalle Indie arrivò un'altra pianta, l'indaco. Faceva il blu anche lei e costava meno. Alla fine del Settecento a Castelnuovo quasi nessuno coltivava più il gualdo, e piano piano se ne dimenticarono tutti.",
     "A ritrovarlo è stato un professore del paese, Antonello Brunetti. Ha letto le vecchie lettere, ha seminato l'erba lungo le stradine e l'ha fatta provare ai suoi alunni. In classe le **canottiere bianche** diventavano azzurre."
-   ]
+   ],
+   "foto": {
+    "img": "oro-blu-mercato",
+    "w": 1000,
+    "h": 700,
+    "alt": "Ginetto e Briciola mostrano una stoffa blu a una famiglia al mercato",
+    "testo": "Le stoffe blu al mercato. Dal libro «Ginetto l'Esploratore» su Castelnuovo Scrivia.",
+    "dopo": 2
+   }
   },
   {
    "id": "torre",
@@ -146,5 +162,13 @@
    "Università di Bologna, Blu di guado",
    "https://www.doc.mode.unibo.it/sites/default/files/docsala/BLU%20DI%20GUADO%20%20%282%29_0.pdf"
   ]
- ]
+ ],
+ "carta_riga": "L'erba verde che tingeva di blu mezza Europa",
+ "foto": {
+  "img": "oro-blu-tino",
+  "w": 980,
+  "h": 880,
+  "alt": "Un tintore tira fuori dal tino una tela che da gialla diventa blu, Ginetto guarda a bocca aperta",
+  "testo": "La tela esce gialla dal tino e diventa blu all'aria. Dal libro «Ginetto l'Esploratore» su Castelnuovo Scrivia."
+ }
 }

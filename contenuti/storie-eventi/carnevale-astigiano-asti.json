@@ -1,5 +1,9 @@
 {
  "citta": "Asti",
+ "prov": "AT",
+ "carta": "Le maschere dei borghi",
+ "carta_riga": "Barcaioli, lavandaie, osti: ogni borgo ha la sua",
+ "icona": "🍇",
  "mesi": [
   1,
   2,
