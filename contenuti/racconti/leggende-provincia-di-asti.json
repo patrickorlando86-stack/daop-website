@@ -1,0 +1,182 @@
+{
+ "raccolta": true,
+ "comune": "Provincia di Asti",
+ "prov": "AT",
+ "creata": "2026-12-29",
+ "titolo_seo": "Leggende della provincia di Asti per bambini | DAOP",
+ "meta": "Gli asini pompieri, le pecore che erano streghe, il serpente di mare nella vigna: storie e leggende dell'Astigiano da leggere ai bambini.",
+ "h1": "Storie e leggende dell'Astigiano",
+ "sotto": "Dodici storie della provincia di Asti, da leggere ai bambini",
+ "crumb": "Storie e leggende",
+ "porta_titolo": "Le storie dei nostri paesi",
+ "porta_link": "Storie e leggende da leggere ai bambini",
+ "intro": [
+  "Ogni paese ha una storia che i nonni conoscono e i bambini ancora no. Ne abbiamo raccolte dodici, corte, da leggere la sera o in macchina mentre si va a vedere il posto. Quando è una leggenda lo diciamo, e quando è successo davvero anche."
+ ],
+ "sezioni": [
+  {
+   "id": "asti",
+   "comune": "Asti",
+   "titolo": "Asti: il cavallo che galoppò sull'acqua",
+   "paragrafi": [
+    "Secondo era un cavaliere di Asti. Un giorno doveva andare lontano da un amico, ma sulla strada c'era il Po, largo e profondo, e nemmeno un ponte. Il cavallo si impuntò: «Io lì non ci vado!». Secondo lo accarezzò, lo calmò, e insieme passarono galoppando sull'acqua, come se fosse terra.",
+    "**È vero?** È una leggenda. Secondo però è diventato il patrono di Asti, ed è per la sua festa che è nato il Palio. Quando trovate un suo quadro guardate il cavallo: spesso è ritto sulle zampe, perché ha ancora paura del fiume."
+   ]
+  },
+  {
+   "id": "cocconato",
+   "comune": "Cocconato",
+   "titolo": "Cocconato: gli asini pompieri",
+   "paragrafi": [
+    "Una volta il castello di Cocconato prese fuoco. L'acqua era giù nella valle e il castello in cima alla collina. Allora la gente caricò le botti sugli asini, e su e giù, su e giù, gli asini portarono tanta acqua da spegnere l'incendio. I conti furono così contenti che fecero una gara tutta per loro.",
+    "**È vero?** Dell'incendio si racconta e basta. La gara invece c'è: a settembre si corre il Palio degli Asini. Nessuno sale in groppa, gli asini si possono solo incoraggiare."
+   ]
+  },
+  {
+   "id": "montechiaro",
+   "comune": "Montechiaro d'Asti",
+   "titolo": "Montechiaro d'Asti: due pecore molto strane",
+   "paragrafi": [
+    "Una notte un contadino di Montechiaro trovò due pecore senza padrone. «Che fortuna!», pensò. Le portò a casa e le legò nella stalla. La mattina dopo aprì la porta e le pecore non c'erano più. Al loro posto, legate, c'erano due vecchiette. Erano due **masche**, le streghe del Piemonte.",
+    "**È vero?** No, le masche non esistono. Le raccontavano i nonni nelle stalle, la sera, quando non c'era la televisione."
+   ]
+  },
+  {
+   "id": "vigliano",
+   "comune": "Vigliano d'Asti",
+   "titolo": "Vigliano d'Asti: il serpente di mare nella vigna",
+   "paragrafi": [
+    "Nel 1929, a Vigliano, degli uomini scavavano in una vigna. Dalla terra uscirono delle ossa enormi. «È un serpente di mare!», disse la gente del paese. Ma il mare era lontanissimo: che cosa ci faceva lì?",
+    "**È vero?** Le ossa sì, ma non era un serpente: era un **capodoglio** di tre milioni e mezzo di anni fa, quando qui c'era il mare. Trent'anni dopo, lì vicino, è spuntata anche una balenottera lunga otto metri. Per vederle si va al Museo Paleontologico di Asti."
+   ]
+  },
+  {
+   "id": "albugnano",
+   "comune": "Albugnano",
+   "titolo": "Albugnano: la paura di Carlo Magno",
+   "paragrafi": [
+    "L'imperatore Carlo Magno era a caccia nei boschi di Vezzolano. All'improvviso, da una tomba, saltarono fuori tre scheletri. L'imperatore, che non aveva paura di nessuno, si spaventò moltissimo. Per fortuna lì vicino viveva un eremita, che lo aiutò a calmarsi. Per ringraziare, Carlo Magno fece costruire una chiesa.",
+    "**È vero?** La chiesa sì, è l'abbazia di Vezzolano, ma Carlo Magno non c'entra. Nel chiostro cercate l'affresco con tre cavalieri e tre scheletri: si faceva in tante chiese, per ricordare a tutti di comportarsi bene."
+   ]
+  },
+  {
+   "id": "canelli",
+   "comune": "Canelli",
+   "titolo": "Canelli: trent'anni senza tasse",
+   "paragrafi": [
+    "Nel giugno del 1613 arrivò a Canelli un esercito con cavalli e cannoni. I soldati che difendevano il paese erano pochi. Allora ad aiutarli andò la gente, e tutti insieme mandarono via i nemici. Il duca di Savoia li ringraziò con un regalo da grandi: per trent'anni niente tasse.",
+    "**È vero?** Sì! E a Canelli lo ricordano ancora con una festa in costume, a giugno."
+   ]
+  },
+  {
+   "id": "nizza-monferrato",
+   "comune": "Nizza Monferrato",
+   "titolo": "Nizza Monferrato: le palle di cannone nella torre",
+   "paragrafi": [
+    "Anche a Nizza, nel 1613, arrivarono i cannoni. Spararono, ma la torre rimase in piedi, con le palle piantate nel muro. Dentro la torre c'è una campana così grande che tutti la chiamano **el Campanon**.",
+    "**È vero?** Sì, le palle sono ancora lassù, sul lato nord. C'è chi ne conta una e chi due: voi quante ne vedete?"
+   ]
+  },
+  {
+   "id": "monastero-bormida",
+   "comune": "Monastero Bormida",
+   "titolo": "Monastero Bormida: la pentola più grande del paese",
+   "paragrafi": [
+    "Un inverno di tanti anni fa la neve bloccò a Monastero un gruppo di calderai, quelli che giravano i paesi ad aggiustare le pentole. Avevano freddo e una gran fame. Il marchese fece preparare per loro polenta, salsiccia e cipolle. I calderai, per ringraziare, costruirono la pentola più grande che avessero mai fatto e gliela regalarono.",
+    "**È vero?** Forse la storia del marchese è stata inventata molto dopo. Ma i calderai passavano davvero, e ogni anno a marzo in piazza si cuoce una polenta gigante: si chiama Polentonissimo."
+   ]
+  },
+  {
+   "id": "castell-alfero",
+   "comune": "Castell'Alfero",
+   "titolo": "Castell'Alfero: il burattino che cambiò nome",
+   "paragrafi": [
+    "Due burattinai, Sales e Bellone, avevano un burattino simpaticissimo che si chiamava Gerolamo. Ma si chiamava Gerolamo anche il doge di Genova, uno molto importante, che non voleva essere preso in giro. I due finirono nei guai e scapparono. A Callianetto, si racconta, conobbero un contadino allegro col boccale sempre in mano: Gioan d'la douja, Giovanni del boccale. E il burattino diventò **Gianduja**.",
+    "**È vero?** I burattinai sì, e il nome lo cambiarono davvero, più di duecento anni fa. A Callianetto, frazione di Castell'Alfero, c'è ancora la casa di Gianduja."
+   ]
+  },
+  {
+   "id": "castelnuovo-don-bosco",
+   "comune": "Castelnuovo Don Bosco",
+   "titolo": "Castelnuovo Don Bosco: il bambino sulla corda",
+   "paragrafi": [
+    "Giovannino aveva undici anni e voleva far divertire tutti. Legò una corda tra un pero e un altro albero e imparò a camminarci sopra. Saltava, ballava, faceva i giochi di prestigio. La gente arrivava a guardarlo. Prima però lui saliva su una sedia e ripeteva la predica della domenica: chi voleva lo spettacolo doveva ascoltare anche quella!",
+    "**È vero?** Sì, l'ha raccontato lui da grande. Quel bambino era **don Bosco**. Sul prato dove è nato, al Colle Don Bosco, c'è una statua che lo ricorda mentre fa il giocoliere."
+   ]
+  },
+  {
+   "id": "mombaruzzo",
+   "comune": "Mombaruzzo",
+   "titolo": "Mombaruzzo: i biscotti dell'amore",
+   "paragrafi": [
+    "Francesco lavorava alla corte dei Savoia. Lì conobbe una ragazza siciliana che sapeva fare dolci buonissimi. Si innamorarono, e lei gli regalò la sua ricetta segreta. Quando Francesco si trasferì a Mombaruzzo si portò dietro la ricetta: erano gli **amaretti**.",
+    "**È vero?** La storia si racconta, ma nessuno è sicuro delle date. Gli amaretti invece a Mombaruzzo si fanno ancora, morbidi, uno per uno nella loro carta."
+   ]
+  },
+  {
+   "id": "grazzano-badoglio",
+   "comune": "Grazzano Badoglio",
+   "titolo": "Grazzano Badoglio: il cavaliere dei tre giorni",
+   "paragrafi": [
+    "Aleramo è il cavaliere che galoppò per tre giorni e tre notti, perché l'imperatore gli aveva promesso tutta la terra che riusciva a percorrere. Diventò il primo marchese del Monferrato, e a Grazzano fece costruire un'abbazia.",
+    "**È vero?** Il galoppo è una leggenda, Aleramo no. Nella chiesa di Grazzano c'è la sua tomba, con un mosaico antico."
+   ],
+   "link": [
+    [
+     "/eventi/galletto-di-casale-monferrato.html#aleramo",
+     "Aleramo e il mattone"
+    ]
+   ]
+  }
+ ],
+ "fonti": [
+  [
+   "Wikipedia, San Secondo",
+   "https://it.wikipedia.org/wiki/Secondo_di_Asti"
+  ],
+  [
+   "Eventi e Sagre, Cocconato",
+   "https://www.eventiesagre.it/Eventi_Storici/2047_Palio+Degli+Asini.html"
+  ],
+  [
+   "La Nuova Provincia, le masche",
+   "https://www.lanuovaprovincia.it/news/attualita/3461/le-masche-antiche-leggende-nel-cuore-del-monferrato.html"
+  ],
+  [
+   "Museo Paleontologico di Asti",
+   "https://www.astipaleontologico.it/wp-content/uploads/2023/08/cartella-stampa00-2.pdf"
+  ],
+  [
+   "Storie Piemontesi, Vezzolano",
+   "https://www.storiepiemontesi.it/vezzolano-la-canonica-che-la-leggenda-vuole-fondata-da-carlo-magno/"
+  ],
+  [
+   "Gazzetta d'Alba, Canelli",
+   "https://www.gazzettadalba.it/2016/06/assedio-canelli-torna-la-battaglia/"
+  ],
+  [
+   "Visit LMR, Nizza",
+   "https://www.visitlmr.it/it/pois/beni-culturali/palazzo-comunale-e-torre-civica-el-campanon"
+  ],
+  [
+   "Visit Piemonte, Polentonissimo",
+   "https://old.visitpiemonte.com/it/fieramente-piemonte-piccole-sagre-grandi-prodotti/sagra-del-polentonissimo-monastero-bormida"
+  ],
+  [
+   "Unima, Gianduja",
+   "https://wepa.unima.org/en/?p=6410"
+  ],
+  [
+   "Donboscoland",
+   "https://donboscoland.it/it/page/gli-anni-favolosi-1825-1835-1-giovanissimo-saltimbanco"
+  ],
+  [
+   "Slow Food, amaretti",
+   "https://www.fondazioneslowfood.com/it/arca-del-gusto-slow-food/amaretti-di-mombaruzzo/"
+  ],
+  [
+   "Wikipedia, Grazzano",
+   "https://it.wikipedia.org/wiki/Grazzano_Badoglio"
+  ]
+ ]
+}

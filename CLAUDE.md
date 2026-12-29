@@ -4976,6 +4976,9 @@ del comune. La linkano da sole la pagina del comune e le schede dei suoi eventi
   (`storie_del_paese`). **Pagina lunga solo se la storia la regge** (Gavi, il galletto di
   Casale): una per ogni paese sarebbe un doppione delle pagine dei libri, e pagine quasi
   uguali per comune Google le tratta da spam. Prima di aggiungerne un'altra, guardare i numeri.
+- **Una raccolta per provincia (29/12/2026)**: `leggende-provincia-di-asti.json` (12 storie) e
+  `-cuneo.json` (13). In fondo si linkano tra loro da sole. Niente pagine lunghe per Asti e
+  Cuneo finche' i numeri non lo chiedono: la prima candidata e' il Ponte del Diavolo di Dronero.
 - **Il galletto sul Municipio di Alessandria e' una COPIA**, l'originale e' nei musei civici.
 - «Da cercare in paese»: cose che un bambino puo' vedere davvero. Se un posto e' pericoloso o
   chiuso si scrive (la targa di Gavi sta su una curva della provinciale).
