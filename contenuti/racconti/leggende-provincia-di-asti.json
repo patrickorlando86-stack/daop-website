@@ -21,7 +21,15 @@
    "paragrafi": [
     "Secondo era un cavaliere di Asti. Un giorno doveva andare lontano da un amico, ma sulla strada c'era il Po, largo e profondo, e nemmeno un ponte. Il cavallo si impuntò: «Io lì non ci vado!». Secondo lo accarezzò, lo calmò, e insieme passarono galoppando sull'acqua, come se fosse terra.",
     "**È vero?** È una leggenda. Secondo però è diventato il patrono di Asti, ed è per la sua festa che è nato il Palio. Quando trovate un suo quadro guardate il cavallo: spesso è ritto sulle zampe, perché ha ancora paura del fiume."
-   ]
+   ],
+   "foto": {
+    "img": "palio-di-asti",
+    "w": 1500,
+    "h": 1000,
+    "alt": "Tre fantini lanciati al galoppo in una curva di sabbia, davanti a una piazza con i portici piena di gente",
+    "testo": "Al Palio di Asti si corre a pelo, cioè senza sella. Immagine di fantasia.",
+    "dopo": 2
+   }
   },
   {
    "id": "cocconato",
@@ -30,7 +38,14 @@
    "paragrafi": [
     "Una volta il castello di Cocconato prese fuoco. L'acqua era giù nella valle e il castello in cima alla collina. Allora la gente caricò le botti sugli asini, e su e giù, su e giù, gli asini portarono tanta acqua da spegnere l'incendio. I conti furono così contenti che fecero una gara tutta per loro.",
     "**È vero?** Dell'incendio si racconta e basta. La gara invece c'è: a settembre si corre il Palio degli Asini. Nessuno sale in groppa, gli asini si possono solo incoraggiare."
-   ]
+   ],
+   "foto": {
+    "img": "palio-asini-cocconato",
+    "w": 1500,
+    "h": 1000,
+    "alt": "Un asino corre in una via del paese con due ragazzi in costume giallo e blu, tra il pubblico dietro le transenne",
+    "testo": "Corrono tutti, e nessuno sta in groppa. Immagine di fantasia."
+   }
   },
   {
    "id": "montechiaro",
@@ -66,7 +81,14 @@
    "paragrafi": [
     "Nel giugno del 1613 arrivò a Canelli un esercito con cavalli e cannoni. I soldati che difendevano il paese erano pochi. Allora ad aiutarli andò la gente, e tutti insieme mandarono via i nemici. Il duca di Savoia li ringraziò con un regalo da grandi: per trent'anni niente tasse.",
     "**È vero?** Sì! E a Canelli lo ricordano con una festa in costume, a giugno. Non tutti gli anni, però."
-   ]
+   ],
+   "foto": {
+    "img": "assedio-canelli",
+    "w": 1500,
+    "h": 1000,
+    "alt": "Un tamburino con il cappello piumato, una donna con il cesto del pane e soldati con le picche in una via, sotto un castello",
+    "testo": "Chi suona, chi porta il pane: danno una mano tutti. Immagine di fantasia."
+   }
   },
   {
    "id": "nizza-monferrato",
@@ -84,7 +106,14 @@
    "paragrafi": [
     "Un inverno di tanti anni fa la neve bloccò a Monastero un gruppo di calderai, quelli che giravano i paesi ad aggiustare le pentole. Avevano freddo e una gran fame. Il marchese fece preparare per loro polenta, salsiccia e cipolle. I calderai, per ringraziare, costruirono la pentola più grande che avessero mai fatto e gliela regalarono.",
     "**È vero?** Forse la storia del marchese è stata inventata molto dopo. Ma i calderai passavano davvero, e ogni anno a marzo in piazza si cuoce una polenta gigante: si chiama Polentonissimo."
-   ]
+   ],
+   "foto": {
+    "img": "polentonissimo",
+    "w": 1500,
+    "h": 1000,
+    "alt": "Due uomini con il grembiule girano una polenta enorme in un pentolone di rame, davanti a un castello con la torre",
+    "testo": "Per girarla ci vogliono le braccia di due persone. Immagine di fantasia."
+   }
   },
   {
    "id": "castell-alfero",
