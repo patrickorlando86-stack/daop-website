@@ -374,10 +374,18 @@ for t in TR:   # dietro ogni festa c'e' davvero la sua storia
     ok(ra and (not a_ or any(z.get("id") == a_ for z in ra["sezioni"])), f"{t['id']}: la storia c'e'")
 for q in (D(2026, 12, 29), D(2027, 7, 1)):
     cal = g.blocco_calendario([], q)
-    ok(cal.count('class="tra"') == len(TR) + 1 + sum(map(g.e_storia_carnevale, g.storie_eventi().values()))
+    ok(cal.count('data-tipo="') == len(TR) + 1 + sum(map(g.e_storia_carnevale, g.storie_eventi().values()))
        and "None" not in cal and "In agenda" not in cal and "<nav" not in cal, f"il calendario c'e' tutto il {q}")
-    ok(cal.index(">" + g.MESI_LUNGHI[q.month - 1].capitalize() + "<") < cal.index(
-        ">" + g.MESI_LUNGHI[q.month % 12].capitalize() + "<"), "si parte dal mese in corso")
+    ok(cal.index(">" + g.MESI_LUNGHI[q.month - 1][:3].capitalize() + "<") < cal.index(
+        ">" + g.MESI_LUNGHI[q.month % 12][:3].capitalize() + "<"), "si parte dal mese in corso")
+# La storia in apertura: sempre una, con immagine, didascalia e un invito a leggerla.
+for q in (D(2026, 12, 29), *(D(2027, m, 10) for m in range(1, 13))):
+    ap = g.blocco_apertura(g.tradizioni([], q), q)
+    ok(ap.count("<figure") == ap.count("<figcaption>") == ap.count("Leggila ai bambini") == 1
+       and "None" not in ap and 'loading="lazy"' not in ap, f"una storia in apertura il {q}")
+ok("La storia di aprile" in g.blocco_apertura(g.tradizioni([], D(2027, 4, 10)), D(2027, 4, 10)),
+   "ad aprile apre il drago")
+ok(all(len(t.get("esca") or ()) == 2 for t in g.tradizioni([], D(2027, 1, 2))), "ogni tradizione ha la sua esca")
 asini = dict(ev("Corsa degli Asini", "Cocconato", "26/09/2027"), d_end=D(2027, 9, 26), prov="AT",
              categoria="Sagra & Festa")
 ok("domenica 26 settembre</a>" in g.blocco_calendario([asini], D(2027, 9, 1))
