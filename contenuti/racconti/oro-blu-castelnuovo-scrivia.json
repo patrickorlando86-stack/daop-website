@@ -63,7 +63,19 @@
     "Anche la **puzza** è vera, e c'è la prova. Una legge del paese vietava di far scolare il liquido del gualdo sulla strada: chi lo faceva pagava dieci soldi di multa.",
     "La stoffa che cambia colore non è una magia. Nel pentolone il colore è giallo. Quando incontra **l'aria**, diventa blu.",
     "Molte palle partivano da Genova, per nave, verso il resto d'Europa. C'è chi dice che i **blue jeans** si chiamino così proprio per il «blu di Genova». E siccome in Francia le palle di gualdo si chiamavano «cocagne», secondo alcuni è nato da lì anche il **paese della cuccagna**, quello dove non manca niente."
-   ]
+   ],
+   "foto": {
+    "img": "gualdo-palle",
+    "w": 1000,
+    "h": 666,
+    "alt": "Foglie secche, palle di gualdo e una ciotola di polvere blu",
+    "testo": "Le foglie, le palle e la polvere blu. Queste sono di Tolosa, in Francia: anche lì si faceva questo mestiere.",
+    "credito": [
+     "Frédéric Neupont, CC0, da Wikimedia Commons",
+     "https://commons.wikimedia.org/wiki/File:Pastel_pigment_cocagnes_et_feuilles_-_Muséum_du_pastel.jpg"
+    ],
+    "dopo": 4
+   }
   },
   {
    "titolo_piccolo": "Com'è finita?",
@@ -86,7 +98,19 @@
    "paragrafi": [
     "Ogni **23 maggio**, per San Desiderio, in cima alla torre si cambia la bandiera, e insieme si lega qualche rametto di gualdo. San Desiderio è il protettore dei tintori, e un tempo quella bandiera diceva a tutti che il mercato del gualdo era aperto.",
     "I semi cadono sui merli, a 39 metri da terra. E lì, fra un mattone e l'altro, ogni tanto **spunta una piantina**. Nessuno la annaffia e cresce lo stesso."
-   ]
+   ],
+   "foto": {
+    "img": "gualdo-fiori",
+    "w": 1000,
+    "h": 665,
+    "alt": "Una nuvola di piccoli fiori gialli di gualdo",
+    "testo": "Il gualdo in fiore: giallo, e con le foglie si fa il blu.",
+    "credito": [
+     "Alupus, CC BY-SA 3.0, da Wikimedia Commons",
+     "https://commons.wikimedia.org/wiki/File:Isatis_tinctoria_flowers.jpg"
+    ],
+    "dopo": 2
+   }
   },
   {
    "id": "esperimento",

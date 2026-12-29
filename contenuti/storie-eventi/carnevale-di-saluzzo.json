@@ -63,5 +63,16 @@
    "Visit Cuneese",
    "https://www.visitcuneese.it/dettaglio-comunicato/-/d/al-via-la-stagione-dei-carnevali-2026"
   ]
- ]
+ ],
+ "foto": {
+  "img": "saluzzo",
+  "w": 1000,
+  "h": 666,
+  "alt": "Le case antiche lungo la salita al Castello di Saluzzo",
+  "testo": "Saluzzo, la salita al Castello.",
+  "credito": [
+   "Isiwal, CC BY-SA 4.0, da Wikimedia Commons",
+   "https://commons.wikimedia.org/wiki/File:Saluzzo_Salita_al_Castello.jpg"
+  ]
+ }
 }

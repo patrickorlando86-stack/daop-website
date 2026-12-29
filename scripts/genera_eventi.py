@@ -12237,8 +12237,10 @@ def spec_carnevali(events, oggi):
     titolo = "Carnevali storici in Piemonte: maschere e leggende | DAOP"
     descr = trunc(f"I carnevali storici in provincia di {prov}: le maschere da riconoscere con i "
                   "bambini, le leggende e le date quando escono.", 152)
-    foto = next((v['foto'] for v in voci if v.get('foto')), None)
+    # In testa la foto di una festa vera ("festa": true nel JSON): le altre sono dei paesi.
+    foto = next((v['foto'] for v in voci if (v.get('foto') or {}).get('festa')), None)
     corpo = (
+        foto_storia(foto, subito=True) +
         '<p>Un carnevale storico non è solo una sfilata di carri. Ha <strong>maschere sue</strong>, '
         'che trovi in quel paese e basta, e quasi sempre una leggenda che le spiega. Con i '
         'bambini funziona se la storia la sanno prima: davanti al corteo cominciano a '
@@ -12249,7 +12251,7 @@ def spec_carnevali(events, oggi):
     for v in voci:
         st = storie_eventi()[v['slug']]
         corpo += (f'<h2 id="{esc(v["slug"])}">{esc(v["citta"])}: {esc(st.get("carta") or v["titolo"])}</h2>'
-                  + foto_storia(st.get('foto')))
+                  + foto_storia(st.get('foto2') if st.get('foto') == foto else st.get('foto')))
         if v['date']:
             corpo += (f'<p><strong>In agenda:</strong> {esc(_date_a_parole(v["date"]))}.</p>')
         # Con la scheda, qui un assaggio solo: la storia intera e' la', e due pagine con lo

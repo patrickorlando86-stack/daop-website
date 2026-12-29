@@ -60,5 +60,16 @@
    "Ecomuseo della Segale",
    "https://www.ecomuseosegale.it/news/4373/8-febbraio-la-domenica-dell-orso-di-segale"
   ]
- ]
+ ],
+ "foto": {
+  "img": "valdieri",
+  "w": 1000,
+  "h": 750,
+  "alt": "Valdieri d'inverno, sotto le rocce",
+  "testo": "Valdieri, in Valle Gesso, d'inverno.",
+  "credito": [
+   "Luigi.tuby, CC BY-SA 3.0, da Wikimedia Commons",
+   "https://commons.wikimedia.org/wiki/File:Valdieri_panorama.jpg"
+  ]
+ }
 }

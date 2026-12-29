@@ -150,5 +150,16 @@
   ]
  ],
  "carta_riga": "Una principessa, sette pulcini d'oro e una gran testata",
- "icona": "🎩"
+ "icona": "🎩",
+ "foto": {
+  "img": "gavi",
+  "w": 1000,
+  "h": 666,
+  "alt": "Gavi visto dall'alto, con il Forte sulla rocca e le Alpi innevate",
+  "testo": "Gavi, il Forte sulla rocca e le Alpi in fondo.",
+  "credito": [
+   "Maurizio Ravera, CC BY-SA 4.0, da Wikimedia Commons",
+   "https://commons.wikimedia.org/wiki/File:Gavi_-_panorama.jpg"
+  ]
+ }
 }
