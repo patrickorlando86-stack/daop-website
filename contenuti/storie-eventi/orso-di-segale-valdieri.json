@@ -3,6 +3,7 @@
  "prov": "CN",
  "carta": "L'Orso di Segale",
  "carta_riga": "Un orso di paglia corre per il paese, e l'inverno se ne va",
+ "esca": ["L'orso fatto di paglia", "Ha dormito tutto l'inverno. Adesso esce dalla tana e corre per le strade del paese."],
  "icona": "🐻",
  "mesi": [
   1,

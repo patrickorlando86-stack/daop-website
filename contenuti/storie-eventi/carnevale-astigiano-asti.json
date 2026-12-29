@@ -3,6 +3,7 @@
  "prov": "AT",
  "carta": "Le maschere dei borghi",
  "carta_riga": "Barcaioli, lavandaie, osti: ogni borgo ha la sua",
+ "esca": ["Una maschera per ogni borgo", "Barcaioli, lavandaie, osti, ortolane: a Carnevale i vecchi mestieri di Asti escono di casa e si ritrovano in centro."],
  "icona": "🍇",
  "mesi": [
   1,

@@ -3518,12 +3518,14 @@ def tradizioni(events=(), oggi=None):
             'mese': date[0][0].month if date else 2, 'quando': 'a Carnevale',
             'icona': st.get('icona') or '🎭', 'nome': st.get('carta') or st['titolo'].split(':')[0],
             'riga': (st.get('carta_riga') or st['gancio']).rstrip('.') + '.',
-            'link': f"{CARNEVALI_HREF}#{slug}", 'date': date,
+            'link': f"{CARNEVALI_HREF}#{slug}", 'date': date, 'esca': st.get('esca'),
             'foto': None if (st.get('foto') or {}).get('senza_carta') else (st.get('foto') or {}).get('img')})
     fuori.append({
         'id': 'gelindo', 'citta': 'Alessandria', 'prov': 'AL', 'tipo': 'natale', 'mese': 12,
         'quando': 'nel periodo di Natale', 'icona': '🐑', 'nome': 'Gelindo a teatro',
         'riga': 'Il pastore che parte per Betlemme e continua a tornare indietro.',
+        'esca': ['Il pastore che torna sempre indietro',
+                 'Gelindo parte per Betlemme, fa dieci passi e si ferma: «E se non chiudono la porta?»'],
         'link': GELINDO_HREF, 'foto': GELINDO_FOTO['img'], 'date': in_agenda(e_gelindo)})
     return sorted(fuori, key=lambda t: (t['mese'], not t['date'], t['date'][:1], t['citta']))
 
@@ -3550,47 +3552,98 @@ def tradizione_del_mese(oggi=None):
     return ''
 
 
-def _riga_tradizione(t):
+def _in_agenda(t):
+    if not t['date']:
+        return ''
+    return ('<span class="tra-ag">In agenda: ' + elenco_it([
+        f'<a href="{esc(h)}">{GIORNI[d.weekday()]} {d.day} {MESI_LUNGHI[d.month - 1]}</a>'
+        for d, h in t['date'][:3]]) + '</span>')
+
+
+def _foto_intera(img):
+    """La foto di una storia con didascalia e credito, cercata dove la storia sta."""
+    fonti = [GELINDO_FOTO] + [st.get('foto') for st in storie_eventi().values()]
+    for ra in racconti().values():
+        fonti += [ra.get('foto')] + [z.get('foto') for z in ra['sezioni']]
+    return next((f for f in fonti if f and img and f['img'] == img and foto_storia(f)), None)
+
+
+def storia_in_apertura(tutte, oggi):
+    """(tradizione, occhiello) per la cima di storie-e-leggende.html: chi e' in agenda entro
+    tre settimane (il piu' vicino), poi il mese in corso, poi il primo mese che viene. Solo
+    chi ha un'immagine: una storia senza passa il turno."""
+    con = [t for t in tutte if t.get('esca') and _foto_intera(t.get('foto'))]
+    vicine = [t for t in con if t['date'] and (t['date'][0][0] - oggi).days <= 21]
+    if vicine:
+        return min(vicine, key=lambda t: max(t['date'][0][0], oggi)), 'La storia da leggere adesso'
+    for m in _mesi_da(oggi):
+        voci = [t for t in con if t['mese'] == m]
+        if voci:
+            return (voci[oggi.isocalendar()[1] % len(voci)],
+                    f"La storia di {MESI_LUNGHI[m - 1]}" if m == oggi.month
+                    else f"Presto, {_a_mese(m)}")
+    return None, ''
+
+
+def blocco_apertura(tutte, oggi):
+    t, occhiello = storia_in_apertura(tutte, oggi)
+    if not t:
+        return ''
+    titolo, testo = t['esca']
+    return ('<section class="sto-apre" aria-labelledby="sto-apre-t">'
+            f'{foto_storia(_foto_intera(t["foto"]), subito=True)}<div class="sto-apre-x">'
+            f'<span class="sto-occ">{esc(occhiello)} · {esc(t["citta"])} ({t["prov"]})</span>'
+            f'<h2 id="sto-apre-t">{esc(titolo)}</h2><p>{esc(testo)}</p>'
+            f'<a class="sto-apre-b" href="{esc(t["link"])}">Leggila ai bambini</a>'
+            f'{_in_agenda(t)}</div></section>')
+
+
+def _riga_tradizione(t, grande=False):
     mini = f"{FOTO_STORIE}/{t.get('foto')}-card.webp"
     if t.get('foto') and os.path.isfile(os.path.join(ROOT, mini)):
         media = (f'<img class="tra-img" src="/{mini}" alt="" width="600" height="400" '
                  'loading="lazy" decoding="async">')
     else:
         media = f'<span class="tra-img tra-ico" aria-hidden="true">{t["icona"]}</span>'
-    date = ''
-    if t['date']:
-        date = ('<span class="tra-ag">In agenda: ' + elenco_it([
-            f'<a href="{esc(h)}">{GIORNI[d.weekday()]} {d.day} {MESI_LUNGHI[d.month - 1]}</a>'
-            for d, h in t['date'][:3]]) + '</span>')
-    return (f'<li class="tra" data-tipo="{t["tipo"]}" data-prov="{t["prov"]}">{media}'
+    return (f'<li class="tra{" tra--grande" if grande else ""}" data-tipo="{t["tipo"]}" data-prov="{t["prov"]}">{media}'
             f'<div class="tra-txt"><span class="sto-occ">{esc(t["citta"])} ({t["prov"]}) · '
             f'{esc(t["quando"])}</span>'
             f'<a class="tra-n" href="{esc(t["link"])}">{esc(t["nome"])}</a>'
-            f'<span class="sto-r">{esc(t["riga"])}</span>{date}</div></li>')
+            f'<span class="sto-r">{esc(t["riga"])}</span>{_in_agenda(t)}</div></li>')
 
 
 # I filtri nascono nascosti e li accende lo script: senza JavaScript il calendario e'
 # gia' tutto li', e un bottone che non fa niente non si mostra.
 TRADIZIONI_JS = """<script>(function(){var c=document.getElementById('calendario');if(!c)return;
-var f=c.querySelector('.tra-filtri');f.hidden=false;var s={tipo:'',prov:''};
+var d=c.querySelector('.tra-filtra'),f=d.querySelector('.tra-filtri');d.hidden=false;var s={tipo:'',prov:''};
 f.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
 s[b.dataset.k]=b.dataset.v;
 f.querySelectorAll('button[data-k="'+b.dataset.k+'"]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
 var n=0;c.querySelectorAll('.tra-mese').forEach(function(m){var q=0;m.querySelectorAll('.tra').forEach(function(t){
 var ok=(!s.tipo||t.dataset.tipo===s.tipo)&&(!s.prov||t.dataset.prov===s.prov);t.hidden=!ok;if(ok)q++});
 m.hidden=!q;n+=q;var a=c.querySelector('.tra-mesi a[href="#'+m.id+'"]');if(a)a.classList.toggle('tra-off',!q)});
+var g=[];f.querySelectorAll('button[aria-pressed="true"]').forEach(function(x){if(x.dataset.v)g.push(x.textContent)});
+d.querySelector('summary').textContent=g.length?'Filtro: '+g.join(', '):'Filtra';
 c.querySelector('.tra-esito').textContent=(s.tipo||s.prov)?(n?(n===1?'Una tradizione':n+' tradizioni'):'Qui non ne abbiamo ancora una.'):''})})();</script>"""
 
 
 def blocco_calendario(events, oggi):
+    """I mesi su una riga, i filtri chiusi, e la prima tradizione con l'immagine di ogni mese
+    in grande (non quella che sta gia' in apertura, sarebbe la stessa foto due volte)."""
     tutte = tradizioni(events, oggi)
+    apre, _ = storia_in_apertura(tutte, oggi)
+    grandi = {}
+    for t in tutte:
+        if t is not apre and _foto_intera(t.get('foto')):
+            grandi.setdefault(t['mese'], t['id'])
     if not tutte:
         return ''
     per_mese = {m: [t for t in tutte if t['mese'] == m] for m in range(1, 13)}
     ordine = _mesi_da(oggi)
     barra = "".join(
-        f'<a href="#mese-{MESI_LUNGHI[m - 1]}">{MESI_LUNGHI[m - 1].capitalize()}</a>'
-        if per_mese[m] else f'<span>{MESI_LUNGHI[m - 1].capitalize()}</span>' for m in ordine)
+        f'<a href="#mese-{MESI_LUNGHI[m - 1]}" aria-label="{MESI_LUNGHI[m - 1].capitalize()}">'
+        f'{MESI_LUNGHI[m - 1][:3].capitalize()}</a>'
+        if per_mese[m] else f'<span>{MESI_LUNGHI[m - 1][:3].capitalize()}</span>' for m in ordine)
 
     def bottoni(k, voci):
         return "".join(f'<button type="button" data-k="{k}" data-v="{v}" '
@@ -3600,7 +3653,7 @@ def blocco_calendario(events, oggi):
                                           if any(t['prov'] == p for t in tutte)]
     mesi = "".join(
         f'<section class="tra-mese" id="mese-{MESI_LUNGHI[m - 1]}"><h3>{MESI_LUNGHI[m - 1].capitalize()}</h3>'
-        f'<ul class="tra-l">{"".join(_riga_tradizione(t) for t in per_mese[m])}</ul></section>'
+        f'<ul class="tra-l">{"".join(_riga_tradizione(t, grandi.get(m) == t["id"]) for t in per_mese[m])}</ul></section>'
         for m in ordine if per_mese[m])
     vuoti = [_a_mese(m) for m in range(1, 13) if not per_mese[m]]
     manca = (f'<p class="tra-manca">Ci manca ancora una tradizione {elenco_it(vuoti)}. Nel tuo paese '
@@ -3612,9 +3665,10 @@ def blocco_calendario(events, oggi):
             'andarci. Quando esce la data, la trovate qui.</p>'
             # un <div>, non un <nav>: il CSS del sito fissa in alto ogni <nav> (come .ev-crumb)
             f'<div class="tra-mesi" role="navigation" aria-label="Vai al mese">{barra}</div>'
-            '<div class="tra-filtri" hidden><div role="group" aria-label="Che tipo di tradizione">'
+            '<details class="tra-filtra" hidden><summary>Filtra</summary>'
+            '<div class="tra-filtri"><div role="group" aria-label="Che tipo di tradizione">'
             f'{bottoni("tipo", tipi)}</div><div role="group" aria-label="Provincia">'
-            f'{bottoni("prov", prov)}</div></div><p class="tra-esito" role="status"></p>'
+            f'{bottoni("prov", prov)}</div></div></details><p class="tra-esito" role="status"></p>'
             f'{mesi}{manca}</section>{TRADIZIONI_JS}')
 
 
@@ -12483,12 +12537,11 @@ def spec_storie(events, oggi):
     titolo = "Leggende del Piemonte per bambini, da leggere insieme | DAOP"
     descr = trunc(f"Leggende e storie vere di {n} paesi in provincia di {prov}, scritte per "
                   "leggerle ai bambini. Con le cose da cercare quando ci andate.", 152)
-    corpo = (
+    corpo = blocco_apertura(tradizioni(events, oggi), oggi) + (
         '<p>Diavoli che costruiscono ponti, galli rubati, un\'erba verde che faceva il blu. '
         'Sono le storie dei nostri paesi, <strong>scritte per leggerle ai bambini</strong> '
         'prima di una gita. Vi diciamo sempre che cosa è vero e che cosa è leggenda.</p>'
-        '<div class="lan-dopo"><a href="#calendario">Mese per mese</a>'
-        '<a href="#leggende">Le storie da leggere</a>'
+        '<div class="lan-dopo"><a href="#leggende">Le storie da leggere</a>'
         '<a href="#paesi">Paese per paese</a><a href="#carnevali">Carnevali storici</a></div>')
     s_carn = striscia_storie(carn, "I carnevali storici", "Le maschere che trovi in un paese "
                              "solo, e la leggenda che le spiega.",
