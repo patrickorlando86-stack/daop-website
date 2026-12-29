@@ -62,14 +62,15 @@
   ]
  ],
  "foto": {
-  "img": "valdieri",
-  "w": 1000,
-  "h": 750,
-  "alt": "Valdieri d'inverno, sotto le rocce",
-  "testo": "Valdieri, in Valle Gesso, d'inverno.",
+  "img": "orso-di-paglia",
+  "w": 850,
+  "h": 700,
+  "alt": "Due persone coperte di paglia, con la testa da orso, tenute alla corda in un corteo di Carnevale",
+  "testo": "La stessa usanza in Germania: gli orsi di paglia di Buchen. Quello di Valdieri è di segale.",
   "credito": [
-   "Luigi.tuby, CC BY-SA 3.0, da Wikimedia Commons",
-   "https://commons.wikimedia.org/wiki/File:Valdieri_panorama.jpg"
-  ]
+   "Hubert Berberich, CC BY 3.0, da Wikimedia Commons",
+   "https://commons.wikimedia.org/wiki/File:Fastnacht_Buchen_StrohBaer.jpg"
+  ],
+  "senza_carta": true
  }
 }

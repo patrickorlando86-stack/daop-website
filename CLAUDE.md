@@ -7694,6 +7694,12 @@ Restano sull'originale la pagina di chi paga (`luoghi/<slug>.html`), la sua
 og:image e il JSON-LD. Anche l'app usa le miniature delle **locandine** da qui
 (`_locandinaMini` in `app.js`): spostare o rinominare `assets/miniature/` la
 rompe, e lei ripiega in silenzio su Supabase.
+- **Le tavole dei libri vanno ingrandite con l'AI (29/12, sera).** Dentro Canva misurano 2500 px e oltre, ma sono
+  morbide: portarle a 900 px per pagina, Real-ESRGAN x4 (modello nel wheel `realesrgan-ncnn-py`, si lancia con `ncnn`
+  su CPU: 1-2 minuti a tavola), poi 1500 px. Esportarle piu' grandi non basta.
+- **Parlando di carnevali si mettono carnevali** (Patrick), mai la piazza vuota del paese: foto vera libera, stampa
+  d'epoca, o disegno dichiarato («Disegno di fantasia») con Ginetto. Se non c'e' niente resta l'icona. Una foto di un
+  altro posto porta `"senza_carta": true`: sta accanto alla sua didascalia, mai sulla carta. Mancano Mondovi' e Busca.
 
 ## Prestazioni: `eventi.html` è il caso difficile
 

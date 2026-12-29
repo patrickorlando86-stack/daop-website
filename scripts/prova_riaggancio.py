@@ -364,8 +364,12 @@ for s_, d in {**g.racconti(), **g.storie_eventi()}.items():
         base = os.path.join(g.ROOT, g.FOTO_STORIE, f["img"])
         ok(os.path.isfile(base + ".webp") and os.path.getsize(base + ".webp") < 260000
            and f["alt"] and f["w"] and f["h"] and g.foto_storia(f), f"{s_}: la foto {f['img']} c'e'")
-        ok(f.get("credito") or "Dal libro" in f.get("testo", ""), f"{s_}: {f['img']} dice di chi e'")
-    if d.get("foto"):
+        ok(f.get("credito") or any(x in f.get("testo", "") for x in ("Dal libro", "Disegno")), f"{s_}: {f['img']} dice di chi e'")
+    # "senza_carta": foto di un altro posto, buona solo accanto alla sua didascalia.
+    if d.get("foto") and d["foto"].get("senza_carta"):
+        ok(not os.path.isfile(os.path.join(g.ROOT, g.FOTO_STORIE, d["foto"]["img"] + "-card.webp")),
+           f"{s_}: la foto di un altro posto non finisce sulla carta")
+    elif d.get("foto"):
         ok(all(os.path.isfile(os.path.join(g.ROOT, g.FOTO_STORIE, d["foto"]["img"] + x))
                for x in ("-card.webp", "-og.jpg")), f"{s_}: la carta e l'anteprima ci sono")
 
