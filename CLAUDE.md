@@ -7712,8 +7712,8 @@ rompe, e lei ripiega in silenzio su Supabase.
   bel posticino») sta in cima a `storie-e-leggende.html`: `blocco_calendario`, dati in `contenuti/tradizioni.json`,
   carnevali e Gelindo da soli. Parte dal mese in corso, filtra per tipo e provincia, e la porta in home dice la
   tradizione del mese. Una festa entra **solo con una storia da leggere e una fonte** che dice quando si fa; `quando`
-  e' la regola, mai una data: la data la porta il foglio. Un mese vuoto si dice (oggi luglio, e aprile
-  negli anni di Pasqua bassa). `"mese": "pasqua"` segue la Quaresima (cantè j'euv). **Poche e fatte bene**, una o due al mese prima che arrivi la festa.
+  e' la regola, mai una data: la data la porta il foglio. Un mese vuoto si dice (dal 29/12
+  resta solo gennaio, quando in agenda non ci sono ancora i carnevali). `"mese": "pasqua"` segue la Quaresima (cantè j'euv). **Poche e fatte bene**, una o due al mese prima che arrivi la festa.
 
 ## Prestazioni: `eventi.html` è il caso difficile
 

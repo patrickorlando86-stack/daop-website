@@ -19,6 +19,10 @@
    "Il cappello del diavolo"
   ],
   [
+   "san-giacomo",
+   "Il tesoro che fa pio pio"
+  ],
+  [
    "da-cercare",
    "Da cercare in paese"
   ]
@@ -92,6 +96,15 @@
    ]
   },
   {
+   "id": "san-giacomo",
+   "titolo": "Il tesoro che fa pio pio",
+   "paragrafi": [
+    "Sette pulcini d'oro, sotto la montagna, che chiamano la mamma. Se una sera d'estate siete a Gavi provate a fare silenzio per un minuto. Sentite qualcosa? Forse è solo un grillo. O forse no.",
+    "La sera giusta per raccontarlo è quella di **San Giacomo**, il patrono. Gavi fa festa intorno al **25 luglio**, di solito con il concerto della banda, la fiera per le vie del centro e i fuochi d'artificio. Se l'estate è troppo secca i fuochi si saltano, per non rischiare incendi.",
+    "La festa e la leggenda sono due storie diverse, e nessuna delle due parla dell'altra. Ma tra una bancarella e l'altra un pulcino d'oro si può sempre cercare."
+   ]
+  },
+  {
    "id": "da-cercare",
    "titolo": "Da cercare a Gavi con i bambini",
    "voci": [
@@ -147,6 +160,10 @@
   [
    "Wikipedia, Gavi",
    "https://it.wikipedia.org/wiki/Gavi"
+  ],
+  [
+   "Comune di Gavi, la festa di San Giacomo",
+   "https://comune.gavi.al.it/it-it/vivere-il-comune/eventi/festa-di-san-giacomo-123519-1-bd0d21928e8864171d11dc9a1dd0f8e0"
   ]
  ],
  "carta_riga": "Una principessa, sette pulcini d'oro e una gran testata",
