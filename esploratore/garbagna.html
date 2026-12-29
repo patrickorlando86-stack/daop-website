@@ -685,7 +685,7 @@
 .ev-storia{margin:34px 0;padding:0;line-height:1.7}
 .ev-storia>h2{font-size:1.3rem;margin:0 0 12px;color:var(--navy,#2d4a5c)}
 .ev-storia>*+h2{margin-top:32px}
-.ev-storia p:not(.ev-storia-f) a{color:var(--navy,#2d4a5c);font-weight:600}
+.ev-storia h3 a,.ev-storia p:not(.ev-storia-f) a{color:var(--navy,#2d4a5c);font-weight:600}
 .ev-cita{margin:4px 0 16px;padding:12px 16px;border-left:4px solid var(--navy,#2d4a5c);
   background:rgba(45,74,92,.06);border-radius:0 12px 12px 0;font-style:italic;font-size:.94rem;line-height:1.55}
 .ev-cita span{display:block;padding-left:1.2em;text-indent:-1.2em;margin:0 0 5px}
@@ -1335,6 +1335,14 @@ html{scroll-behavior:auto}
 .gn-libro img,.gn-libro .gn-cop-vuota{flex:0 0 132px;width:132px;height:132px;border-radius:8px;object-fit:cover}
 .gn-cop-vuota{background:#2d4a5c;color:#fff;display:flex;align-items:center;justify-content:center;
  font:700 1.1rem Georgia,serif}
+.gn-storia{display:flex;gap:20px;align-items:center;margin:26px 0 10px;padding:0;overflow:hidden;
+ border:1px solid var(--linea,#e2d8cb);border-radius:16px;background:var(--carta,#fffcf8)}
+.gn-storia img{flex:0 0 44%;width:44%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.gn-storia>div{padding:18px 18px 20px}
+.gn-storia h2{margin:0 0 8px;font-size:1.25rem}
+.gn-storia p{margin:0 0 12px;line-height:1.6}
+.gn-storia .gn-occh{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--text-mid,#6a7a85);margin:0 0 4px}
+@media(max-width:560px){.gn-storia{flex-direction:column;align-items:stretch;gap:0}.gn-storia img{width:100%;flex:none}}
 .gn-libro p{margin:0 0 10px;line-height:1.6}
 .gn-libro .gn-occh{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--text-mid,#6a7a85);margin:0 0 4px}
 .gn-libro h2{margin:0 0 8px;font-size:1.15rem}
@@ -1523,6 +1531,7 @@ html{scroll-behavior:auto}
     <li><h3>La Bella di Garbagna</h3><p>La ciliegia della Val Grue, raccolta a mano a inizio giugno da alberi alti e vigorosi. Dal 2004 è Presidio Slow Food: la polpa soda la rende perfetta per confetture e dolci al cioccolato.</p></li>
   </ol>
   <p class="gn-briciola"><b>Hai trovato Briciola?</b> Nel libro la topolina si nasconde in ogni illustrazione. <a href="#libro">Guarda il libro &darr;</a></p>
+  <section class="gn-storia"><div><p class="gn-occh">Storie e leggende di Garbagna</p><h2>La pastorella che ritrovò la voce</h2><p>Una storia breve, da leggere ai bambini prima di partire.</p><a class="gn-btn" href="/eventi/leggende-provincia-di-alessandria.html#garbagna">Leggi la storia</a></div></section>
   <h2>In programma nei dintorni di Garbagna</h2>
   <ul class="com-ev"><li style="--cat-color:#e8954a;--cat-tint:rgba(232,149,74,0.14);--cat-ink:#a75b15" data-province="al" data-category="feste" data-start="2026-11-14" data-end="2026-12-31" data-free="1" data-lat="44.736214" data-lon="8.836337" data-citta="Serravalle Scrivia"><img class="com-th" src="/assets/miniature/serravalle_casa_babbo_natale_2026.webp" alt="" loading="lazy" decoding="async" width="56" height="56"><span class="com-b"><span class="com-d">in corso<span class="com-cat">Sagra &amp; Festa</span></span><a class="com-go" href="/eventi/casa-di-babbo-natale-e-installazioni-natalizie-ser-serravalle-scrivia.html">Casa di Babbo Natale e installazioni natalizie - Serravalle Designer Outlet</a><span class="com-luogo">Serravalle Scrivia</span></span></li><li style="--cat-color:#6c63a6;--cat-tint:rgba(108,99,166,0.14);--cat-ink:#6a61a5" data-province="al" data-category="spettacoli" data-start="2026-12-29" data-end="2026-12-29" data-free="1" data-lat="44.7350776" data-lon="8.8372996" data-citta="Serravalle Scrivia"><img class="com-th" src="/assets/miniature/daop_alessandria_4049994341236324522.webp" alt="" loading="lazy" decoding="async" width="56" height="56"><span class="com-b"><span class="com-d">oggi · 17:00<span class="com-cat">Spettacolo</span></span><a class="com-go" href="/eventi/topini-di-biblioteca-christmas-edition-con-jolanda-serravalle-scrivia.html">Topini di Biblioteca - Christmas Edition con Jolanda: Letture con pupazzi</a><span class="com-luogo">Serravalle Scrivia</span></span></li><li style="--cat-color:#4a90b9;--cat-tint:rgba(74,144,185,0.14);--cat-ink:#397293" data-province="al" data-category="cultura" data-start="2027-01-07" data-end="2027-01-07" data-free="1" data-lat="44.6865702" data-lon="8.8857724" data-citta="Arquata Scrivia"><img class="com-th" src="/assets/miniature/daop_alessandria_4057793730111911755.webp" alt="" loading="lazy" decoding="async" width="56" height="56"><span class="com-b"><span class="com-d">gio 7 gen 2027 · 10:00-11:00<span class="com-cat">Cultura</span></span><a class="com-go" href="/eventi/diventare-genitori-costruire-il-proprio-stile-educ-arquata-scrivia.html">Diventare Genitori: Costruire il Proprio Stile Educativo - Centro per le…</a><span class="com-luogo">Arquata Scrivia</span></span></li><li style="--cat-color:#188663;--cat-tint:rgba(24,134,99,0.14);--cat-ink:#167859" data-province="al" data-category="sport" data-start="2027-01-12" data-end="2027-01-12" data-free="1" data-lat="44.6878448" data-lon="8.8853385" data-citta="Arquata Scrivia"><img class="com-th" src="/assets/miniature/daop_alessandria_4057793799963944090.webp" alt="" loading="lazy" decoding="async" width="56" height="56"><span class="com-b"><span class="com-d">mar 12 gen 2027 · 9:00-13:00<span class="com-cat">Sport</span></span><a class="com-go" href="/eventi/parliamone-insieme-spazio-di-consulenza-per-genito-arquata-scrivia.html">Parliamone Insieme - Spazio di consulenza per genitori con l&#x27;educatrice -…</a><span class="com-luogo">Arquata Scrivia</span></span></li></ul>
   <p class="gn-tutti">Entro una quindicina di chilometri, in linea d'aria. <a href="/eventi.html">Tutta l'agenda &rarr;</a></p>
@@ -1533,7 +1542,7 @@ html{scroll-behavior:auto}
 
   <section class="gn-libro" id="libro"><img src="/assets/ginetto/copertine/vol-3-garbagna.webp" alt="Copertina del volume 3 di Ginetto l&#x27;Esploratore, dedicato a Garbagna" width="980" height="980" loading="lazy" decoding="async"><div><p class="gn-occh">Il libro · Volume 3</p><h2>Ginetto alla scoperta di Garbagna</h2><p>Fra i ciliegi della Val Grue, Ginetto sale al borgo di Garbagna: le mura dell&#x27;antico castello, le stradine acciottolate del centro storico, i profumi e le leggende di uno dei paesi più suggestivi della valle. Come negli altri volumi, in ogni illustrazione si nasconde Briciola, la topolina: trovarla è il gioco che accompagna la lettura.</p><a class="gn-btn" href="https://www.amazon.it/dp/B0HGFMNNVX" target="_blank" rel="noopener">Vedi il libro su Amazon</a></div></section>
   <h2>Altro a Garbagna</h2>
-  <div class="com-link"><a href="/luoghi-provincia-alessandria.html#c-al-garbagna">2 posti per famiglie a Garbagna</a><a href="/eventi/leggende-provincia-di-alessandria.html#garbagna">Garbagna: la pastorella che ritrovò la voce</a><a href="/esploratore.html">Tutta la collana di Ginetto</a></div>
+  <div class="com-link"><a href="/luoghi-provincia-alessandria.html#c-al-garbagna">2 posti per famiglie a Garbagna</a><a href="/esploratore.html">Tutta la collana di Ginetto</a></div>
   <h2>Gli altri paesi di Ginetto</h2><div class="com-link"><a href="/esploratore/casale-monferrato.html">Casale Monferrato</a><a href="/esploratore/castelnuovo-scrivia.html">Castelnuovo Scrivia</a><a href="/esploratore/ovada.html">Ovada</a><a href="/esploratore/novi-ligure.html">Novi Ligure</a><a href="/esploratore/valenza.html">Valenza</a><a href="/esploratore/fresonara.html">Fresonara</a><a href="/esploratore/basaluzzo.html">Basaluzzo</a></div>
   <p class="ev-firma-nota">Pagina aggiornata il 29 dicembre 2026.</p>
 </article>
@@ -1570,6 +1579,7 @@ html{scroll-behavior:auto}
         <a href="/luoghi.html">Luoghi</a>
         <a href="/centri-estivi.html">Centri estivi</a>
         <a href="/corsi.html">Corsi</a>
+        <a href="/eventi/storie-e-leggende.html">Storie e leggende</a>
         <a href="https://ginettoapp.it/?utm_source=daop" target="_blank" rel="noopener">Ginetto AI</a>
         <a href="/family-card.html">Family Card</a>
       </div>

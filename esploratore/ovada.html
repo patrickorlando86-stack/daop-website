@@ -685,7 +685,7 @@
 .ev-storia{margin:34px 0;padding:0;line-height:1.7}
 .ev-storia>h2{font-size:1.3rem;margin:0 0 12px;color:var(--navy,#2d4a5c)}
 .ev-storia>*+h2{margin-top:32px}
-.ev-storia p:not(.ev-storia-f) a{color:var(--navy,#2d4a5c);font-weight:600}
+.ev-storia h3 a,.ev-storia p:not(.ev-storia-f) a{color:var(--navy,#2d4a5c);font-weight:600}
 .ev-cita{margin:4px 0 16px;padding:12px 16px;border-left:4px solid var(--navy,#2d4a5c);
   background:rgba(45,74,92,.06);border-radius:0 12px 12px 0;font-style:italic;font-size:.94rem;line-height:1.55}
 .ev-cita span{display:block;padding-left:1.2em;text-indent:-1.2em;margin:0 0 5px}
@@ -1336,6 +1336,14 @@ html{scroll-behavior:auto}
 .gn-libro img,.gn-libro .gn-cop-vuota{flex:0 0 132px;width:132px;height:132px;border-radius:8px;object-fit:cover}
 .gn-cop-vuota{background:#2d4a5c;color:#fff;display:flex;align-items:center;justify-content:center;
  font:700 1.1rem Georgia,serif}
+.gn-storia{display:flex;gap:20px;align-items:center;margin:26px 0 10px;padding:0;overflow:hidden;
+ border:1px solid var(--linea,#e2d8cb);border-radius:16px;background:var(--carta,#fffcf8)}
+.gn-storia img{flex:0 0 44%;width:44%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.gn-storia>div{padding:18px 18px 20px}
+.gn-storia h2{margin:0 0 8px;font-size:1.25rem}
+.gn-storia p{margin:0 0 12px;line-height:1.6}
+.gn-storia .gn-occh{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--text-mid,#6a7a85);margin:0 0 4px}
+@media(max-width:560px){.gn-storia{flex-direction:column;align-items:stretch;gap:0}.gn-storia img{width:100%;flex:none}}
 .gn-libro p{margin:0 0 10px;line-height:1.6}
 .gn-libro .gn-occh{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--text-mid,#6a7a85);margin:0 0 4px}
 .gn-libro h2{margin:0 0 8px;font-size:1.15rem}
@@ -1536,6 +1544,7 @@ html{scroll-behavior:auto}
     <li><h3>Il Parco di Villa Gabrieli</h3><p>Un giardino all&#x27;inglese con 171 alberi, una sequoia, i cedri del Libano e un laghetto, attorno alla villa costruita tra il 1910 e il 1913. Si gira per sentieri che curvano, e a ogni svolta compare qualcosa.</p></li>
   </ol>
   <p class="gn-briciola"><b>Hai trovato Briciola?</b> Nel libro la topolina si nasconde in ogni illustrazione. <a href="#libro">Guarda il libro &darr;</a></p>
+  <section class="gn-storia"><div><p class="gn-occh">Storie e leggende di Ovada</p><h2>Il paese in fondo al mare</h2><p>Una storia breve, da leggere ai bambini prima di partire.</p><a class="gn-btn" href="/eventi/leggende-provincia-di-alessandria.html#ovada">Leggi la storia</a></div></section>
   <h2>In programma ad Ovada</h2>
   <ul class="com-ev"><li style="--cat-color:#4a90b9;--cat-tint:rgba(74,144,185,0.14);--cat-ink:#397293" data-province="al" data-category="cultura" data-start="2026-12-23" data-end="2027-01-06" data-lat="44.6425087" data-lon="8.6481477" data-citta="Ovada"><img class="com-th" src="/assets/miniature/daop_alessandria_4056899493527007924.webp" alt="" loading="lazy" decoding="async" width="56" height="56"><span class="com-b"><span class="com-d">in corso<span class="com-cat">Cultura</span></span><a class="com-go" href="/eventi/esposizione-di-nativita-di-asili-scuole-e-associaz-ovada.html">Esposizione di Natività di asili, scuole e associazioni</a><span class="com-luogo">Ovada</span></span></li><li style="--cat-color:#6ba5a8;--cat-tint:rgba(107,165,168,0.16);--cat-ink:#467477" data-province="al" data-category="laboratori" data-start="2027-01-16" data-end="2027-01-16" data-free="1" data-lat="44.6365" data-lon="8.6448" data-citta="Ovada"><img class="com-th" src="/assets/miniature/daop_alessandria_4028607464032218276.webp" alt="" loading="lazy" decoding="async" width="56" height="56"><span class="com-b"><span class="com-d">sab 16 gen 2027<span class="com-cat">Laboratorio</span></span><a class="com-go" href="/eventi/con-mappa-e-bussola-orientamento-con-uscita-guidat-ovada.html">CON MAPPA E BUSSOLA - Orientamento con uscita guidata</a><span class="com-luogo">Ovada</span></span></li><li style="--cat-color:#6c63a6;--cat-tint:rgba(108,99,166,0.14);--cat-ink:#6a61a5" data-province="al" data-category="spettacoli" data-start="2027-02-21" data-end="2027-02-21" data-lat="44.636" data-lon="8.645" data-citta="Ovada"><img class="com-th" src="/assets/miniature/ovada_cappuccetto_rosso_lupo_solitario_2027.webp" alt="" loading="lazy" decoding="async" width="56" height="56"><span class="com-b"><span class="com-d">dom 21 feb 2027 · 16:00<span class="com-cat">Spettacolo</span></span><a class="com-go" href="/eventi/cappuccetto-rosso-e-il-lupo-solitario-teatro-comun-ovada.html">Cappuccetto Rosso e il lupo solitario - Teatro Comunale Ovada</a><span class="com-luogo">Ovada</span></span></li></ul>
   <p class="gn-tutti"><a href="/eventi/comune/ovada.html">Tutti gli eventi ad Ovada &rarr;</a></p>
@@ -1548,7 +1557,7 @@ html{scroll-behavior:auto}
 
   <section class="gn-libro" id="libro"><img src="/assets/ginetto/copertine/vol-4-ovada.webp" alt="Copertina del volume 4 di Ginetto l&#x27;Esploratore, dedicato a Ovada" width="980" height="980" loading="lazy" decoding="async"><div><p class="gn-occh">Il libro · Volume 4</p><h2>Ginetto alla scoperta di Ovada</h2><p>Perché fra le colline di Ovada, così lontano dal mare, si nascondono dei granchi di pietra? Ginetto parte sulle tracce di un mare scomparso milioni di anni fa, fra vicoli colorati, campanili gemelli, profumi di cantina e antichi segreti. Come negli altri volumi, in ogni illustrazione si nasconde Briciola, la topolina: trovarla è il gioco che accompagna la lettura.</p><a class="gn-btn" href="https://www.amazon.it/dp/B0HGFR7R6P" target="_blank" rel="noopener">Vedi il libro su Amazon</a></div></section>
   <h2>Altro ad Ovada</h2>
-  <div class="com-link"><a href="/luoghi-provincia-alessandria.html#c-al-ovada">4 posti per famiglie ad Ovada</a><a href="/eventi/leggende-provincia-di-alessandria.html#ovada">Ovada: il paese in fondo al mare</a><a href="/esploratore.html">Tutta la collana di Ginetto</a></div>
+  <div class="com-link"><a href="/luoghi-provincia-alessandria.html#c-al-ovada">4 posti per famiglie ad Ovada</a><a href="/esploratore.html">Tutta la collana di Ginetto</a></div>
   <h2>Gli altri paesi di Ginetto</h2><div class="com-link"><a href="/esploratore/casale-monferrato.html">Casale Monferrato</a><a href="/esploratore/castelnuovo-scrivia.html">Castelnuovo Scrivia</a><a href="/esploratore/garbagna.html">Garbagna</a><a href="/esploratore/novi-ligure.html">Novi Ligure</a><a href="/esploratore/valenza.html">Valenza</a><a href="/esploratore/fresonara.html">Fresonara</a><a href="/esploratore/basaluzzo.html">Basaluzzo</a></div>
   <p class="ev-firma-nota">Pagina aggiornata il 29 dicembre 2026.</p>
 </article>
@@ -1585,6 +1594,7 @@ html{scroll-behavior:auto}
         <a href="/luoghi.html">Luoghi</a>
         <a href="/centri-estivi.html">Centri estivi</a>
         <a href="/corsi.html">Corsi</a>
+        <a href="/eventi/storie-e-leggende.html">Storie e leggende</a>
         <a href="https://ginettoapp.it/?utm_source=daop" target="_blank" rel="noopener">Ginetto AI</a>
         <a href="/family-card.html">Family Card</a>
       </div>
