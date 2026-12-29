@@ -4981,6 +4981,14 @@ del comune. La linkano da sole la pagina del comune e le schede dei suoi eventi
   Cuneo `ponte-del-diavolo-dronero.json` (chiesta da Patrick il 29/12), per Asti nessuna finche'
   i numeri non lo chiedono. A Dronero il cane arriva in fondo contento: quello scagliato sulla
   roccia con l'impronta e' la leggenda di Cividale, che in rete finisce appiccicata qui.
+- **L'oro blu di Castelnuovo (29/12/2026)**: `oro-blu-castelnuovo-scrivia.json`, chiesta da Patrick.
+  La fonte buona e' il libro di Antonello Brunetti (PDF su storiabassavallescrivia.it). Le date dei
+  due monumenti e del privilegio di Barbarossa cambiano da fonte a fonte: non le scriviamo.
+- **Libro, Ginetto e social in ogni pagina di racconto (29/12/2026)**: in testata Ginetto, Instagram
+  e Facebook (`blocco_seguici`, dalla `prov`); dopo la storia il libro del paese con la copertina
+  (`blocco_libro`), o la collana (`blocco_collana`) se il paese non ha un volume ma la provincia si';
+  in fondo il riquadro di Ginetto. Su Dronero e sulle raccolte di Asti e Cuneo niente libro:
+  li' un volume non c'e'.
 - **Il galletto sul Municipio di Alessandria e' una COPIA**, l'originale e' nei musei civici.
 - «Da cercare in paese»: cose che un bambino puo' vedere davvero. Se un posto e' pericoloso o
   chiuso si scrive (la targa di Gavi sta su una curva della provinciale).

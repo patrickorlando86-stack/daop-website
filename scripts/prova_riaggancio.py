@@ -297,6 +297,11 @@ for s_, ra in g.racconti().items():
     interni = set(re.findall(r'href="/([^"#]+\.html)', sp["corpo"]))
     ok(all(os.path.exists(os.path.join(g.ROOT, h)) or os.path.basename(h)[:-5] in g.racconti()
            for h in interni), f"i link interni di {s_} esistono")
+    volume = not ra.get("raccolta") and g.volume_ginetto(ra["comune"])
+    libro = f'/{volume["copertina"]}' if volume else "/esploratore.html" if ra["prov"] == "AL" else ""
+    ok(sp["corpo"].count('data-cta="libro"') == bool(libro) and sp["corpo"].count('data-cta="ginetto"') == 1
+       and libro in sp["corpo"],
+       f"{s_} porta a Ginetto, e al libro solo dove c'e'")
 ok("#valenza" in g.porta_racconto("Valenza", raccolta=True) and not g.porta_racconto("Valenza"),
    "la storia breve sta sulla pagina del comune, non su ogni scheda evento")
 ok("#gavi" not in g.porta_racconto("Gavi", raccolta=True), "chi ha la pagina lunga linka quella")

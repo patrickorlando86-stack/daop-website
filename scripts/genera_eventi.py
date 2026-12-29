@@ -4618,6 +4618,29 @@ def blocco_libro(rec, oggi=None):
             '</div></section>')
 
 
+def blocco_collana(prov):
+    """Il riquadro della collana di Ginetto sulle pagine delle leggende senza un volume
+    loro: Gavi e la raccolta alessandrina (29/12/2026, Patrick: «in queste pagine dedicate
+    ci stanno i rimandi ai libri»). Solo nelle province che hanno dei volumi: a Dronero no
+    (Patrick: «Dronero non ho fatto il libro»). Quando il volume del paese esce,
+    blocco_libro() prende il suo posto da solo."""
+    link_libro('')  # riempie _LIBRI_GINETTO
+    n = len(_LIBRI_GINETTO or {})
+    if not any(v.get('provincia') == PROVINCE_NOMI.get(prov)
+               for v in (_LIBRI_GINETTO or {}).values()) or not os.path.isfile(os.path.join(ROOT, "esploratore.html")):
+        return ''
+    return ('<section class="ev-libro" aria-labelledby="ev-libro-t" data-cta="libro">'
+            '<img class="ev-libro-cop" src="/assets/ginetto/ginetto-legge-360.webp" '
+            'alt="Ginetto che legge un libro" width="104" height="104" loading="lazy" '
+            'decoding="async"><div class="ev-libro-txt">'
+            '<p class="ev-libro-occ">Ginetto l\'Esploratore · la collana</p>'
+            '<h2 id="ev-libro-t">Un libro, un paese da scoprire</h2>'
+            f'<p>{n} libri illustrati per girare i paesi dell\'Alessandrino coi bambini, una tappa '
+            'dopo l\'altra. In ogni pagina è nascosta Briciola, la topolina.</p>'
+            '<p class="ev-libro-az"><a class="ev-libro-btn" href="/esploratore.html">'
+            'I libri di Ginetto &rarr;</a></p></div></section>')
+
+
 def link_caccia(citta, oggi=None):
     """Il link alla caccia di Natale di Ginetto nel comune, o '' (27/11/2026).
 
@@ -11980,12 +12003,15 @@ def spec_racconto(slug, events, oggi):
             corpo += ('<div class="lan-dopo">' + "".join(
                 f'<a href="{esc(h)}">{esc(t)}</a>' for h, t in sorelle) + '</div>')
     else:
-        altri = _link_libro(citta) + [(f"/eventi/{s}.html", x['porta_link'])
-                                      for s, x in racconti().items()
-                                      if x.get('raccolta') and x['prov'] == ra['prov']]
+        altri = [(f"/eventi/{s}.html", x['porta_link']) for s, x in racconti().items()
+                 if x.get('raccolta') and x['prov'] == ra['prov']]
         if altri:
             corpo += ('<div class="lan-dopo">' + "".join(
                 f'<a href="{esc(h)}">{esc(t)}</a>' for h, t in altri) + '</div>')
+    # Il libro del paese con la copertina, o la collana (29/12/2026). Instagram e
+    # Facebook stanno in testata (blocco_seguici, dalla 'prov'), Ginetto in fondo.
+    corpo += (('' if ra.get('raccolta') else blocco_libro({'citta': citta}, oggi))
+              or blocco_collana(ra['prov']))
     qui = sorted((e for e in events if _key(e.get('citta')) == _key(citta)
                   and e['d_end'] >= oggi), key=lambda e: e['d_start'])[:8]
     if not ra.get('raccolta'):
@@ -11995,6 +12021,7 @@ def spec_racconto(slug, events, oggi):
         corpo += ('<p class="ev-storia-f">Fonti: ' + ", ".join(
             f'<a href="{esc(u)}" target="_blank" rel="noopener">{esc(n)}</a>'
             for n, u in ra['fonti']) + '.</p>')
+    corpo += blocco_ginetto('' if ra.get('raccolta') else citta, alto=True)
     comune = f"/eventi/comune/{slugify(citta)}.html"
     padre = ((comune, citta) if os.path.exists(os.path.join(ROOT, comune.lstrip('/')))
              else (href_eventi_prov(ra['prov']),
@@ -12012,7 +12039,7 @@ def spec_racconto(slug, events, oggi):
         'descr': ra['meta'], 'h1': ra['h1'], 'sotto': ra['sotto'], 'crumb': ra['crumb'],
         'padre': padre, 'corpo': corpo, 'robots': "index, follow", 'prov': ra['prov'],
         'jsonld': json.dumps(grafo, ensure_ascii=False, indent=2),
-        'agg_in_cima': True, 'eventi': len(qui),
+        'agg_in_cima': True, 'eventi': len(qui), 'ginetto_nel_corpo': True,
     }
 
 
