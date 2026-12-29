@@ -3465,6 +3465,150 @@ def striscia_storie(voci, titolo='', sotto='', coda=None, id_='storie'):
                if coda else '') + '</section>')
 
 
+# ---------------------------------------------------------------------------
+# IL CALENDARIO DELLE TRADIZIONI (29/12/2026, Patrick: «rivedere tutte queste
+# tradizioni, se riusciamo a renderle consultabili facilmente»). Sta in cima a
+# storie-e-leggende.html: dodici mesi, dal mese in corso in avanti.
+#
+# Le feste sono in contenuti/tradizioni.json; carnevali e Gelindo si aggiungono da soli
+# dai loro file. Una festa entra solo se c'e' UNA STORIA da leggere (`link`) e una
+# `fonte` che dice quando si fa: `quando` e' la regola («la quarta domenica di
+# settembre»), mai una data. La data vera la porta il foglio, con `_e_la_festa`.
+# Un mese vuoto si dice, non si riempie.
+# ---------------------------------------------------------------------------
+TRADIZIONI_PATH = os.path.join(ROOT, "contenuti", "tradizioni.json")
+TIPI_TRADIZIONE = (('maschere', '🎭 Maschere'), ('palio', '🏇 Palii e corse'),
+                   ('santi', '⛪ Santi e processioni'), ('storia', '🏰 Storia'),
+                   ('cibo', '🍲 Cibo'), ('natale', '🎄 Natale'))
+
+
+def tradizioni(events=(), oggi=None):
+    """Tutte le tradizioni, ognuna col suo `mese` e le `date` in agenda [(giorno, href)]."""
+    oggi = oggi or datetime.date.today()
+    try:
+        with open(TRADIZIONI_PATH, encoding="utf-8") as fh:
+            voci = json.load(fh)
+    except (OSError, ValueError) as err:
+        print(f"[genera_eventi] ATTENZIONE tradizioni.json illeggibile: {err}")
+        voci = []
+
+    def in_agenda(vale):
+        giorni = {}
+        for e in sorted(events or (), key=lambda e: e['d_start']):
+            if e['d_end'] >= oggi and vale(e):
+                giorni.setdefault(e['d_start'], _href_evento(e))
+        return sorted(giorni.items())
+
+    fuori = [dict(t, date=in_agenda(lambda e, t=t: _e_la_festa(e, t))) for t in voci]
+    for slug, st in storie_eventi().items():
+        if not e_storia_carnevale(st):
+            continue
+        date = in_agenda(lambda e, st=st: _e_la_festa(e, st))
+        fuori.append({
+            'id': slug, 'citta': st['citta'], 'prov': st['prov'], 'tipo': 'maschere',
+            'mese': date[0][0].month if date else 2, 'quando': 'a Carnevale',
+            'icona': st.get('icona') or '🎭', 'nome': st.get('carta') or st['titolo'].split(':')[0],
+            'riga': (st.get('carta_riga') or st['gancio']).rstrip('.') + '.',
+            'link': f"{CARNEVALI_HREF}#{slug}", 'date': date,
+            'foto': None if (st.get('foto') or {}).get('senza_carta') else (st.get('foto') or {}).get('img')})
+    fuori.append({
+        'id': 'gelindo', 'citta': 'Alessandria', 'prov': 'AL', 'tipo': 'natale', 'mese': 12,
+        'quando': 'nel periodo di Natale', 'icona': '🐑', 'nome': 'Gelindo a teatro',
+        'riga': 'Il pastore che parte per Betlemme e continua a tornare indietro.',
+        'link': GELINDO_HREF, 'foto': GELINDO_FOTO['img'], 'date': in_agenda(e_gelindo)})
+    return sorted(fuori, key=lambda t: (t['mese'], not t['date'], t['date'][:1], t['citta']))
+
+
+def _mesi_da(oggi):
+    return [(oggi.month - 1 + i) % 12 + 1 for i in range(12)]
+
+
+def _a_mese(m):
+    return ('ad ' if m in (4, 8, 10) else 'a ') + MESI_LUNGHI[m - 1]
+
+
+def tradizione_del_mese(oggi=None):
+    """«a febbraio: il carnevale di Saluzzo»: una riga per la porta in home. Se il mese e'
+    vuoto vale il primo che ne ha una; se ne ha tante girano di settimana in settimana."""
+    oggi = oggi or datetime.date.today()
+    tutte = tradizioni(oggi=oggi)
+    for m in _mesi_da(oggi):
+        voci = [t for t in tutte if t['mese'] == m]
+        if voci:
+            t = voci[oggi.isocalendar()[1] % len(voci)]
+            nome = t['nome'] + ('' if t['citta'] in t['nome'] else f", {t['citta']}")
+            return f"{_a_mese(m)}: {nome}"
+    return ''
+
+
+def _riga_tradizione(t):
+    mini = f"{FOTO_STORIE}/{t.get('foto')}-card.webp"
+    if t.get('foto') and os.path.isfile(os.path.join(ROOT, mini)):
+        media = (f'<img class="tra-img" src="/{mini}" alt="" width="600" height="400" '
+                 'loading="lazy" decoding="async">')
+    else:
+        media = f'<span class="tra-img tra-ico" aria-hidden="true">{t["icona"]}</span>'
+    date = ''
+    if t['date']:
+        date = ('<span class="tra-ag">In agenda: ' + elenco_it([
+            f'<a href="{esc(h)}">{GIORNI[d.weekday()]} {d.day} {MESI_LUNGHI[d.month - 1]}</a>'
+            for d, h in t['date'][:3]]) + '</span>')
+    return (f'<li class="tra" data-tipo="{t["tipo"]}" data-prov="{t["prov"]}">{media}'
+            f'<div class="tra-txt"><span class="sto-occ">{esc(t["citta"])} ({t["prov"]}) · '
+            f'{esc(t["quando"])}</span>'
+            f'<a class="tra-n" href="{esc(t["link"])}">{esc(t["nome"])}</a>'
+            f'<span class="sto-r">{esc(t["riga"])}</span>{date}</div></li>')
+
+
+# I filtri nascono nascosti e li accende lo script: senza JavaScript il calendario e'
+# gia' tutto li', e un bottone che non fa niente non si mostra.
+TRADIZIONI_JS = """<script>(function(){var c=document.getElementById('calendario');if(!c)return;
+var f=c.querySelector('.tra-filtri');f.hidden=false;var s={tipo:'',prov:''};
+f.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+s[b.dataset.k]=b.dataset.v;
+f.querySelectorAll('button[data-k="'+b.dataset.k+'"]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+var n=0;c.querySelectorAll('.tra-mese').forEach(function(m){var q=0;m.querySelectorAll('.tra').forEach(function(t){
+var ok=(!s.tipo||t.dataset.tipo===s.tipo)&&(!s.prov||t.dataset.prov===s.prov);t.hidden=!ok;if(ok)q++});
+m.hidden=!q;n+=q;var a=c.querySelector('.tra-mesi a[href="#'+m.id+'"]');if(a)a.classList.toggle('tra-off',!q)});
+c.querySelector('.tra-esito').textContent=(s.tipo||s.prov)?(n?(n===1?'Una tradizione':n+' tradizioni'):'Qui non ne abbiamo ancora una.'):''})})();</script>"""
+
+
+def blocco_calendario(events, oggi):
+    tutte = tradizioni(events, oggi)
+    if not tutte:
+        return ''
+    per_mese = {m: [t for t in tutte if t['mese'] == m] for m in range(1, 13)}
+    ordine = _mesi_da(oggi)
+    barra = "".join(
+        f'<a href="#mese-{MESI_LUNGHI[m - 1]}">{MESI_LUNGHI[m - 1].capitalize()}</a>'
+        if per_mese[m] else f'<span>{MESI_LUNGHI[m - 1].capitalize()}</span>' for m in ordine)
+
+    def bottoni(k, voci):
+        return "".join(f'<button type="button" data-k="{k}" data-v="{v}" '
+                       f'aria-pressed="{"false" if v else "true"}">{esc(n)}</button>' for v, n in voci)
+    tipi = [('', 'Tutte')] + [(k, n) for k, n in TIPI_TRADIZIONE if any(t['tipo'] == k for t in tutte)]
+    prov = [('', 'Tutte le province')] + [(p, PROVINCE_NOMI[p]) for p in PROVINCE_NOMI
+                                          if any(t['prov'] == p for t in tutte)]
+    mesi = "".join(
+        f'<section class="tra-mese" id="mese-{MESI_LUNGHI[m - 1]}"><h3>{MESI_LUNGHI[m - 1].capitalize()}</h3>'
+        f'<ul class="tra-l">{"".join(_riga_tradizione(t) for t in per_mese[m])}</ul></section>'
+        for m in ordine if per_mese[m])
+    vuoti = [_a_mese(m) for m in range(1, 13) if not per_mese[m]]
+    manca = (f'<p class="tra-manca">Ci manca ancora una tradizione {elenco_it(vuoti)}. Nel tuo paese '
+             'ce n\'è una? Scrivila a <a href="mailto:info@daop.it">info@daop.it</a>.</p>'
+             if vuoti else '')
+    return ('<section class="tra-cal" id="calendario" aria-labelledby="calendario-t">'
+            '<h2 id="calendario-t">Il calendario delle tradizioni</h2>'
+            '<p>Le feste che tornano ogni anno, mese per mese, con la storia da leggere prima di '
+            'andarci. Quando esce la data, la trovate qui.</p>'
+            # un <div>, non un <nav>: il CSS del sito fissa in alto ogni <nav> (come .ev-crumb)
+            f'<div class="tra-mesi" role="navigation" aria-label="Vai al mese">{barra}</div>'
+            '<div class="tra-filtri" hidden><div role="group" aria-label="Che tipo di tradizione">'
+            f'{bottoni("tipo", tipi)}</div><div role="group" aria-label="Provincia">'
+            f'{bottoni("prov", prov)}</div></div><p class="tra-esito" role="status"></p>'
+            f'{mesi}{manca}</section>{TRADIZIONI_JS}')
+
+
 def carnevale_in_arrivo(oggi):
     """Dal 27 dicembre alla fine della finestra di Carnevale: quando ha senso parlarne."""
     _da, _c, a = prossima_finestra(_finestra_carnevale, oggi)
@@ -5605,10 +5749,11 @@ def blocco_ecosistema(qui=None):
                     '<span class="eco-n">Servizi per le famiglie</span>'
                     f'<span class="eco-d">{esc(sotto)}</span></a>')
     if porte:   # le storie dei paesi (29/12/2026), solo qui come i servizi
+        mese_ora = tradizione_del_mese()
         voci.append(f'<a class="eco-c" href="{STORIE_HREF}">'
                     '<span class="eco-n">Storie e leggende</span>'
-                    f'<span class="eco-d">di {paesi_con_leggenda()} paesi, da leggere ai '
-                    'bambini</span></a>')
+                    f'<span class="eco-d">di {paesi_con_leggenda()} paesi. '
+                    f'{esc(mese_ora[:1].upper() + mese_ora[1:])}</span></a>')
     cls = 'eco eco--porte' if porte else 'eco'
     titolo = ('Cosa trovi su DAOP' if porte else 'Cerchi un&#x27;altra cosa?')
     # Sulla home la sezione ha l'occhiello e la riga di sotto come tutte le
@@ -8701,7 +8846,16 @@ def _landing_titolo(candidati):
     return trunc(candidati[-1], MAX_TITLE)
 
 
-def _grafo_landing(url, titolo, descr, eventi, nome_lista, crumb, oggi, padre=None):
+# Il secondo gradino delle briciole. Le storie stanno in /eventi/ solo perche' la run
+# notturna pubblica quella cartella (vedi spec_gelindo): per chi legge sono un ramo di
+# «Storie e leggende», e le briciole dicono quello (29/12/2026, Patrick: «perche' non sono
+# ramificazioni della pagina storie leggende ma vanno in eventi?»).
+RAMO_EVENTI = ("/eventi.html", "Eventi")
+RAMO_STORIE = (STORIE_HREF, "Storie e leggende")
+
+
+def _grafo_landing(url, titolo, descr, eventi, nome_lista, crumb, oggi, padre=None,
+                   ramo=RAMO_EVENTI):
     """CollectionPage + briciole + ItemList.
 
     L'ItemList RIMANDA alle pagine evento e non ripete gli Event, per la stessa
@@ -8712,11 +8866,11 @@ def _grafo_landing(url, titolo, descr, eventi, nome_lista, crumb, oggi, padre=No
     le pagine d'incrocio, che stanno sotto /eventi/oggi.html e non accanto."""
     briciole = [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL},
-        {"@type": "ListItem", "position": 2, "name": "Eventi", "item": PAGE_URL},
     ]
-    if padre:
-        briciole.append({"@type": "ListItem", "position": 3, "name": padre[1],
-                         "item": f"{SITE_URL}{padre[0]}"})
+    for passo in (ramo, padre):
+        if passo:
+            briciole.append({"@type": "ListItem", "position": len(briciole) + 1,
+                             "name": passo[1], "item": f"{SITE_URL}{passo[0]}"})
     briciole.append({"@type": "ListItem", "position": len(briciole) + 1,
                      "name": crumb, "item": url})
     grafo = [
@@ -8762,9 +8916,10 @@ def _landing_shell(spec, css, nav, foot, oggi):
     # Le pagine d'incrocio stanno SOTTO /eventi/oggi.html, non accanto: il
     # quarto gradino lo dice a chi legge, e _grafo_landing() lo ripete in
     # JSON-LD. Senza 'padre' le briciole restano i tre gradini di sempre.
-    briciole = '<a href="/">Home</a> › <a href="/eventi.html">Eventi</a> › '
-    if spec.get('padre'):
-        briciole += f'<a href="{spec["padre"][0]}">{esc(spec["padre"][1])}</a> › '
+    briciole = '<a href="/">Home</a> › '
+    for passo in (spec.get('ramo', RAMO_EVENTI), spec.get('padre')):
+        if passo:
+            briciole += f'<a href="{passo[0]}">{esc(passo[1])}</a> › '
     briciole += f'<span>{esc(spec["crumb"])}</span>'
     # La data dell'ultimo aggiornamento. Di norma sta in fondo; con
     # 'agg_in_cima' (Halloween, 24/09/2026) sale sotto il numero delle feste,
@@ -12207,10 +12362,10 @@ def spec_racconto(slug, events, oggi):
     corpo += blocco_ginetto('' if ra.get('raccolta') else citta, alto=True)
     comune = f"/eventi/comune/{slugify(citta)}.html"
     padre = ((comune, citta) if os.path.exists(os.path.join(ROOT, comune.lstrip('/')))
-             else (href_eventi_prov(ra['prov']),
-                   f"Provincia di {PROVINCE_NOMI.get(ra['prov'], ra['prov'])}"))
+             and not ra.get('raccolta') else None)
     grafo = json.loads(_grafo_landing(url, ra['titolo_seo'], ra['meta'], qui,
-                                      f"Eventi{a_citta(citta)}", ra['crumb'], oggi, padre=padre))
+                                      f"Eventi{a_citta(citta)}", ra['crumb'], oggi, padre=padre,
+                                      ramo=RAMO_STORIE))
     grafo["@graph"].append({
         "@type": "Article", "headline": f"{ra['h1']}: {ra['sotto']}",
         "description": ra['meta'], "inLanguage": "it-IT", "mainEntityOfPage": {"@id": url},
@@ -12221,7 +12376,8 @@ def spec_racconto(slug, events, oggi):
     return {
         'path': f"eventi/{slug}.html", 'url': url, 'titolo': ra['titolo_seo'],
         'descr': ra['meta'], 'h1': ra['h1'], 'sotto': ra['sotto'], 'crumb': ra['crumb'],
-        'padre': padre, 'corpo': corpo, 'robots': "index, follow", 'prov': ra['prov'],
+        'ramo': RAMO_STORIE, 'padre': padre, 'corpo': corpo, 'robots': "index, follow",
+        'prov': ra['prov'],
         'jsonld': json.dumps(grafo, ensure_ascii=False, indent=2),
         'agg_in_cima': True, 'eventi': len(qui), 'ginetto_nel_corpo': True,
         'og_img': _fascia_foto(ra.get('foto')),
@@ -12295,21 +12451,21 @@ def spec_carnevali(events, oggi):
     corpo += blocco_ginetto(alto=True)
     qui = [e for e in events if e['d_end'] >= oggi and any(
         _e_la_festa(e, storie_eventi()[v['slug']]) for v in voci)]
-    padre = ('/carnevale.html', 'Carnevale')
     return {
         'path': CARNEVALI_HREF.lstrip('/'), 'url': url, 'titolo': titolo, 'descr': descr,
         'h1': "I carnevali storici da vedere con i bambini",
         'sotto': f"{len(voci)} feste in provincia di {prov}: maschere, leggende e date",
-        'crumb': "Carnevali storici", 'padre': padre, 'corpo': corpo, 'robots': "index, follow",
+        'crumb': "Carnevali storici", 'ramo': RAMO_STORIE, 'corpo': corpo, 'robots': "index, follow",
         'jsonld': _grafo_landing(url, titolo, descr, qui, "Carnevali storici in agenda",
-                                 "Carnevali storici", oggi, padre=padre),
+                                 "Carnevali storici", oggi, ramo=RAMO_STORIE),
         'agg_in_cima': True, 'eventi': len(qui), 'ginetto_nel_corpo': True,
         'og_img': _fascia_foto(foto),
     }
 
 
 def spec_storie(events, oggi):
-    """/eventi/storie-e-leggende.html — l'indice di tutte le storie. Una carta per pagina,
+    """/eventi/storie-e-leggende.html — il calendario delle tradizioni (`blocco_calendario`) e
+    l'indice di tutte le storie. Una carta per pagina,
     e sotto ogni raccolta i paesi che ci sono dentro: e' da li' che si cerca il proprio."""
     url = f"{SITE_URL}{STORIE_HREF}"
     legg, racc, carn = voci_leggende(), voci_leggende(raccolte=True), voci_carnevali(events, oggi)
@@ -12322,7 +12478,8 @@ def spec_storie(events, oggi):
         '<p>Diavoli che costruiscono ponti, galli rubati, un\'erba verde che faceva il blu. '
         'Sono le storie dei nostri paesi, <strong>scritte per leggerle ai bambini</strong> '
         'prima di una gita. Vi diciamo sempre che cosa è vero e che cosa è leggenda.</p>'
-        '<div class="lan-dopo"><a href="#leggende">Leggende e storie</a>'
+        '<div class="lan-dopo"><a href="#calendario">Mese per mese</a>'
+        '<a href="#leggende">Le storie da leggere</a>'
         '<a href="#paesi">Paese per paese</a><a href="#carnevali">Carnevali storici</a></div>')
     s_carn = striscia_storie(carn, "I carnevali storici", "Le maschere che trovi in un paese "
                              "solo, e la leggenda che le spiega.",
@@ -12343,15 +12500,15 @@ def spec_storie(events, oggi):
     # Verso Carnevale le maschere passano davanti.
     blocchi = [ancora('leggende', s_legg), s_paesi]
     blocchi.insert(0 if carnevale_in_arrivo(oggi) else 2, ancora('carnevali', s_carn))
-    corpo += "".join(blocchi) + blocco_collana('AL') + blocco_ginetto(alto=True)
+    corpo += blocco_calendario(events, oggi) + "".join(blocchi) + blocco_collana('AL') + blocco_ginetto(alto=True)
     foto = next((v['foto'] for v in legg if v.get('foto')), None)
     return {
         'path': STORIE_HREF.lstrip('/'), 'url': url, 'titolo': titolo, 'descr': descr,
         'h1': "Storie e leggende dei nostri paesi",
-        'sotto': f"Le storie di {n} paesi in provincia di {prov}, da leggere ai bambini",
-        'crumb': "Storie e leggende", 'corpo': corpo, 'robots': "index, follow",
+        'sotto': f"Le storie di {n} paesi e le tradizioni mese per mese, in provincia di {prov}",
+        'crumb': "Storie e leggende", 'ramo': None, 'corpo': corpo, 'robots': "index, follow",
         'jsonld': _grafo_landing(url, titolo, descr, [], "Storie e leggende",
-                                 "Storie e leggende", oggi),
+                                 "Storie e leggende", oggi, ramo=None),
         'agg_in_cima': True, 'eventi': 0, 'ginetto_nel_corpo': True, 'og_img': _fascia_foto(foto),
     }
 
@@ -12456,7 +12613,7 @@ def spec_gelindo(events, oggi):
               '<div class="lan-dopo"><a href="/natale.html">Natale con i bambini</a>'
               '<a href="/eventi.html">I prossimi eventi</a></div>')
     grafo = json.loads(_grafo_landing(url, titolo, descr, recite, "Gli spettacoli di Gelindo",
-                                      "Gelindo", oggi))
+                                      "Gelindo", oggi, ramo=RAMO_STORIE))
     grafo["@graph"].append({
         "@type": "Article", "headline": "Gelindo, il pastore del Natale piemontese",
         "description": descr, "inLanguage": "it-IT", "mainEntityOfPage": {"@id": url},
@@ -12467,7 +12624,7 @@ def spec_gelindo(events, oggi):
         'path': GELINDO_HREF.lstrip('/'), 'url': url, 'titolo': titolo, 'descr': descr,
         'h1': "Gelindo, il pastore del Natale piemontese",
         'sotto': "La storia da leggere ai bambini e dove vederlo a teatro",
-        'crumb': "Gelindo", 'corpo': corpo, 'robots': "index, follow",
+        'crumb': "Gelindo", 'ramo': RAMO_STORIE, 'corpo': corpo, 'robots': "index, follow",
         'jsonld': json.dumps(grafo, ensure_ascii=False, indent=2),
         'agg_in_cima': True, 'eventi': len(recite), 'og_img': _fascia_foto(GELINDO_FOTO),
     }

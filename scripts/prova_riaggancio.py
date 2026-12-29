@@ -38,6 +38,7 @@ Esce 0 se tutto torna, 1 al primo controllo che salta. Non tocca il sito: il
 registro vero si legge e basta.
 """
 import datetime
+import glob
 import io
 import json
 import os
@@ -346,6 +347,44 @@ for q in (D(2026, 12, 29), D(2027, 6, 1)):
        "la pagina dei carnevali ha una sezione per ognuno")
     ag = g.blocco_storie_agenda([], q)
     ok(ag.count('class="sto-c"') == 6 and g.STORIE_HREF in ag, f"sei carte nell'agenda il {q}")
+# «Storie» nel menu (29/12/2026, Patrick): nelle pagine a mano, in cima e nel menu del telefono.
+A_MANO = [x for x in sorted(glob.glob(os.path.join(g.ROOT, "*.html")))
+          if "NAV-CORSI:START" in open(x, encoding="utf-8").read()]
+SENZA = [os.path.basename(x) for x in A_MANO
+         if f'<li><a href="{g.STORIE_HREF}">Storie</a></li>' not in open(x, encoding="utf-8").read()
+         or f'<a href="{g.STORIE_HREF}" onclick="closeMobile()">' not in open(x, encoding="utf-8").read()]
+ok(len(A_MANO) > 10 and not SENZA, f"«Storie» e' nel menu delle {len(A_MANO)} pagine a mano {SENZA or ''}")
+# Le briciole: le storie sono un ramo di «Storie e leggende», in pagina e in JSON-LD.
+for sp in [g.spec_gelindo([], D(2027, 6, 1)), g.spec_carnevali([], D(2027, 6, 1))] + [
+        g.spec_racconto(s_, [], D(2027, 6, 1)) for s_ in g.racconti()]:
+    passi = [x for x in json.loads(sp["jsonld"])["@graph"] if x["@type"] == "BreadcrumbList"
+             ][0]["itemListElement"]
+    ok(sp["ramo"] == g.RAMO_STORIE and passi[1]["name"] == "Storie e leggende"
+       and [x["position"] for x in passi] == list(range(1, len(passi) + 1)),
+       f"{sp['path']} sta sotto Storie e leggende")
+# Il calendario delle tradizioni.
+TR = json.load(open(g.TRADIZIONI_PATH, encoding="utf-8"))
+ok(len({t["id"] for t in TR}) == len(TR) and all(
+    t["tipo"] in dict(g.TIPI_TRADIZIONE) and t["prov"] in g.PROVINCE_NOMI and t["mese"] in t["mesi"]
+    and t["fonte"].startswith("https://") and t["nome_con"] and t["quando"] and t["riga"] for t in TR),
+   "ogni tradizione ha tipo, provincia, mese, regola e fonte")
+for t in TR:   # dietro ogni festa c'e' davvero la sua storia
+    f_, _, a_ = os.path.basename(t["link"]).partition("#")
+    ra = g.racconti().get(f_[:-5])
+    ok(ra and (not a_ or any(z.get("id") == a_ for z in ra["sezioni"])), f"{t['id']}: la storia c'e'")
+for q in (D(2026, 12, 29), D(2027, 7, 1)):
+    cal = g.blocco_calendario([], q)
+    ok(cal.count('class="tra"') == len(TR) + 1 + sum(map(g.e_storia_carnevale, g.storie_eventi().values()))
+       and "None" not in cal and "In agenda" not in cal and "<nav" not in cal, f"il calendario c'e' tutto il {q}")
+    ok(cal.index(">" + g.MESI_LUNGHI[q.month - 1].capitalize() + "<") < cal.index(
+        ">" + g.MESI_LUNGHI[q.month % 12].capitalize() + "<"), "si parte dal mese in corso")
+asini = dict(ev("Corsa degli Asini", "Cocconato", "26/09/2027"), d_end=D(2027, 9, 26), prov="AT",
+             categoria="Sagra & Festa")
+ok("domenica 26 settembre</a>" in g.blocco_calendario([asini], D(2027, 9, 1))
+   and "In agenda" not in g.blocco_calendario([asini], D(2027, 10, 1)),
+   "la data esce quando e' in agenda, e sparisce dopo")
+ok(g.tradizione_del_mese(D(2027, 7, 5)).startswith("a settembre: ")
+   and g.tradizione_del_mese(D(2027, 11, 5)).startswith("a novembre: "), "la tradizione del mese in home")
 ok(g.STORIE_HREF in g.blocco_footer() and g.STORIE_HREF in g.blocco_ecosistema()
    and g.STORIE_HREF not in g.blocco_ecosistema("corsi"), "l'indice sta nel footer e in home")
 ok(all(st.get("prov") in g.PROVINCE_NOMI for st in g.storie_eventi().values()
@@ -368,7 +407,7 @@ for s_, d in {**g.racconti(), **g.storie_eventi()}.items():
         base = os.path.join(g.ROOT, g.FOTO_STORIE, f["img"])
         ok(os.path.isfile(base + ".webp") and os.path.getsize(base + ".webp") < 260000
            and f["alt"] and f["w"] and f["h"] and g.foto_storia(f), f"{s_}: la foto {f['img']} c'e'")
-        ok(f.get("credito") or any(x in f.get("testo", "") for x in ("Dal libro", "Disegno")), f"{s_}: {f['img']} dice di chi e'")
+        ok(f.get("credito") or any(x in f.get("testo", "") for x in ("Dal libro", "Disegno", "Immagine di fantasia")), f"{s_}: {f['img']} dice di chi e'")
     # "senza_carta": foto di un altro posto, buona solo accanto alla sua didascalia.
     if d.get("foto") and d["foto"].get("senza_carta"):
         ok(not os.path.isfile(os.path.join(g.ROOT, g.FOTO_STORIE, d["foto"]["img"] + "-card.webp")),

@@ -307,7 +307,10 @@ module.exports = async function porte(browser) {
     // nessuno sforo. Nove ci stanno con 62px di margine, una decima no: le
     // voci di quel giorno erano piu' corte di quelle del taglio di allora.
     const voci = (nav[0].match(/<li>/g) || []).length;
-    r.ok(voci <= 9, `nav di ${voci} voci: sopra le nove si taglia sul desktop`);
+    // RIMISURATA IL 29/12/2026 con «Storie»: dieci in stagione di centri, su una
+    // riga sola da 901px in su, 111px liberi accanto al marchio. Ci stanno perche'
+    // fra 901 e 1040px daop-system.css le stringe (ul.nav-links): un'undicesima no.
+    r.ok(voci <= 10, `nav di ${voci} voci: sopra le dieci si taglia sul desktop`);
   }
 
   // Sul telefono il cassetto e' l'unica nav che esiste (il 90% del traffico):
