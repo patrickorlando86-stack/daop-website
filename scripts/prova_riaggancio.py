@@ -281,6 +281,10 @@ for quando, righe in ((datetime.date(2027, 1, 2), [dict(ev("Gelindo", "Alessandr
     ok(sp["robots"].startswith("index") and sp["eventi"] == len(righe)
        and ("non ci sono spettacoli" in sp["corpo"]) == (not righe),
        f"la pagina di Gelindo regge il {quando}")
+    ok("storie/gelindo.webp" in sp["corpo"] and "Immagine di fantasia" in sp["corpo"]
+       and (sp["og_img"] or "").endswith("gelindo-og.jpg")
+       and "gelindo-card.webp" in g.carta_storia(g.voce_gelindo()),
+       "Gelindo ha la sua immagine, in pagina, sulla carta e nelle condivisioni")
 ok(len(g.racconti()) == len([f for f in os.listdir(g.RACCONTI_DIR) if f.endswith(".json")]),
    "tutti i racconti dei paesi si leggono")
 for s_, ra in g.racconti().items():
