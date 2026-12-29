@@ -9,7 +9,20 @@
  "crumb": "Leggende",
  "porta_titolo": "Lo sapevate che a Gavi il diavolo ha perso il cappello?",
  "porta_link": "Le leggende di Gavi da leggere ai bambini",
- "bottoni": [["gavina", "La principessa Gavina"], ["cappello-del-diavolo", "Il cappello del diavolo"], ["da-cercare", "Da cercare in paese"]],
+ "bottoni": [
+  [
+   "gavina",
+   "La principessa Gavina"
+  ],
+  [
+   "cappello-del-diavolo",
+   "Il cappello del diavolo"
+  ],
+  [
+   "da-cercare",
+   "Da cercare in paese"
+  ]
+ ],
  "intro": [
   "A Gavi una principessa scappata di casa avrebbe dato il nome al paese, e il diavolo ci ha lasciato il cappello dopo una gran testata. Sono leggende che si tramandano da generazioni. Qui le trovate scritte per leggerle ai bambini, e sotto ci sono le cose da cercare quando ci andate."
  ],
@@ -82,22 +95,60 @@
    "id": "da-cercare",
    "titolo": "Da cercare a Gavi con i bambini",
    "voci": [
-    ["Il rosone sbagliato", "è la finestra rotonda sulla facciata della chiesa di San Giacomo, e non è un cerchio perfetto. Trovate lo spigolo: guardandola, è a sinistra. La leggenda dice che il diavolo si ferma solo dove può girare in tondo per sempre, così i costruttori gli hanno rotto il cerchio."],
-    ["Il campanile che non c'è", "la stessa chiesa non ha un campanile a fianco: le campane stanno nella torretta sopra il tetto. Chissà chi non ha fatto in tempo a finire."],
-    ["Il Portino", "è l'unica porta rimasta delle mura che una volta giravano intorno al paese."],
-    ["Il Forte", "sta dove c'era il castello. L'hanno costruito i genovesi tra il Cinquecento e il Seicento, e si visita."],
-    ["La targa del diavolo", "è in alto sul muraglione della strada per Francavilla, in curva. Cercatela dall'auto, chi non guida: a piedi lì è pericoloso."],
-    ["La vecchia Pieve sul Lemme", "è la chiesa di fronte alla roccia. È abbandonata, quindi si guarda solo da fuori."]
+    [
+     "Il rosone sbagliato",
+     "è la finestra rotonda sulla facciata della chiesa di San Giacomo, e non è un cerchio perfetto. Trovate lo spigolo: guardandola, è a sinistra. La leggenda dice che il diavolo si ferma solo dove può girare in tondo per sempre, così i costruttori gli hanno rotto il cerchio."
+    ],
+    [
+     "Il campanile che non c'è",
+     "la stessa chiesa non ha un campanile a fianco: le campane stanno nella torretta sopra il tetto. Chissà chi non ha fatto in tempo a finire."
+    ],
+    [
+     "Il Portino",
+     "è l'unica porta rimasta delle mura che una volta giravano intorno al paese."
+    ],
+    [
+     "Il Forte",
+     "sta dove c'era il castello. L'hanno costruito i genovesi tra il Cinquecento e il Seicento, e si visita."
+    ],
+    [
+     "La targa del diavolo",
+     "è in alto sul muraglione della strada per Francavilla, in curva. Cercatela dall'auto, chi non guida: a piedi lì è pericoloso."
+    ],
+    [
+     "La vecchia Pieve sul Lemme",
+     "è la chiesa di fronte alla roccia. È abbandonata, quindi si guarda solo da fuori."
+    ]
    ]
   }
  ],
  "eventi_titolo": "Che cosa c'è a Gavi nei prossimi giorni",
  "fonti": [
-  ["Chieketé, Il cappello del diavolo", "https://www.chiekete.eu/2025/11/17/il-cappello-del-diavolo-2/"],
-  ["Gavi Wine Land", "https://gaviwineland.wixsite.com/website-2/post/il-cappello-del-diavolo-gavi"],
-  ["Il Piccolo", "https://www.ilpiccolo.net/2021/10/12/terre-magiche-il-turismo-tra-storia-e-leggenda"],
-  ["Mediterranea Online", "https://www.mediterraneaonline.eu/2016/10/14/il-gavi-il-suo-territorio-e-le-sue-leggende/"],
-  ["FAI, Pieve di Santa Maria sul Lemme", "https://fondoambiente.it/luoghi/pieve-di-santa-maria-sul-lemme"],
-  ["Wikipedia, Gavi", "https://it.wikipedia.org/wiki/Gavi"]
- ]
+  [
+   "Chieketé, Il cappello del diavolo",
+   "https://www.chiekete.eu/2025/11/17/il-cappello-del-diavolo-2/"
+  ],
+  [
+   "Gavi Wine Land",
+   "https://gaviwineland.wixsite.com/website-2/post/il-cappello-del-diavolo-gavi"
+  ],
+  [
+   "Il Piccolo",
+   "https://www.ilpiccolo.net/2021/10/12/terre-magiche-il-turismo-tra-storia-e-leggenda"
+  ],
+  [
+   "Mediterranea Online",
+   "https://www.mediterraneaonline.eu/2016/10/14/il-gavi-il-suo-territorio-e-le-sue-leggende/"
+  ],
+  [
+   "FAI, Pieve di Santa Maria sul Lemme",
+   "https://fondoambiente.it/luoghi/pieve-di-santa-maria-sul-lemme"
+  ],
+  [
+   "Wikipedia, Gavi",
+   "https://it.wikipedia.org/wiki/Gavi"
+  ]
+ ],
+ "carta_riga": "Una principessa, sette pulcini d'oro e una gran testata",
+ "icona": "🎩"
 }

@@ -9,7 +9,20 @@
  "crumb": "Il galletto",
  "porta_titolo": "Lo sapevate che a Casale hanno rubato un gallo ottocento anni fa?",
  "porta_link": "La storia del galletto da leggere ai bambini",
- "bottoni": [["storia", "La storia"], ["da-cercare", "Da cercare in città"], ["aleramo", "Aleramo e il mattone"]],
+ "bottoni": [
+  [
+   "storia",
+   "La storia"
+  ],
+  [
+   "da-cercare",
+   "Da cercare in città"
+  ],
+  [
+   "aleramo",
+   "Aleramo e il mattone"
+  ]
+ ],
  "intro": [
   "Nel **1215** gli alessandrini portarono via il galletto che stava in cima al Duomo di Casale. Sono passati più di ottocento anni e non l'hanno ancora restituito. È una storia vera, e la potete leggere ai bambini prima di andare a cercarne le tracce."
  ],
@@ -38,17 +51,40 @@
    "titolo_piccolo": "Il galletto che si mangia",
    "paragrafi": [
     "A Casale non l'hanno dimenticato. Il **12 novembre** è la festa di Sant'Evasio, il giorno in cui si ricorda il suo ritorno, e si distribuiscono i galletti di pasta frolla, con la forma della banderuola."
-   ]
+   ],
+   "foto": {
+    "img": "galletto-festa",
+    "w": 1000,
+    "h": 679,
+    "alt": "Un banco della festa di Sant'Evasio pieno di galletti dolci",
+    "testo": "La festa di Sant'Evasio con i suoi galletti. Dal libro «Ginetto l'Esploratore» su Casale Monferrato.",
+    "dopo": 1
+   }
   },
   {
    "id": "da-cercare",
    "titolo": "Da cercare con i bambini",
    "voci": [
-    ["La croce d'argento", "è dentro il Duomo di Casale, appesa in alto. È grande quasi tre metri, e prima stava ad Alessandria."],
-    ["Il cielo di stelle", "sempre nel Duomo, alzate gli occhi: le volte sono azzurre, con le stelle dorate."],
-    ["Le torri del Castello", "sono tonde e di mattoni rossi. Provate a contarle girando intorno al fossato."],
-    ["Il re in pigiama", "è la statua a cavallo di piazza Mazzini. È Carlo Alberto vestito da antico romano, ma si racconta che suo figlio, vedendola, disse: «Non ho mai visto mio padre in pigiama»."],
-    ["Il galletto sul tetto", "è ad Alessandria, in piazza della Libertà. Già che ci siete guardate l'orologio di Palazzo Rosso: ha tre quadranti, e uno segna le fasi della luna."]
+    [
+     "La croce d'argento",
+     "è dentro il Duomo di Casale, appesa in alto. È grande quasi tre metri, e prima stava ad Alessandria."
+    ],
+    [
+     "Il cielo di stelle",
+     "sempre nel Duomo, alzate gli occhi: le volte sono azzurre, con le stelle dorate."
+    ],
+    [
+     "Le torri del Castello",
+     "sono tonde e di mattoni rossi. Provate a contarle girando intorno al fossato."
+    ],
+    [
+     "Il re in pigiama",
+     "è la statua a cavallo di piazza Mazzini. È Carlo Alberto vestito da antico romano, ma si racconta che suo figlio, vedendola, disse: «Non ho mai visto mio padre in pigiama»."
+    ],
+    [
+     "Il galletto sul tetto",
+     "è ad Alessandria, in piazza della Libertà. Già che ci siete guardate l'orologio di Palazzo Rosso: ha tre quadranti, e uno segna le fasi della luna."
+    ]
    ]
   },
   {
@@ -63,10 +99,33 @@
  ],
  "eventi_titolo": "Che cosa c'è a Casale nei prossimi giorni",
  "fonti": [
-  ["Il Lambello, Palazzo Rosso", "https://www.lambello.org/palazzo-rosso-sede-del-comune-di-alessandria/"],
-  ["Amis ad Lisòndria", "https://alessandrialisondria.altervista.org/la-storia-del-galletto-di-palazzo-rosso-palazzo-comunale/"],
-  ["Il Piccolo, Sant'Evasio", "https://www.ilpiccolo.net/2021/11/12/oggi-12-novembre-e-santevasio-patrono-di-casale-monferrato"],
-  ["Nuove Frontiere", "https://nuovefrontiere.net/il-galletto-e-la-croce-romanica/"],
-  ["e-borghi, Aleramo", "https://www.e-borghi.com/en/?p=231411"]
- ]
+  [
+   "Il Lambello, Palazzo Rosso",
+   "https://www.lambello.org/palazzo-rosso-sede-del-comune-di-alessandria/"
+  ],
+  [
+   "Amis ad Lisòndria",
+   "https://alessandrialisondria.altervista.org/la-storia-del-galletto-di-palazzo-rosso-palazzo-comunale/"
+  ],
+  [
+   "Il Piccolo, Sant'Evasio",
+   "https://www.ilpiccolo.net/2021/11/12/oggi-12-novembre-e-santevasio-patrono-di-casale-monferrato"
+  ],
+  [
+   "Nuove Frontiere",
+   "https://nuovefrontiere.net/il-galletto-e-la-croce-romanica/"
+  ],
+  [
+   "e-borghi, Aleramo",
+   "https://www.e-borghi.com/en/?p=231411"
+  ]
+ ],
+ "carta_riga": "Lo rubarono nel 1215, e non è più tornato",
+ "foto": {
+  "img": "galletto-duomo",
+  "w": 1000,
+  "h": 714,
+  "alt": "Ginetto e Briciola davanti al Duomo di Casale, sul tetto un ladro scappa con il galletto dorato",
+  "testo": "Il ladro, il galletto e il Duomo di Casale. Dal libro «Ginetto l'Esploratore» su Casale Monferrato."
+ }
 }

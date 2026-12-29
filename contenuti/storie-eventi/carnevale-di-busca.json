@@ -1,8 +1,33 @@
 {
  "citta": "Busca",
- "mesi": [1, 2, 3],
- "nome_con": ["carnevale-di-busca", "carnevale-busca", "carleve-d-busca", "carnevale-storico-di-busca"],
- "nome_senza": ["laboratorio", "biblioteca", "oratori", "oratorio", "merenda", "pranzo", "cena", "veglione", "aspettando", "pomeriggio", "serata"],
+ "prov": "CN",
+ "carta": "Micon, Miconëtta e il pane",
+ "carta_riga": "La leggenda del pane che sfamò Cuneo assediata",
+ "icona": "🥖",
+ "mesi": [
+  1,
+  2,
+  3
+ ],
+ "nome_con": [
+  "carnevale-di-busca",
+  "carnevale-busca",
+  "carleve-d-busca",
+  "carnevale-storico-di-busca"
+ ],
+ "nome_senza": [
+  "laboratorio",
+  "biblioteca",
+  "oratori",
+  "oratorio",
+  "merenda",
+  "pranzo",
+  "cena",
+  "veglione",
+  "aspettando",
+  "pomeriggio",
+  "serata"
+ ],
  "gancio": "Carnevale storico con Micon e Miconëtta",
  "titolo_seo": "Carnevale di Busca {anno}: sfilata, programma e storia",
  "meta_seo": "{quando}: il Carlevé 'd Busca con Micon e Miconëtta. Data della sfilata dei carri, cosa c'è per i bambini e la leggenda del pane.",
@@ -14,12 +39,27 @@
  ],
  "voci_titolo": "Le maschere",
  "voci": [
-  ["Micon e Miconëtta", "la coppia che dà il nome alla festa, la Gran Baldoria a la cà 'd Micon e Miconëtta."],
-  ["'L Panaté e la Bela Panatera", "il panettiere e la bella panettiera."],
-  ["I Birichín e le Birichine", "completano il gruppo delle maschere della città."]
+  [
+   "Micon e Miconëtta",
+   "la coppia che dà il nome alla festa, la Gran Baldoria a la cà 'd Micon e Miconëtta."
+  ],
+  [
+   "'L Panaté e la Bela Panatera",
+   "il panettiere e la bella panettiera."
+  ],
+  [
+   "I Birichín e le Birichine",
+   "completano il gruppo delle maschere della città."
+  ]
  ],
  "fonti": [
-  ["La Nuova Gazzetta di Saluzzo", "https://nuovagazzettadisaluzzo.it/attualita/busca-nasce-il-circuito-del-carleve/"],
-  ["IdeaWebTv", "https://www.ideawebtv.it/2026/12/01/nasce-il-circuito-carnevali-della-granda-mondovi-busca-fossano-e-racconigi-uniscono-le-forze/"]
+  [
+   "La Nuova Gazzetta di Saluzzo",
+   "https://nuovagazzettadisaluzzo.it/attualita/busca-nasce-il-circuito-del-carleve/"
+  ],
+  [
+   "IdeaWebTv",
+   "https://www.ideawebtv.it/2026/12/01/nasce-il-circuito-carnevali-della-granda-mondovi-busca-fossano-e-racconigi-uniscono-le-forze/"
+  ]
  ]
 }

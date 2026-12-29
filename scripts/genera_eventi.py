@@ -233,6 +233,7 @@ def blocco_footer(assoluto=False, inline=False):
     esplora = [a(f'{r}eventi.html', 'Eventi'), a(f'{r}luoghi.html', 'Luoghi'),
                a(f'{r}centri-estivi.html', 'Centri estivi'),
                a(f'{r}corsi.html', 'Corsi'),
+               a('/eventi/storie-e-leggende.html', 'Storie e leggende'),
                a(GINETTO_URL, 'Ginetto AI', esterno=True),
                # La pagina della tessera (04/12/2026, genera_family_card.py).
                a(f'{r}family-card.html', 'Family Card')]
@@ -3263,8 +3264,11 @@ def blocco_storia(slug):
                       for n, u in st.get('fonti') or ())
     fonti = f'<p class="ev-storia-f">Fonti: {fonti}.</p>' if fonti else ''
     return (f'<section class="ev-storia" id="storia" aria-labelledby="ev-storia-t">'
-            f'<h2 id="ev-storia-t">{esc(st["titolo"])}</h2>'
-            f'{par("paragrafi")}{voci}{par("coda")}{torna}{fonti}</section>')
+            f'<h2 id="ev-storia-t">{esc(st["titolo"])}</h2>{foto_storia(st.get("foto"))}'
+            f'{par("paragrafi")}{voci}{foto_storia(st.get("foto2"))}{par("coda")}{torna}'
+            + (f'<p><a href="{CARNEVALI_HREF}">Gli altri carnevali storici, con le maschere e '
+               'le leggende</a></p>' if e_storia_carnevale(st) else '')
+            + f'{fonti}</section>')
 
 
 # ---------------------------------------------------------------------------
@@ -3319,6 +3323,161 @@ def porta_racconto(citta, raccolta=False):
     return ''.join(
         f'<p class="ev-porta"><strong>{esc(t)}</strong> <a href="{esc(h)}">{esc(l)}</a>.</p>'
         for h, t, l in storie_del_paese(citta) if raccolta or '#' not in h)
+
+
+# ---------------------------------------------------------------------------
+# COME CI SI ARRIVA, E LE FOTO (29/12/2026). Patrick: «manca da qualche parte che
+# queste pagine esistono… ci devi arrivare anche dal sito», e «puoi mettere foto prese
+# qua e la' o dal libro». Le storie erano linkate solo dalle schede e dai paesi loro.
+#   - L'indice: /eventi/storie-e-leggende.html (footer, home, agenda, pagine dei libri).
+#   - I carnevali storici: /eventi/carnevali-storici.html (agenda dopo Natale, Carnevale).
+#   - Le carte con la foto: striscia_storie(), una sola per tutte le pagine.
+# LE FOTO stanno in assets/images/storie/: <nome>.webp per la pagina, <nome>-card.webp
+# (600x400) per le carte, <nome>-og.jpg (1200x630) per le condivisioni. Nel JSON:
+#   "foto": {"img": nome, "w":, "h":, "alt":, "testo": didascalia, "credito": [nome, link]}
+# Vanno bene le tavole dei libri di Ginetto (sono nostre) e le foto con licenza libera
+# (Wikimedia Commons), sempre con autore e licenza. Mai foto di giornali o di altri siti,
+# e mai la tavola dove Briciola e' nascosta: rovina il gioco del libro.
+# ---------------------------------------------------------------------------
+STORIE_HREF = "/eventi/storie-e-leggende.html"
+CARNEVALI_HREF = "/eventi/carnevali-storici.html"
+FOTO_STORIE = "assets/images/storie"
+
+
+def foto_storia(f, subito=False):
+    """La <figure> di una storia, '' se il file non c'e'. `subito`: e' la prima cosa che
+    si vede, quindi niente lazy."""
+    if not f or not os.path.isfile(os.path.join(ROOT, FOTO_STORIE, f"{f['img']}.webp")):
+        return ''
+    did = esc(f.get('testo') or '')
+    if f.get('credito'):
+        nome, link = f['credito']
+        did += (' ' if did else '') + (f'<span class="sto-cr">Foto: <a href="{esc(link)}" '
+                                       f'target="_blank" rel="noopener">{esc(nome)}</a></span>')
+    return (f'<figure class="sto-foto"><img src="/{FOTO_STORIE}/{esc(f["img"])}.webp" '
+            f'alt="{esc(f["alt"])}" width="{f["w"]}" height="{f["h"]}" '
+            + ('' if subito else 'loading="lazy" ') + 'decoding="async">'
+            + (f'<figcaption>{did}</figcaption>' if did else '') + '</figure>')
+
+
+def _fascia_foto(f):
+    """L'anteprima per le condivisioni, None se non c'e' (resta quella di DAOP)."""
+    nome = f"{FOTO_STORIE}/{f['img']}-og.jpg" if f else ''
+    return f"{SITE_URL}/{nome}" if nome and os.path.isfile(os.path.join(ROOT, nome)) else None
+
+
+def e_storia_carnevale(st):
+    return 'carnevale' in (st.get('gancio') or '').lower()
+
+
+def voci_carnevali(events=(), oggi=None):
+    """I carnevali storici come carte, prima quelli che arrivano prima. Chi ha la scheda
+    porta alla scheda (date e programma), chi non ce l'ha ancora alla pagina di tutti."""
+    fuori = []
+    for slug, st in storie_eventi().items():
+        if not e_storia_carnevale(st):
+            continue
+        date = sorted(e['d_start'] for e in events or ()
+                      if e['d_end'] >= (oggi or datetime.date.today()) and _e_la_festa(e, st))
+        scheda = os.path.isfile(os.path.join(ROOT, "eventi", f"{slug}.html"))
+        fuori.append({
+            'slug': slug, 'tipo': 'carnevale', 'citta': st['citta'], 'prov': st.get('prov'),
+            'href': f"/eventi/{slug}.html" if scheda else f"{CARNEVALI_HREF}#{slug}",
+            'scheda': scheda, 'date': date, 'foto': st.get('foto'),
+            'icona': st.get('icona') or '🎭',
+            'occ': st['citta'] + (f" · dal {date[0].day} {MESI_LUNGHI[date[0].month - 1]}"
+                                  if len(date) > 1 else
+                                  f" · {date[0].day} {MESI_LUNGHI[date[0].month - 1]}" if date else ''),
+            'titolo': st.get('carta') or st['titolo'].split(':')[0],
+            'riga': st.get('carta_riga') or st['gancio']})
+    return sorted(fuori, key=lambda v: (not v['date'], v['date'][:1], v['citta']))
+
+
+def voci_leggende(raccolte=False):
+    """Le pagine lunghe (o le raccolte per provincia) come carte."""
+    fuori = []
+    for slug, ra in racconti().items():
+        if bool(ra.get('raccolta')) != raccolte:
+            continue
+        n = len(ra['sezioni'])
+        fuori.append({
+            'slug': slug, 'tipo': 'raccolta' if raccolte else 'leggenda', 'citta': ra['comune'],
+            'prov': ra['prov'], 'href': f"/eventi/{slug}.html", 'foto': ra.get('foto'),
+            'icona': ra.get('icona') or '📖', 'titolo': ra.get('carta') or ra['h1'],
+            'occ': (f"Provincia di {PROVINCE_NOMI.get(ra['prov'], ra['prov'])}" if raccolte
+                    else ra['comune']),
+            'riga': (f"{n} storie, paese per paese" if raccolte
+                     else ra.get('carta_riga') or ra['sotto'])})
+    return fuori
+
+
+def voce_gelindo():
+    return {'slug': 'gelindo', 'tipo': 'natale', 'citta': '', 'prov': 'AL', 'href': GELINDO_HREF,
+            'foto': None, 'icona': '🐑', 'occ': 'Natale in Piemonte',
+            'titolo': 'Gelindo, il pastore del presepe',
+            'riga': 'Parte per Betlemme e continua a tornare indietro'}
+
+
+def paesi_con_leggenda():
+    """Quanti paesi hanno una storia, contati una volta sola (serve alla porta in home)."""
+    return len({_key(ra['comune']) for ra in racconti().values() if not ra.get('raccolta')}
+               | {_key(z['comune']) for ra in racconti().values() if ra.get('raccolta')
+                  for z in ra['sezioni'] if z.get('comune')})
+
+
+def carta_storia(v):
+    f = v.get('foto') or {}
+    mini = f"{FOTO_STORIE}/{f.get('img')}-card.webp"
+    if f and os.path.isfile(os.path.join(ROOT, mini)):
+        # alt vuoto: il titolo e' nello stesso link, lo screen reader lo direbbe due volte.
+        media = (f'<img class="sto-img" src="/{mini}" alt="" width="600" height="400" '
+                 'loading="lazy" decoding="async">')
+    else:
+        media = (f'<span class="sto-img sto-ico sto-ico--{v["tipo"]}" aria-hidden="true">'
+                 f'{v["icona"]}</span>')
+    return (f'<a class="sto-c" href="{esc(v["href"])}">{media}<span class="sto-txt">'
+            f'<span class="sto-occ">{esc(v["occ"])}</span>'
+            f'<span class="sto-n">{esc(v["titolo"])}</span>'
+            f'<span class="sto-r">{esc(v["riga"])}</span></span></a>')
+
+
+def striscia_storie(voci, titolo='', sotto='', coda=None, id_='storie'):
+    """Le carte in fila: tre per riga su schermo largo, sul telefono si scorrono di lato
+    (sei carte in colonna spingerebbero via tutto il resto). `coda`: (href, testo)."""
+    if not voci:
+        return ''
+    testa = f'<h2 class="sto-t" id="{id_}-t">{esc(titolo)}</h2>' if titolo else ''
+    return ('<section class="sto" ' + (f'aria-labelledby="{id_}-t"' if titolo else
+                                       'aria-label="Storie e leggende"')
+            + f' data-cta="storie">{testa}'
+            + (f'<p class="sto-sub">{esc(sotto)}</p>' if sotto else '')
+            + f'<div class="sto-g">{"".join(carta_storia(v) for v in voci)}</div>'
+            + (f'<p class="sto-coda"><a href="{esc(coda[0])}">{esc(coda[1])} &rarr;</a></p>'
+               if coda else '') + '</section>')
+
+
+def carnevale_in_arrivo(oggi):
+    """Dal 27 dicembre alla fine della finestra di Carnevale: quando ha senso parlarne."""
+    _da, _c, a = prossima_finestra(_finestra_carnevale, oggi)
+    return datetime.date(a.year - 1, 12, 27) <= oggi <= a
+
+
+def blocco_storie_agenda(events, oggi):
+    """La fascia delle storie sotto l'elenco di eventi.html. Verso Carnevale davanti ci
+    sono i carnevali; il resto dell'anno le leggende, che girano di settimana in
+    settimana cosi' non sono sempre le stesse a farsi vedere."""
+    settimana = oggi.isocalendar()[1]
+    gira = lambda voci: voci[settimana % max(len(voci), 1):] + voci[:settimana % max(len(voci), 1)]
+    legg = gira(voci_leggende()) + gira(voci_leggende(raccolte=True))
+    if carnevale_in_arrivo(oggi):
+        voci = voci_carnevali(events, oggi)[:3] + legg[:3]
+        sotto = ("I carnevali storici con le loro maschere, e le leggende dei paesi da "
+                 "raccontare ai bambini prima di partire.")
+    else:
+        voci = legg[:6]
+        sotto = "Leggende e curiosità dei paesi, da raccontare ai bambini prima di partire."
+    return striscia_storie(voci, "Le storie dietro le feste", sotto,
+                           (STORIE_HREF, "Tutte le storie e le leggende"))
 
 
 GELINDO_HREF = "/eventi/gelindo.html"
@@ -3791,7 +3950,7 @@ PAGINA_CSS = """
 .ev-storia{margin:34px 0;padding:0;line-height:1.7}
 .ev-storia>h2{font-size:1.3rem;margin:0 0 12px;color:var(--navy,#2d4a5c)}
 .ev-storia>*+h2{margin-top:32px}
-.ev-storia p:not(.ev-storia-f) a{color:var(--navy,#2d4a5c);font-weight:600}
+.ev-storia h3 a,.ev-storia p:not(.ev-storia-f) a{color:var(--navy,#2d4a5c);font-weight:600}
 .ev-cita{margin:4px 0 16px;padding:12px 16px;border-left:4px solid var(--navy,#2d4a5c);
   background:rgba(45,74,92,.06);border-radius:0 12px 12px 0;font-style:italic;font-size:.94rem;line-height:1.55}
 .ev-cita span{display:block;padding-left:1.2em;text-indent:-1.2em;margin:0 0 5px}
@@ -5436,6 +5595,11 @@ def blocco_ecosistema(qui=None):
         voci.append('<a class="eco-c" href="/servizi/">'
                     '<span class="eco-n">Servizi per le famiglie</span>'
                     f'<span class="eco-d">{esc(sotto)}</span></a>')
+    if porte:   # le storie dei paesi (29/12/2026), solo qui come i servizi
+        voci.append(f'<a class="eco-c" href="{STORIE_HREF}">'
+                    '<span class="eco-n">Storie e leggende</span>'
+                    f'<span class="eco-d">di {paesi_con_leggenda()} paesi, da leggere ai '
+                    'bambini</span></a>')
     cls = 'eco eco--porte' if porte else 'eco'
     titolo = ('Cosa trovi su DAOP' if porte else 'Cerchi un&#x27;altra cosa?')
     # Sulla home la sezione ha l'occhiello e la riga di sotto come tutte le
@@ -5455,8 +5619,8 @@ def blocco_ecosistema(qui=None):
                         f'Eventi con una data, luoghi che ci sono sempre, {iscr} '
                         'con l&#x27;iscrizione, servizi da prenotare quando '
                         'servono: ognuno con la sua pagina.')
-        elif len(voci) == 4:
-            lab, sub = ('Le quattro sezioni',
+        elif n_famiglie == 4:
+            lab, sub = ('Le sezioni',
                         'Eventi con una data, luoghi che ci sono sempre, centri e '
                         'corsi con l&#x27;iscrizione: quattro modi diversi di stare '
                         'nel tempo, ognuno con la sua pagina.')
@@ -8650,14 +8814,14 @@ def _landing_shell(spec, css, nav, foot, oggi):
     if seguici:
         ginetto_fascia = ''
     fascia = spec.get('fascia')
-    img_og = fascia['og'] if fascia else ANTEPRIMA_IMG
+    img_og = fascia['og'] if fascia else spec.get('og_img') or ANTEPRIMA_IMG
     # Le misure si dichiarano solo per l'anteprima della fascia, che e' sempre
     # 1200x630 (i *-og.jpg in assets/images/stagioni/). Senza, Facebook alla
     # PRIMA condivisione di un indirizzo mai visto pubblica il post senza
     # immagine, perche' la scarica dopo. Le altre pagine non le dichiarano: una
     # misura sbagliata e' peggio di nessuna.
     dim_og = ('\n<meta property="og:image:width" content="1200">'
-              '\n<meta property="og:image:height" content="630">') if fascia else ''
+              '\n<meta property="og:image:height" content="630">') if fascia or spec.get('og_img') else ''
     hero_cls, hero_style = '', ''
     if fascia:
         # La fascia dell'agenda (24/09/2026) ha i personaggi AI LATI e il vuoto
@@ -11269,7 +11433,8 @@ def spec_carnevale(st, events, oggi, altre):
     corpo += ('<div class="lan-dopo"><span class="lan-dopo-t">Per provincia:</span>'
               + ''.join(f'<a href="{href_carnevale_prov(c)}">'
                         f'{esc(PROVINCE_NOMI.get(c, c))}</a>'
-                        for c in PROVINCE_PUBBLICATE) + '</div>')
+                        for c in PROVINCE_PUBBLICATE)
+              + f'<a href="{CARNEVALI_HREF}">🎭 I carnevali storici</a></div>')
     # Corto come /natale.html (27/12/2026): resta la regola pratica.
     corpo += (
         '<h2 id="sfilata-o-festa">Sfilata o festa al chiuso?</h2>'
@@ -11281,6 +11446,10 @@ def spec_carnevale(st, events, oggi, altre):
         'href="/luoghi.html">musei e posti al coperto per bambini</a>.</p>')
     corpo += _landing_filtri(finestra)
     corpo += _giorni_carnevale(finestra, da, clou, a, oggi)
+    corpo += striscia_storie(
+        voci_carnevali(events, oggi), "I carnevali storici",
+        "Maschere che trovi in un paese solo, e la leggenda che le spiega ai bambini.",
+        (CARNEVALI_HREF, "Tutti i carnevali storici"))
     corpo += _dopo_stagione(st.nome)
     return _stagione_out(st, oggi, finestra, titolo, descr,
                          f"Carnevale {anno} con i bambini", sotto, corpo,
@@ -11334,6 +11503,10 @@ def spec_carnevale_prov(prov, events, oggi, altre):
     corpo += _giorni_carnevale(finestra, da, clou, a, oggi, eta=True, dettagli=True)
     corpo += ('<p class="com-per"><strong>Sfilata o festa al chiuso?</strong> <a '
               'href="/carnevale.html#sfilata-o-festa">Come scegliere con i bambini</a>.</p>')
+    corpo += striscia_storie(
+        [v for v in voci_carnevali(events, oggi) if v['prov'] == prov],
+        "I carnevali storici della provincia", '',
+        (CARNEVALI_HREF, "Tutti i carnevali storici"))
     corpo += _sorelle(href_carnevale_prov, prov, '/carnevale.html', 'Carnevale', nome)
     corpo += _dopo_stagione("Carnevale")
     if poche:
@@ -11967,7 +12140,8 @@ def spec_racconto(slug, events, oggi):
     ra = racconti()[slug]
     citta, url = ra['comune'], f"{SITE_URL}/eventi/{slug}.html"
     testo = lambda t: re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", esc(t))
-    corpo = "".join(f"<p>{testo(p)}</p>" for p in ra['intro'])
+    corpo = foto_storia(ra.get('foto'), subito=True)
+    corpo += "".join(f"<p>{testo(p)}</p>" for p in ra['intro'])
     bottoni = ra.get('bottoni') or [(z['id'], z.get('comune') or z['titolo'].split(':')[0])
                                     for z in ra['sezioni'] if ra.get('raccolta')]
     if bottoni:
@@ -11980,7 +12154,10 @@ def spec_racconto(slug, events, oggi):
             corpo += f'<h2{ancora}>{esc(sez["titolo"])}</h2>'
         elif sez.get('titolo_piccolo'):
             corpo += f'<h3{ancora}>{esc(sez["titolo_piccolo"])}</h3>'
-        corpo += "".join(f"<p>{testo(p)}</p>" for p in sez.get('paragrafi') or ())
+        pp = [f"<p>{testo(p)}</p>" for p in sez.get('paragrafi') or ()]
+        if sez.get('foto'):   # "dopo": dopo quanti paragrafi (di serie subito sotto il titolo)
+            pp.insert(sez['foto'].get('dopo', 0), foto_storia(sez['foto']))
+        corpo += "".join(pp)
         if sez.get('citazione'):   # una lapide, una filastrocca: riga per riga
             corpo += ('<blockquote class="ev-cita">'
                       + "".join(f"<span>{esc(x)}</span> " for x in sez['citazione']) + '</blockquote>')
@@ -11997,17 +12174,14 @@ def spec_racconto(slug, events, oggi):
                                         for h, t in link) + '</p>'
     corpo += '</div>'
     if ra.get('raccolta'):   # le raccolte delle altre province
-        sorelle = [(f"/eventi/{s}.html", x['h1']) for s, x in racconti().items()
-                   if x.get('raccolta') and s != slug]
-        if sorelle:
-            corpo += ('<div class="lan-dopo">' + "".join(
-                f'<a href="{esc(h)}">{esc(t)}</a>' for h, t in sorelle) + '</div>')
+        altri = [(f"/eventi/{s}.html", x['h1']) for s, x in racconti().items()
+                 if x.get('raccolta') and s != slug]
     else:
         altri = [(f"/eventi/{s}.html", x['porta_link']) for s, x in racconti().items()
                  if x.get('raccolta') and x['prov'] == ra['prov']]
-        if altri:
-            corpo += ('<div class="lan-dopo">' + "".join(
-                f'<a href="{esc(h)}">{esc(t)}</a>' for h, t in altri) + '</div>')
+    altri.append((STORIE_HREF, "Tutte le storie e le leggende"))
+    corpo += ('<div class="lan-dopo">' + "".join(
+        f'<a href="{esc(h)}">{esc(t)}</a>' for h, t in altri) + '</div>')
     # Il libro del paese con la copertina, o la collana (29/12/2026). Instagram e
     # Facebook stanno in testata (blocco_seguici, dalla 'prov'), Ginetto in fondo.
     corpo += (('' if ra.get('raccolta') else blocco_libro({'citta': citta}, oggi))
@@ -12031,7 +12205,8 @@ def spec_racconto(slug, events, oggi):
     grafo["@graph"].append({
         "@type": "Article", "headline": f"{ra['h1']}: {ra['sotto']}",
         "description": ra['meta'], "inLanguage": "it-IT", "mainEntityOfPage": {"@id": url},
-        "about": {"@type": "Place", "name": citta}, "image": ANTEPRIMA_IMG,
+        "about": {"@type": "Place", "name": citta},
+        "image": _fascia_foto(ra.get('foto')) or ANTEPRIMA_IMG,
         "datePublished": ra['creata'], "dateModified": oggi.isoformat(),
         "author": {"@id": ORG_ID}, "publisher": {"@id": ORG_ID}})
     return {
@@ -12040,6 +12215,133 @@ def spec_racconto(slug, events, oggi):
         'padre': padre, 'corpo': corpo, 'robots': "index, follow", 'prov': ra['prov'],
         'jsonld': json.dumps(grafo, ensure_ascii=False, indent=2),
         'agg_in_cima': True, 'eventi': len(qui), 'ginetto_nel_corpo': True,
+        'og_img': _fascia_foto(ra.get('foto')),
+    }
+
+
+def _date_a_parole(date):
+    """«domenica 17 e domenica 24 gennaio 2027»: qui basta dire i giorni."""
+    return elenco_it([data_estesa(d) for d in date])
+
+
+def spec_carnevali(events, oggi):
+    """/eventi/carnevali-storici.html — quali sono, chi c'e' in maschera e quando.
+
+    Fissa e sempre in indice, come Gelindo: le storie valgono tutto l'anno, le date le
+    porta il foglio. Chi ha la scheda qui ha l'inizio della storia e il link; chi non ce
+    l'ha ancora (la riga arriva a gennaio) ha la storia intera. /carnevale.html resta
+    l'agenda delle feste: qui si risponde a «quali carnevali storici ci sono»."""
+    url = f"{SITE_URL}{CARNEVALI_HREF}"
+    voci = voci_carnevali(events, oggi)
+    prov = province_in_elenco(PROVINCE_PUBBLICATE)
+    titolo = "Carnevali storici in Piemonte: maschere e leggende | DAOP"
+    descr = trunc(f"I carnevali storici in provincia di {prov}: le maschere da riconoscere con i "
+                  "bambini, le leggende e le date quando escono.", 152)
+    foto = next((v['foto'] for v in voci if v.get('foto')), None)
+    corpo = (
+        '<p>Un carnevale storico non è solo una sfilata di carri. Ha <strong>maschere sue</strong>, '
+        'che trovi in quel paese e basta, e quasi sempre una leggenda che le spiega. Con i '
+        'bambini funziona se la storia la sanno prima: davanti al corteo cominciano a '
+        'cercare i personaggi.</p>'
+        '<div class="lan-dopo">' + "".join(
+            f'<a href="#{esc(v["slug"])}">{esc(v["citta"])}</a>' for v in voci) + '</div>'
+        '<div class="ev-storia">')
+    for v in voci:
+        st = storie_eventi()[v['slug']]
+        corpo += (f'<h2 id="{esc(v["slug"])}">{esc(v["citta"])}: {esc(st.get("carta") or v["titolo"])}</h2>'
+                  + foto_storia(st.get('foto')))
+        if v['date']:
+            corpo += (f'<p><strong>In agenda:</strong> {esc(_date_a_parole(v["date"]))}.</p>')
+        # Con la scheda, qui un assaggio solo: la storia intera e' la', e due pagine con lo
+        # stesso testo si farebbero concorrenza.
+        par = st['paragrafi'] if not v['scheda'] else st['paragrafi'][1:2] or st['paragrafi']
+        corpo += "".join(f'<p>{esc(p)}</p>' for p in par)
+        maschere = st.get('voci') or ()
+        if maschere and v['scheda']:
+            nomi = [f'<strong>{esc(n)}</strong>' for n, _t in maschere[:4]]
+            corpo += f'<p>Da cercare nel corteo: {elenco_it(nomi)}.</p>'
+        elif maschere:
+            corpo += (f'<h3>{esc(st.get("voci_titolo") or "Le maschere")}</h3><ul>' + "".join(
+                f'<li><strong>{esc(n)}</strong>: {esc(t)}</li>'
+                for n, t in maschere) + '</ul>')
+        if v['scheda']:
+            corpo += (f'<p><a href="{esc(v["href"])}">La storia intera, le date e il programma'
+                      '</a></p>')
+        else:
+            corpo += "".join(f'<p>{esc(p)}</p>' for p in st.get('coda') or ())
+            if not v['date']:
+                corpo += ('<p>Le date nuove non sono ancora in agenda: compaiono qui appena '
+                          'chi organizza le annuncia.</p>')
+            if st.get('fonti'):
+                corpo += ('<p class="ev-storia-f">Fonti: ' + ", ".join(
+                    f'<a href="{esc(u)}" target="_blank" rel="noopener">{esc(n)}</a>'
+                    for n, u in st['fonti']) + '.</p>')
+    corpo += ('</div><h2>Vuoi solo carri e coriandoli?</h2><p>Tutte le sfilate e le feste in '
+              'maschera, giorno per giorno, stanno nella <a href="/carnevale.html">pagina del '
+              'Carnevale</a>.</p>')
+    corpo += striscia_storie(voci_leggende(), "Altre storie da raccontare",
+                             coda=(STORIE_HREF, "Tutte le storie e le leggende"))
+    corpo += blocco_ginetto(alto=True)
+    qui = [e for e in events if e['d_end'] >= oggi and any(
+        _e_la_festa(e, storie_eventi()[v['slug']]) for v in voci)]
+    padre = ('/carnevale.html', 'Carnevale')
+    return {
+        'path': CARNEVALI_HREF.lstrip('/'), 'url': url, 'titolo': titolo, 'descr': descr,
+        'h1': "I carnevali storici da vedere con i bambini",
+        'sotto': f"{len(voci)} feste in provincia di {prov}: maschere, leggende e date",
+        'crumb': "Carnevali storici", 'padre': padre, 'corpo': corpo, 'robots': "index, follow",
+        'jsonld': _grafo_landing(url, titolo, descr, qui, "Carnevali storici in agenda",
+                                 "Carnevali storici", oggi, padre=padre),
+        'agg_in_cima': True, 'eventi': len(qui), 'ginetto_nel_corpo': True,
+        'og_img': _fascia_foto(foto),
+    }
+
+
+def spec_storie(events, oggi):
+    """/eventi/storie-e-leggende.html — l'indice di tutte le storie. Una carta per pagina,
+    e sotto ogni raccolta i paesi che ci sono dentro: e' da li' che si cerca il proprio."""
+    url = f"{SITE_URL}{STORIE_HREF}"
+    legg, racc, carn = voci_leggende(), voci_leggende(raccolte=True), voci_carnevali(events, oggi)
+    prov = province_in_elenco(PROVINCE_PUBBLICATE)
+    n = paesi_con_leggenda()
+    titolo = "Leggende del Piemonte per bambini, da leggere insieme | DAOP"
+    descr = trunc(f"Leggende e storie vere di {n} paesi in provincia di {prov}, scritte per "
+                  "leggerle ai bambini. Con le cose da cercare quando ci andate.", 152)
+    corpo = (
+        '<p>Diavoli che costruiscono ponti, galli rubati, un\'erba verde che faceva il blu. '
+        'Sono le storie dei nostri paesi, <strong>scritte per leggerle ai bambini</strong> '
+        'prima di una gita. Vi diciamo sempre che cosa è vero e che cosa è leggenda.</p>'
+        '<div class="lan-dopo"><a href="#leggende">Leggende e storie</a>'
+        '<a href="#paesi">Paese per paese</a><a href="#carnevali">Carnevali storici</a></div>')
+    s_carn = striscia_storie(carn, "I carnevali storici", "Le maschere che trovi in un paese "
+                             "solo, e la leggenda che le spiega.",
+                             (CARNEVALI_HREF, "Tutti i carnevali storici"), id_='carnevali')
+    s_legg = striscia_storie(legg + [voce_gelindo()], "Le storie da leggere",
+                             "Cinque minuti ad alta voce, e poi si va a vedere il posto.",
+                             id_='leggende')
+    s_paesi = ('<section class="ev-storia" id="paesi"><h2>Il tuo paese ha una storia?</h2>')
+    for v in racc:
+        ra = racconti()[v['slug']]
+        paesi = sorted({(z['comune'], z['id']) for z in ra['sezioni'] if z.get('comune')})
+        s_paesi += (f'<h3><a href="{esc(v["href"])}">{esc(ra["h1"])}</a></h3><p>'
+                    + " · ".join(f'<a href="{esc(v["href"])}#{esc(i)}">{esc(c)}</a>'
+                                 for c, i in paesi) + '</p>')
+    s_paesi += ('<p>Ne conosci una che manca? Scrivila a <a href="mailto:info@daop.it">'
+                'info@daop.it</a>.</p></section>')
+    ancora = lambda i, h: h.replace('<section class="sto"', f'<section class="sto" id="{i}"', 1)
+    # Verso Carnevale le maschere passano davanti.
+    blocchi = [ancora('leggende', s_legg), s_paesi]
+    blocchi.insert(0 if carnevale_in_arrivo(oggi) else 2, ancora('carnevali', s_carn))
+    corpo += "".join(blocchi) + blocco_collana('AL') + blocco_ginetto(alto=True)
+    foto = next((v['foto'] for v in legg if v.get('foto')), None)
+    return {
+        'path': STORIE_HREF.lstrip('/'), 'url': url, 'titolo': titolo, 'descr': descr,
+        'h1': "Storie e leggende dei nostri paesi",
+        'sotto': f"Le storie di {n} paesi in provincia di {prov}, da leggere ai bambini",
+        'crumb': "Storie e leggende", 'corpo': corpo, 'robots': "index, follow",
+        'jsonld': _grafo_landing(url, titolo, descr, [], "Storie e leggende",
+                                 "Storie e leggende", oggi),
+        'agg_in_cima': True, 'eventi': 0, 'ginetto_nel_corpo': True, 'og_img': _fascia_foto(foto),
     }
 
 
@@ -12168,7 +12470,7 @@ def scrivi_landing(events, hub, storico, oggi):
         return {}
     altre = link_landing(oggi)
     specs = [spec_oggi(events, oggi, altre), spec_weekend(events, oggi, altre),
-             spec_gelindo(events, oggi)]
+             spec_gelindo(events, oggi), spec_carnevali(events, oggi), spec_storie(events, oggi)]
     specs += [spec_racconto(slug, events, oggi) for slug in racconti()]
     # Tutte le stagionali, dalla tabella. Girano SEMPRE, anche fuori stagione:
     # la pagina deve esistere mesi prima per invecchiare (sotto MIN_LANDING resta
@@ -12314,8 +12616,8 @@ STAGIONI = (
              _finestra_capodanno, apre=20, avviso=0,
              quale="dal 27 dicembre al 1° gennaio", spec=spec_capodanno),
     Stagione('carnevale', "Carnevale", "/carnevale.html", "Carnevale",
-             # La finestra comincia gia' tre settimane prima: niente anticipo in piu'.
-             _finestra_carnevale, apre=8, avviso=0,
+             # Nelle scorciatoie da inizio gennaio; il riquadro dal 7 (vedi _avviso_da).
+             _finestra_carnevale, apre=14, avviso=0,
              quale="di gennaio e febbraio", spec=spec_carnevale),
     Stagione('pasqua', "Pasqua", "/pasqua.html", "Pasqua",
              # La finestra comincia gia' due settimane prima.
@@ -12344,6 +12646,15 @@ def in_stagione(st, oggi):
     return da - datetime.timedelta(days=st.apre) <= oggi <= a
 
 
+def _avviso_da(st, da):
+    """Il primo giorno del riquadro in home e in agenda. Il Carnevale parte il 7 gennaio,
+    appena finita la Befana (29/12/2026, Patrick): un numero di giorni non lo dice,
+    perche' la finestra si sposta di un mese da un anno all'altro."""
+    if st.chiave == 'carnevale':
+        return min(da, datetime.date(da.year, 1, 7))
+    return da - datetime.timedelta(days=st.avviso)
+
+
 def _controlla_stagioni():
     """Le finestre NON si devono toccare: blocco_stagione() sceglie "la prima
     che risponde" e con due stagioni attive insieme l'avviso in home diventa
@@ -12356,7 +12667,7 @@ def _controlla_stagioni():
             da, _clou, a = st.finestra(anno)
             # L'avviso e' la finestra che conta: e' quella per cui blocco_stagione
             # deve poter scegliere senza ambiguita'.
-            viste.append((da - datetime.timedelta(days=st.avviso), a, st.nome))
+            viste.append((_avviso_da(st, da), a, st.nome))
         viste.sort()
         for (_d1, a1, n1), (d2, _a2, n2) in zip(viste, viste[1:]):
             if d2 <= a1:
@@ -12370,6 +12681,23 @@ _controlla_stagioni()
 
 
 def blocco_stagione(events, oggi):
+    """Il riquadro della festa del momento, e fra Natale e l'Epifania la porta sui
+    carnevali storici sotto (29/12/2026, Patrick: «nella pagina eventi dopo l'epifania o
+    anche durante un riquadro dicendo i carnevali storici»)."""
+    stag = _blocco_stagione(events, oggi)
+    if 'stag--carnevale' in stag or not carnevale_in_arrivo(oggi) or not voci_carnevali():
+        return stag
+    n = len(voci_carnevali())
+    if stag and '<aside' not in stag:
+        stag = f'<p>{stag}</p>'
+    return stag + (
+        f'<aside class="stag-poi" aria-label="Carnevali storici"><a href="{CARNEVALI_HREF}">'
+        '<span class="stag-poi-i" aria-hidden="true">🎭</span><span><b>E poi arriva il '
+        f'Carnevale</b><span>{n} carnevali storici, con le maschere e le leggende da '
+        'raccontare</span></span><span aria-hidden="true">→</span></a></aside>')
+
+
+def _blocco_stagione(events, oggi):
     """La riga "c'è Ferragosto" (o Halloween) per la home e per l'hero, o ''.
 
     Serve a due posti e sta scritta una volta: sono le uniche due superfici da
@@ -12384,7 +12712,7 @@ def blocco_stagione(events, oggi):
     vale la pena entrare, esattamente come i numeri accanto ai comuni."""
     for st in STAGIONI:
         da, centro, a = prossima_finestra(st.finestra, oggi)
-        if not (da - datetime.timedelta(days=st.avviso) <= oggi <= a):
+        if not (_avviso_da(st, da) <= oggi <= a):
             continue
         href, nome, quale = st.href, st.nome, st.quale
         if st.chiave == 'natale':
@@ -12482,7 +12810,7 @@ CARD_STAGIONE = {
     'halloween':  {'img': 'halloween-card.webp', 'icona': '🎃'},
     'befana':     {'img': 'befana-card.webp', 'icona': '🧦'},
     'capodanno':  {'icona': '🎆'},
-    'carnevale':  {'icona': '🎭'},
+    'carnevale':  {'img': 'carnevale-card.webp', 'icona': '🎭'},
     'pasqua':     {'icona': '🐣'},
     'ferragosto': {'icona': '☀️'},
 }
@@ -12511,10 +12839,11 @@ def _pillole_prov(spec_fn, href_fn, events, oggi, cosa):
     return fuori
 
 
-def card_stagione(chiave, etichetta, titolo, sotto, pillole, href, cta):
+def card_stagione(chiave, etichetta, titolo, sotto, pillole, href, cta, piu=None):
     """Il riquadro di una festa. `pillole`: [(href, nome, numero, aria-label)]."""
     c = CARD_STAGIONE.get(chiave, {})
-    if c.get('img'):
+    if c.get('img') and os.path.isfile(
+            os.path.join(ROOT, 'assets/images/stagioni', c['img'])):
         media = (f'<img class="stag-img" src="/assets/images/stagioni/{c["img"]}" '
                  'width="560" height="316" alt="" decoding="async">')
     else:
@@ -12529,6 +12858,7 @@ def card_stagione(chiave, etichetta, titolo, sotto, pillole, href, cta):
         f'<p class="stag-s">{esc(sotto)}</p>'
         + (f'<div class="stag-pp">{pill}</div>' if pill else '')
         + (f'<a class="stag-cta" href="{href}">{esc(cta)}</a>' if cta else '')
+        + (f'<p class="stag-piu"><a href="{piu[0]}">{esc(piu[1])} →</a></p>' if piu else '')
         + '</div></aside>')
 
 
@@ -12565,7 +12895,9 @@ def _card_festa(st, quanti, centro, events, oggi):
            else f"Tutti gli eventi {DI_STAGIONE[st.chiave]} →")
     # L'anno della pagina: Capodanno e' «Capodanno 2027» anche se la notte e' del 2026.
     anno = centro.year + 1 if st.chiave == 'capodanno' else centro.year
-    return card_stagione(st.chiave, f"{st.nome} {anno}", titolo, sotto, pillole, st.href, cta)
+    piu = ((CARNEVALI_HREF, "I carnevali storici: maschere e leggende")
+           if st.chiave == 'carnevale' else None)
+    return card_stagione(st.chiave, f"{st.nome} {anno}", titolo, sotto, pillole, st.href, cta, piu)
 
 
 def blocco_hero(events, oggi):
@@ -12601,12 +12933,12 @@ def blocco_hero(events, oggi):
     # che _guscio() ricopia in ~260 file per una riga stagionale.
     stagione = blocco_stagione(events, oggi)
     # Il riquadro di Natale e' un blocco suo (riga_natale), le altre una riga.
-    coda = (f"\n    {stagione}" if stagione.startswith('<aside') else
+    coda = (f"\n    {stagione}" if '<aside' in stagione else
             f"\n    <p>{stagione}</p>" if stagione else "")
     return f"    <h1>{h1}</h1>\n    <p>{occhiello}</p>{coda}"
 
 
-def inject(tipo_opts, lista, prov_opts=None, comuni_html=None, hero=None):
+def inject(tipo_opts, lista, prov_opts=None, comuni_html=None, hero=None, storie=None):
     s = open(HTML_PATH, encoding="utf-8").read()
     s, n1 = re.subn(r'(<!-- EVENTI-TIPO:START -->\n).*?(\n *<!-- EVENTI-TIPO:END -->)',
                     lambda m: m.group(1) + tipo_opts + m.group(2), s, count=1, flags=re.S)
@@ -12641,6 +12973,12 @@ def inject(tipo_opts, lista, prov_opts=None, comuni_html=None, hero=None):
         if n6 != 1:
             print("[genera_eventi] ATTENZIONE: marker EVENTI-HERO non trovati in "
                   "eventi.html: titolo e occhiello restano quelli scritti a mano")
+    if storie is not None:
+        s, n7 = re.subn(r'(<!-- EVENTI-STORIE:START -->\n).*?(\n *<!-- EVENTI-STORIE:END -->)',
+                        lambda m: m.group(1) + storie + m.group(2), s, count=1, flags=re.S)
+        if n7 != 1:
+            print("[genera_eventi] ATTENZIONE: marker EVENTI-STORIE non trovati in "
+                  "eventi.html: la fascia delle storie non viene scritta")
     if n1 != 1 or n2 != 1:
         raise SystemExit(f"Ancoraggi non trovati in eventi.html (tipo={n1}, lista={n2})")
     open(HTML_PATH, "w", encoding="utf-8").write(s)
@@ -12697,7 +13035,7 @@ def inject_home(cards_html, stagione='', numeri=''):
                    lambda _: block, s, count=1, flags=re.S)
     # La riga sta FUORI da .he-track: dentro sarebbe un elemento della striscia
     # orizzontale delle card, cioe' una scheda finta larga quanto le altre.
-    riga = (stagione if stagione.startswith('<aside') else
+    riga = (stagione if '<aside' in stagione else
             f'<p class="he-stagione">{stagione}</p>' if stagione else '')
     s, ns = re.subn(r'<!-- HOME-STAGIONE:START -->.*?<!-- HOME-STAGIONE:END -->',
                     lambda _: f'<!-- HOME-STAGIONE:START -->{riga}<!-- HOME-STAGIONE:END -->',
@@ -13271,7 +13609,7 @@ def main():
     # nell'agenda non c'e' testo preformattato, e un a capo resta uno spazio.
     lista = scrivi_dettagli() + re.sub(r'\n[ \t]+', '\n', lista)
     inject(tipo_opts, lista, opzioni_provincia(events), blocco_comuni(hub, oggi),
-           blocco_hero(events, oggi))
+           blocco_hero(events, oggi), blocco_storie_agenda(events, oggi))
     inject_home(render_home(events), blocco_stagione(events, oggi),
                 blocco_numeri(events))
     slugs = scrivi_pagine(events, hub)

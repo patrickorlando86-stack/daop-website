@@ -312,6 +312,14 @@ GN_CSS = """
 .gn-libro img,.gn-libro .gn-cop-vuota{flex:0 0 132px;width:132px;height:132px;border-radius:8px;object-fit:cover}
 .gn-cop-vuota{background:#2d4a5c;color:#fff;display:flex;align-items:center;justify-content:center;
  font:700 1.1rem Georgia,serif}
+.gn-storia{display:flex;gap:20px;align-items:center;margin:26px 0 10px;padding:0;overflow:hidden;
+ border:1px solid var(--linea,#e2d8cb);border-radius:16px;background:var(--carta,#fffcf8)}
+.gn-storia img{flex:0 0 44%;width:44%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.gn-storia>div{padding:18px 18px 20px}
+.gn-storia h2{margin:0 0 8px;font-size:1.25rem}
+.gn-storia p{margin:0 0 12px;line-height:1.6}
+.gn-storia .gn-occh{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--text-mid,#6a7a85);margin:0 0 4px}
+@media(max-width:560px){.gn-storia{flex-direction:column;align-items:stretch;gap:0}.gn-storia img{width:100%;flex:none}}
 .gn-libro p{margin:0 0 10px;line-height:1.6}
 .gn-libro .gn-occh{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--text-mid,#6a7a85);margin:0 0 4px}
 .gn-libro h2{margin:0 0 8px;font-size:1.15rem}
@@ -549,6 +557,43 @@ def _libro_html(v):
             f'<p>{e(v.get("descrizione"))}</p>{azione}</div></section>')
 
 
+def _storia_vera(paese):
+    """La storia o la leggenda del paese (contenuti/racconti/), con la foto se c'e', subito
+    dopo le scoperte (29/12/2026, Patrick: «magari nella pagina del libro»). Prima era una
+    pillola in «Altro», in fondo: non la vedeva nessuno."""
+    h2 = "La storia vera, da leggere insieme"
+    lunghe = [x for x in G.voci_leggende() if G._key(x["citta"]) == G._key(paese)]
+    if lunghe:
+        x, ra = lunghe[0], G.racconti()[lunghe[0]["slug"]]
+        f = x.get("foto") or {}
+        img = f"{G.FOTO_STORIE}/{f.get('img')}-card.webp"
+        media = (f'<img src="/{img}" alt="{e(f["alt"])}" width="600" height="400" '
+                 'loading="lazy" decoding="async">') if f and esiste(img) else ""
+        return (f'<section class="gn-storia">{media}<div><p class="gn-occh">{h2}</p>'
+                f'<h2>{e(x["titolo"])}</h2><p>{e(ra["sotto"])}.</p>'
+                f'<a class="gn-btn" href="{e(x["href"])}">Leggi la storia</a></div></section>')
+    brevi = G.storie_del_paese(paese)
+    if not brevi:
+        return ""
+    href, _porta, titolo = brevi[0]
+    return (f'<section class="gn-storia"><div><p class="gn-occh">Storie e leggende di {e(paese)}</p>'
+            f'<h2>{e(titolo.split(": ", 1)[-1][:1].upper() + titolo.split(": ", 1)[-1][1:])}</h2>'
+            '<p>Una storia breve, da leggere ai bambini prima di partire.</p>'
+            f'<a class="gn-btn" href="{e(href)}">Leggi la storia</a></div></section>')
+
+
+def render_storie():
+    """La fascia delle storie in esploratore.html, sotto i volumi."""
+    return ('<!-- STORIE -->\n<section class="bg-white" id="storie">\n  <div class="section-inner">\n'
+            '    <span class="section-label">Le storie</span>\n'
+            '    <h2 class="section-title">Le storie dei nostri paesi</h2>\n'
+            '    <p class="section-subtitle">Storie vere e leggende da leggere ai bambini: si '
+            'leggono qui, anche senza il libro.</p>\n'
+            + G.striscia_storie(G.voci_leggende() + G.voci_leggende(raccolte=True),
+                                coda=(G.STORIE_HREF, "Tutte le storie e le leggende"))
+            + '\n  </div>\n</section>')
+
+
 def render_tappe(v, volumi, oggi, ctx=None):
     css, nav, foot = G._guscio()
     paese, tappe = v["paese"], v["tappe"]
@@ -591,6 +636,7 @@ def render_tappe(v, volumi, oggi, ctx=None):
     briciola = ('<p class="gn-briciola"><b>Hai trovato Briciola?</b> Nel libro la topolina si '
                 'nasconde in ogni illustrazione. <a href="#libro">Guarda il libro &darr;</a></p>'
                 )
+    storia = _storia_vera(paese)
     blocco_ev = _blocco_eventi(paese, reg, luoghi, oggi)
     blocco_lg, css_lg = _blocco_luoghi(paese, L, luoghi, oggi)
 
@@ -608,8 +654,6 @@ def render_tappe(v, volumi, oggi, ctx=None):
     lg = G.link_luoghi(paese, sigla)
     if lg and lg not in blocco_lg:
         altro.append(lg)
-    # La storia o la leggenda del paese (contenuti/racconti/), se c'e'.
-    altro += [f'<a href="{e(h)}">{e(t)}</a>' for h, _porta, t in G.storie_del_paese(paese)]
     altro.append('<a href="/esploratore.html">Tutta la collana di Ginetto</a>')
 
     altri = [w for w in volumi if w is not v and ha_pagina(w)]
@@ -715,6 +759,7 @@ def render_tappe(v, volumi, oggi, ctx=None):
 {lis}
   </ol>
   {briciola}
+  {storia}
   {blocco_ev}
   {blocco_lg}
   {_libro_html(v)}
@@ -896,6 +941,7 @@ def main():
                         if materiali_on else "")) + '</p>',
         "VOLUMI": render_volumi(volumi),
         "MATERIALI": render_materiali(volumi, materiali_on),
+        "STORIE": render_storie(),
         "JSONLD": render_jsonld(volumi),
     })
     pagina = alterna_fasce(pagina)
