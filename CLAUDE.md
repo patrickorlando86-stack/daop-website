@@ -7705,12 +7705,15 @@ rompe, e lei ripiega in silenzio su Supabase.
   il CSS le stringe, un'undicesima va rimisurata.
 - **Gli indirizzi restano in `/eventi/`** (e' la cartella che la run pubblica), ma le briciole dicono «Storie e
   leggende» (`RAMO_STORIE`): per chi legge sono un ramo di quella pagina.
+- ⚠️ **Un'immagine sostituita non si cancella nello stesso commit** (29/12): fra il merge e la run passano dieci
+  minuti, le pagine online cercano ancora quella vecchia e si vede l'icona rotta. Prima la nuova, poi la run, poi
+  si cancella la vecchia.
 - **Il calendario delle tradizioni** (29/12, Patrick: «se riusciamo a renderle consultabili facilmente… diventiamo un
   bel posticino») sta in cima a `storie-e-leggende.html`: `blocco_calendario`, dati in `contenuti/tradizioni.json`,
   carnevali e Gelindo da soli. Parte dal mese in corso, filtra per tipo e provincia, e la porta in home dice la
   tradizione del mese. Una festa entra **solo con una storia da leggere e una fonte** che dice quando si fa; `quando`
-  e' la regola, mai una data: la data la porta il foglio. Un mese vuoto si dice (oggi aprile, luglio, agosto e
-  ottobre). **Poche e fatte bene**, una o due al mese prima che arrivi la festa.
+  e' la regola, mai una data: la data la porta il foglio. Un mese vuoto si dice (oggi luglio, e aprile
+  negli anni di Pasqua bassa). `"mese": "pasqua"` segue la Quaresima (cantè j'euv). **Poche e fatte bene**, una o due al mese prima che arrivi la festa.
 
 ## Prestazioni: `eventi.html` è il caso difficile
 

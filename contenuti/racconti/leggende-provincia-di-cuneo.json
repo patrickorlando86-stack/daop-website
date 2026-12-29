@@ -6,12 +6,12 @@
  "titolo_seo": "Leggende della provincia di Cuneo per bambini | DAOP",
  "meta": "Il ponte del diavolo di Dronero, i soldati di pietra, i folletti Sarvanot: storie e leggende del Cuneese da leggere ai bambini.",
  "h1": "Storie e leggende del Cuneese",
- "sotto": "Tredici storie della provincia di Cuneo, da leggere ai bambini",
+ "sotto": "Sedici storie della provincia di Cuneo, da leggere ai bambini",
  "crumb": "Provincia di Cuneo",
  "porta_titolo": "Le storie dei nostri paesi",
  "porta_link": "Storie e leggende da leggere ai bambini",
  "intro": [
-  "Ogni paese ha una storia che i nonni conoscono e i bambini ancora no. Ne abbiamo raccolte tredici, corte, da leggere la sera o in macchina mentre si va a vedere il posto. Quando è una leggenda lo diciamo, e quando è successo davvero anche."
+  "Ogni paese ha una storia che i nonni conoscono e i bambini ancora no. Ne abbiamo raccolte sedici, corte, da leggere la sera o in macchina mentre si va a vedere il posto. Quando è una leggenda lo diciamo, e quando è successo davvero anche."
  ],
  "sezioni": [
   {
@@ -94,11 +94,33 @@
    ]
   },
   {
+   "id": "alba-asini",
+   "titolo": "Alba: il palio corso con gli asini",
+   "paragrafi": [
+    "Tanto tempo fa Asti e Alba erano in guerra. Il giorno di San Lorenzo, che ad Alba è festa grande, gli astigiani arrivarono fin sotto le mura. E sapete che cosa fecero? Ci corsero il loro palio, a cavallo, davanti agli occhi di tutti. Che dispetto! «Ah sì?», risposero quelli di Alba. «Allora noi il palio lo corriamo con gli **asini**!».",
+    "**È vero?** La corsa sotto le mura sì: era il 1275, e l'ha raccontata un cronista di Asti, Guglielmo Ventura. La risposta con gli asini è una leggenda. La gara di oggi è nata negli anni Trenta del Novecento, proprio per prendere in giro Asti. Si corre la **prima domenica di ottobre** tra i nove borghi della città, dopo una sfilata con più di mille persone in costume."
+   ],
+   "link": [
+    [
+     "/eventi/leggende-provincia-di-asti.html#asti",
+     "E ad Asti, il cavallo che galoppò sull'acqua"
+    ]
+   ]
+  },
+  {
    "id": "langhe",
    "titolo": "Le Langhe: i dispetti delle masche",
    "paragrafi": [
     "La mattina la criniera del cavallo era tutta piena di treccine. La panna non voleva diventare burro. Un gatto nero guardava e sembrava ridere. «Sono state le masche!», dicevano i nonni. Le **masche** erano le streghe del Piemonte, che di notte si trasformavano in gatti e capre per fare i dispetti.",
     "**È vero?** No. Però tanto tempo fa la gente ci credeva, e qualche donna fu accusata per davvero di essere una masca. Non aveva fatto niente di male: era solo un po' diversa dalle altre."
+   ]
+  },
+  {
+   "id": "cante-jeuv",
+   "titolo": "Roero e Langhe: si canta per le uova",
+   "paragrafi": [
+    "È notte, e nella cascina dormono tutti. All'improvviso, sotto la finestra, qualcuno comincia a cantare. Sono i ragazzi del paese! Con loro c'è il **fratucin**: sembra un piccolo frate, ma è un amico travestito, con una cesta sulla schiena. Vogliono le uova. Il padrone di casa scende mezzo addormentato e gliene regala qualcuna. E se la finestra resta chiusa? Allora parte una strofa tutta dispetti.",
+    "**È vero?** Sì! Si chiama **cantè j'euv**, cantare le uova, e si faceva alla fine della Quaresima, prima di Pasqua. Con le uova raccolte, a Pasquetta, si cucinava una grande frittata. L'usanza era quasi sparita, poi i paesi del Roero l'hanno ripresa: ci si ritrova una sera di primavera e si canta tutti insieme."
    ]
   },
   {
@@ -135,6 +157,15 @@
    "paragrafi": [
     "D'autunno gli uomini di Elva partivano a piedi con un sacco vuoto. Bussavano alle porte e chiedevano una cosa strana: «Signorina, ci vende le trecce?». In cambio davano dei soldi o un bel foulard. A casa i capelli si lavavano, si pettinavano e si dividevano per colore. Poi diventavano parrucche per i signori di mezza Europa.",
     "**È vero?** Sì, fino a meno di cento anni fa. A Elva c'è un museo che lo racconta, il Museo di Pels. È piccolo: prima di salire chiedete se è aperto."
+   ]
+  },
+  {
+   "id": "castelmagno",
+   "comune": "Castelmagno",
+   "titolo": "Castelmagno: il soldato che protegge le mucche",
+   "paragrafi": [
+    "Magno era un soldato romano. Quando i suoi compagni furono condannati lui riuscì a scappare, e salì sempre più su, tra le montagne della Valle Grana. Lassù le famiglie avevano poche mucche e qualche pecora, e se una si ammalava era un disastro. Così i pastori cominciarono a chiedere aiuto a lui. Il giorno della sua festa portavano vitelli e pecore più vicino che potevano alla sua chiesa, per essere sicuri che li vedesse.",
+    "**È vero?** Che Magno fosse un soldato è una tradizione, e gli studiosi non ne sono sicuri. Il Santuario però c'è, a 1.761 metri, e dentro ha centinaia di quadretti di chi ha detto grazie, spesso per un animale guarito. Sotto l'altare hanno trovato anche una pietra dedicata a Marte, il dio romano della guerra. La festa è il **19 agosto**, con la processione e la Baìa, il gruppo in costume che sfila solo quel giorno."
    ]
   }
  ],
@@ -190,6 +221,26 @@
   [
    "Ministero della Cultura, Elva",
    "https://cultura.gov.it/luogo/museo-dei-cavie-museo-di-pels-valle-maira"
+  ],
+  [
+   "La Nuova Provincia, il palio sotto le mura di Alba",
+   "https://www.lanuovaprovincia.it/news/attualita/504174/751-anni-fa-gli-astesi-corsero-il-palio-di-guerra-sotto-le-mura-di-alba.html"
+  ],
+  [
+   "Mentelocale, il Palio degli Asini",
+   "https://www.mentelocale.it/cuneo/92922-palio-degli-asini-di-alba-2025.htm"
+  ],
+  [
+   "Ecomuseo delle Rocche del Roero, il cantè j'euv",
+   "https://www.ecomuseodellerocche.it/it/news/139/il-cante-j-euv-un-approfondimento-culturale-a-cura-di-beppe-giacone"
+  ],
+  [
+   "Visit Mudi, il fratucin",
+   "https://visitmudi.it/storie/cante-jeuv/"
+  ],
+  [
+   "Museo Diffuso Cuneese, San Magno",
+   "https://www.museodiffusocuneese.it/siti/dettaglio/article/castelmagno-santuario-di-san-magno/"
   ]
  ]
 }

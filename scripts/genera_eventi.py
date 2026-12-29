@@ -3499,7 +3499,16 @@ def tradizioni(events=(), oggi=None):
                 giorni.setdefault(e['d_start'], _href_evento(e))
         return sorted(giorni.items())
 
-    fuori = [dict(t, date=in_agenda(lambda e, t=t: _e_la_festa(e, t))) for t in voci]
+    # Una tradizione di piu' paesi (il cantè j'euv) prende il comune dalla riga del foglio.
+    def vale_per(e, t):
+        largo = ' e ' in t['citta'] and e.get('prov') == t['prov']
+        return _e_la_festa(e, dict(t, citta=e.get('citta')) if largo else t)
+    fuori = [dict(t, date=in_agenda(lambda e, t=t: vale_per(e, t))) for t in voci]
+    for t in fuori:
+        if t['mese'] == 'pasqua':   # si sposta con la Quaresima: il sabato prima delle Palme
+            giorni = (pasqua(a) - datetime.timedelta(days=8) for a in (oggi.year, oggi.year + 1))
+            t['mese'] = (t['date'][0][0] if t['date'] else
+                         next(d for d in giorni if (d.year, d.month) >= (oggi.year, oggi.month))).month
     for slug, st in storie_eventi().items():
         if not e_storia_carnevale(st):
             continue
