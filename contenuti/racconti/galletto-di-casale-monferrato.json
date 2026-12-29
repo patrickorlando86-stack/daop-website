@@ -54,8 +54,8 @@
    ],
    "foto": {
     "img": "galletto-festa",
-    "w": 1000,
-    "h": 679,
+    "w": 1500,
+    "h": 1023,
     "alt": "Un banco della festa di Sant'Evasio pieno di galletti dolci",
     "testo": "La festa di Sant'Evasio con i suoi galletti. Dal libro «Ginetto l'Esploratore» su Casale Monferrato.",
     "dopo": 1
@@ -123,8 +123,8 @@
  "carta_riga": "Lo rubarono nel 1215, e non è più tornato",
  "foto": {
   "img": "galletto-duomo",
-  "w": 1000,
-  "h": 714,
+  "w": 1500,
+  "h": 1077,
   "alt": "Ginetto e Briciola davanti al Duomo di Casale, sul tetto un ladro scappa con il galletto dorato",
   "testo": "Il ladro, il galletto e il Duomo di Casale. Dal libro «Ginetto l'Esploratore» su Casale Monferrato."
  }

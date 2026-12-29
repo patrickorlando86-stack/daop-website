@@ -49,8 +49,8 @@
    "nota": "Racconto di DAOP. Nina l'abbiamo inventata noi. La macina, i muli, il mercato, le palle e la pipì invece sono veri.",
    "foto": {
     "img": "oro-blu-macina",
-    "w": 1000,
-    "h": 550,
+    "w": 1500,
+    "h": 832,
     "alt": "Contadini raccolgono le foglie di gualdo accanto a una grande macina di pietra",
     "testo": "La raccolta, la macina e le palle di gualdo ad asciugare. Dal libro «Ginetto l'Esploratore» su Castelnuovo Scrivia.",
     "dopo": 3
@@ -85,8 +85,8 @@
    ],
    "foto": {
     "img": "oro-blu-mercato",
-    "w": 1000,
-    "h": 700,
+    "w": 1500,
+    "h": 1057,
     "alt": "Ginetto e Briciola mostrano una stoffa blu a una famiglia al mercato",
     "testo": "Le stoffe blu al mercato. Dal libro «Ginetto l'Esploratore» su Castelnuovo Scrivia.",
     "dopo": 2
@@ -190,8 +190,8 @@
  "carta_riga": "L'erba verde che tingeva di blu mezza Europa",
  "foto": {
   "img": "oro-blu-tino",
-  "w": 980,
-  "h": 880,
+  "w": 1436,
+  "h": 1300,
   "alt": "Un tintore tira fuori dal tino una tela che da gialla diventa blu, Ginetto guarda a bocca aperta",
   "testo": "La tela esce gialla dal tino e diventa blu all'aria. Dal libro «Ginetto l'Esploratore» su Castelnuovo Scrivia."
  }
