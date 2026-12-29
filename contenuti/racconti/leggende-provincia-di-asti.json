@@ -22,13 +22,20 @@
     "Secondo era un cavaliere di Asti. Un giorno doveva andare lontano da un amico, ma sulla strada c'era il Po, largo e profondo, e nemmeno un ponte. Il cavallo si impuntò: «Io lì non ci vado!». Secondo lo accarezzò, lo calmò, e insieme passarono galoppando sull'acqua, come se fosse terra.",
     "**È vero?** È una leggenda. Secondo però è diventato il patrono di Asti, ed è per la sua festa che è nato il Palio. Quando trovate un suo quadro guardate il cavallo: spesso è ritto sulle zampe, perché ha ancora paura del fiume."
    ],
-   "foto": {
+   "foto2": {
     "img": "palio-di-asti",
     "w": 1500,
     "h": 1000,
     "alt": "Tre fantini lanciati al galoppo in una curva di sabbia, davanti a una piazza con i portici piena di gente",
     "testo": "Al Palio di Asti si corre a pelo, cioè senza sella. Immagine di fantasia.",
     "dopo": 2
+   },
+   "foto": {
+    "img": "san-secondo",
+    "w": 1500,
+    "h": 1000,
+    "alt": "Un cavaliere con il mantello e la bandiera rossa con la croce bianca galoppa sull'acqua di un fiume al tramonto",
+    "testo": "Secondo e il suo cavallo sul Po. Immagine di fantasia."
    }
   },
   {

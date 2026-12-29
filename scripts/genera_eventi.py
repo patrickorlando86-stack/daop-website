@@ -3564,7 +3564,7 @@ def _foto_intera(img):
     """La foto di una storia con didascalia e credito, cercata dove la storia sta."""
     fonti = [GELINDO_FOTO] + [st.get('foto') for st in storie_eventi().values()]
     for ra in racconti().values():
-        fonti += [ra.get('foto')] + [z.get('foto') for z in ra['sezioni']]
+        fonti += [ra.get('foto')] + [z.get(k) for z in ra['sezioni'] for k in ('foto', 'foto2')]
     return next((f for f in fonti if f and img and f['img'] == img and foto_storia(f)), None)
 
 
@@ -12382,8 +12382,9 @@ def spec_racconto(slug, events, oggi):
         elif sez.get('titolo_piccolo'):
             corpo += f'<h3{ancora}>{esc(sez["titolo_piccolo"])}</h3>'
         pp = [f"<p>{testo(p)}</p>" for p in sez.get('paragrafi') or ()]
-        if sez.get('foto'):   # "dopo": dopo quanti paragrafi (di serie subito sotto il titolo)
-            pp.insert(sez['foto'].get('dopo', 0), foto_storia(sez['foto']))
+        for k in ('foto2', 'foto'):   # "dopo": dopo quanti paragrafi (di serie subito sotto il titolo)
+            if sez.get(k):
+                pp.insert(sez[k].get('dopo', 0), foto_storia(sez[k]))
         corpo += "".join(pp)
         if sez.get('citazione'):   # una lapide, una filastrocca: riga per riga
             corpo += ('<blockquote class="ev-cita">'

@@ -10,7 +10,7 @@
   "tipo": "santi", "icona": "🐎", "nome": "La festa di San Secondo",
   "riga": "Il cavaliere che passò il Po al galoppo sull'acqua.",
   "esca": ["Il cavallo che galoppò sull'acqua", "Davanti c'è il Po, largo e profondo, e nemmeno un ponte. Il cavallo si impunta: «Io lì non ci vado!»"],
-  "link": "/eventi/leggende-provincia-di-asti.html#asti",
+  "link": "/eventi/leggende-provincia-di-asti.html#asti", "foto": "san-secondo",
   "mesi": [4, 5], "nome_con": ["san-secondo"], "nome_senza": ["mercatino", "mostra"],
   "fonte": "https://www.eventiesagre.it/Eventi_Feste/623_Feste+Patronali+Di+San+Secondo.html"},
  {"id": "cavallino-san-bovo", "citta": "Basaluzzo", "prov": "AL", "mese": 5, "quando": "a maggio",
