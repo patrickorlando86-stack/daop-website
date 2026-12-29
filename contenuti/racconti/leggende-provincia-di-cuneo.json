@@ -1,0 +1,189 @@
+{
+ "raccolta": true,
+ "comune": "Provincia di Cuneo",
+ "prov": "CN",
+ "creata": "2026-12-29",
+ "titolo_seo": "Leggende della provincia di Cuneo per bambini | DAOP",
+ "meta": "Il ponte del diavolo di Dronero, i soldati di pietra, i folletti Sarvanot: storie e leggende del Cuneese da leggere ai bambini.",
+ "h1": "Storie e leggende del Cuneese",
+ "sotto": "Tredici storie della provincia di Cuneo, da leggere ai bambini",
+ "crumb": "Storie e leggende",
+ "porta_titolo": "Le storie dei nostri paesi",
+ "porta_link": "Storie e leggende da leggere ai bambini",
+ "intro": [
+  "Ogni paese ha una storia che i nonni conoscono e i bambini ancora no. Ne abbiamo raccolte tredici, corte, da leggere la sera o in macchina mentre si va a vedere il posto. Quando è una leggenda lo diciamo, e quando è successo davvero anche."
+ ],
+ "sezioni": [
+  {
+   "id": "dronero",
+   "comune": "Dronero",
+   "titolo": "Dronero: il diavolo e il pane secco",
+   "paragrafi": [
+    "A Dronero il torrente Maira si portava via tutti i ponti. Allora il diavolo disse: «Ve lo costruisco io, e starà in piedi per sempre. Ma mi prendo l'anima del primo che passa». Quando il ponte fu pronto nessuno voleva andare per primo.",
+    "Il sindaco però ci aveva pensato. Tirò fuori dalla tasca un pezzo di pane secco e lo lanciò sul ponte. Un cane corse a prenderlo: il primo a passare era stato lui! Il diavolo, che di un cane non sapeva che farsene, scappò via furioso.",
+    "**È vero?** Il diavolo no, il ponte sì: è del 1428, ha i merli come un castello e si chiama ancora **Ponte del Diavolo**."
+   ]
+  },
+  {
+   "id": "villar-san-costanzo",
+   "comune": "Villar San Costanzo",
+   "titolo": "Villar San Costanzo: i soldati di pietra",
+   "paragrafi": [
+    "Costanzo scappava su per la montagna, con cento soldati alle calcagna. Loro ridevano e lo minacciavano. A un certo punto lui si girò e gridò: «Avete il cuore di pietra? Allora diventate di pietra anche voi!». E i soldati si fermarono lì, per sempre, col cappello in testa.",
+    "**È vero?** È una leggenda. Quei funghi di roccia però ci sono, a centinaia: li ha fatti l'acqua, piano piano, portando via la terra intorno ai sassi. Si chiamano **Ciciu**, che in piemontese vuol dire pupazzi, e ci si cammina in mezzo."
+   ]
+  },
+  {
+   "id": "cuneo",
+   "comune": "Cuneo",
+   "titolo": "Cuneo: la torre pagata dai vicini",
+   "paragrafi": [
+    "Tanto tempo fa Cuneo e Mondovì litigarono. Il re Roberto li mise d'accordo a modo suo: fecero la pace, ma quelli di Mondovì dovettero costruire a Cuneo una torre altissima, e pagarla loro.",
+    "**È vero?** La torre è lì, alta 52 metri. La storia del litigio invece no: gli studiosi hanno controllato, e in quegli anni le due città non erano in guerra."
+   ]
+  },
+  {
+   "id": "mondovi",
+   "comune": "Mondovì",
+   "titolo": "Mondovì: la sentinella che non rispondeva",
+   "paragrafi": [
+    "I soldati di Napoleone entrarono a Mondovì e videro un uomo in cima alla chiesa. «Chi va là?». Niente. «Scendi subito!». Niente. Allora spararono. Ma quello non cadde e non disse una parola: era il **Moro**, la statua che batte le ore.",
+    "**È vero?** Gli spari sono una leggenda. Il Moro è ancora lassù, sulla chiesa di San Pietro nel quartiere Breo, ed è diventato anche la maschera del Carnevale di Mondovì."
+   ]
+  },
+  {
+   "id": "vicoforte",
+   "comune": "Vicoforte",
+   "titolo": "Vicoforte: il cacciatore che sbagliò mira",
+   "paragrafi": [
+    "Un cacciatore vide muoversi le foglie e sparò. Ma dietro le foglie non c'era un animale: c'era un pilone con la Madonna dipinta, e il colpo ci fece un buco. Il cacciatore ci rimase malissimo. Il pilone fu aggiustato, e attorno la gente costruì una chiesa sempre più grande.",
+    "**È vero?** Il buco sì, e il suo fucile antico è stato conservato al Santuario. Oggi sopra quel pilone c'è la **cupola ovale in muratura più grande del mondo**. Entrate e guardate in su."
+   ]
+  },
+  {
+   "id": "vernante",
+   "comune": "Vernante",
+   "titolo": "Vernante: il papà dei disegni di Pinocchio",
+   "paragrafi": [
+    "Attilio Mussino aveva disegnato un Pinocchio bellissimo, tutto a colori. Da vecchio era molto triste e aveva smesso di dipingere. Allora andò a vivere tra le montagne, a Vernante, il paese di Margherita, che gli voleva bene. E lì riprese in mano i pennelli.",
+    "**È vero?** Sì! Quando non c'era più, due pittori del paese hanno copiato i suoi disegni sui muri delle case. Oggi sono più di cento: si gira per Vernante e si legge la storia di Pinocchio camminando."
+   ]
+  },
+  {
+   "id": "valdieri",
+   "comune": "Valdieri",
+   "titolo": "Valdieri: l'orso fatto di paglia",
+   "paragrafi": [
+    "D'inverno, a Valdieri, un orso esce dalla tana e corre per le strade. Tutti gridano e scappano. Il domatore prova a fermarlo, ma non ci riesce. Alla fine arriva una donna vestita di scuro, la Quaresima, e lo calma ballando.",
+    "**È vero?** L'orso è una persona, coperta di corde di paglia di segale. È una festa antica che si era persa ed è tornata grazie ai ricordi dei nonni: si fa a Carnevale."
+   ]
+  },
+  {
+   "id": "alba",
+   "comune": "Alba",
+   "titolo": "Alba: il nome nascosto sulla chiesa",
+   "paragrafi": [
+    "Sulla facciata del Duomo di Alba ci sono quattro figure: un **A**ngelo, un **L**eone, un **B**ue e un'**A**quila. Provate a leggere solo la prima lettera di ognuno. Che cosa viene fuori?",
+    "**È vero?** Le figure ci sono, e sono i simboli dei quattro evangelisti. Il nome Alba però è più vecchio della chiesa: la città si chiamava così già al tempo dei Romani. È un caso, ma bellissimo."
+   ]
+  },
+  {
+   "id": "langhe",
+   "titolo": "Le Langhe: i dispetti delle masche",
+   "paragrafi": [
+    "La mattina la criniera del cavallo era tutta piena di treccine. La panna non voleva diventare burro. Un gatto nero guardava e sembrava ridere. «Sono state le masche!», dicevano i nonni. Le **masche** erano le streghe del Piemonte, che di notte si trasformavano in gatti e capre per fare i dispetti.",
+    "**È vero?** No. Però tanto tempo fa la gente ci credeva, e qualche donna fu accusata per davvero di essere una masca. Non aveva fatto niente di male: era solo un po' diversa dalle altre."
+   ]
+  },
+  {
+   "id": "manta",
+   "comune": "Manta",
+   "titolo": "Manta: la fontana che fa tornare giovani",
+   "paragrafi": [
+    "In un castello c'è una fontana magica. Arrivano vecchi con la barba bianca, chi a cavallo e chi sul carretto. Si tolgono i vestiti, si tuffano, e quando escono sono di nuovo giovani.",
+    "**È vero?** La fontana è dipinta: è un affresco di seicento anni fa, grande come una parete, nel Castello della Manta. Sembra un fumetto, con le parole vicino ai personaggi. Cercate chi si sta ancora spogliando e chi è già tornato giovane."
+   ]
+  },
+  {
+   "id": "crissolo",
+   "comune": "Crissolo",
+   "titolo": "Crissolo: il buco nella montagna",
+   "paragrafi": [
+    "Al marchese di Saluzzo serviva il sale, ma il sale stava in Francia e in mezzo c'era il Monviso. Girarci intorno era lungo, e bisognava pagare per passare. «Allora ci passiamo dentro», disse il marchese. Gli operai scavarono per mesi tra la neve e le rocce, e nel 1480 i muli carichi di sacchi cominciarono a passare.",
+    "**È vero?** Sì! È il **Buco di Viso**, il primo tunnel delle Alpi, lungo 75 metri. È quasi a tremila metri, quindi è una gita da montagna vera, d'estate e per bambini già camminatori."
+   ]
+  },
+  {
+   "id": "sampeyre",
+   "comune": "Sampeyre",
+   "titolo": "Sampeyre: i folletti del bosco",
+   "paragrafi": [
+    "Se nel bosco vi si slaccia una scarpa, o sparisce la merenda, forse è passato un **Sarvanot**. Sono folletti piccoli, pelosi e un po' bruttini. Non sono cattivi: si annoiano, e allora fanno gli scherzi a chi passa.",
+    "**È vero?** Nessuno li ha mai fotografati. A Rore, una borgata di Sampeyre, c'è però un sentiero dedicato a loro, con le statue nascoste tra gli alberi."
+   ]
+  },
+  {
+   "id": "elva",
+   "comune": "Elva",
+   "titolo": "Elva: i cercatori di capelli",
+   "paragrafi": [
+    "D'autunno gli uomini di Elva partivano a piedi con un sacco vuoto. Bussavano alle porte e chiedevano una cosa strana: «Signorina, ci vende le trecce?». In cambio davano dei soldi o un bel foulard. A casa i capelli si lavavano, si pettinavano e si dividevano per colore. Poi diventavano parrucche per i signori di mezza Europa.",
+    "**È vero?** Sì, fino a meno di cento anni fa. A Elva c'è un museo che lo racconta, il Museo di Pels. È piccolo: prima di salire chiedete se è aperto."
+   ]
+  }
+ ],
+ "fonti": [
+  [
+   "SiViaggia, Dronero",
+   "https://siviaggia.it/idee-di-viaggio/ponte-del-diavolo-leggenda-spaventosa-piu-suggestivo-italia/404796/amp/"
+  ],
+  [
+   "Wikipedia, i Ciciu",
+   "https://it.wikipedia.org/wiki/Ciciu_del_Villar"
+  ],
+  [
+   "la Torre civica di Cuneo",
+   "https://it.wikipedia.org/wiki/Torre_civica_(Cuneo)"
+  ],
+  [
+   "Mondovì",
+   "https://it.wikipedia.org/wiki/Mondov%C3%AC"
+  ],
+  [
+   "il Santuario di Vicoforte",
+   "https://it.wikipedia.org/wiki/Santuario_di_Vicoforte"
+  ],
+  [
+   "Attilio Mussino",
+   "https://it.wikipedia.org/wiki/Attilio_Mussino"
+  ],
+  [
+   "il Buco di Viso",
+   "https://it.wikipedia.org/wiki/Buco_di_Viso"
+  ],
+  [
+   "Parco Alpi Marittime, l'orso",
+   "https://www.parcoalpimarittime.it/conosci-il-parco/cultura/il-carnevale-dell-orso-di-segale"
+  ],
+  [
+   "Langhe.net, Alba",
+   "https://langhe.net/en/sight/cathedral-san-lorenzo-martyr/"
+  ],
+  [
+   "Museo Immaginario, le masche",
+   "https://museoimmaginario.net/immaginario/archives/12695"
+  ],
+  [
+   "FAI, la Manta",
+   "https://fondoambiente.it/luoghi/castello-della-manta"
+  ],
+  [
+   "Visit Cuneese, i Sarvanot",
+   "https://www.visitcuneese.it/dettaglio-itinerario/-/d/sentiero-dei-sarvanot-varaita-valley-sampeyre-rore-hamlet"
+  ],
+  [
+   "Ministero della Cultura, Elva",
+   "https://cultura.gov.it/luogo/museo-dei-cavie-museo-di-pels-valle-maira"
+  ]
+ ]
+}

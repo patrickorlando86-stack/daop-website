@@ -11973,7 +11973,13 @@ def spec_racconto(slug, events, oggi):
             corpo += '<p>' + " · ".join(f'<a href="{esc(h)}">{esc(t)}</a>'
                                         for h, t in link) + '</p>'
     corpo += '</div>'
-    if not ra.get('raccolta'):
+    if ra.get('raccolta'):   # le raccolte delle altre province
+        sorelle = [(f"/eventi/{s}.html", x['h1']) for s, x in racconti().items()
+                   if x.get('raccolta') and s != slug]
+        if sorelle:
+            corpo += ('<div class="lan-dopo">' + "".join(
+                f'<a href="{esc(h)}">{esc(t)}</a>' for h, t in sorelle) + '</div>')
+    else:
         altri = _link_libro(citta) + [(f"/eventi/{s}.html", x['porta_link'])
                                       for s, x in racconti().items()
                                       if x.get('raccolta') and x['prov'] == ra['prov']]
