@@ -133,9 +133,20 @@ module.exports = async function () {
   // davvero: ogni scheda linkata esiste su disco.
   const allAgenda = [];
   const schedeMancanti = new Set();
+  // «Cosa c'e' oggi» in coda alle schede: quelle di Cuneo vanno alla pagina
+  // della loro provincia, le altre alla generale (OGGI_PROV_SCHEDE in
+  // genera_eventi.py dice perche' solo Cuneo).
+  const oggiSbagliato = [];
   for (const r of tutte) {
     const html = fs.readFileSync(path.join(RADICE, r), 'utf8');
     if (r !== 'eventi.html' && /href="(?:\/|\.\.\/)?eventi\.html#ev-/.test(html)) allAgenda.push(r);
+    const coda = (html.match(/data-cta="vicini">.*?<p class="ev-vic-all">(.*?)<\/p>/s) || [])[1] || '';
+    if (coda) {
+      const giusto = coda.includes('/eventi-provincia-cuneo.html')
+        ? '/eventi/oggi-provincia-cuneo.html' : '/eventi/oggi.html';
+      const link = [...coda.matchAll(/href="(\/eventi\/oggi[^"]*)"/g)].map((m) => m[1]);
+      if (link.length !== 1 || link[0] !== giusto) oggiSbagliato.push(r);
+    }
     for (const m of html.matchAll(/href="\/eventi\/([a-z0-9-]+)\.html/g)) {
       if (!fs.existsSync(path.join(RADICE, 'eventi', `${m[1]}.html`))) schedeMancanti.add(m[1]);
     }
@@ -144,6 +155,10 @@ module.exports = async function () {
     allAgenda.length
       ? `${allAgenda.length} pagine mandano un evento all'agenda invece che alla scheda — ${allAgenda.slice(0, 5).join(', ')}`
       : 'nessuna pagina manda un evento all\'agenda: si apre la sua scheda');
+  st.ok(oggiSbagliato.length === 0,
+    oggiSbagliato.length
+      ? `${oggiSbagliato.length} schede col link «oggi» alla pagina sbagliata — ${oggiSbagliato.slice(0, 5).join(', ')}`
+      : 'il link «oggi» delle schede va alla pagina giusta (Cuneo la sua, le altre la generale)');
   st.ok(schedeMancanti.size === 0,
     schedeMancanti.size
       ? `${schedeMancanti.size} schede linkate che non esistono — ${[...schedeMancanti].slice(0, 5).join(', ')}`
