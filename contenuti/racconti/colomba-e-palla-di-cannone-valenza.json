@@ -1,0 +1,157 @@
+{
+ "comune": "Valenza",
+ "prov": "AL",
+ "creata": "2026-12-30",
+ "titolo_seo": "La colomba e la palla di cannone di Valenza | DAOP",
+ "meta": "Una colomba scelse dove costruire Valenza, e una palla di cannone entrò dalla finestra del Duomo: due storie da leggere ai bambini, e dove cercarle.",
+ "h1": "La colomba e la palla di cannone",
+ "sotto": "Due storie di Valenza da leggere ai bambini",
+ "crumb": "La colomba di Valenza",
+ "porta_titolo": "Lo sapevate che il posto di Valenza lo scelse una colomba?",
+ "porta_link": "La storia della colomba, e quella della palla di cannone",
+ "carta": "La colomba e la palla di cannone",
+ "carta_riga": "Due cose che volano: una fece nascere Valenza, l'altra entrò dalla finestra",
+ "bottoni": [
+  [
+   "colomba",
+   "La colomba"
+  ],
+  [
+   "palla",
+   "La palla del miracolo"
+  ],
+  [
+   "gioco",
+   "Fondate una città"
+  ],
+  [
+   "da-cercare",
+   "Da cercare"
+  ]
+ ],
+ "intro": [
+  "Valenza ha due storie di cose che volano. La prima è bianca e leggera, ed è una **leggenda**. La seconda è di ferro, e **la potete andare a vedere**."
+ ],
+ "foto": {
+  "img": "valenza-colomba",
+  "w": 1400,
+  "h": 1400,
+  "alt": "San Massimo lancia in volo una colomba bianca sopra i tre villaggi, con un asino, un bue, Ginetto e Briciola",
+  "testo": "San Massimo lancia la colomba sopra i tre villaggi. Dal libro «Ginetto L'esploratore» su Valenza."
+ },
+ "sezioni": [
+  {
+   "id": "colomba",
+   "titolo": "Tre villaggi e una colomba",
+   "paragrafi": [
+    "Una volta Valenza non c'era. C'erano tre villaggi: Astigliano, Monasso e Bedogno. Erano così piccoli che se uno starnutiva in piazza gli rispondevano «salute!» da tutte le case.",
+    "Quando arrivava un esercito, e in quegli anni ne arrivavano tanti, tre villaggi piccoli erano tre bocconi. «Mettiamoci insieme», disse il vescovo Massimo. «Facciamo una città sola.»",
+    "«Buona idea», dissero quelli di Astigliano. «Venite tutti da noi.» «Da voi? Da noi!», dissero quelli di Monasso. Quelli di Bedogno avevano già cominciato a spazzare.",
+    "Massimo li lasciò parlare fino a sera. Il giorno dopo li portò tutti su una collina, loro, un asino e un bue. Sotto il mantello teneva una **colomba**. «Sceglie lei», disse. E la lanciò.",
+    "La colomba fece un giro sopra Astigliano, e quelli di Astigliano applaudirono. Fece un giro sopra Monasso, e applaudirono quelli di Monasso. Passò su Bedogno senza neanche rallentare. Poi tornò indietro e si posò sull'erba, su un'altura sopra il Po.",
+    "«Ma lì non c'è niente!», dissero tutti insieme. Era la prima cosa su cui andavano d'accordo.",
+    "«Appunto», disse Massimo.",
+    "Attaccò l'aratro all'asino e al bue e tracciò sulla terra il segno delle mura. L'asino tirava da una parte, il bue dall'altra, e la riga venne un po' storta. Ma era il confine di una città, e dentro c'era posto per tre."
+   ],
+   "nota": "La leggenda è questa: i tre borghi, la colomba, l'asino, il bue e l'aratro. Le discussioni le abbiamo scritte noi di DAOP."
+  },
+  {
+   "titolo": "È vero?",
+   "paragrafi": [
+    "San Massimo è esistito: visse millecinquecento anni fa e fu vescovo di Pavia. Oggi è il patrono di Valenza. La colomba è una leggenda, ma il punto dove si posò si chiama ancora **Colombina**, ed è un belvedere sul Po."
+   ]
+  },
+  {
+   "id": "palla",
+   "titolo": "La palla del miracolo",
+   "paragrafi": [
+    "Questa invece è successa davvero. Era l'ottobre del **1635** e Valenza era circondata. Fuori c'erano i soldati francesi con i loro alleati, dentro si resisteva da più di un mese.",
+    "Una sera, nel Duomo, trecento persone pregavano alla luce delle candele. Si sentì un colpo, poi un fischio, poi un gran rumore di vetri. Una **palla di cannone** era entrata dalla finestra. Rimbalzò e cadde vicino all'altare.",
+    "Quando la polvere scese, si guardarono intorno e cominciarono a contarsi. C'erano tutti. **Nessuno si era fatto niente.**",
+    "Pochi giorni dopo l'assedio finì. La palla la murarono lì, a destra dell'altare, perché nessuno se ne dimenticasse. E la chiamano ancora la palla del miracolo."
+   ],
+   "foto": {
+    "img": "valenza-palla",
+    "w": 1200,
+    "h": 1200,
+    "alt": "Ginetto, Briciola e la gente di Valenza in chiesa guardano una palla di cannone caduta davanti all'altare",
+    "testo": "La sera del 1635. Oggi la palla è murata a destra dell'altare. Dal libro «Ginetto L'esploratore» su Valenza.",
+    "dopo": 2
+   }
+  },
+  {
+   "id": "gioco",
+   "titolo": "Fondate una città",
+   "paragrafi": [
+    "Il metodo di San Massimo funziona anche sul tappeto."
+   ],
+   "voci": [
+    [
+     "La terra",
+     "un foglio grande. Disegnateci un fiume, un bosco e tre villaggi piccoli."
+    ],
+    [
+     "La colomba",
+     "un foglietto piegato ad aeroplano. Si lancia da un metro, a occhi chiusi."
+    ],
+    [
+     "Dove si posa",
+     "lì nasce la città. Anche se è in mezzo al fiume, e allora vi servono dei ponti."
+    ],
+    [
+     "Le mura",
+     "una riga fatta in due, con la stessa matita in mano: uno è l'asino, l'altro il bue."
+    ],
+    [
+     "Il nome",
+     "ognuno ne propone uno. Se litigate, chiamate la colomba."
+    ]
+   ]
+  },
+  {
+   "id": "da-cercare",
+   "titolo": "Da cercare con i bambini",
+   "voci": [
+    [
+     "La Colombina",
+     "il belvedere della leggenda. Si vedono il Po, i boschi e tanta pianura."
+    ],
+    [
+     "Il bastione",
+     "lì accanto. È l'ultimo pezzo delle mura: le altre le fecero abbattere nel 1805, ai tempi di Napoleone."
+    ],
+    [
+     "La palla",
+     "nel Duomo, a destra dell'altare. È dentro il muro: bisogna guardare con attenzione."
+    ],
+    [
+     "Il diamante per terra",
+     "nella Contrada Maestra, fra le pietre del selciato. Valenza è la città degli **orafi**, e lo scrive anche sulla strada."
+    ],
+    [
+     "L'asino e il bue",
+     "a gennaio, alla festa di San Massimo, la città ricorda il giorno dell'aratro."
+    ]
+   ]
+  }
+ ],
+ "eventi_titolo": "Che cosa c'è a Valenza nei prossimi giorni",
+ "fonti": [
+  [
+   "Il Piccolo, San Massimo",
+   "https://www.ilpiccolo.net/2020/08/29/san-massimo-di-valenza"
+  ],
+  [
+   "Il Piccolo, la palla del miracolo",
+   "https://www.ilpiccolo.net/2023/06/18/la-palla-del-miracolo-valenza"
+  ],
+  [
+   "Il Piccolo, gli angoli della vecchia Valenza",
+   "https://www.ilpiccolo.net/2021/03/19/angoli-della-vecchia-valenza-20230423-0721-253753/"
+  ],
+  [
+   "la collana Ginetto L'esploratore",
+   "https://www.daop.it/esploratore.html"
+  ]
+ ]
+}
