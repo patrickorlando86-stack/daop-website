@@ -12361,6 +12361,32 @@ def _link_libro(citta):
     return [(href, f"{citta}: le scoperte di Ginetto")]
 
 
+def firma_storie(paesi, raccolta=False):
+    """La riga che dice chi sceglie e racconta le storie (30/12/2026, Patrick: «questo
+    possiamo aggiungerlo, tu sai i libri che ho fatto quindi quelle parti mantienile»).
+
+    «Controllate» si scrive SOLO per i paesi che hanno gia' un volume di Ginetto
+    (`volume_ginetto`): li' la storia e' passata dal libro. Le altre sono nate da fonti
+    in rete, e la pagina dice quello: scelte, raccontate, fonti in fondo. Mai «fatto a
+    mano». `paesi` sono i comuni della pagina; con `raccolta` le storie sono piu' d'una."""
+    libri = sorted({p for p in paesi if volume_ginetto(p)})
+    posta = '<a href="mailto:info@daop.it">info@daop.it</a>'
+    noi = "raccontato da noi, che abitiamo da queste parti.</strong> "
+    if raccolta:
+        t = f"<strong>Scelto e {noi}"
+        if libri:
+            t += (f"Le storie di {esc(elenco_it(libri))} le abbiamo anche controllate, "
+                  "scrivendo i libri di Ginetto. ")
+        t += "Le fonti sono in fondo a ogni pagina. Al vostro paese"
+    elif libri:
+        t = (f"<strong>Scelto, controllato e {noi}Questa storia è anche nel libro di "
+             f"Ginetto su {esc(libri[0])}. In paese")
+    else:
+        t = f"<strong>Scelto e {noi}Le fonti sono in fondo. In paese"
+    return (f'<p class="ev-storia-f ev-firma">{t} si racconta in un altro modo? '
+            f'Scriveteci a {posta}.</p>')
+
+
 def spec_racconto(slug, events, oggi):
     """/eventi/<slug>.html — le leggende di un paese (vedi RACCONTI_DIR). Fissa e sempre
     in indice; di nuovo ogni notte ci sono gli eventi del comune, se ce ne sono."""
@@ -12401,6 +12427,8 @@ def spec_racconto(slug, events, oggi):
             corpo += '<p>' + " · ".join(f'<a href="{esc(h)}">{esc(t)}</a>'
                                         for h, t in link) + '</p>'
     corpo += '</div>'
+    corpo += firma_storie([z.get('comune') or '' for z in ra['sezioni']]
+                          if ra.get('raccolta') else [citta], bool(ra.get('raccolta')))
     if ra.get('raccolta'):   # le raccolte delle altre province
         altri = [(f"/eventi/{s}.html", x['h1']) for s, x in racconti().items()
                  if x.get('raccolta') and s != slug]
@@ -12542,6 +12570,8 @@ def spec_storie(events, oggi):
         '<p>Diavoli che costruiscono ponti, galli rubati, un\'erba verde che faceva il blu. '
         'Sono le storie dei nostri paesi, <strong>scritte per leggerle ai bambini</strong> '
         'prima di una gita. Vi diciamo sempre che cosa è vero e che cosa è leggenda.</p>'
+        + firma_storie([z.get('comune') or ra['comune'] for ra in racconti().values()
+                        for z in ra['sezioni']], True) +
         '<div class="lan-dopo"><a href="#leggende">Le storie da leggere</a>'
         '<a href="#paesi">Paese per paese</a><a href="#carnevali">Carnevali storici</a></div>')
     s_carn = striscia_storie(carn, "I carnevali storici", "Le maschere che trovi in un paese "
