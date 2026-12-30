@@ -451,7 +451,7 @@
   </url>
   <url>
     <loc>https://www.daop.it/eventi/oro-blu-castelnuovo-scrivia.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
@@ -1239,6 +1239,30 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.daop.it/eventi/arriva-la-befana-circolo-anspi-carlo-acutis-capriata-d-orba.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.daop.it/eventi/arriva-la-befana-oratorio-don-bosco-nizza-monferra-nizza-monferrato.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.daop.it/eventi/arriva-la-befana-per-tutti-i-bambini-a-n-s-p-i-pio-piovera.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.daop.it/eventi/arriva-la-befana-silvano-d-orba.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.daop.it/eventi/arriva-la-cassetta-della-posta-di-babbo-natale-vid-predosa.html</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
@@ -1989,6 +2013,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.daop.it/eventi/camminata-del-primo-giorno-dell-anno-comune-di-cas-castagnole-delle-lanze.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.daop.it/eventi/camminata-per-la-pace-cherasco.html</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
@@ -2116,6 +2146,12 @@
   </url>
   <url>
     <loc>https://www.daop.it/eventi/cappuccetto-rosso-e-le-mamme-che-incoraggiano-l-au-roddino.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.daop.it/eventi/cargo-bike-malabrocca-comune-di-castelnuovo-scrivi-castelnuovo-scrivia.html</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -3244,7 +3280,7 @@
   </url>
   <url>
     <loc>https://www.daop.it/eventi/delizie-d-autunno-pro-loco-di-silvano-d-orba.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -3442,7 +3478,7 @@
   </url>
   <url>
     <loc>https://www.daop.it/eventi/edizione-del-presepe-vivente-di-capriata-d-orba.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -3958,7 +3994,7 @@
   </url>
   <url>
     <loc>https://www.daop.it/eventi/festa-dell-immacolata-a-n-s-p-i-piovera.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -3970,6 +4006,12 @@
   </url>
   <url>
     <loc>https://www.daop.it/eventi/festa-dell-uva-e-del-vino-pro-loco-ciglione-ponzone.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.daop.it/eventi/festa-della-befana-proloco-villa-san-secondo.html</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -5290,7 +5332,7 @@
   </url>
   <url>
     <loc>https://www.daop.it/eventi/grande-castagnata-d-autunno-oratorio-di-silvano-d-silvano-d-orba.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -8452,7 +8494,7 @@
   </url>
   <url>
     <loc>https://www.daop.it/eventi/mercatino-di-natale-magia-ed-emozioni-delle-feste-capriata-d-orba.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -8998,7 +9040,7 @@
   </url>
   <url>
     <loc>https://www.daop.it/eventi/natale-incontrada-silvano-d-orba.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -10827,6 +10869,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.daop.it/eventi/san-bartolomeo-gospel-choir-non-solo-gospel-christ-castagnole-delle-lanze.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.daop.it/eventi/san-bernardo-brossasco.html</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
@@ -11194,7 +11242,7 @@
   </url>
   <url>
     <loc>https://www.daop.it/eventi/silvanoincontrada-silvano-d-orba.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -11356,6 +11404,12 @@
   </url>
   <url>
     <loc>https://www.daop.it/eventi/sport-shop-moretta.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.daop.it/eventi/storica-fagiolata-di-san-defendente-castiglione-d-asti.html</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -11770,6 +11824,12 @@
   </url>
   <url>
     <loc>https://www.daop.it/eventi/tombolata-alla-buca-di-bacco-pontechianale.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.daop.it/eventi/tombolata-della-befana-pro-loco-cortiglione.html</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -12208,6 +12268,12 @@
   </url>
   <url>
     <loc>https://www.daop.it/eventi/un-viaggio-tra-minerali-e-fossili-asti.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.daop.it/eventi/una-befana-tecnologica-marick-animazione-carentino.html</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -12708,6 +12774,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.daop.it/eventi/comune/capriata-d-orba.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.daop.it/eventi/comune/casale-monferrato.html</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
@@ -12745,7 +12817,7 @@
   </url>
   <url>
     <loc>https://www.daop.it/eventi/comune/castelnuovo-scrivia.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -12769,6 +12841,12 @@
   </url>
   <url>
     <loc>https://www.daop.it/eventi/comune/cocconato.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.daop.it/eventi/comune/cortiglione.html</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -12961,6 +13039,12 @@
   </url>
   <url>
     <loc>https://www.daop.it/eventi/comune/serravalle-scrivia.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.daop.it/eventi/comune/silvano-d-orba.html</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>

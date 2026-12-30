@@ -8022,6 +8022,17 @@
  },
  "capriatadorba": {
   "eventi": {
+   "arriva-la-befana-circolo-anspi-carlo-acutis-capriata-d-orba": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Circolo ANSPI Carlo Acutis",
+    "manifest": "",
+    "nome": "Arriva la Befana! - Circolo ANSPI Carlo Acutis",
+    "organizza": "Circolo ANSPI Carlo Acutis",
+    "pagina": true,
+    "ultima": "2027-01-06"
+   },
    "edizione-del-presepe-vivente-di-capriata-d-orba": {
     "anni": [
      2026
@@ -8293,6 +8304,17 @@
     "organizza": "Pro Loco di Carentino",
     "pagina": true,
     "ultima": "2026-10-31"
+   },
+   "una-befana-tecnologica-marick-animazione-carentino": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Pro Loco di Carentino",
+    "manifest": "Festa dei Bambini per la Befana",
+    "nome": "Una Befana Tecnologica - Marick Animazione",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-05"
    }
   },
   "nome": "Carentino",
@@ -10022,6 +10044,17 @@
     "pagina": true,
     "ultima": "2026-09-20"
    },
+   "camminata-del-primo-giorno-dell-anno-comune-di-cas-castagnole-delle-lanze": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Piazza San Bartolomeo",
+    "manifest": "",
+    "nome": "Camminata del Primo Giorno dell'Anno 2027 - Comune di Castagnole delle Lanze",
+    "organizza": "Comune di Castagnole delle Lanze",
+    "pagina": true,
+    "ultima": "2027-01-01"
+   },
    "camminata-e-brindisi-di-capodanno-castagnole-delle-castagnole-delle-lanze": {
     "anni": [
      2027
@@ -10165,6 +10198,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-08"
+   },
+   "san-bartolomeo-gospel-choir-non-solo-gospel-christ-castagnole-delle-lanze": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Chiesa Parrocchiale",
+    "manifest": "",
+    "nome": "San Bartolomeo Gospel Choir - Non Solo Gospel! Christmas Edition 2026",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-03"
    }
   },
   "nome": "Castagnole delle Lanze",
@@ -11349,6 +11393,17 @@
     "pagina": true,
     "ultima": "2026-11-29"
    },
+   "cargo-bike-malabrocca-comune-di-castelnuovo-scrivi-castelnuovo-scrivia": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Piazza Vittorio Emanuele II davanti al Castello Podestarile",
+    "manifest": "",
+    "nome": "Cargo Bike Malabrocca - Comune di Castelnuovo Scrivia",
+    "organizza": "Comune di Castelnuovo Scrivia",
+    "pagina": true,
+    "ultima": "2027-01-03"
+   },
    "cargo-bike-malabrocca-fiab-tortona-castelnuovo-scrivia": {
     "anni": [
      2027
@@ -11660,6 +11715,23 @@
   },
   "nome": "Castelnuovo Scrivia",
   "prov": "AL"
+ },
+ "castiglionedasti": {
+  "eventi": {
+   "storica-fagiolata-di-san-defendente-castiglione-d-asti": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Piazza San Defendente",
+    "manifest": "Storica Fagiolata di San Defendente",
+    "nome": "Storica Fagiolata di San Defendente",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-02"
+   }
+  },
+  "nome": "Castiglione d'Asti",
+  "prov": "AT"
  },
  "cavallermaggiore": {
   "eventi": {
@@ -12906,6 +12978,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-10-31"
+   },
+   "tombolata-della-befana-pro-loco-cortiglione": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Salone Val Rosetta",
+    "manifest": "",
+    "nome": "Tombolata della Befana - Pro Loco Cortiglione",
+    "organizza": "Pro Loco Cortiglione",
+    "pagina": true,
+    "ultima": "2027-01-05"
    }
   },
   "nome": "Cortiglione",
@@ -21023,6 +21106,17 @@
     "pagina": true,
     "ultima": "2026-09-30"
    },
+   "arriva-la-befana-oratorio-don-bosco-nizza-monferra-nizza-monferrato": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Piazza Martiri (Piazza del Comune)",
+    "manifest": "Arriva la Befana",
+    "nome": "Arriva la Befana - Oratorio Don Bosco Nizza Monferrato",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-06"
+   },
    "aspettando-il-natale-a-nizza-nizza-monferrato": {
     "anni": [
      2026
@@ -24656,6 +24750,17 @@
  },
  "piovera": {
   "eventi": {
+   "arriva-la-befana-per-tutti-i-bambini-a-n-s-p-i-pio-piovera": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Oratorio Parrocchiale Don Marco Sambuelli",
+    "manifest": "",
+    "nome": "Arriva la Befana per tutti i bambini - A.N.S.P.I. Piovera",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-06"
+   },
    "festa-dell-immacolata-a-n-s-p-i-piovera": {
     "anni": [
      2026
@@ -30153,6 +30258,17 @@
     "pagina": true,
     "ultima": "2026-12-20"
    },
+   "concerto-dell-epifania-comune-di-serravalle-scrivi-serravalle-scrivia": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Salone Parrocchiale Maria Regina di Cà del Sole",
+    "manifest": "",
+    "nome": "Concerto dell'Epifania 2027 - Comune di Serravalle Scrivia",
+    "organizza": "Comune di Serravalle Scrivia",
+    "pagina": true,
+    "ultima": "2027-01-05"
+   },
    "concerto-gospel-saint-nicholas-gospel-choir-serravalle-scrivia": {
     "anni": [
      2026
@@ -30447,6 +30563,17 @@
  },
  "silvanodorba": {
   "eventi": {
+   "arriva-la-befana-silvano-d-orba": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Oratorio San Giovanni Bosco",
+    "manifest": "",
+    "nome": "Arriva la Befana!",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-06"
+   },
    "delizie-d-autunno-pro-loco-di-silvano-d-orba": {
     "anni": [
      2026
@@ -34083,6 +34210,17 @@
     "organizza": "Pro Loco Villa San Secondo",
     "pagina": true,
     "ultima": "2026-10-31"
+   },
+   "festa-della-befana-proloco-villa-san-secondo": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Piazza del paese",
+    "manifest": "",
+    "nome": "Festa della Befana - Proloco Villa San Secondo",
+    "organizza": "Proloco Villa San Secondo",
+    "pagina": true,
+    "ultima": "2027-01-06"
    },
    "grande-gioco-dell-oca-pro-loco-villa-san-secondo": {
     "anni": [
