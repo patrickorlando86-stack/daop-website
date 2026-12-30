@@ -59899,9 +59899,9 @@
   "prezzo": "Ingresso libero",
   "prov": "CN",
   "riga": 89,
-  "ritirata": "2026-12-27",
   "slug": "presepe-vivente-di-prea",
-  "updated": "2026-12-29"
+  "spostata": "presepe-vivente-di-prea-edizione-roccaforte-mondovi",
+  "updated": "2026-12-30"
  },
  "presepe-vivente-di-prea-edizione-roccaforte-mondovi": {
   "anchor": "ev-2027-01-05-presepe-vivente-di-prea-44a-edizione",
@@ -61683,8 +61683,8 @@
   "prezzo": "Non indicato",
   "prov": "CN",
   "riga": 563,
-  "ritirata": "2026-12-22",
   "slug": "raduno-aerostatico-internazionale-dell-epifania-ae-mondovi",
+  "spostata": "raduno-aerostatico-dell-epifania-citta-di-mondovi",
   "updated": "2026-12-30"
  },
  "raduno-auto-sportive-e-storiche-memorial-accornero-montemagno-monferrato": {
