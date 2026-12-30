@@ -5017,6 +5017,11 @@ del comune. La linkano da sole la pagina del comune e le schede dei suoi eventi
   in fondo il riquadro di Ginetto. Su Dronero e sulle raccolte di Asti e Cuneo niente libro:
   li' un volume non c'e'.
 - **Il galletto sul Municipio di Alessandria e' una COPIA**, l'originale e' nei musei civici.
+- **La firma (30/12/2026)**: ogni pagina di storie dice «Scelto e raccontato da noi, che abitiamo
+  da queste parti» (`firma_storie`). **«Controllato» solo per i paesi che hanno gia' un volume di
+  Ginetto**, e lo decide il codice da `ginetto-collana.json`. Le altre storie vengono da fonti in
+  rete: non scriverci «controllate» ne' «fatte a mano». Quando un volume esce, guardare che la
+  storia del sito sia quella del libro: la firma cambia da sola.
 - «Da cercare in paese»: cose che un bambino puo' vedere davvero. Se un posto e' pericoloso o
   chiuso si scrive (la targa di Gavi sta su una curva della provinciale).
 
