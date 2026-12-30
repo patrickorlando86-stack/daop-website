@@ -31,14 +31,11 @@
    "id": "storia",
    "titolo": "Il gallo che non tornò a casa",
    "paragrafi": [
-    "C'era una volta un galletto di metallo che abitava in cima al Duomo di Casale. Quando soffiava il vento si girava, e tutti capivano che tempo faceva. Vicino a lui, su un'altra torre, c'era un angelo.",
-    "In quegli anni Casale e Alessandria litigavano sempre. Un giorno d'agosto gli alessandrini arrivarono con tanti alleati, vinsero la guerra e si portarono via le cose più preziose. Presero le reliquie di Sant'Evasio, il patrono della città. Poi guardarono in su e presero anche il galletto e l'angelo.",
-    "Ad Alessandria li misero sul loro Duomo, bene in alto, perché si vedessero da lontano. A Casale restarono le torri vuote.",
-    "Passarono quasi duecento anni. Nel 1403 un capitano di Casale, Facino Cane, entrò ad Alessandria con i suoi soldati. «Ridateci Sant'Evasio!» E se lo riportò a casa. Già che c'era, prese anche una grande croce coperta d'argento.",
-    "E il galletto? Il galletto restò lassù. Forse era troppo in alto. Forse, nella fretta, nessuno ci pensò.",
-    "Così ognuno ha tenuto qualcosa dell'altro: ad Alessandria c'è il galletto di Casale, a Casale c'è la croce di Alessandria."
-   ],
-   "nota": "Racconto di DAOP su fatti veri. Perché Facino Cane abbia lasciato lì il galletto non lo sa nessuno: quei «forse» sono nostri."
+    "In cima al Duomo di Casale c'era un **galletto d'ottone** che faceva da banderuola. Su un'altra torre c'era un angelo.",
+    "Casale e Alessandria erano in guerra. Nell'agosto del **1215** gli alessandrini, con i loro alleati, conquistarono la città e si portarono via le cose più preziose: le reliquie di **Sant'Evasio**, il patrono, e poi il galletto e l'angelo. Li misero sul loro Duomo, in alto.",
+    "Quasi duecento anni dopo, nel 1403, il capitano **Facino Cane**, che era di Casale, entrò ad Alessandria con i suoi soldati. Riportò a casa Sant'Evasio e prese anche una grande croce coperta d'argento. Il galletto no: quello restò lassù.",
+    "Così ad Alessandria c'è il galletto di Casale, e a Casale c'è la croce di Alessandria."
+   ]
   },
   {
    "titolo_piccolo": "Dov'è adesso il galletto?",
@@ -79,7 +76,7 @@
     ],
     [
      "Il re in pigiama",
-     "è la statua a cavallo di piazza Mazzini. È Carlo Alberto vestito da antico romano, ma si racconta che suo figlio, vedendola, disse: «Non ho mai visto mio padre in pigiama»."
+     "è la statua a cavallo di piazza Mazzini. È Carlo Alberto vestito da antico romano, con la tunica lunga, e si racconta che suo figlio, vedendola, disse ridendo di non aver mai visto suo padre in pigiama."
     ],
     [
      "Il galletto sul tetto",
@@ -91,8 +88,8 @@
    "id": "aleramo",
    "titolo": "Perché si chiama Monferrato?",
    "paragrafi": [
-    "Anche per questo c'è una leggenda. L'imperatore Ottone disse al cavaliere Aleramo: «Ti regalo tutta la terra che riesci a percorrere a cavallo in tre giorni e tre notti».",
-    "Aleramo partì al galoppo e non si fermò mai. A un certo punto il cavallo perse un ferro, e lì intorno non c'era nessuno. Allora Aleramo raccolse un mattone e lo usò al posto del martello. In dialetto il mattone è il «mun» e ferrare si dice «frà»: mun più frà, Monferrato!",
+    "Anche per questo c'è una leggenda. L'imperatore Ottone promise al cavaliere Aleramo tutta la terra che riusciva a percorrere a cavallo in tre giorni e tre notti.",
+    "Aleramo partì al galoppo. A un certo punto il cavallo perse un ferro, e lui per rimetterlo usò un mattone al posto del martello. In dialetto il mattone è il «mun» e ferrare si dice «frà»: mun più frà, Monferrato!",
     "Aleramo è esistito davvero e fu il primo marchese di queste terre. Il mattone invece è una favola: da dove venga il nome, gli studiosi ne discutono ancora."
    ]
   }
@@ -118,6 +115,10 @@
   [
    "e-borghi, Aleramo",
    "https://www.e-borghi.com/en/?p=231411"
+  ],
+  [
+   "la collana Ginetto L'esploratore",
+   "https://www.daop.it/esploratore.html"
   ]
  ],
  "carta_riga": "Lo rubarono nel 1215, e non è più tornato",

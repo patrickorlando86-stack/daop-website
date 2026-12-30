@@ -3525,7 +3525,7 @@ def tradizioni(events=(), oggi=None):
         'quando': 'nel periodo di Natale', 'icona': '🐑', 'nome': 'Gelindo a teatro',
         'riga': 'Il pastore che parte per Betlemme e continua a tornare indietro.',
         'esca': ['Il pastore che torna sempre indietro',
-                 'Gelindo parte per Betlemme, fa dieci passi e si ferma: «E se non chiudono la porta?»'],
+                 'Gelindo parte per Betlemme e torna a casa tre volte: porte, finestre e galline.'],
         'link': GELINDO_HREF, 'foto': GELINDO_FOTO['img'], 'date': in_agenda(e_gelindo)})
     return sorted(fuori, key=lambda t: (t['mese'], not t['date'], t['date'][:1], t['citta']))
 
@@ -12619,7 +12619,8 @@ def spec_gelindo(events, oggi):
     pubblica quella cartella per intero: nella radice andrebbe aggiunta a mano
     all'elenco del workflow, che dal cloud non si tocca (vedi ferragosto.html).
 
-    IL RACCONTO E' SCRITTO DA NOI sulla trama tradizionale: non copiare quelli in rete."""
+    Il racconto segue la TRAMA della tradizione (porte, galline, i ritorni ci sono davvero) e
+    non aggiunge battute ne' scenette nostre (30/12/2026). Non copiare quelli in rete."""
     url = f"{SITE_URL}{GELINDO_HREF}"
     titolo = "Gelindo: la storia del pastore del Natale piemontese | DAOP"
     descr = trunc("Chi è Gelindo, il pastore del presepe piemontese: la storia da leggere ai "
@@ -12638,32 +12639,12 @@ def spec_gelindo(events, oggi):
         '<a href="#dove">Dove vederlo</a></div>')
     corpo += (
         '<section class="ev-storia" id="storia"><h2>La storia di Gelindo da leggere ai bambini</h2>'
-        '<p>C\'era una volta, nel Monferrato, un pastore che si chiamava Gelindo. Aveva le '
-        'scarpe grosse, una moglie di nome Alinda e una pecora a cui raccontava tutto.</p>'
-        '<p>Un giorno arrivò un ordine dell\'imperatore: «Tutti in viaggio! Vi dobbiamo '
-        'contare, uno per uno!». Gelindo sbuffò, si mise l\'agnellino sulle spalle, salutò '
-        'e partì.</p>'
-        '<p>Fece dieci passi e si fermò. «E se non chiudono la porta?». Tornò indietro. '
-        '«Alinda, chiudi la porta!». «Sì, Gelindo».</p>'
-        '<p>Fece venti passi e si fermò. «E se si mangiano le galline?». Tornò indietro. '
-        '«Alinda, le galline non si toccano!». «Sì, Gelindo».</p>'
-        '<p>Fece trenta passi e… indovinate? Tornò indietro. Alinda era già sulla porta, con le '
-        'mani sui fianchi. «Gelindo, <strong>vai</strong>!».</p>'
-        '<p>E questa volta andò. Cammina cammina, tra boschi e colline, arrivò dalle parti di '
-        'Betlemme senza nemmeno sapere come. Era buio e faceva freddo. Sulla strada '
-        'incontrò un uomo e una donna stanchissimi: si chiamavano Giuseppe e Maria, e nessuno '
-        'aveva un letto per loro.</p>'
-        '<p>«Vi porterei a casa mia», disse Gelindo, «ma sta in Monferrato, è un po\' lontana. '
-        'Però laggiù ho visto una capanna. Venite, vi faccio strada».</p>'
-        '<p>Quella notte il cielo si riempì di luce e gli angeli cantarono. Gelindo capì che era '
-        'successa una cosa grande. Chiamò tutti, prese quello che aveva, formaggio e lana, e '
-        'corse alla capanna. Arrivò per primo.</p>'
-        '<p>Dentro c\'era un bambino piccolo piccolo. Gelindo, che aveva sempre qualcosa da '
-        'dire, per una volta restò zitto. Si tolse il cappello e gli mise vicino l\'agnellino, '
-        'perché stesse al caldo.</p>'
-        '<p>Poi si avviò verso casa. Fece dieci passi, si fermò… e tornò indietro. Ma solo per '
-        'guardarlo ancora una volta.</p>'
-        '<p class="ev-storia-f">Racconto di DAOP sulla trama della tradizione. Le versioni '
+        '<p>C\'era una volta, nel Monferrato, un pastore brontolone e di buon cuore che si chiamava Gelindo. Un giorno dovette partire per <strong>Betlemme</strong>: l\'imperatore romano voleva contare tutti, uno per uno. Si mise l\'agnellino sulle spalle, salutò la moglie Alinda e la figlia Aurelia, e partì.</p>'
+        '<p>Ma non era tranquillo. Fece un pezzo di strada e <strong>tornò indietro</strong>, per raccomandare ad Alinda di tenere d\'occhio la figlia. Ripartì, e tornò di nuovo: bisognava chiudere bene porte e finestre. Ripartì, e tornò una terza volta: che non mangiassero le galline!</p>'
+        '<p>Alla fine andò davvero. Attraversò boschi e colline e arrivò dalle parti di Betlemme. Lì incontrò un uomo e una donna stanchissimi, Giuseppe e Maria, che cercavano un posto per la notte e non lo trovavano.</p>'
+        '<p>Gelindo li avrebbe ospitati volentieri a casa sua, ma il Monferrato era troppo lontano. Allora si ricordò di una <strong>capanna</strong> che aveva visto, e gliela indicò.</p>'
+        '<p>Quando gli angeli annunciarono che era nato Gesù, Gelindo corse alla capanna, e fu il <strong>primo ad arrivare</strong>. Portò in dono quello che aveva, i formaggi e la lana, e mise vicino al bambino il suo agnellino, perché gli tenesse caldo.</p>'
+        '<p class="ev-storia-f">La trama è quella della tradizione. Le versioni '
         'recitate cambiano da un paese all\'altro.</p></section>')
     corpo += '<h2 id="dove">Dove vedere Gelindo con i bambini</h2>'
     if recite:
@@ -12685,9 +12666,7 @@ def spec_gelindo(events, oggi):
         'Proprio come lui.</p>'
         '<h2 id="presepe">La statuina da mettere per prima</h2>'
         '<p>Nel presepe Gelindo ha l\'agnello in spalla o in braccio, e per tradizione è la '
-        '<strong>prima statuina</strong> che si mette, vicino alla capanna. Con i bambini può '
-        'diventare un gioco: ogni sera Gelindo fa un passo avanti, e ogni tanto qualcuno lo fa '
-        'tornare indietro.</p>'
+        '<strong>prima statuina</strong> che si mette, vicino alla capanna.</p>'
         '<h2 id="origini">Da dove viene la Divota Cumedia</h2>'
         '<p>«Divota» perché racconta la nascita di Gesù, «cumedia» perché i pastori fanno '
         'ridere. È nata nel Monferrato e secondo gli studiosi è stata scritta per la prima volta '

@@ -3,7 +3,7 @@
  "prov": "AL",
  "creata": "2026-12-29",
  "titolo_seo": "L'oro blu di Castelnuovo Scrivia, storia per bambini | DAOP",
- "meta": "Un'erba verde, una macina e tanta puzza: la storia del gualdo di Castelnuovo Scrivia da leggere ai bambini, un esperimento da fare a casa e cosa cercare.",
+ "meta": "Un'erba verde, una macina e tanta puzza: la storia del gualdo di Castelnuovo Scrivia da leggere ai bambini, e che cosa cercare in paese.",
  "h1": "L'oro blu di Castelnuovo Scrivia",
  "sotto": "La storia del gualdo, l'erba verde che colorava di blu mezza Europa",
  "crumb": "L'oro blu",
@@ -17,10 +17,6 @@
   [
    "torre",
    "L'erba sulla torre"
-  ],
-  [
-   "esperimento",
-   "L'esperimento"
   ],
   [
    "da-cercare",
@@ -104,35 +100,6 @@
     ],
     "dopo": 2
    }
-  },
-  {
-   "id": "esperimento",
-   "titolo": "L'esperimento: il blu che non c'era",
-   "paragrafi": [
-    "Il gualdo è parente dei cavoli. E un cavolo che cambia colore si trova dal fruttivendolo: il **cavolo cappuccio viola**. Il trucco è diverso da quello del tintore, ma l'effetto è lo stesso."
-   ],
-   "voci": [
-    [
-     "Il grande",
-     "taglia due foglie di cavolo viola e le fa bollire dieci minuti in un pentolino. Poi filtra e lascia raffreddare: l'acqua è viola."
-    ],
-    [
-     "I bambini",
-     "versano l'acqua viola in tre bicchieri."
-    ],
-    [
-     "Nel primo",
-     "un pizzico di bicarbonato: diventa **blu**."
-    ],
-    [
-     "Nel secondo",
-     "qualche goccia di limone: diventa **rosa**."
-    ],
-    [
-     "Nel terzo",
-     "niente, così si vede com'era prima. E se poi mescolate il blu e il rosa? Fatelo sul lavandino, perché fa la schiuma."
-    ]
-   ]
   },
   {
    "id": "da-cercare",
