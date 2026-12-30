@@ -561,7 +561,7 @@ def _storia_vera(paese):
     """La storia o la leggenda del paese (contenuti/racconti/), con la foto se c'e', subito
     dopo le scoperte (29/12/2026, Patrick: «magari nella pagina del libro»). Prima era una
     pillola in «Altro», in fondo: non la vedeva nessuno."""
-    h2 = "La storia vera, da leggere insieme"
+    h2 = "La storia da leggere insieme"
     lunghe = [x for x in G.voci_leggende() if G._key(x["citta"]) == G._key(paese)]
     if lunghe:
         x, ra = lunghe[0], G.racconti()[lunghe[0]["slug"]]

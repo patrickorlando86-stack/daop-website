@@ -1,0 +1,130 @@
+{
+ "comune": "Fresonara",
+ "prov": "AL",
+ "creata": "2026-12-30",
+ "titolo_seo": "Fresonara, il paese che vendette il confine | DAOP",
+ "meta": "A Fresonara dicono che per pagare la punta del campanile vendettero un pezzo di confine: la storia da leggere ai bambini, e che cosa cercare in paese.",
+ "h1": "Il paese che vendette il confine",
+ "sotto": "La storia del campanile a cipolla di Fresonara, da leggere ai bambini",
+ "crumb": "Il campanile a cipolla",
+ "porta_titolo": "Lo sapevate che a Fresonara hanno venduto il confine per un campanile?",
+ "porta_link": "La storia del campanile a cipolla da leggere ai bambini",
+ "carta": "Il paese che vendette il confine",
+ "carta_riga": "Mancava la punta del campanile, e mancavano anche i soldi",
+ "bottoni": [
+  [
+   "storia",
+   "La storia"
+  ],
+  [
+   "vero",
+   "È vero?"
+  ],
+  [
+   "facino",
+   "Facino Cane"
+  ],
+  [
+   "da-cercare",
+   "Da cercare"
+  ]
+ ],
+ "intro": [
+  "Il campanile di Fresonara è alto **28 metri** e finisce con una cipolla. Non di quelle da mangiare: una cupola tonda, a punta. In paese dicono che costò così cara che per pagarla **vendettero il confine**."
+ ],
+ "foto": {
+  "img": "fresonara-cipolla",
+  "w": 1400,
+  "h": 1400,
+  "alt": "Gli operai montano la cupola del campanile, Ginetto e Briciola guardano il disegno sull'impalcatura",
+  "testo": "La cupola in costruzione. Dal libro «Ginetto L'esploratore» su Fresonara."
+ },
+ "sezioni": [
+  {
+   "id": "storia",
+   "titolo": "Quanto costa una cipolla?",
+   "paragrafi": [
+    "Il campanile era quasi finito. Mancava solo la punta.",
+    "«Come la facciamo?», chiese il capomastro. «Dritta», disse uno. «Quadrata, che costa meno», disse un altro. Allora parlò la Tilde, che vendeva verdura in piazza e fino a quel momento aveva sbucciato in silenzio. «Così», disse. E alzò una cipolla.",
+    "La guardarono tutti. Era tonda, lucida, con la punta in su. Era bellissima. A qualcuno venne da piangere, ma quello lo fanno tutte le cipolle.",
+    "«Si può fare», disse il capomastro. Prese un pezzo di carbone e scrisse un numero sul muro. Era un numero lungo.",
+    "Il sindaco rovesciò la borsa del paese. Uscirono tre monete, un bottone e un ragno. «Ne mancano un po'», disse il sindaco.",
+    "«Vendiamo una mucca», disse uno. «E il latte?» «Vendiamo il ponte.» «E poi come passiamo?» Stettero zitti a lungo. Alla fine la Tilde guardò i campi, lontano, dove Fresonara finiva e cominciava **Bosco Marengo**.",
+    "«E quello lì?», disse. «Quello cosa?» «Il confine. Se lo spostiamo un po' in qua, che fastidio ci dà?»",
+    "Andarono a Bosco Marengo con il cappello in mano. «Vendete il grano?», chiesero quelli di Bosco. «No.» «Le galline?» «No. Il confine.» A Bosco non l'avevano mai sentita, ma il prezzo era buono.",
+    "Così Fresonara diventò un pochino più piccola. E un pochino più alta.",
+    "Quando la cipolla fu al suo posto, la Tilde la guardò dalla piazza con la testa storta. «Ci voleva un filo di sale», disse."
+   ],
+   "nota": "In paese si dice proprio così: che Fresonara ha «venduto il confine» per la punta del campanile. Tutto il resto, la Tilde per prima, l'abbiamo inventato noi di DAOP."
+  },
+  {
+   "id": "vero",
+   "titolo": "È vero?",
+   "paragrafi": [
+    "Il campanile sì, e si vede da lontano. Sulla vendita **un documento non lo abbiamo trovato**. È un modo di dire che passa da nonni a nipoti, e forse ricorda dei terreni venduti davvero agli abitanti di Bosco Marengo.",
+    "C'è anche chi racconta che a pagare il campanile fu una famiglia ricca del paese, i Boidi-Trotti. Se a casa vostra la sapete in un altro modo, scriveteci."
+   ]
+  },
+  {
+   "id": "facino",
+   "titolo": "Il capitano che distrusse il paese",
+   "paragrafi": [
+    "Fresonara di case e di torri se ne intende, perché una volta ha dovuto **rifarle tutte**. Nel 1404 da queste parti comandava **Facino Cane**, un capitano di soldati che faceva paura solo a nominarlo. Qualcuno gli si ribellò: per certi libri i suoi luogotenenti, per altri gli abitanti. Lui tornò, e del castello e delle case non lasciò quasi niente.",
+    "Si racconta che quel giorno la **campana** suonò l'allarme, più forte che poteva.",
+    "Poi Facino se ne andò, come fanno i capitani. Quelli di Fresonara invece restarono, e ricominciarono. Un mattone, poi un altro."
+   ],
+   "foto": {
+    "img": "fresonara-ricostruzione",
+    "w": 1200,
+    "h": 1200,
+    "alt": "Gli abitanti di Fresonara ricostruiscono le case con i mattoni, Ginetto dà una mano",
+    "testo": "Il paese che si ricostruisce. Dal libro «Ginetto L'esploratore» su Fresonara.",
+    "dopo": 2
+   }
+  },
+  {
+   "id": "da-cercare",
+   "titolo": "Da cercare con i bambini",
+   "paragrafi": [
+    "Il paese è piccolo: si parcheggia e si gira a piedi, con il naso in su."
+   ],
+   "voci": [
+    [
+     "La cipolla",
+     "per arrivare lassù servirebbero ventitré bambini in piedi uno sull'altro. Non provateci."
+    ],
+    [
+     "La scritta misteriosa",
+     "sotto l'orologio del campanile, in latino. Chi l'ha studiata ha dato risposte diverse. Datene una anche voi."
+    ],
+    [
+     "Le due campanelle",
+     "sono per terra, fatte di sassolini chiari, davanti alla chiesa."
+    ],
+    [
+     "Le case attaccate",
+     "fra Palazzo Trotti e Piazza Vecchia stanno strette una all'altra. Facevano da **muro**, per difendersi."
+    ],
+    [
+     "Il gelso Morione",
+     "è vecchissimo. Un fulmine gli ha staccato un pezzo di tronco, e adesso sta in piedi con le stampelle di ferro."
+    ]
+   ]
+  }
+ ],
+ "eventi_titolo": "Che cosa c'è a Fresonara nei prossimi giorni",
+ "fonti": [
+  [
+   "Wikipedia, Fresonara",
+   "https://it.wikipedia.org/wiki/Fresonara"
+  ],
+  [
+   "Dante Paolo Ferraris, Il mio Piemonte: Fresonara",
+   "https://dantepaoloferraris.it/index.php?id=648%3Ail-mio-piemonte-fresonara&option=com_content&view=article"
+  ],
+  [
+   "la collana Ginetto L'esploratore",
+   "https://www.daop.it/esploratore.html"
+  ]
+ ]
+}

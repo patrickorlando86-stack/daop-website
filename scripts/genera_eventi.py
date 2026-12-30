@@ -12581,11 +12581,14 @@ def spec_storie(events, oggi):
                              "Cinque minuti ad alta voce, e poi si va a vedere il posto.",
                              id_='leggende')
     s_paesi = ('<section class="ev-storia" id="paesi"><h2>Il tuo paese ha una storia?</h2>')
+    # Chi ha la pagina sua ci va dritto, senza passare dalla raccolta (30/12/2026).
+    lunghe = {_key(r['comune']): f"/eventi/{s}.html" for s, r in racconti().items()
+              if not r.get('raccolta')}
     for v in racc:
         ra = racconti()[v['slug']]
         paesi = sorted({(z['comune'], z['id']) for z in ra['sezioni'] if z.get('comune')})
         s_paesi += (f'<h3><a href="{esc(v["href"])}">{esc(ra["h1"])}</a></h3><p>'
-                    + " · ".join(f'<a href="{esc(v["href"])}#{esc(i)}">{esc(c)}</a>'
+                    + " · ".join(f'<a href="{esc(lunghe.get(_key(c)) or v["href"] + "#" + i)}">{esc(c)}</a>'
                                  for c, i in paesi) + '</p>')
     s_paesi += ('<p>Ne conosci una che manca? Scrivila a <a href="mailto:info@daop.it">'
                 'info@daop.it</a>.</p></section>')

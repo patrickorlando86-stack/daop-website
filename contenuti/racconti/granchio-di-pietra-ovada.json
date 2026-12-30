@@ -1,0 +1,139 @@
+{
+ "comune": "Ovada",
+ "prov": "AL",
+ "creata": "2026-12-30",
+ "titolo_seo": "Il granchio di pietra di Ovada, storia per bambini | DAOP",
+ "meta": "Dove oggi c'è Ovada c'era il mare: la storia di un granchio che aspettò trenta milioni di anni, un fossile da fare in casa e il museo dove vederli davvero.",
+ "h1": "Il granchio che aspettò trenta milioni di anni",
+ "sotto": "La storia dei fossili di Ovada, da leggere ai bambini",
+ "crumb": "Il granchio di pietra",
+ "porta_titolo": "Lo sapevate che a Ovada c'era il mare?",
+ "porta_link": "La storia del granchio di pietra da leggere ai bambini",
+ "carta": "Il granchio di pietra",
+ "carta_riga": "Si addormentò in fondo al mare. Quando lo svegliarono c'erano le vigne",
+ "bottoni": [
+  [
+   "storia",
+   "La storia"
+  ],
+  [
+   "vero",
+   "È vero?"
+  ],
+  [
+   "fossile",
+   "Il fossile in casa"
+  ],
+  [
+   "da-cercare",
+   "Da cercare"
+  ]
+ ],
+ "intro": [
+  "Ovada sta fra le colline, in mezzo alle vigne, e per vedere il mare bisogna passare le montagne. Eppure in un museo del centro ci sono **conchiglie, coralli e granchi**. Non li ha portati nessuno. Erano già qui."
+ ],
+ "foto": {
+  "img": "ovada-granchio",
+  "w": 1400,
+  "h": 1400,
+  "alt": "Ginetto e Briciola puliscono con lo spazzolino un granchio fossile sulle colline di Ovada",
+  "testo": "Un granchio di pietra sulle colline. Dal libro «Ginetto L'esploratore» su Ovada."
+ },
+ "sezioni": [
+  {
+   "id": "storia",
+   "titolo": "Il sonnellino",
+   "paragrafi": [
+    "C'era una volta un granchio piccolo piccolo, che abitava in una barriera di coralli. L'acqua era tiepida, i pesci passavano a salutare, e il granchio aveva una sola passione: il sonnellino.",
+    "Un pomeriggio trovò un posto perfetto. Fango morbido, un po' d'ombra, nessuno in giro. «Cinque minuti», disse. Si infilò sotto e chiuse gli occhi.",
+    "Sopra di lui cadde un granello di sabbia. Poi un altro. Poi una conchiglia vuota, poi tanto fango, poi altro fango ancora. Era buio e si stava bene. Il granchio dormiva.",
+    "Dormì così tanto che diventò duro. Prima come il pane vecchio, poi come un mattone, poi come un **sasso**. Non se ne accorse.",
+    "Intanto, lassù, succedevano cose. La terra spingeva, piano, un pelino all'anno. Il fondo del mare si alzò. L'acqua si guardò intorno, disse «qui si sta stretti» e se ne andò verso Genova. Arrivò l'erba. Arrivarono gli alberi, i lupi, i contadini. Arrivò l'uva.",
+    "Il granchio dormiva.",
+    "Poi un giorno sentì qualcosa. **Tic. Tic tic.** Un martelletto. Poi uno spazzolino, che faceva il solletico. E poi, dopo trenta milioni di anni, un raggio di sole.",
+    "Davanti a lui c'era una faccia grande, con gli occhi spalancati. Era un signore di Ovada che andava in giro per le colline a cercare sassi. «E tu», disse piano il signore, «che cosa ci fai qui?»",
+    "Il granchio avrebbe voluto rispondere che aveva chiesto solo cinque minuti."
+   ],
+   "nota": "Racconto di DAOP. Il granchio dormiglione l'abbiamo inventato noi. Il signore che cercava i sassi invece è esistito, e adesso vi diciamo chi era."
+  },
+  {
+   "id": "vero",
+   "titolo": "È vero?",
+   "paragrafi": [
+    "Il mare sì. Circa **trenta milioni di anni fa** qui c'erano acqua calda, scogliere di corallo, conchiglie e granchi. Le persone non c'erano ancora. Non c'erano più nemmeno i dinosauri: erano spariti da un pezzo.",
+    "Il signore si chiamava **Giulio Maini** ed era un ovadese appassionato di natura. Nel tempo libero camminava lungo i torrenti e sulle colline, e raccoglieva minerali e fossili. Invece di tenerseli li ha donati alla sua città.",
+    "Fra i suoi granchi ce n'era uno che nessuno aveva mai studiato. Gli scienziati gli hanno dato il nome di Maini: oggi si chiama **Stenodromia mainii**. Si può diventare un granchio, almeno sui libri."
+   ]
+  },
+  {
+   "id": "fossile",
+   "titolo": "Il fossile in casa",
+   "paragrafi": [
+    "Per farne uno vero servono milioni di anni. Per farne uno finto basta un pomeriggio."
+   ],
+   "voci": [
+    [
+     "La pasta",
+     "due bicchieri di farina, uno di sale fino e uno scarso d'acqua. Si impasta finché non appiccica più."
+    ],
+    [
+     "Il fondo del mare",
+     "fate una palla e schiacciatela, alta un dito."
+    ],
+    [
+     "L'impronta",
+     "premete dentro una conchiglia, una foglia con le nervature o un granchio giocattolo. Poi toglietela, piano."
+    ],
+    [
+     "L'attesa",
+     "in forno a cento gradi per un paio d'ore, con un grande. Oppure sul termosifone, qualche giorno. Sempre meno di trenta milioni di anni."
+    ],
+    [
+     "Lo scavo",
+     "quando è duro nascondetelo in una scatola piena di sabbia o di riso, e chiamate un paleontologo con un pennello."
+    ]
+   ]
+  },
+  {
+   "id": "da-cercare",
+   "titolo": "Da cercare con i bambini",
+   "voci": [
+    [
+     "Il museo",
+     "è il **Museo Paleontologico Giulio Maini**, in centro. Guardate anche i muri: il palazzo è nato chiesa nel Trecento e alla fine dell'Ottocento è diventato una prigione. Apre soprattutto nel fine settimana e gli orari cambiano: controllate prima di partire."
+    ],
+    [
+     "Il granchio",
+     "nelle vetrine. Contategli le zampe."
+    ],
+    [
+     "I due campanili",
+     "quelli della parrocchiale sono gemelli, alti 47 metri. Provate a trovare una differenza."
+    ],
+    [
+     "Il fondo del mare",
+     "è sotto le vigne, quando uscite da Ovada. Dite ai bambini che state guidando dove nuotavano i pesci."
+    ],
+    [
+     "E se ne trovate uno?",
+     "si guarda, si fotografa e **si lascia lì**. I fossili sono di tutti, e per legge non si portano a casa. Avvisate il Comune o il museo: chissà che non gli diano il vostro nome."
+    ]
+   ]
+  }
+ ],
+ "eventi_titolo": "Che cosa c'è a Ovada nei prossimi giorni",
+ "fonti": [
+  [
+   "Gran Monferrato, i fossili al Museo Maini",
+   "https://www.granmonferrato.it/i-fossili-in-monferrato-al-museo-maini-di-ovada/"
+  ],
+  [
+   "Associazione Calappilia, il museo",
+   "http://www.museopaleontologicomaini.it/lassociazione"
+  ],
+  [
+   "la collana Ginetto L'esploratore",
+   "https://www.daop.it/esploratore.html"
+  ]
+ ]
+}

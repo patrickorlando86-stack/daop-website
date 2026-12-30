@@ -5022,6 +5022,16 @@ del comune. La linkano da sole la pagina del comune e le schede dei suoi eventi
   Ginetto**, e lo decide il codice da `ginetto-collana.json`. Le altre storie vengono da fonti in
   rete: non scriverci «controllate» ne' «fatte a mano». Quando un volume esce, guardare che la
   storia del sito sia quella del libro: la firma cambia da sola.
+- **Una pagina per paese (30/12/2026)**: Patrick, «se clicco su una leggenda vorrei una pagina
+  dedicata, non una globale, anche per la SEO». Sette nuove: Basaluzzo, Garbagna, Alessandria, Valenza, Novi,
+  Ovada, Fresonara. La raccolta della provincia resta l'indice: due righe e il link, e «Paese per
+  paese» in `/eventi/storie-e-leggende.html` va dritto alla pagina lunga (`lunghe`). Regola: 500-900
+  parole **scritte da zero**, mai la storia breve allungata, e qualcosa che le altre non hanno (un
+  gioco, un esperimento, una domanda dei bambini). Se non ci arriva, resta nella raccolta. Prima di
+  farne altre, guardare i numeri di queste.
+- **Il cavallino di Basaluzzo non ha data in pagina, apposta**: 1749 (libro di Ginetto e un blog)
+  contro circa 1520 (studi per la mostra al Museo Diocesano di Tortona, 2025). Finche' non lo dice la
+  parrocchia si scrive «antichissimo».
 - «Da cercare in paese»: cose che un bambino puo' vedere davvero. Se un posto e' pericoloso o
   chiuso si scrive (la targa di Gavi sta su una curva della provinciale).
 

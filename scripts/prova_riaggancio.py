@@ -308,7 +308,8 @@ for s_, ra in g.racconti().items():
     ok(sp["corpo"].count('data-cta="libro"') == bool(libro) and sp["corpo"].count('data-cta="ginetto"') == 1
        and libro in sp["corpo"],
        f"{s_} porta a Ginetto, e al libro solo dove c'e'")
-ok("#valenza" in g.porta_racconto("Valenza", raccolta=True) and not g.porta_racconto("Valenza"),
+ok("#san-giorgio-monferrato" in g.porta_racconto("San Giorgio Monferrato", raccolta=True)
+   and not g.porta_racconto("San Giorgio Monferrato"),
    "la storia breve sta sulla pagina del comune, non su ogni scheda evento")
 ok("#gavi" not in g.porta_racconto("Gavi", raccolta=True), "chi ha la pagina lunga linka quella")
 ok(g._titolo("Carnevale di Fossano 2027", "Fossano", 2027) == "Carnevale di Fossano 2027 | DAOP",

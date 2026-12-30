@@ -1,0 +1,133 @@
+{
+ "comune": "Novi Ligure",
+ "prov": "AL",
+ "creata": "2026-12-30",
+ "titolo_seo": "La battaglia di Novi raccontata ai bambini | DAOP",
+ "meta": "Il 15 agosto 1799 a Novi arrivarono tre eserciti: la battaglia raccontata ai bambini, la chiesa che non c'è più e la palla di cannone ancora nel muro.",
+ "h1": "Il giorno dei tre eserciti",
+ "sotto": "La battaglia di Novi del 1799, raccontata ai bambini",
+ "crumb": "La battaglia di Novi",
+ "porta_titolo": "Lo sapevate che a Novi c'è una palla di cannone in un muro?",
+ "porta_link": "La battaglia di Novi raccontata ai bambini",
+ "carta": "Il giorno dei tre eserciti",
+ "carta_riga": "La battaglia di Novi, la chiesa scomparsa e la palla nel muro",
+ "bottoni": [
+  [
+   "storia",
+   "La storia"
+  ],
+  [
+   "battaglia",
+   "Che cosa successe"
+  ],
+  [
+   "chiesa",
+   "La chiesa scomparsa"
+  ],
+  [
+   "da-cercare",
+   "Da cercare"
+  ]
+ ],
+ "intro": [
+  "In via Roma, al numero 79, c'è una palla di cannone dentro un muro. Ci si passa davanti andando a prendere la focaccia. È lì per ricordare un **Ferragosto** di più di duecento anni fa, quando a Novi arrivarono in un colpo solo i francesi, gli austriaci e i russi."
+ ],
+ "foto": {
+  "img": "novi-battaglia",
+  "w": 1400,
+  "h": 1400,
+  "alt": "Ginetto e Briciola guardano da un muretto i soldati che marciano verso Novi con un cannone",
+  "testo": "I soldati verso Novi, visti da un muretto. Dal libro «Ginetto L'esploratore» su Novi Ligure."
+ },
+ "sezioni": [
+  {
+   "id": "storia",
+   "titolo": "Caterina e il pollaio",
+   "paragrafi": [
+    "La mattina di Ferragosto Caterina si svegliò per un tuono. Guardò fuori: il cielo era azzurro.",
+    "«Non è un temporale», disse la mamma. «Metti le scarpe. Si va in cantina.»",
+    "In cantina c'erano anche i vicini, un prosciutto e la nonna, che contava i colpi. A cento smise. «Tanto continuano», disse.",
+    "Verso sera ci fu silenzio, e Caterina si ricordò delle galline. Salì le scale in punta di piedi, attraversò il cortile e aprì il pollaio. Le galline erano tutte da una parte. Dall'altra, rannicchiato nella paglia, c'era un **soldato**.",
+    "Aveva la giacca blu, una scarpa sola e una piuma in testa. La piuma era di gallina. Si mise un dito sulle labbra: «Sst.»",
+    "Era grande, ma non così grande. Poteva essere suo fratello.",
+    "Nella strada passarono degli stivali. Voci forti, in una lingua che Caterina non aveva mai sentito. Il portone tremò. Una testa col cappello alto si affacciò nel cortile. «Francesi?», chiese.",
+    "Caterina guardò il pollaio. Poi guardò il soldato col cappello. «Galline», rispose. E proprio in quel momento la gallina rossa fece un **coccodè** così arrabbiato che l'uomo fece un passo indietro, disse qualcosa e se ne andò.",
+    "Quando tornò la mattina dopo, con un pezzo di pane, nella paglia non c'era più nessuno. C'erano un bottone d'ottone e sei uova. Le uova le portò alla nonna. Il bottone no, quello lo tenne."
+   ],
+   "nota": "Racconto di DAOP. Caterina, il soldato, la gallina e il bottone li abbiamo inventati noi. È vero però che quel giorno i soldati in fuga si nascosero nei cortili e nelle case dei novesi, mentre gli altri li cercavano per strada."
+  },
+  {
+   "id": "battaglia",
+   "titolo": "Che cosa successe davvero",
+   "paragrafi": [
+    "Era il **15 agosto 1799**. Da una parte c'erano i francesi, dall'altra gli austriaci e i russi, comandati da un vecchio generale di nome Suvorov. Si cominciò all'alba e si finì la sera. Il generale francese, **Joubert**, morì quasi subito. Vinsero gli austriaci e i russi, e i francesi si ritirarono.",
+    "Fu una battaglia enorme, e morirono migliaia di soldati. Quanti di preciso non si sa: ogni libro ha il suo numero.",
+    "Se i bambini chiedono **chi erano i buoni**, la risposta onesta è che c'erano ragazzi venuti da molto lontano, mandati lì da qualcun altro. E c'era la gente di Novi, che non aveva invitato nessuno e aspettava che finisse."
+   ]
+  },
+  {
+   "id": "chiesa",
+   "titolo": "La chiesa scomparsa",
+   "paragrafi": [
+    "In cima a via Solferino, verso il castello, c'era la chiesa del **Carmine**, famosa per la cupola dorata. Quel giorno le cannonate la rovinarono, e oggi non c'è più.",
+    "Però la statua della **Madonna** rimase tutta intera. La portarono al sicuro più giù, nella chiesa di San Pietro, e lì è rimasta. Raccontano anche che una volta, durante un terremoto, le cadde la corona. Non finì per terra: le si posò sulla mano."
+   ]
+  },
+  {
+   "id": "da-cercare",
+   "titolo": "Da cercare con i bambini",
+   "paragrafi": [
+    "È tutto intorno a via Roma, in dieci minuti di passeggiata. Con la focaccia in mano, un quarto d'ora."
+   ],
+   "foto": {
+    "img": "novi-palla",
+    "w": 1200,
+    "h": 780,
+    "alt": "Ginetto indica la targa con la palla di cannone sul muro di via Roma 79",
+    "testo": "La targa con la palla di cannone, in via Roma 79. Dal libro «Ginetto L'esploratore» su Novi Ligure.",
+    "dopo": 1
+   },
+   "voci": [
+    [
+     "La palla di cannone",
+     "al numero **79** di via Roma, in mezzo a una targa piccola. Prima fatela cercare ai bambini, poi dite il numero."
+    ],
+    [
+     "I due arcangeli",
+     "Michele e Raffaele, nelle nicchie ai lati del portone di San Pietro."
+    ],
+    [
+     "Il bambino di marmo",
+     "sulla fontana, nella piazzetta lì davanti."
+    ],
+    [
+     "La Madonna del Carmine",
+     "dentro San Pietro, se la chiesa è aperta."
+    ],
+    [
+     "La torre del castello",
+     "da via Solferino si sale al parco. Da lassù si guarda Novi dall'alto, e ci sono anche i giochi."
+    ]
+   ]
+  }
+ ],
+ "eventi_titolo": "Che cosa c'è a Novi Ligure nei prossimi giorni",
+ "fonti": [
+  [
+   "Il Piccolo, la battaglia di Novi",
+   "https://www.ilpiccolo.net/2020/08/15/quando-a-novi-si-decidevano-le-sorti-delleuropa"
+  ],
+  [
+   "Storie di Territori, la chiesa del Carmine",
+   "https://www.storiediterritori.com/2023/07/11/visite-guidate-a-scoprire-le-opere-darte-salvate-dopo-la-distruzione-della-chiesa-di-nostra-signora-del-carmine-a-novi-ligure/"
+  ],
+  [
+   "Wikipedia, la battaglia di Novi",
+   "https://it.wikipedia.org/wiki/Battaglia_di_Novi"
+  ],
+  [
+   "la collana Ginetto L'esploratore",
+   "https://www.daop.it/esploratore.html"
+  ]
+ ]
+}
