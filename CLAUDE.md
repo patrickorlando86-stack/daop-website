@@ -5026,17 +5026,21 @@ del comune. La linkano da sole la pagina del comune e le schede dei suoi eventi
   dedicata, non una globale, anche per la SEO». Sette nuove: Basaluzzo, Garbagna, Alessandria, Valenza, Novi,
   Ovada, Fresonara. La raccolta della provincia resta l'indice: due righe e il link, e «Paese per
   paese» in `/eventi/storie-e-leggende.html` va dritto alla pagina lunga (`lunghe`). Regola:
-  **scritte da zero**, mai la storia breve allungata, e qualcosa che le altre non hanno (un
-  gioco, un esperimento, una domanda dei bambini). Se non ci arriva, resta nella raccolta. Prima di
+  **scritte da zero**, mai la storia breve allungata, con fatti che la raccolta non ha. Se non ce ne
+  sono, resta nella raccolta. Prima di
   farne altre, guardare i numeri di queste.
 - **⛔ Niente storie inventate (30/12/2026)**: Patrick, «ho visto che hai inventato storie, io non l'avrei
   fatto». Pietro, Caterina, la Tilde, Nina e il granchio dormiglione li aveva inventati Claude, e sono
   stati tolti il giorno stesso. In pagina ci vanno la leggenda **come la racconta la fonte** e i fatti:
   mai un personaggio, un dialogo o un dettaglio di scena nostro, nemmeno dichiarandolo in nota. Se quel
-  che c'e' e' poco, la pagina viene corta. Giochi ed esperimenti da fare in casa vanno bene.
-- **Il cavallino di Basaluzzo non ha data in pagina, apposta**: 1749 (libro di Ginetto e un blog)
-  contro circa 1520 (studi per la mostra al Museo Diocesano di Tortona, 2025). Finche' non lo dice la
-  parrocchia si scrive «antichissimo».
+  che c'e' e' poco, la pagina viene corta. **Niente giochi ne' esperimenti** (Patrick: «si', anche i
+  giochi»). Un discorso diretto resta solo se sta nella fonte. Asciugate lo stesso giorno anche Gavi,
+  Dronero, Casale, Gelindo e le storie brevi delle tre raccolte.
+- **📖 Il libro fa fede (30/12/2026, Patrick)**: per i paesi che hanno un volume di Ginetto vale
+  quello che c'e' scritto nel libro, trama della leggenda, nomi e date; la rete serve per il resto.
+  Gavina e il cappello del diavolo sono quelli del volume di Gavi.
+- **Il cavallino di Basaluzzo e' del 1749**, come nel libro. (Uno studio per la mostra di Tortona del
+  2025 dice circa 1520: decide il libro.)
 - «Da cercare in paese»: cose che un bambino puo' vedere davvero. Se un posto e' pericoloso o
   chiuso si scrive (la targa di Gavi sta su una curva della provinciale).
 

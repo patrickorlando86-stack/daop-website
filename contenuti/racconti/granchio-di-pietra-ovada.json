@@ -3,7 +3,7 @@
  "prov": "AL",
  "creata": "2026-12-30",
  "titolo_seo": "Il granchio di pietra di Ovada, per bambini | DAOP",
- "meta": "Dove oggi c'è Ovada c'era il mare: come fa un granchio a diventare di pietra, un fossile finto da fare in casa e il museo dove vedere quelli veri.",
+ "meta": "Dove oggi c'è Ovada c'era il mare: come fa un granchio a diventare di pietra, chi ha trovato i fossili e il museo dove i bambini li possono vedere.",
  "h1": "Il granchio di pietra",
  "sotto": "Quando a Ovada c'era il mare, spiegato ai bambini",
  "crumb": "Il granchio di pietra",
@@ -19,10 +19,6 @@
   [
    "vero",
    "Chi li ha trovati"
-  ],
-  [
-   "fossile",
-   "Il fossile in casa"
   ],
   [
    "da-cercare",
@@ -60,41 +56,12 @@
    ]
   },
   {
-   "id": "fossile",
-   "titolo": "Il fossile in casa",
-   "paragrafi": [
-    "Per farne uno vero servono milioni di anni. Per farne uno finto basta un pomeriggio."
-   ],
-   "voci": [
-    [
-     "La pasta",
-     "due bicchieri di farina, uno di sale fino e uno scarso d'acqua. Si impasta finché non appiccica più."
-    ],
-    [
-     "Il fondo del mare",
-     "fate una palla e schiacciatela, alta un dito."
-    ],
-    [
-     "L'impronta",
-     "premete dentro una conchiglia, una foglia con le nervature o un granchio giocattolo. Poi toglietela, piano."
-    ],
-    [
-     "L'attesa",
-     "in forno a cento gradi per un paio d'ore, con un grande. Oppure sul termosifone, qualche giorno. Sempre meno di trenta milioni di anni."
-    ],
-    [
-     "Lo scavo",
-     "quando è duro nascondetelo in una scatola piena di sabbia o di riso, e chiamate un paleontologo con un pennello."
-    ]
-   ]
-  },
-  {
    "id": "da-cercare",
    "titolo": "Da cercare con i bambini",
    "voci": [
     [
      "Il museo",
-     "è il **Museo Paleontologico Giulio Maini**, in centro. Guardate anche i muri: il palazzo è nato chiesa nel Trecento e alla fine dell'Ottocento è diventato una prigione. Apre soprattutto nel fine settimana e gli orari cambiano: controllate prima di partire."
+     "è il **Museo Paleontologico Giulio Maini**, in centro. Guardate anche i muri: il palazzo è nato chiesa nel Trecento e nel 1882 è diventato una prigione. Apre soprattutto nel fine settimana e gli orari cambiano: controllate prima di partire."
     ],
     [
      "Il granchio",

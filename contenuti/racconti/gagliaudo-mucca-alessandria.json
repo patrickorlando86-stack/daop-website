@@ -21,10 +21,6 @@
    "È vero?"
   ],
   [
-   "gioco",
-   "Il gioco della bugia"
-  ],
-  [
    "da-cercare",
    "Da cercare"
   ]
@@ -52,31 +48,6 @@
     "**L'assedio sì.** Barbarossa arrivò alla fine di ottobre del 1174 e se ne andò nella primavera dopo, verso Pasqua. La città era appena nata, e aveva preso il nome da Papa Alessandro, che dell'imperatore era il nemico. Per Barbarossa era un dispetto: lui continuava a chiamarla con il nome vecchio, Rovereto.",
     "È vera anche un'altra storia, che sembra inventata. I soldati provarono a entrare **da sotto**, con una galleria. Gli alessandrini se ne accorsero e gliela fecero crollare.",
     "**La mucca invece è una leggenda**, nata molto tempo dopo. Il trucco era già famoso: gli antichi lo raccontavano di un altro popolo e di certe pecore. La storia cambia a seconda di chi la dice. Per qualcuno la mucca la uccidono i soldati, per altri è Gagliaudo a farlo, per convincere l'imperatore. E c'è chi la chiama **Rosina**."
-   ]
-  },
-  {
-   "id": "gioco",
-   "titolo": "Il gioco della bugia di Gagliaudo",
-   "paragrafi": [
-    "Servono dei biscotti e una faccia seria. La seconda cosa è la più difficile."
-   ],
-   "voci": [
-    [
-     "Si preparano le scorte",
-     "ognuno, di nascosto, si mette in tasca da zero a cinque biscotti."
-    ],
-    [
-     "Si va dall'imperatore",
-     "a turno uno fa Barbarossa e chiede: «Quanti ne avete, là dentro?»"
-    ],
-    [
-     "Si risponde",
-     "come Gagliaudo: si può dire la verità o spararla grossa."
-    ],
-    [
-     "L'imperatore decide",
-     "«Vi credo» oppure «Fuori le tasche!». Se scopre la bugia si prende i biscotti. Se era la verità, ne deve uno lui."
-    ]
    ]
   },
   {

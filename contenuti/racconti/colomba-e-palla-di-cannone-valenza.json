@@ -21,10 +21,6 @@
    "La palla del miracolo"
   ],
   [
-   "gioco",
-   "Fondate una città"
-  ],
-  [
    "da-cercare",
    "Da cercare"
   ]
@@ -73,35 +69,6 @@
     "testo": "La sera del 1635. Oggi la palla è murata a destra dell'altare. Dal libro «Ginetto L'esploratore» su Valenza.",
     "dopo": 2
    }
-  },
-  {
-   "id": "gioco",
-   "titolo": "Fondate una città",
-   "paragrafi": [
-    "Il metodo di San Massimo funziona anche sul tappeto."
-   ],
-   "voci": [
-    [
-     "La terra",
-     "un foglio grande. Disegnateci un fiume, un bosco e tre villaggi piccoli."
-    ],
-    [
-     "La colomba",
-     "un foglietto piegato ad aeroplano. Si lancia da un metro, a occhi chiusi."
-    ],
-    [
-     "Dove si posa",
-     "lì nasce la città. Anche se è in mezzo al fiume, e allora vi servono dei ponti."
-    ],
-    [
-     "Le mura",
-     "una riga fatta in due, con la stessa matita in mano: uno è l'asino, l'altro il bue."
-    ],
-    [
-     "Il nome",
-     "ognuno ne propone uno. Se litigate, chiamate la colomba."
-    ]
-   ]
   },
   {
    "id": "da-cercare",
