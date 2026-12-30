@@ -25,6 +25,10 @@
    "La lotteria"
   ],
   [
+   "san-gioacchino",
+   "San Gioacchino"
+  ],
+  [
    "da-cercare",
    "Da cercare"
   ]
@@ -68,6 +72,14 @@
    ]
   },
   {
+   "id": "san-gioacchino",
+   "titolo": "E San Gioacchino, buttato nell'acqua",
+   "paragrafi": [
+    "Il patrono di Basaluzzo è un altro santo, **San Gioacchino**. Si racconta che una volta portò la pioggia. La gente, arrabbiata, buttò la statua nel **Bedale**: «Bevi!». E la statua fece le bolle!",
+    "Il Bedale c'è davvero: è il canale che gli abitanti scavarono, tanto tempo fa, per portare al mulino l'acqua del torrente Lemme."
+   ]
+  },
+  {
    "id": "da-cercare",
    "titolo": "Da cercare con i bambini",
    "paragrafi": [
@@ -92,7 +104,7 @@
     ],
     [
      "La ruota del mulino",
-     "gira ancora. L'acqua arriva dal torrente Lemme lungo il Bedale, un canale scavato dagli abitanti."
+     "gira ancora, con l'acqua del Bedale. Lungo il canale c'è anche un vecchio **lavatoio** con il tetto, dove le donne venivano a lavare i panni."
     ],
     [
      "Le due fessure",
