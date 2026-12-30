@@ -14,15 +14,15 @@
  "bottoni": [
   [
    "storia",
-   "La storia"
-  ],
-  [
-   "battaglia",
-   "Che cosa successe"
+   "La battaglia"
   ],
   [
    "chiesa",
    "La chiesa scomparsa"
+  ],
+  [
+   "domande",
+   "Se chiedono"
   ],
   [
    "da-cercare",
@@ -42,27 +42,11 @@
  "sezioni": [
   {
    "id": "storia",
-   "titolo": "Caterina e il pollaio",
-   "paragrafi": [
-    "La mattina di Ferragosto Caterina si svegliò per un tuono. Guardò fuori: il cielo era azzurro.",
-    "«Non è un temporale», disse la mamma. «Metti le scarpe. Si va in cantina.»",
-    "In cantina c'erano anche i vicini, un prosciutto e la nonna, che contava i colpi. A cento smise. «Tanto continuano», disse.",
-    "Verso sera ci fu silenzio, e Caterina si ricordò delle galline. Salì le scale in punta di piedi, attraversò il cortile e aprì il pollaio. Le galline erano tutte da una parte. Dall'altra, rannicchiato nella paglia, c'era un **soldato**.",
-    "Aveva la giacca blu, una scarpa sola e una piuma in testa. La piuma era di gallina. Si mise un dito sulle labbra: «Sst.»",
-    "Era grande, ma non così grande. Poteva essere suo fratello.",
-    "Nella strada passarono degli stivali. Voci forti, in una lingua che Caterina non aveva mai sentito. Il portone tremò. Una testa col cappello alto si affacciò nel cortile. «Francesi?», chiese.",
-    "Caterina guardò il pollaio. Poi guardò il soldato col cappello. «Galline», rispose. E proprio in quel momento la gallina rossa fece un **coccodè** così arrabbiato che l'uomo fece un passo indietro, disse qualcosa e se ne andò.",
-    "Quando tornò la mattina dopo, con un pezzo di pane, nella paglia non c'era più nessuno. C'erano un bottone d'ottone e sei uova. Le uova le portò alla nonna. Il bottone no, quello lo tenne."
-   ],
-   "nota": "Racconto di DAOP. Caterina, il soldato, la gallina e il bottone li abbiamo inventati noi. È vero però che quel giorno i soldati in fuga si nascosero nei cortili e nelle case dei novesi, mentre gli altri li cercavano per strada."
-  },
-  {
-   "id": "battaglia",
-   "titolo": "Che cosa successe davvero",
+   "titolo": "Che cosa successe quel giorno",
    "paragrafi": [
     "Era il **15 agosto 1799**. Da una parte c'erano i francesi, dall'altra gli austriaci e i russi, comandati da un vecchio generale di nome Suvorov. Si cominciò all'alba e si finì la sera. Il generale francese, **Joubert**, morì quasi subito. Vinsero gli austriaci e i russi, e i francesi si ritirarono.",
-    "Fu una battaglia enorme, e morirono migliaia di soldati. Quanti di preciso non si sa: ogni libro ha il suo numero.",
-    "Se i bambini chiedono **chi erano i buoni**, la risposta onesta è che c'erano ragazzi venuti da molto lontano, mandati lì da qualcun altro. E c'era la gente di Novi, che non aveva invitato nessuno e aspettava che finisse."
+    "La città ci finì in mezzo. Le cannonate arrivarono fin dentro le mura. Quando i francesi scapparono, molti si nascosero **nei cortili e nelle case dei novesi**, mentre i soldati austriaci e russi li cercavano per le vie del centro.",
+    "Fu una battaglia enorme, e morirono migliaia di soldati. Quanti di preciso non si sa: ogni libro ha il suo numero."
    ]
   },
   {
@@ -71,6 +55,28 @@
    "paragrafi": [
     "In cima a via Solferino, verso il castello, c'era la chiesa del **Carmine**, famosa per la cupola dorata. Quel giorno le cannonate la rovinarono, e oggi non c'è più.",
     "Però la statua della **Madonna** rimase tutta intera. La portarono al sicuro più giù, nella chiesa di San Pietro, e lì è rimasta. Raccontano anche che una volta, durante un terremoto, le cadde la corona. Non finì per terra: le si posò sulla mano."
+   ]
+  },
+  {
+   "id": "domande",
+   "titolo": "Se i bambini chiedono",
+   "voci": [
+    [
+     "Chi erano i buoni?",
+     "erano tutti soldati mandati lì da qualcun altro, molti da lontanissimo. E c'era la gente di Novi, che non aveva chiesto niente a nessuno."
+    ],
+    [
+     "Perché erano venuti proprio qui?",
+     "da Novi si passa per andare dalla pianura a Genova e al mare. Chi comandava qui comandava la strada."
+    ],
+    [
+     "Chi era Suvorov?",
+     "il generale dei russi. Aveva quasi settant'anni ed era famoso perché attaccava sempre per primo."
+    ],
+    [
+     "E dopo?",
+     "i francesi tornarono l'anno seguente, con Napoleone, e vinsero a Marengo. È vicino ad Alessandria, a mezz'ora di macchina."
+    ]
    ]
   },
   {

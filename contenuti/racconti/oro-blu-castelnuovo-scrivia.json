@@ -12,7 +12,7 @@
  "bottoni": [
   [
    "storia",
-   "La storia"
+   "Come si faceva"
   ],
   [
    "torre",
@@ -33,20 +33,13 @@
  "sezioni": [
   {
    "id": "storia",
-   "titolo": "Nina e l'erba che puzzava",
+   "titolo": "Come si faceva l'oro blu",
    "paragrafi": [
-    "Tanto tempo fa, a Castelnuovo, viveva una bambina di nome Nina. Una mattina di maggio suo papà le indicò la torre del castello. Lassù avevano appena issato la bandiera nuova. «È aperto il mercato del gualdo. Oggi si comincia!»",
-    "Nei campi tutti raccoglievano foglie. Verdi, lunghe, normalissime. «Sembra insalata», disse Nina. «Vale più dell'insalata», rispose il papà.",
-    "Le foglie finirono sotto la macina, una ruota di pietra più alta di lei. L'asino camminava in tondo, la ruota girava, e le foglie diventavano una pappa verde. Poi la pappa andava in cortile, e lì cominciava il bello. O il brutto.",
-    "«Che puzza!», gridò Nina, tappandosi il naso. «Che cosa ci mettete dentro?»",
-    "«Calce, cenere e pipì vecchia», disse il papà. «Pipì?» «Pipì. Senza, il blu non viene.»",
-    "Quando la pasta fu pronta ne fecero delle palle, grandi come un pugno, e le misero ad asciugare. Dopo tante settimane erano dure come sassi. Le caricarono sui muli, due balle per ogni mulo, e la carovana partì verso le montagne. Dall'altra parte c'era il mare di Genova.",
-    "Una palla però rimase in paese, e il tintore la sciolse in un pentolone. Ci tuffò un pezzo di tela bianca e lo tirò fuori. Era giallo.",
-    "«Non ha funzionato!», disse Nina.",
-    "«Aspetta.»",
-    "La tela gocciolava, e intanto cambiava. Da gialla diventò verde. Da verde diventò azzurra. E poi blu, un blu bellissimo, senza che nessuno la toccasse. Nina si dimenticò perfino di tapparsi il naso."
+    "Si cominciava dalle **foglie**. Verdi, lunghe, normalissime. Si raccoglievano nei campi e si portavano alla macina, una grande ruota di pietra che le schiacciava finché diventavano una pappa.",
+    "Poi cominciava la puzza. Alla pappa si aggiungevano calce, cenere e **pipì vecchia**. Senza, il blu non veniva.",
+    "Quando la pasta era pronta se ne facevano delle **palle**, grandi come un pugno, e si mettevano ad asciugare. Dopo tante settimane erano dure come sassi. Si caricavano sui muli, due balle per ogni mulo, e la carovana partiva verso le montagne e il mare di Genova.",
+    "Il blu arrivava solo alla fine, dal tintore. Scioglieva le palle in un pentolone, ci tuffava la stoffa bianca e la tirava fuori. Era **gialla**. Ma bastava aspettare: all'aria diventava verde, poi azzurra, poi blu, senza che nessuno la toccasse."
    ],
-   "nota": "Racconto di DAOP. Nina l'abbiamo inventata noi. La macina, i muli, il mercato, le palle e la pipì invece sono veri.",
    "foto": {
     "img": "oro-blu-macina",
     "w": 1500,
@@ -116,7 +109,7 @@
    "id": "esperimento",
    "titolo": "L'esperimento: il blu che non c'era",
    "paragrafi": [
-    "Il gualdo è parente dei cavoli. E un cavolo che cambia colore si trova dal fruttivendolo: il **cavolo cappuccio viola**. Il trucco è diverso da quello del tintore, ma la faccia dei bambini è la stessa di Nina."
+    "Il gualdo è parente dei cavoli. E un cavolo che cambia colore si trova dal fruttivendolo: il **cavolo cappuccio viola**. Il trucco è diverso da quello del tintore, ma l'effetto è lo stesso."
    ],
    "voci": [
     [

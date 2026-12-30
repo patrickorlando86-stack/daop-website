@@ -5025,10 +5025,15 @@ del comune. La linkano da sole la pagina del comune e le schede dei suoi eventi
 - **Una pagina per paese (30/12/2026)**: Patrick, «se clicco su una leggenda vorrei una pagina
   dedicata, non una globale, anche per la SEO». Sette nuove: Basaluzzo, Garbagna, Alessandria, Valenza, Novi,
   Ovada, Fresonara. La raccolta della provincia resta l'indice: due righe e il link, e «Paese per
-  paese» in `/eventi/storie-e-leggende.html` va dritto alla pagina lunga (`lunghe`). Regola: 500-900
-  parole **scritte da zero**, mai la storia breve allungata, e qualcosa che le altre non hanno (un
+  paese» in `/eventi/storie-e-leggende.html` va dritto alla pagina lunga (`lunghe`). Regola:
+  **scritte da zero**, mai la storia breve allungata, e qualcosa che le altre non hanno (un
   gioco, un esperimento, una domanda dei bambini). Se non ci arriva, resta nella raccolta. Prima di
   farne altre, guardare i numeri di queste.
+- **⛔ Niente storie inventate (30/12/2026)**: Patrick, «ho visto che hai inventato storie, io non l'avrei
+  fatto». Pietro, Caterina, la Tilde, Nina e il granchio dormiglione li aveva inventati Claude, e sono
+  stati tolti il giorno stesso. In pagina ci vanno la leggenda **come la racconta la fonte** e i fatti:
+  mai un personaggio, un dialogo o un dettaglio di scena nostro, nemmeno dichiarandolo in nota. Se quel
+  che c'e' e' poco, la pagina viene corta. Giochi ed esperimenti da fare in casa vanno bene.
 - **Il cavallino di Basaluzzo non ha data in pagina, apposta**: 1749 (libro di Ginetto e un blog)
   contro circa 1520 (studi per la mostra al Museo Diocesano di Tortona, 2025). Finche' non lo dice la
   parrocchia si scrive «antichissimo».
