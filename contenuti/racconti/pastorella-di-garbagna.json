@@ -3,14 +3,14 @@
  "prov": "AL",
  "creata": "2026-12-30",
  "titolo_seo": "La pastorella di Garbagna, una leggenda per bambini | DAOP",
- "meta": "Una pastorella che non aveva mai parlato e un paese che litigava sempre: la leggenda della Madonna del Lago di Garbagna, da leggere e poi andare a vedere.",
+ "meta": "Una pastorella muta dalla nascita e un paese senza pace: la leggenda della Madonna del Lago di Garbagna, da leggere ai bambini e poi andare a vedere.",
  "h1": "La pastorella che ritrovò la voce",
  "sotto": "La leggenda della Madonna del Lago di Garbagna, da leggere ai bambini",
  "crumb": "La pastorella di Garbagna",
- "porta_titolo": "Lo sapevate che a Garbagna la pace la portò una bambina che non parlava?",
+ "porta_titolo": "Lo sapevate che a Garbagna la pace la portò una pastorella muta?",
  "porta_link": "La leggenda della pastorella da leggere ai bambini",
  "carta": "La pastorella che ritrovò la voce",
- "carta_riga": "Non aveva mai detto una parola. La prima fece smettere tutti di litigare",
+ "carta_riga": "Era muta dalla nascita, e portò lei il messaggio della pace",
  "bottoni": [
   [
    "storia",
@@ -42,26 +42,19 @@
  "sezioni": [
   {
    "id": "storia",
-   "titolo": "La prima parola",
+   "titolo": "La leggenda",
    "paragrafi": [
-    "A Garbagna viveva una pastorella che non aveva mai detto una parola. Nemmeno una, nemmeno «mamma». Era nata così. Con le capre però si capiva benissimo: un fischio voleva dire «vieni», due fischi «no, lì no», e tre fischi «ho detto di no».",
-    "In paese invece parlavano tutti, e tutti insieme. Metà Garbagna ce l'aveva con l'altra metà. Litigavano per un confine, per una gallina, per chi doveva passare prima sul ponte. Qualcuno, quando finivano le parole, tirava fuori i bastoni.",
-    "La pastorella saliva nel bosco anche per quello. Lassù c'era silenzio.",
-    "Un giorno le capre smisero di brucare tutte nello stesso momento. Fra gli alberi si era accesa una luce, e in mezzo alla luce c'era una signora. «Torna in paese», le disse. «Di' a tutti che, se qui costruiranno una chiesa, torneranno in pace.»",
-    "La pastorella si toccò la gola e scosse la testa. Io? Io non parlo.",
-    "La signora sorrise, come fa chi lo sa già.",
-    "Allora la bambina corse. Giù per il sentiero, giù per i prati, con le capre dietro che non capivano più niente. Arrivò in piazza senza fiato. Due uomini si tenevano per la giacca, una donna gridava dalla finestra, un cane abbaiava a tutti e due.",
-    "La pastorella si mise in mezzo. Prese aria per fischiare. E invece del fischio venne fuori una parola.",
-    "«**Basta!**»",
-    "Si fermarono tutti. Anche il cane. «Chi ha parlato?», chiese la donna alla finestra. «Io», disse la pastorella. E siccome a quel punto la stavano ascoltando, raccontò tutto dall'inizio.",
-    "La mattina dopo salirono nel bosco con le pietre. Uno ne portava una grossa, e il suo nemico ne prese una più grossa ancora. «La mia pesa di più.» «No, la mia.» Litigavano di nuovo, ma intanto la chiesa cresceva."
-   ],
-   "nota": "La leggenda è questa: la pastorella muta, la Madonna, il messaggio, la pace. I fischi alle capre, il «Basta!» e la gara delle pietre li abbiamo aggiunti noi di DAOP."
+    "Si racconta che a Garbagna vivesse una pastorella **muta dalla nascita**. Non aveva mai detto una parola in vita sua.",
+    "Erano tempi brutti. Guelfi e Ghibellini si facevano la guerra, e la pace non arrivava mai, nemmeno qui.",
+    "Un giorno, nel 1341, alla pastorella apparve la **Madonna**. Le disse che, se in quel posto avessero costruito una chiesa, per tutta la gente del paese sarebbe tornata la pace.",
+    "Era un messaggio importante, e l'aveva ricevuto l'unica che non poteva ripeterlo. Ma in quel momento la pastorella **trovò la voce**. Corse in paese e raccontò tutto.",
+    "Le credettero. Costruirono una cappella, proprio lì nel bosco, e la pace tornò."
+   ]
   },
   {
    "titolo": "È vero?",
    "paragrafi": [
-    "È una leggenda, e chi la racconta la fa cominciare nel **1341**. Il santuario c'è davvero, e da allora la gente ci sale a piedi nei venerdì di maggio. Un vecchio **statuto** di Garbagna diceva perfino che in quei venerdì non si lavorava.",
+    "È una leggenda, e come tale si racconta. Il **santuario** però c'è davvero, e nei venerdì di maggio la gente ci sale a piedi da secoli. Un vecchio **statuto** di Garbagna diceva perfino che in quei venerdì non si lavorava.",
     "La festa più grande è il terzo venerdì di maggio, con la processione. Per l'occasione si fa una torta tutta sua, con riso, latte e sfoglia tirata in casa.",
     "E il lago? Il posto si chiama **Lago di Feiga**, e la Madonna ha preso il nome da lì."
    ],
@@ -95,7 +88,7 @@
     ],
     [
      "I fischi",
-     "decideteli prima, come con le capre: uno per «vieni», due per «no», tre per «ho detto di no»."
+     "decideteli prima: uno per «vieni», due per «no», tre per «aspettatemi»."
     ],
     [
      "Il messaggio",
@@ -124,7 +117,7 @@
     ],
     [
      "La pietra dell'olmo",
-     "giù in paese, vicino alla chiesa di San Giovanni Battista. È scura e grossa. Lì sotto, all'ombra di un olmo, il paese prendeva le decisioni. Litigando, immaginiamo."
+     "giù in paese, vicino alla chiesa di San Giovanni Battista. È scura e grossa. Lì sotto, all'ombra di un olmo, il paese prendeva le decisioni."
     ],
     [
      "La torre quadrata",
