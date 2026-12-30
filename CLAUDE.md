@@ -5461,6 +5461,20 @@ sempre. L'invariante giusta è più stretta e non può divergere: **nessuna sche
 compare sopra e sotto insieme**, cioè i due elenchi restano complementari. È la
 quinta volta che una prova pretende un'uniformità che il sito non ha mai avuto.
 
+#### Dalle schede di Cuneo «Cosa c'è oggi» va alla pagina di Cuneo — 30/12/2026
+
+Una prova, solo su Cuneo (`OGGI_PROV_SCHEDE`). Ricerche con oggi/domani/stasera
+a dicembre, query × pagina dall'API: ad Alessandria risponde `eventi.html`
+(posizione 2,1), a Cuneo se le dividono `/eventi-provincia-cuneo` («per
+bambini», 2.640 impressioni, 18 clic) e `/eventi/oggi-provincia-cuneo` (2.004,
+43 clic), in posizione 8-9. La prima riceveva 1.066 link interni, la seconda 7.
+
+- **Non estenderla ad Alessandria**: lì farebbe concorrenza a `eventi.html`.
+- **I link sono un'ipotesi**: `/eventi/weekend-provincia-cuneo` ne ha 7 anche
+  lei e sta in posizione 4,7. Per questo si cambia una cosa sola.
+- **Si legge a inizio febbraio**: chi esce fra le due, e in che posizione. La
+  pagina «oggi» saliva già da sola (14 a ottobre, 9,6 a novembre, 8,4 a dicembre).
+
 Resta aperto un punto solo della vecchia lista: **`Event` in JSON-LD sulle
 pagine aggregate.** `oggi.html`, `weekend.html`, le tre provinciali e ora le sei
 d'incrocio hanno tutte `CollectionPage` + `ItemList` che *rimanda* alle schede,

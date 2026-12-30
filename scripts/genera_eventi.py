@@ -6038,6 +6038,16 @@ def link_mercatini(rec, events, oggi):
             f'in provincia di {esc(nome)}</a>')
 
 
+# Le province in cui «Cosa c'e' oggi», in coda alle schede, porta alla pagina
+# «oggi» della provincia e non a quella generale. E' una PROVA, dal 30/12/2026:
+# SOLO CUNEO, e non per dimenticanza. A dicembre su «cosa fare oggi in provincia
+# di cuneo» Google mostrava /eventi-provincia-cuneo («per bambini», 1.066 link
+# interni) invece di /eventi/oggi-provincia-cuneo (7 link), tutte e due in
+# posizione 8-9. Ad Alessandria quelle ricerche le vince /eventi.html in
+# posizione 2,1: spingere li' la pagina «oggi» le farebbe concorrenza.
+OGGI_PROV_SCHEDE = ('CN',)
+
+
 def blocco_vicini(rec, events, oggi, limite=6, hub=None, salta=(),
                   senza_corsi=False, senza_libro=False):
     """Altri eventi vicini: stessa citta' prima, poi stessa provincia.
@@ -6139,7 +6149,11 @@ def blocco_vicini(rec, events, oggi, limite=6, hub=None, salta=(),
                     f'Le sagre in provincia di {esc(nome_prov)}</a>')
         coda.append(f'<a href="{href_eventi_prov(prov)}">Eventi per bambini in '
                     f'provincia di {esc(nome_prov)}</a>')
-    coda.append('<a href="/eventi/oggi.html">Cosa c\'è oggi</a>')
+    if prov in OGGI_PROV_SCHEDE:
+        coda.append(f'<a href="{href_incrocio(prov, "oggi")}">Cosa c\'è oggi in '
+                    f'provincia di {esc(PROVINCE_NOMI[prov])}</a>')
+    else:
+        coda.append('<a href="/eventi/oggi.html">Cosa c\'è oggi</a>')
     coda.append('<a href="/eventi/weekend.html">Questo weekend</a>')
     coda.append('<a href="/eventi.html">Tutta l\'agenda DAOP</a>')
     # data-cta: il blocco si misura (vista e clic), vedi daop-track.js.
