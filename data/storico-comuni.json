@@ -3064,6 +3064,23 @@
   "nome": "Alluvioni Cambiò",
   "prov": "AL"
  },
+ "alluvionipiovera": {
+  "eventi": {
+   "arriva-la-befana-per-tutti-i-bambini-a-n-s-p-i-pio-alluvioni-piovera": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Oratorio Parrocchiale Don Marco Sambuelli",
+    "manifest": "",
+    "nome": "Arriva la Befana per tutti i bambini - A.N.S.P.I. Piovera",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-06"
+   }
+  },
+  "nome": "Alluvioni Piovera",
+  "prov": "AL"
+ },
  "altavillamonferrato": {
   "eventi": {
    "cioccolato-nel-monferrato-comune-di-altavilla-monf-altavilla-monferrato": {
@@ -4251,6 +4268,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-09-20"
+   },
+   "storica-fagiolata-di-san-defendente-asti": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Piazza San Defendente",
+    "manifest": "Storica Fagiolata di San Defendente",
+    "nome": "Storica Fagiolata di San Defendente",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-02"
    },
    "storytelling-christmas-una-storia-di-natale-in-ing-asti": {
     "anni": [
@@ -8314,7 +8342,7 @@
     "nome": "Una Befana Tecnologica - Marick Animazione",
     "organizza": "",
     "pagina": true,
-    "ultima": "2027-01-05"
+    "ultima": "2027-01-06"
    }
   },
   "nome": "Carentino",
@@ -25804,7 +25832,7 @@
     "anni": [
      2027
     ],
-    "luogo": "Predosa",
+    "luogo": "Palatenda",
     "manifest": "Il Natale a Predosa 2026",
     "nome": "La Festa della Befana - VidAlegra APS",
     "organizza": "",
