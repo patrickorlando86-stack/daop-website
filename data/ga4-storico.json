@@ -179,6 +179,28 @@
    "ev_scarica_guida": 1,
    "ginetto_pre": 0,
    "ginetto_post": 196
+  },
+  {
+   "fine": "2026-12-28",
+   "inizio": "2026-12-01",
+   "utenti": 9420,
+   "sessioni": 10589,
+   "viste": 17614,
+   "pagine_sessione": 1.66,
+   "copertura": 44.3,
+   "ev_click_come_arrivare": 225,
+   "ev_click_telefono": 26,
+   "ev_click_email": 11,
+   "ev_click_locandina": 68,
+   "ev_click_sito_organizzatore": 14,
+   "ev_click_social": 189,
+   "ev_aggiungi_calendario": 82,
+   "ev_apri_ginetto": 217,
+   "ev_apri_corso": 61,
+   "ev_vicino_a_me": 76,
+   "ev_scroll_depth": 18990,
+   "ginetto_pre": 0,
+   "ginetto_post": 217
   }
  ]
 }
