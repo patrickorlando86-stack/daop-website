@@ -18,6 +18,17 @@
  },
  "acceglio": {
   "eventi": {
+   "festival-del-putage-edizione-acceglio": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Casa Regina delle Alpi",
+    "manifest": "Festival del Putagè - 3° Edizione",
+    "nome": "Festival del Putagè - 3° Edizione",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-01"
+   },
    "osservazione-delle-stelle-con-facile-passeggiata-u-acceglio": {
     "anni": [
      2027
@@ -575,6 +586,17 @@
     "organizza": "",
     "pagina": false,
     "ultima": "2026-08-07"
+   },
+   "tombola-della-befana-comunita-pastorale-san-guido-acqui-terme": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Chiesa di San Francesco",
+    "manifest": "",
+    "nome": "Tombola della Befana - Comunità Pastorale San Guido",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-06"
    },
    "trenino-di-natale-acqui-terme": {
     "anni": [
@@ -8010,6 +8032,23 @@
   "nome": "Canelli",
   "prov": "AT"
  },
+ "canove": {
+  "eventi": {
+   "china-della-befana-pro-loco-canove": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Salone Polifunzionale",
+    "manifest": "",
+    "nome": "China della Befana - Pro Loco Canove",
+    "organizza": "Pro Loco Canove",
+    "pagina": true,
+    "ultima": "2027-01-05"
+   }
+  },
+  "nome": "Canove",
+  "prov": "CN"
+ },
  "cantalupa": {
   "eventi": {
    "tombolata-della-befana-pro-loco-e-comune-di-cantal-cantalupa": {
@@ -12143,6 +12182,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-05"
+   },
+   "ti-vedo-cosi-un-ritratto-mille-qualita-ceva": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Spazio Giovani di Ceva Open Space",
+    "manifest": "",
+    "nome": "Ti vedo così! Un ritratto, mille qualità",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-15"
    },
    "vieni-anche-tu-pomeriggi-creativi-nel-monregalese-ceva": {
     "anni": [
@@ -16348,6 +16398,17 @@
  },
  "frabosasoprana": {
   "eventi": {
+   "caccia-alla-befana-pro-loco-frabosa-soprana": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Ufficio Turistico - Piazza Municipio",
+    "manifest": "",
+    "nome": "Caccia alla Befana - Pro Loco Frabosa Soprana",
+    "organizza": "Pro Loco Frabosa Soprana",
+    "pagina": true,
+    "ultima": "2027-01-05"
+   },
    "fraborienteering-adventure-moms-di-frabosa-soprana": {
     "anni": [
      2026
@@ -19947,6 +20008,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-10-31"
+   },
+   "un-mondo-di-magia-mondovicino-shopping-center": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Mondovicino Shopping Center - Piazza Roccia",
+    "manifest": "",
+    "nome": "Un Mondo di Magia - Mondovicino Shopping Center",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-05"
    },
    "vertigo-gala-di-capodanno-note-de-voyage-mondovi": {
     "anni": [
@@ -29077,6 +29149,17 @@
     "pagina": true,
     "ultima": "2026-10-31"
    },
+   "la-magia-dell-epifania-pro-loco-san-giacomo-san-giacomo-di-roburent": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Piazza Magnano",
+    "manifest": "",
+    "nome": "La Magia dell'Epifania - Pro Loco San Giacomo",
+    "organizza": "Pro Loco San Giacomo",
+    "pagina": true,
+    "ultima": "2027-01-06"
+   },
    "laboratorio-di-candele-in-cera-di-riso-pro-loco-sa-san-giacomo-di-roburent": {
     "anni": [
      2026
@@ -31944,6 +32027,17 @@
     "pagina": true,
     "ultima": "2026-10-19"
    },
+   "il-miele-della-musica-nutrimento-sensoriale-tortona": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Tortona, sede da confermare",
+    "manifest": "Incontri - Fondazione Nala",
+    "nome": "Il miele della Musica - Nutrimento sensoriale",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-02-09"
+   },
    "il-natale-delle-meraviglie-tortona": {
     "anni": [
      2026
@@ -32044,6 +32138,28 @@
     "pagina": true,
     "ultima": "2026-10-27"
    },
+   "la-pediatra-risponde-tortona": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Tortona, sede da confermare",
+    "manifest": "Incontri - Fondazione Nala",
+    "nome": "La Pediatra risponde",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-02-13"
+   },
+   "laboratorio-ludico-e-creativo-tortona": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Tortona, sede da confermare",
+    "manifest": "Incontri - Fondazione Nala",
+    "nome": "Laboratorio ludico e creativo",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-02-23"
+   },
    "laboratorio-natalizio-per-famiglie-mudi-tortona": {
     "anni": [
      2026
@@ -32142,6 +32258,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-09-11"
+   },
+   "parole-per-osservare-e-raccontare-i-bambini-e-le-b-tortona": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Sala convegni Fondazione CR Tortona",
+    "manifest": "Incontri - Fondazione Nala",
+    "nome": "Parole per osservare e raccontare i bambini e le bambine - Progetto Bonsai",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-09"
    },
    "percorrere-riparte-a-settembre-tortona": {
     "anni": [
