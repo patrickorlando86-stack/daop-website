@@ -12976,7 +12976,19 @@ def _avviso_da(st, da):
     perche' la finestra si sposta di un mese da un anno all'altro."""
     if st.chiave == 'carnevale':
         return min(da, datetime.date(da.year, 1, 7))
+    if st.chiave == 'befana':
+        # Dal 1° gennaio (31/12/2026, Patrick): vedi _avviso_a.
+        return datetime.date(da.year, 1, 1)
     return da - datetime.timedelta(days=st.avviso)
+
+
+def _avviso_a(st, a):
+    """L'ultimo giorno del riquadro. Quello di Capodanno si ferma al 31 dicembre: il 1°
+    gennaio gli eventi suoi sono tre o quattro, sotto la soglia, e la home restava un
+    giorno senza riquadro. La PAGINA di Capodanno tiene la sua finestra intera."""
+    if st.chiave == 'capodanno':
+        return datetime.date(a.year - 1, 12, 31)
+    return a
 
 
 def _controlla_stagioni():
@@ -12991,7 +13003,7 @@ def _controlla_stagioni():
             da, _clou, a = st.finestra(anno)
             # L'avviso e' la finestra che conta: e' quella per cui blocco_stagione
             # deve poter scegliere senza ambiguita'.
-            viste.append((_avviso_da(st, da), a, st.nome))
+            viste.append((_avviso_da(st, da), _avviso_a(st, a), st.nome))
         viste.sort()
         for (_d1, a1, n1), (d2, _a2, n2) in zip(viste, viste[1:]):
             if d2 <= a1:
@@ -13014,11 +13026,11 @@ def _porta_poi(href, icona, titolo, riga, classe=''):
 def _porta_befana(events, oggi):
     """La Befana sotto Capodanno (31/12/2026, Patrick: «secondo me manca»): il riquadro
     grande mostra una festa sola, e dal 27 dicembre sotto si saltava dritti al
-    Carnevale. Dal 2 gennaio la Befana ha il riquadro suo e la porta sparisce. Il
+    Carnevale. Dal 1° gennaio la Befana ha il riquadro suo e la porta sparisce. Il
     numero e la soglia sono quelli di quel riquadro."""
     st = next(x for x in STAGIONI if x.chiave == 'befana')
     da = prossima_finestra(st.finestra, oggi)[0]
-    if not datetime.date(da.year - 1, 12, 27) <= oggi < da:
+    if not datetime.date(da.year - 1, 12, 27) <= oggi < _avviso_da(st, da):
         return ''
     n = len(feste_vere(_stagione_dati(st, events, oggi)[3], 'befana'))
     if n < MIN_LANDING:
@@ -13059,7 +13071,7 @@ def _blocco_stagione(events, oggi):
     vale la pena entrare, esattamente come i numeri accanto ai comuni."""
     for st in STAGIONI:
         da, centro, a = prossima_finestra(st.finestra, oggi)
-        if not (_avviso_da(st, da) <= oggi <= a):
+        if not (_avviso_da(st, da) <= oggi <= _avviso_a(st, a)):
             continue
         href, nome, quale = st.href, st.nome, st.quale
         if st.chiave == 'natale':
