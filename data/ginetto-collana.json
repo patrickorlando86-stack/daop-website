@@ -412,8 +412,102 @@
    ]
   },
   {
-   "id": "prossimo-paese",
+   "id": "serravalle-scrivia",
    "numero": 9,
+   "visibile": true,
+   "stato": "pubblicato",
+   "titolo": "Ginetto alla scoperta di Serravalle Scrivia",
+   "paese": "Serravalle Scrivia",
+   "saluto": "Si parte dal ponte del Lastrico: da qui si vede tutto il centro storico, stretto tra la collina e la Scrivia. Poi a Libarna prova a parlare dal teatro romano, senza microfono! E se qualcuno ti chiede «Chieketè?», non rispondere come me.",
+   "provincia": "Alessandria",
+   "descrizione": "La maestra Carla ha invitato Ginetto e Briciola a scuola, a sorpresa. Lorenzo, Emma e Viola li portano a vedere i loro posti preferiti di Serravalle, dal ponte alla città romana, dalla biblioteca alla Contrada. Ma tutti continuano a fare a Ginetto la stessa domanda in dialetto: «Chieketè?». E lui non la capisce mai. In ogni tappa si nasconde Briciola, la topolina.",
+   "copertina": "assets/ginetto/copertine/vol-9-serravalle-scrivia.webp",
+   "fascia": "assets/ginetto/fasce/serravalle-scrivia",
+   "fascia_pos": "100% center",
+   "copertina_alt": "Copertina del volume 9 di Ginetto l'Esploratore, dedicato a Serravalle Scrivia",
+   "amazon": "",
+   "materiali": [],
+   "tappe": [
+    {
+     "nome": "Il ponte del Lastrico",
+     "testo": "Dal ponte si vede il centro storico, stretto tra la collina e il torrente Scrivia. Il nome del paese viene da Serra Vallis: chiudeva la valle come una porta, e mercanti e viaggiatori si fermavano alla dogana a pagare. Lo ricorda ancora il nome di Vico Pedaggio."
+    },
+    {
+     "nome": "Libarna",
+     "codice": "2144",
+     "testo": "Poco fuori dal paese c'è una città romana, sulla Via Postumia che andava da Genova ad Aquileia. Aveva le case, le terme, il foro, l'anfiteatro dei gladiatori e un teatro alto circa 15 metri. Fu ritrovata nell'Ottocento, durante i lavori per una strada e per la ferrovia, e oggi se ne vede una fetta su dieci."
+    },
+    {
+     "nome": "Villa Caffarena, la casa dei libri",
+     "codice": "23",
+     "testo": "È una villa dell'Ottocento in mezzo a un parco, e da più di vent'anni ospita la biblioteca. Porta il nome di Roberto Allegri, un avvocato che parlava sei lingue straniere e per anni lavorò a un vocabolario del dialetto di Serravalle. Lì dentro la palla di neve si chiama «malukò»."
+    },
+    {
+     "nome": "L'outlet e la Camionale",
+     "codice": "3132",
+     "testo": "Sembra un piccolo paese, con stradine e piazze: aprì nel 2000, il primo in Italia. Lì vicino passa la Camionale, la strada pensata per i camion e aperta nel 1935 da Genova a Serravalle. Servirono tre anni e 11 gallerie, e oggi è un pezzo di autostrada."
+    },
+    {
+     "nome": "La farinata",
+     "testo": "Farina di ceci, acqua, olio e sale, cotta nel forno a legna: in dialetto è la «fainò». Dopo la guerra a Serravalle arrivava pedalando, con un venditore che girava per le strade su un triciclo. Per finire c'è un dolce alle nocciole, il Bacio di Libarna."
+    },
+    {
+     "nome": "La Contrada",
+     "testo": "Case alte, strette e colorate, come in Liguria. Lassù c'era un grande castello, che i francesi fecero demolire nel 1805. Poco più avanti si cercano due chiesette, gli oratori dei Bianchi e dei Rossi, con le colonne che si dice vengano da Libarna. La Contrada fa festa a settembre, il patrono San Martino a novembre."
+    },
+    {
+     "nome": "Il mare preistorico",
+     "testo": "Circa 13 milioni di anni fa qui c'era un mare poco profondo. La sua sabbia è diventata roccia, l'arenaria: si vede sulla collina, ai Sabbioni, e i Romani la usarono per costruire Libarna. Gli scienziati di tutto il mondo chiamano «Serravalliano» quel pezzo di storia della Terra."
+    }
+   ]
+  },
+  {
+   "id": "gavi",
+   "numero": 10,
+   "visibile": true,
+   "stato": "pubblicato",
+   "titolo": "Ginetto alla scoperta di Gavi",
+   "paese": "Gavi",
+   "saluto": "Ci vediamo sotto il Portino, la torre di pietra da cui una volta si entrava in paese! Poi cerca lo spigolo nel rosone di San Giacomo e sali fino al Forte. E se senti fare «pio», chiamami.",
+   "provincia": "Alessandria",
+   "descrizione": "Elira e Pietro hanno trovato un pulcino tutto solo e scrivono a Ginetto: bisogna ritrovare la sua mamma prima di sera. Per Elira è d'oro, come nella leggenda del cappello del diavolo; per Pietro è giallo e basta. Lo cercano insieme tra il Portino, i tre oratori, la bottega dei ravioli e le vigne, fino al Forte, nel giorno della festa di San Giacomo. E in ogni tappa si nasconde Briciola, la topolina.",
+   "copertina": "assets/ginetto/copertine/vol-10-gavi.webp",
+   "fascia": "assets/ginetto/fasce/gavi",
+   "fascia_pos": "93% center",
+   "copertina_alt": "Copertina del volume 10 di Ginetto l'Esploratore, dedicato a Gavi",
+   "amazon": "",
+   "materiali": [],
+   "tappe": [
+    {
+     "nome": "Il Portino",
+     "testo": "Una torre di pietra di circa 800 anni, da cui una volta si entrava in paese. Alzando gli occhi si vede il buco da cui i soldati difendevano la porta. Gavi di porte ne aveva quattro: più di cento anni fa tre furono abbattute per allargare le strade, il Portino diventò un magazzino e si salvò."
+    },
+    {
+     "nome": "San Giacomo e il cappello del diavolo",
+     "testo": "Il rosone, la finestra rotonda della chiesa, ha uno spigolo: si racconta che il diavolo entri solo nei cerchi perfetti. Sempre lui, scappando, batté la testa su una roccia e lasciò il segno del cappello, e lì sotto restò una gallina d'oro con sette pulcini. La roccia fu tolta nel 1966, oggi c'è una lastra in dialetto."
+    },
+    {
+     "nome": "I tre oratori",
+     "testo": "Tre piccole chiese: quella dei Bianchi, dei Rossi e dei Turchini, chiamate così per il colore delle cappe. Sono confraternite, gruppi di persone che da secoli aiutano chi ha bisogno. In processione un grande crocifisso lo porta una persona sola, a passo di musica e senza usare le mani."
+    },
+    {
+     "nome": "I ravioli e gli amaretti",
+     "testo": "Si racconta che i ravioli siano nati qui, nella locanda della famiglia Raviolo. Dentro ci vanno carne, formaggio e borragine, e si mangiano con il sugo, con il vino oppure senza niente sopra. Gli amaretti invece sono storti apposta: prima del forno ricevono un pizzicotto con tre dita."
+    },
+    {
+     "nome": "I vigneti",
+     "testo": "Fuori dal paese comincia un mare di foglie. A settembre c'è la vendemmia, e il vino si chiama Gavi come il paese: viaggia in 100 Paesi del mondo. Milioni di anni fa, al posto delle colline, c'era il mare."
+    },
+    {
+     "nome": "Il Forte",
+     "codice": "3033",
+     "testo": "Più di mille anni fa quassù c'era un castello, poi i Genovesi ne fecero una fortezza. Nel 1625 resistette 17 giorni a Francesi e Piemontesi, e nel 1859 diventò una prigione. Dall'alto si vede tutto, dal torrente Lemme alle vigne."
+    }
+   ]
+  },
+  {
+   "id": "prossimo-paese",
+   "numero": 11,
    "visibile": false,
    "stato": "in-arrivo",
    "titolo": "Il prossimo paese",
