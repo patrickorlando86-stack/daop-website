@@ -800,6 +800,21 @@ ul.nav-links .nav-sub a { display: block; padding: 9px 12px; font-size: .92rem; 
 /* L'ultima sta a destra: aperta verso sinistra non esce dallo schermo. */
 ul.nav-links .nav-g:last-of-type .nav-sub { left: auto; right: 0; }
 @media (prefers-reduced-motion: reduce) { ul.nav-links .nav-sub, .nav-chev { transition: none; } }
+/* Il cassetto del telefono (31/12/2026): menu_telefono() in genera_eventi.py. Due
+   classi per regola, cosi' vincono su ".mobile-menu a" del <style> delle pagine. */
+.mobile-menu.open { max-height: calc(100vh - 68px); max-height: calc(100dvh - 68px); overflow-y: auto; overscroll-behavior: contain; padding: 14px 16px 16px; box-shadow: 0 18px 36px rgba(30,51,66,.16); }
+.mobile-menu .mm-top, .mobile-menu .mm-prov { display: flex; gap: 8px; }
+.mobile-menu .mm-top a, .mobile-menu .mm-prov a, .mobile-menu a.mm-app { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 8px; border: 1.5px solid rgba(45,74,92,.18); border-radius: 12px; background: #fff; color: var(--navy); font-size: .95rem; font-weight: 600; white-space: nowrap; }
+.mobile-menu .mm-top a { flex: 1 1 0; min-height: 52px; border-color: var(--navy); background: var(--navy); color: #fff; }
+.mobile-menu .mm-top a:nth-child(3) { border-color: var(--orange-ink, #a05714); background: var(--orange-ink, #a05714); }
+.mobile-menu a.mm-app { margin-bottom: 10px; }
+.mobile-menu .mm-sep, .mobile-menu .mm-g .mm-sep { display: block; margin: 0; padding: 14px 0 6px; border: 0; }
+.mobile-menu .mm-due { display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; }
+.mobile-menu .mm-largo { grid-column: 1 / -1; }
+.mobile-menu .mm-g ul { margin: 0; padding: 0; list-style: none; }
+.mobile-menu .mm-largo ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; }
+.mobile-menu .mm-g a { display: flex; align-items: center; min-height: 40px; padding: 0; font-size: .97rem; }
+.mobile-menu .mm-g a.active { color: var(--navy); font-weight: 700; }
 /* Un'ancora non finisce sotto il menu fisso. */
 .ev-wrap [id] { scroll-margin-top: 90px; }
 /* La storia in apertura di storie-e-leggende.html: blocco_apertura(). */
