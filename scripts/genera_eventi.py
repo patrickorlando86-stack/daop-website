@@ -5565,7 +5565,7 @@ def voce_servizi(mobile=False):
     servizi ha almeno una societa' confermata (data/conteggi.json, chiave
     `servizi`): zero = nessuna voce, come per i centri fuori stagione.
 
-    NON HA UN MARKER SUO: viaggia dentro quello dei corsi (NAV-CORSI, MM-CORSI),
+    NON HA UN MARKER SUO: viaggia dentro quello dei corsi (MM-CORSI; su computer c'e' menu_tendine()),
     subito dopo «Corsi». Un marker nuovo andrebbe scritto a mano nelle dodici
     pagine che nessun generatore scrive (vedi aggiorna_nav), e finche' una non
     ce l'ha quella pagina resta senza la voce: cosi' ci arriva dappertutto al
@@ -5580,6 +5580,83 @@ def voce_servizi(mobile=False):
     if mobile:
         return '<a href="/servizi/" onclick="closeMobile()">Servizi</a>'
     return '<li><a href="/servizi/">Servizi</a></li>'
+
+
+def menu_tendine(assoluto=False, pagina=''):
+    """Il menu su computer: sei voci, quattro con la tendina (31/12/2026, chiesto
+    da Patrick: le voci erano dieci e un'undicesima non ci stava).
+
+    Sta in un posto solo e aggiorna_nav() lo scrive fra i marker NAV-MENU, che
+    contengono tutta la lista: _guscio() la copia poi nelle pagine generate.
+
+    - Una voce che ha una pagina resta un LINK, e la tendina e' un di piu'.
+      «Corsi e centri» e «DAOP» una pagina non ce l'hanno: sono bottoni.
+    - Al massimo sei righe per tendina. Delle feste ne entra una sola, quella
+      che finisce prima fra quelle in stagione.
+    - Centri, corsi e servizi seguono le regole di voce_centri(), voce_corsi() e
+      voce_servizi(): se non ne resta nessuno il gruppo non si stampa.
+    - Il <script> viaggia qui dentro, cosi' arriva in ogni pagina che ha il menu
+      senza toccare i template degli altri generatori.
+
+    `pagina` e' il nome del file, per accendere la voce giusta. Il cassetto del
+    telefono e' un'altra cosa e resta coi suoi marker (MM-*)."""
+    r = '/' if assoluto else ''
+    feste = sorted((prossima_finestra(st.finestra, datetime.date.today())[2], st.href, st.nome)
+                   for st in STAGIONI if in_stagione(st, datetime.date.today()))
+    eventi = [("/eventi/oggi.html", "Oggi"), ("/eventi/weekend.html", "Questo weekend")]
+    eventi += [(h, n) for _a, h, n in feste[:1]]
+    eventi += [(href_eventi_prov(c), PROVINCE_NOMI.get(c, c)) for c in PROVINCE_PUBBLICATE]
+    luoghi = [(f"/luoghi-provincia-{slugify(PROVINCE_NOMI.get(c, c))}.html",
+               PROVINCE_NOMI.get(c, c)) for c in PROVINCE_PUBBLICATE]
+    v = stagione_centri()
+    corsi = [(r + v['file'], v['voce'])] if v else []
+    if CORSI_IN_INDICE:
+        corsi.append((r + 'corsi.html', "Corsi"))
+    if conteggi_leggi().get('servizi'):
+        corsi.append(("/servizi/", "Servizi"))
+    storie = [("/eventi/storie-e-leggende.html", "Storie e leggende"),
+              (CARNEVALI_HREF, "Carnevali storici"),
+              (r + "libri.html", "Libri di Ginetto"), (r + "rubriche.html", "Rubriche")]
+    casa = '' if pagina == 'index.html' else r + 'index.html'
+    daop = [(casa + "#chi-siamo", "Chi siamo"), ("/family-card.html", "Family Card"),
+            (r + "piattosano.html", "Il Piatto Sano"), (r + "media.html", "Media"),
+            (casa + "#social", "Contatti")]
+
+    def acceso(href):
+        return ' class="active"' if pagina and href.lstrip('/') == pagina else ''
+
+    def gruppo(chiave, nome, voci, href=''):
+        if not voci:
+            return ''
+        righe = ''.join(f'<li><a href="{h}"{acceso(h)}>{esc(t)}</a></li>' for h, t in voci)
+        idm = f'nav-{chiave}'
+        freccia = '<i class="nav-chev" aria-hidden="true"></i>'
+        # Il gruppo si accende anche quando la pagina aperta e' una delle sue righe.
+        qui = ' is-qui' if any(acceso(h) for h, _t in voci) else ''
+        if href:
+            testa = (f'<a href="{href}"{acceso(href)}>{esc(nome)}</a>'
+                     f'<button type="button" aria-expanded="false" aria-controls="{idm}" '
+                     f'aria-label="Apri il menu {esc(nome)}">{freccia}</button>')
+        else:
+            testa = (f'<button type="button" class="nav-b" aria-expanded="false" '
+                     f'aria-controls="{idm}">{esc(nome)}{freccia}</button>')
+        return (f'<li class="nav-g{qui}">{testa}'
+                f'<ul class="nav-sub" id="{idm}">{righe}</ul></li>')
+
+    gin = r + "ginetto.html"
+    voci = [gruppo('eventi', "Eventi", eventi, r + "eventi.html"),
+            gruppo('luoghi', "Luoghi", luoghi, r + "luoghi.html"),
+            gruppo('corsi', "Corsi e centri", corsi),
+            gruppo('storie', "Storie e libri", storie, "/eventi/storie-e-leggende.html"),
+            f'<li><a href="{gin}"{acceso(gin)}>Ginetto AI</a></li>',
+            gruppo('daop', "DAOP", daop)]
+    if pagina == 'ginetto.html':
+        # La landing di Ginetto tiene il suo bottone verso l'app.
+        voci.append('<li><a href="https://ginettoapp.it/?utm_source=daop" target="_blank" '
+                    'rel="noopener" class="nav-cta">Apri Ginetto →</a></li>')
+    return ('\n    <ul class="nav-links">\n      '
+            + '\n      '.join(x for x in voci if x)
+            + '\n    </ul>\n    <script src="/assets/js/daop-menu.js" defer></script>\n    ')
 
 
 def aggiorna_nav():
@@ -5597,11 +5674,9 @@ def aggiorna_nav():
     fuori invece di prendere una voce sbagliata."""
     def blocco(assoluto=False, inline=False):
         return {
-            'NAV-CENTRI': voce_centri(assoluto=assoluto),
             'MM-CENTRI': voce_centri(mobile=True, assoluto=assoluto),
             'HERO-CENTRI': riga_centri_hero(),
             # I servizi stanno DENTRO il marker dei corsi: vedi voce_servizi().
-            'NAV-CORSI': voce_corsi(assoluto=assoluto) + voce_servizi(),
             'MM-CORSI': (voce_corsi(mobile=True, assoluto=assoluto)
                          + voce_servizi(mobile=True)),
             # I profili social: qui 'assoluto' non c'entra - sono URL esterne,
@@ -5637,6 +5712,8 @@ def aggiorna_nav():
         base = os.path.basename(path)
         voci = (assolute if base == '404.html'
                 else inlinate if base == 'index.html' else normali)
+        voci = dict(voci, **{'NAV-MENU': menu_tendine(
+            assoluto=base == '404.html', pagina=base)})
         for nome, val in voci.items():
             s = re.sub(rf'(<!-- {nome}:START -->).*?(<!-- {nome}:END -->)',
                        lambda m: m.group(1) + val + m.group(2), s, flags=re.S)
