@@ -1320,6 +1320,14 @@ html{scroll-behavior:auto}
 /* Chiave "fascia_pos" del volume: dove si inquadra il disegno su schermo
    largo, se i personaggi stanno troppo a destra e al centro si tagliano. */
 @media(min-width:601px){.gn-hero::before{background-position:0 0,var(--fascia-pos,center)}}
+/* La striscia del telefono e' 800x400 alta 196px, cioe' larga 392: sui telefoni
+   piu' larghi restava un filo di fondo scuro ai lati (31/12/2026, visto da
+   Patrick su Gavi). Da li' in su segue la larghezza, e il posto sotto il
+   titolo cresce con lei. */
+@media(min-width:392px) and (max-width:600px){.gn-hero{padding-bottom:50vw}
+.gn-hero::before{background:
+  linear-gradient(180deg,#0e1422 0%,#0e1422 calc(100% - 50vw),rgba(14,20,34,0) calc(100% - 50vw + 66px)),
+  var(--fascia-m, var(--fascia)) 50% 100%/100% auto no-repeat,#0e1422}}
 .gn-wrap h2{margin:34px 0 10px;font-size:1.3rem;line-height:1.32}
 .gn-wrap>p{margin:0 0 12px;line-height:1.7;max-width:66ch}
 .gn-wrap>p a{color:var(--navy,#2d4a5c);text-decoration:underline;text-underline-offset:2px}
