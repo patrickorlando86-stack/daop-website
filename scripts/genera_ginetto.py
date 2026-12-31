@@ -662,11 +662,15 @@ def render_tappe(v, volumi, oggi, ctx=None):
     lg = G.link_luoghi(paese, sigla)
     if lg and lg not in blocco_lg:
         altro.append(lg)
-    altro.append('<a href="/esploratore.html">Tutta la collana di Ginetto</a>')
+    # La collana non e' «altro a Gavi»: sta sotto gli altri paesi, e senza voci
+    # il titolo «Altro» non si stampa (31/12/2026, ok di Patrick).
+    altro_html = (f'<h2>Altro{a_paese}</h2>\n  <div class="com-link">{"".join(altro)}</div>'
+                  if altro else "")
 
     altri = [w for w in volumi if w is not v and ha_pagina(w)]
     altri_html = "".join(f'<a href="/esploratore/{e(w["id"])}.html">{e(w["paese"])}</a>'
                          for w in altri)
+    altri_html += '<a href="/esploratore.html">Tutta la collana di Ginetto</a>'
 
     libro = {
         "@type": "Book", "name": v.get("titolo"), "inLanguage": "it",
@@ -771,9 +775,8 @@ def render_tappe(v, volumi, oggi, ctx=None):
   {blocco_ev}
   {blocco_lg}
   {_libro_html(v)}
-  <h2>Altro{a_paese}</h2>
-  <div class="com-link">{"".join(altro)}</div>
-  {f'<h2>Gli altri paesi di Ginetto</h2><div class="com-link">{altri_html}</div>' if altri_html else ''}
+  {altro_html}
+  <h2>Gli altri paesi di Ginetto</h2><div class="com-link">{altri_html}</div>
   <p class="ev-firma-nota">Pagina aggiornata il {oggi.day} {G.MESI_LUNGHI[oggi.month - 1]} {oggi.year}.</p>
 </article>
 {G.blocco_ginetto(paese)}</main>
