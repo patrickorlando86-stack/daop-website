@@ -777,9 +777,29 @@ a.sto-c:hover, a.sto-c:focus-visible { transform: translateY(-2px); box-shadow: 
 .sto-foto figcaption { margin-top: 7px; font-size: .84rem; line-height: 1.45; color: var(--text-mid); }
 .sto-foto .sto-cr { opacity: .9; }
 .sto-foto a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
-/* Nel menu le voci sono dieci in stagione di centri (29/12/2026, con Storie): sotto i
-   1040px si stringono, sotto i 900 c'e' l'hamburger. */
-@media (min-width: 901px) and (max-width: 1040px) { ul.nav-links { gap: 0; } ul.nav-links a { padding: 6px 7px; white-space: nowrap; } }
+/* Il menu a tendina su computer (31/12/2026): menu_tendine() in genera_eventi.py,
+   tastiera e tocco in daop-menu.js. Sotto i 900px .nav-links non si vede e c'e' il
+   cassetto. I selettori cominciano per "ul" apposta: devono vincere sul <style>
+   delle pagine, che nel <head> sta prima o dopo secondo la famiglia. */
+ul.nav-links > li { display: flex; align-items: center; white-space: nowrap; }
+ul.nav-links .nav-g { position: relative; border-radius: 8px; }
+ul.nav-links .nav-g > a { padding-right: 4px; }
+ul.nav-links .nav-g > button { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; padding: 6px 9px 6px 5px; border: 0; border-radius: 8px; background: none; color: var(--text-mid); font: inherit; font-size: .88rem; font-weight: 500; cursor: pointer; }
+ul.nav-links .nav-g > button.nav-b { padding-left: 12px; }
+ul.nav-links .nav-g:hover, ul.nav-links .nav-g.is-open, ul.nav-links .nav-g.is-qui { background: rgba(45,74,92,.07); }
+ul.nav-links .nav-g:hover > a, ul.nav-links .nav-g:hover > button, ul.nav-links .nav-g.is-open > button, ul.nav-links .nav-g.is-qui > button { color: var(--navy); }
+ul.nav-links .nav-g > a:hover { background: none; }
+.nav-chev { width: 7px; height: 7px; margin-top: -3px; border: solid currentColor; border-width: 0 1.8px 1.8px 0; transform: rotate(45deg); transition: transform .18s; }
+.nav-g.is-open .nav-chev, .nav-g:hover .nav-chev { transform: translateY(3px) rotate(225deg); }
+/* visibility e non solo opacity: chiusa, non si raggiunge col Tab. */
+ul.nav-links .nav-sub { position: absolute; top: calc(100% + 8px); left: 0; min-width: 210px; margin: 0; padding: 8px; list-style: none; background: #fff; border: 1px solid rgba(45,74,92,.1); border-radius: 14px; box-shadow: 0 16px 38px rgba(30,51,66,.16); visibility: hidden; opacity: 0; transform: translateY(-4px); transition: opacity .15s, transform .15s, visibility .15s; }
+/* Il ponte fra la voce e la tendina: senza, il mouse la perde nel mezzo. */
+ul.nav-links .nav-sub::before { content: ""; position: absolute; left: 0; right: 0; top: -10px; height: 10px; }
+ul.nav-links .nav-g:hover .nav-sub, ul.nav-links .nav-g.is-open .nav-sub { visibility: visible; opacity: 1; transform: none; }
+ul.nav-links .nav-sub a { display: block; padding: 9px 12px; font-size: .92rem; }
+/* L'ultima sta a destra: aperta verso sinistra non esce dallo schermo. */
+ul.nav-links .nav-g:last-of-type .nav-sub { left: auto; right: 0; }
+@media (prefers-reduced-motion: reduce) { ul.nav-links .nav-sub, .nav-chev { transition: none; } }
 /* Un'ancora non finisce sotto il menu fisso. */
 .ev-wrap [id] { scroll-margin-top: 90px; }
 /* La storia in apertura di storie-e-leggende.html: blocco_apertura(). */

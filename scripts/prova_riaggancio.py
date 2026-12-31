@@ -350,9 +350,9 @@ for q in (D(2026, 12, 29), D(2027, 6, 1)):
     ok(ag.count('class="sto-c"') == 6 and g.STORIE_HREF in ag, f"sei carte nell'agenda il {q}")
 # «Storie» nel menu (29/12/2026, Patrick): nelle pagine a mano, in cima e nel menu del telefono.
 A_MANO = [x for x in sorted(glob.glob(os.path.join(g.ROOT, "*.html")))
-          if "NAV-CORSI:START" in open(x, encoding="utf-8").read()]
+          if "NAV-MENU:START" in open(x, encoding="utf-8").read()]
 SENZA = [os.path.basename(x) for x in A_MANO
-         if f'<li><a href="{g.STORIE_HREF}">Storie</a></li>' not in open(x, encoding="utf-8").read()
+         if f'<li><a href="{g.STORIE_HREF}">Storie e leggende</a></li>' not in open(x, encoding="utf-8").read()
          or f'<a href="{g.STORIE_HREF}" onclick="closeMobile()">' not in open(x, encoding="utf-8").read()]
 ok(len(A_MANO) > 10 and not SENZA, f"«Storie» e' nel menu delle {len(A_MANO)} pagine a mano {SENZA or ''}")
 # Le briciole: le storie sono un ramo di «Storie e leggende», in pagina e in JSON-LD.

@@ -265,7 +265,7 @@ module.exports = async function porte(browser) {
 
   // La nav di eventi.html e' il guscio di ~350 pagine (_guscio la rilegge a
   // ogni run): se le porte sparissero da qui sparirebbero da tutto il sito.
-  const nav = eventi.match(/<ul class="nav-links">[\s\S]*?<\/ul>/);
+  const nav = eventi.match(/<ul class="nav-links">[\s\S]*?\n    <\/ul>/);
   r.ok(!!nav, nav ? 'eventi.html: la nav c\'è' : 'eventi.html: nav non trovata');
   const viva = stagioneViva();
   // Le porte come sono adesso: quella dei centri e' la stagione viva, e non
@@ -296,21 +296,18 @@ module.exports = async function porte(browser) {
     r.ok(nominati.length === (viva ? 1 : 0), viva
       ? `la nav nomina una stagione sola: ${nominati.join(', ') || 'NESSUNA'}`
       : `nessun centro in nessuna stagione, e la nav non ne nomina (${nominati.length})`);
-    // La nav a nove voci era gia' tagliata a destra sopra i 901px, che e' il
-    // motivo per cui le porte non ci stavano: se qualcuno la riallunga, questa
-    // prova lo dice prima dello screenshot.
-    //
-    // RIMISURATA IL 13/11/2026, quando e' entrata «Servizi» (otto voci, nove
-    // in stagione di centri). A 901px, la larghezza piu' stretta in cui la nav
-    // e' in riga: con otto la prima voce parte a 303px e il marchio finisce a
-    // 133; con una nona simulata («Centri estivi») parte a 195, una riga sola,
-    // nessuno sforo. Nove ci stanno con 62px di margine, una decima no: le
-    // voci di quel giorno erano piu' corte di quelle del taglio di allora.
-    const voci = (nav[0].match(/<li>/g) || []).length;
-    // RIMISURATA IL 29/12/2026 con «Storie»: dieci in stagione di centri, su una
-    // riga sola da 901px in su, 111px liberi accanto al marchio. Ci stanno perche'
-    // fra 901 e 1040px daop-system.css le stringe (ul.nav-links): un'undicesima no.
-    r.ok(voci <= 10, `nav di ${voci} voci: sopra le dieci si taglia sul desktop`);
+    // Dal 31/12/2026 le voci sono gruppi con la tendina (menu_tendine()): sei in
+    // riga, e al massimo sei righe per tendina, se no l'affollamento si sposta.
+    // Che ci stiano davvero lo misura il browser, piu' sotto.
+    const righe = [...nav[0].matchAll(/<ul class="nav-sub"[^>]*>([\s\S]*?)<\/ul>/g)]
+      .map((m) => (m[1].match(/<li>/g) || []).length);
+    r.ok(righe.length > 0 && righe.every((n) => n > 0 && n <= 6),
+      `tendine da ${righe.join(', ')} righe: nessuna vuota, nessuna oltre sei`);
+    const rotte = [...nav[0].matchAll(/href="\/?([^"#:]+?)(?:#[^"]*)?"/g)].map((m) => m[1])
+      .filter((f) => !fs.existsSync(path.join(RADICE, f)));
+    r.ok(rotte.length === 0, rotte.length
+      ? `il menu porta a pagine che non ci sono: ${rotte.join(', ')}`
+      : 'ogni voce del menu porta a una pagina che esiste');
   }
 
   // Sul telefono il cassetto e' l'unica nav che esiste (il 90% del traffico):
@@ -342,7 +339,7 @@ module.exports = async function porte(browser) {
   // aggiorna_nav(), che riscrive dove trova il marker — quindi il set giusto da
   // controllare e' proprio "chi ha il marker".
   const conMarker = files.filter((f) => !f.includes(path.sep)
-    && html(f).includes('NAV-CENTRI:START'));
+    && html(f).includes('NAV-MENU:START'));
   r.ok(conMarker.length >= 12,
     `${conMarker.length} pagine con il marker della voce centri`);
   const attesa = viva ? viva.file : null;
@@ -352,7 +349,7 @@ module.exports = async function porte(browser) {
   // La stagione dev'essere la stessa delle altre undici; a cambiare e' solo
   // la forma del percorso.
   const fuori = conMarker.filter((f) => {
-    const nv = html(f).match(/<ul class="nav-links">[\s\S]*?\/ul>/);
+    const nv = html(f).match(/<ul class="nav-links">[\s\S]*?\n    <\/ul>/);
     if (!nv) return true;
     const pre = f === '404.html' ? '/' : '';
     const nom = FILE_CENTRI.filter((c) => nv[0].includes(`href="${pre}${c}"`));
@@ -365,7 +362,7 @@ module.exports = async function porte(browser) {
   // Il marker deve restare fuori dalle pagine generate: _guscio() lo toglie
   // quando copia la nav, se no sono tre commenti in piu' su ~360 pagine.
   const conMarkerGenerate = files.filter((f) => f.includes(path.sep)
-    && /NAV-(?:CENTRI|CORSI):START/.test(html(f)));
+    && /NAV-(?:MENU|CENTRI|CORSI):START/.test(html(f)));
   r.ok(conMarkerGenerate.length === 0, conMarkerGenerate.length
     ? `${conMarkerGenerate.length} pagine generate si portano dietro il marker`
     : 'le pagine generate non si portano dietro i marker');
@@ -405,10 +402,61 @@ module.exports = async function porte(browser) {
   // La via d'uscita di una pagina di errore non puo' essere l'unico link che
   // porta via dal sito. Dal 25/09/2026 Contatti non e' piu' un bottone
   // (niente .nav-cta): si guarda la voce dentro la nav.
-  const nav404 = (q404.match(/<ul class="nav-links">[\s\S]*?<\/ul>/) || [''])[0];
-  r.ok(!/Gioca ora/.test(nav404) && />\s*Contatti\s*</.test(nav404) && />\s*Home\s*</.test(nav404),
-    'la nav della 404 porta a Home e Contatti, non a un rimando fuori dominio');
+  const nav404 = (q404.match(/<ul class="nav-links">[\s\S]*?\n    <\/ul>/) || [''])[0];
+  // «Home» non e' piu' una voce (31/12/2026): alla home porta il marchio.
+  r.ok(!/Gioca ora/.test(nav404) && />\s*Contatti\s*</.test(nav404)
+    && /<a href="\/index\.html" class="nav-logo">/.test(q404),
+    'la 404 porta alla home (dal marchio) e a Contatti, non fuori dominio');
 
   await ctx.close();
+
+  r.titolo('Il menu a tendina su computer');
+
+  // index e ginetto hanno le varianti: stili propri la prima, un bottone in piu'
+  // la seconda. 901px e' la larghezza piu' stretta in cui il menu e' in riga.
+  for (const [file, largo] of [['eventi.html', 901], ['index.html', 901],
+    ['ginetto.html', 901], ['eventi.html', 1280]]) {
+    const { ctx: c2, page: p2 } = await apri(browser, file, largo);
+    const m = await p2.evaluate(() => {
+      const box = (e) => e.getBoundingClientRect();
+      const voci = [...document.querySelectorAll('.nav-links > li')].map(box);
+      return { righe: new Set(voci.map((v) => Math.round(v.top + v.height / 2))).size,
+        aria: Math.round(voci[0].left - box(document.querySelector('.nav-logo')).right),
+        destra: Math.max(...voci.map((v) => v.right)) };
+    });
+    r.ok(m.righe === 1 && m.aria >= 16 && m.destra <= largo,
+      `${file} a ${largo}px: menu su ${m.righe} riga, ${m.aria}px dal marchio`);
+    const gruppi = p2.locator('.nav-links .nav-g');
+    const storti = [];
+    for (let i = 0; i < await gruppi.count(); i += 1) {
+      const g = gruppi.nth(i);
+      const sub = g.locator('.nav-sub');
+      if (await sub.isVisible()) storti.push(`${i} nasce aperta`);
+      await g.hover();
+      await p2.waitForTimeout(220);
+      // elementFromPoint: visibile per il CSS non vuol dire sopra la pagina.
+      const v = await sub.evaluate((u) => {
+        const b = u.getBoundingClientRect();
+        const a = u.querySelector('li:last-child a').getBoundingClientRect();
+        const su = document.elementFromPoint(a.left + 20, a.top + a.height / 2);
+        return b.left >= 0 && b.right <= innerWidth && u.contains(su);
+      });
+      if (!v) storti.push(`${i} coperta o fuori schermo`);
+    }
+    r.ok(storti.length === 0, storti.length ? `${file} a ${largo}px, tendine: ${storti.join('; ')}`
+      : `${file} a ${largo}px: ogni tendina si apre col mouse, intera e in primo piano`);
+    await p2.mouse.move(5, 600);
+    const b = gruppi.first().locator('button');
+    const sub = gruppi.first().locator('.nav-sub');
+    await b.focus();
+    await p2.keyboard.press('Enter');
+    await p2.waitForTimeout(220);
+    const aperta = await sub.isVisible() && await b.getAttribute('aria-expanded') === 'true';
+    await p2.keyboard.press('Escape');
+    await p2.waitForTimeout(220);
+    r.ok(aperta && !(await sub.isVisible()) && await b.getAttribute('aria-expanded') === 'false',
+      `${file} a ${largo}px: da tastiera si apre con Invio e si chiude con Esc`);
+    await c2.close();
+  }
   return r;
 };

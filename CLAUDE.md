@@ -1725,15 +1725,14 @@ Le decisioni da non rifare al contrario:
   URL si cannibalizzano.
 - **`corsi-provincia-*` si spacca quando una provincia arriva a una dozzina di
   corsi**, non prima.
-- **La nav sta in sei voci.** A nove era già tagliata sopra i 901px
-  (`.nav-links` è una flex row senza `wrap`); con Centri e Corsi sarebbero state
-  undici. Il resto è sceso nel footer, dove c'era già. Sul telefono non si è
-  tolto niente: le quattro porte davanti, poi `.mm-sep` e sotto tutto il resto.
-  **Dal 30/10/2026 sono sette**, con «Libri» dopo «Ginetto AI» (chiesto da
-  Patrick, in aggiunta e non al posto di un'altra), e otto quando c'è la voce
-  dei centri. Misurato: a 901px otto voci stanno in riga con ~130px liberi
-  accanto al logo. La voce è scritta a mano in tutte le pagine; le generate la
-  riprendono da `eventi.html` via `_guscio()`. Una nona va rimisurata.
+- **La nav sta in sei voci, quattro con la tendina** (31/12/2026, Patrick: erano
+  dieci). La compone `menu_tendine()` in `genera_eventi.py` e `aggiorna_nav()` la
+  scrive fra i marker `NAV-MENU`; le generate la copiano via `_guscio()`. Una voce
+  nuova entra in una tendina, al massimo sei righe l'una, e delle feste ne entra
+  una sola. «Home» non c'è: ci porta il marchio. Il CSS sta in `daop-system.css`,
+  tastiera e tocco in `assets/js/daop-menu.js`, che viaggia dentro il marker.
+  Il cassetto del telefono è a parte (`MM-*`): le quattro porte davanti, poi
+  `.mm-sep` e sotto tutto il resto. `tests/porte.js` misura le tendine nel reso.
 - **`blocco_ecosistema()` in `genera_eventi.py`** stampa la riga con le altre
   tre famiglie, **col numero e non l'etichetta** (lezione di `link_luoghi()`),
   **in coda al corpo** (regola dell'invito al canale) e **non sulle ~300 schede
@@ -7740,9 +7739,7 @@ rompe, e lei ripiega in silenzio su Supabase.
 - **Parlando di carnevali si mettono carnevali** (Patrick), mai la piazza vuota del paese. Le immagini di Busca,
   Saluzzo, Mondovi', Asti e Valdieri (e Gelindo) le ha fatte Patrick con l'AI: la didascalia dice sempre «Immagine
   di fantasia». Una foto vera di un altro posto porta `"senza_carta": true`: resta accanto alla sua didascalia.
-- **Nel menu c'e' «Storie»** (29/12, Patrick), prima di Libri; sul telefono «Storie e leggende». E' scritta a mano
-  nelle pagine col marker NAV-CORSI (le generate la copiano da eventi.html). Le voci sono dieci: fra 901 e 1040px
-  il CSS le stringe, un'undicesima va rimisurata.
+- **Nel menu ci sono le storie** (29/12, Patrick): dal 31/12 nella tendina «Storie e libri», sul telefono «Storie e leggende».
 - **Gli indirizzi restano in `/eventi/`** (e' la cartella che la run pubblica), ma le briciole dicono «Storie e
   leggende» (`RAMO_STORIE`): per chi legge sono un ramo di quella pagina.
 - ⚠️ **Un'immagine sostituita non si cancella nello stesso commit** (29/12): fra il merge e la run passano dieci
