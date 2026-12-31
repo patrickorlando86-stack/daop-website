@@ -3874,14 +3874,15 @@
    },
    "i-coralli-fossili-del-monferrato-e-il-mare-tropica-asti": {
     "anni": [
-     2026
+     2026,
+     2027
     ],
-    "luogo": "Museo Paleontologico",
-    "manifest": "Dicembre al Museo - Le Giornate delle Famiglie",
-    "nome": "I coralli fossili del Monferrato e il Mare tropicale che non c'è più...",
+    "luogo": "Museo Paleontologico Territoriale dell'Astigiano",
+    "manifest": "Le giornate delle famiglie - Gennaio 2027",
+    "nome": "I coralli fossili del Monferrato e il mare tropicale che non c'è più",
     "organizza": "",
     "pagina": true,
-    "ultima": "2026-12-19"
+    "ultima": "2027-01-31"
    },
    "il-laboratorio-dei-doni-incantati-musei-di-asti": {
     "anni": [
@@ -3960,6 +3961,17 @@
     "pagina": true,
     "ultima": "2026-11-14"
    },
+   "la-befana-in-museo-museo-paleontologico-di-asti": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Museo Paleontologico Astigiano",
+    "manifest": "Le giornate delle famiglie - Gennaio 2027",
+    "nome": "La Befana in Museo - Museo Paleontologico di Asti",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-06"
+   },
    "la-settimana-del-palio-di-asti": {
     "anni": [
      2026
@@ -4017,14 +4029,15 @@
    },
    "megalodonte-il-mare-del-monferrato-e-i-suoi-abitan-asti": {
     "anni": [
-     2026
+     2026,
+     2027
     ],
-    "luogo": "Museo Paleontologico",
-    "manifest": "Dicembre al Museo - Le Giornate delle Famiglie",
+    "luogo": "Museo Paleontologico Territoriale dell'Astigiano",
+    "manifest": "Le giornate delle famiglie - Gennaio 2027",
     "nome": "Megalodonte: il mare del Monferrato e i suoi abitanti",
     "organizza": "",
     "pagina": true,
-    "ultima": "2026-12-13"
+    "ultima": "2027-01-17"
    },
    "mercatini-di-natale-magico-paese-di-natale-asti": {
     "anni": [
@@ -13607,6 +13620,17 @@
     "pagina": true,
     "ultima": "2026-12-05"
    },
+   "ambasciatore-porta-storie-in-biblioteca-cuneo": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Biblioteca 0-18",
+    "manifest": "",
+    "nome": "Ambasciatore porta... storie! In biblioteca",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-09"
+   },
    "apericena-di-comunita-cooperativa-sociale-emmanuel-cuneo": {
     "anni": [
      2026
@@ -13661,6 +13685,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2027-01-05"
+   },
+   "befana-del-vigile-polizia-locale-di-cuneo": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Piazza Foro Boario",
+    "manifest": "IllumiNatale 2026",
+    "nome": "Befana del Vigile - Polizia Locale di Cuneo",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-06"
    },
    "ben-essere-in-movimento-seven-stars-moovement-free-cuneo": {
     "anni": [
@@ -14213,6 +14248,17 @@
     "pagina": true,
     "ultima": "2026-12-19"
    },
+   "la-prima-neve-e-altre-storie-d-inverno-cuneo": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Biblioteca 0-18",
+    "manifest": "",
+    "nome": "La prima neve e altre storie d'inverno",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-05"
+   },
    "la-via-del-gigante-d-acqua-parco-fluviale-gesso-e-cuneo": {
     "anni": [
      2026
@@ -14257,6 +14303,17 @@
     "pagina": true,
     "ultima": "2026-11-07"
    },
+   "library-crime-cena-con-delitto-in-biblioteca-cuneo": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Biblioteca 0-18",
+    "manifest": "",
+    "nome": "Library Crime - Cena con delitto in biblioteca",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-08"
+   },
    "mio-tuo-nostro-pandemonium-teatro-cuneo": {
     "anni": [
      2026
@@ -14289,6 +14346,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-12-11"
+   },
+   "my-cup-of-tea-un-te-tra-gli-scaffali-cuneo": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Biblioteca 0-18",
+    "manifest": "",
+    "nome": "My cup of tea - Un tè tra gli scaffali",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-22"
    },
    "natale-a-confreria-amici-di-confreria-asd-cuneo": {
     "anni": [
@@ -15622,6 +15690,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-08-28"
+   },
+   "la-via-dei-presepi-parrocchia-san-secondo-ferrere": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Angolo dei Barbatun, regione Valle",
+    "manifest": "La Via dei Presepi 2026",
+    "nome": "La Via dei Presepi - Parrocchia San Secondo",
+    "organizza": "Parrocchia San Secondo",
+    "pagina": true,
+    "ultima": "2027-01-06"
    },
    "tra-boschi-e-stelle-pro-loco-ferrere": {
     "anni": [
@@ -18547,6 +18626,28 @@
  },
  "mombaruzzo": {
   "eventi": {
+   "il-cammino-dei-presepi-mombaruzzo": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Via Saracco, via Grosso e via Roma",
+    "manifest": "La Via del Presepe 2026",
+    "nome": "Il Cammino dei Presepi",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-12-08"
+   },
+   "la-via-del-presepe-mostra-a-palazzo-del-ronchetto-mombaruzzo": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Palazzo del Ronchetto",
+    "manifest": "La Via del Presepe 2026",
+    "nome": "La Via del Presepe - Mostra a Palazzo del Ronchetto",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-06"
+   },
    "vendemmia-in-vigna-con-i-bambini-vini-piana-mombaruzzo": {
     "anni": [
      2026
