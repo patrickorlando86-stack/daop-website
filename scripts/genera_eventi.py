@@ -5527,7 +5527,16 @@ def riga_centri_hero():
 
 
 
-def _voci_menu(assoluto=False, pagina=''):
+def _feste_menu(oggi):
+    """Le feste in stagione, prima quella che finisce prima. La fine e' quella del
+    riquadro (_avviso_a) e non della pagina: il 1° gennaio menu e riquadro devono
+    dire tutti e due Befana (31/12/2026, Patrick)."""
+    fini = [(_avviso_a(st, prossima_finestra(st.finestra, oggi)[2]), st)
+            for st in STAGIONI if in_stagione(st, oggi)]
+    return [(st.href, st.nome) for a, st in sorted(fini, key=lambda x: x[0]) if oggi <= a]
+
+
+def _voci_menu(assoluto=False, pagina='', oggi=None):
     """Le voci del menu, una volta sola per computer e telefono.
 
     Tre dipendono dallo stato del sito, e se non c'e' niente dietro non si stampano:
@@ -5535,10 +5544,9 @@ def _voci_menu(assoluto=False, pagina=''):
     CORSI_IN_INDICE, i servizi dal conteggio che scrive genera_corsi.py. Delle feste
     ne entra una sola, quella che finisce prima fra quelle in stagione."""
     r = '/' if assoluto else ''
-    feste = sorted((prossima_finestra(st.finestra, datetime.date.today())[2], st.href, st.nome)
-                   for st in STAGIONI if in_stagione(st, datetime.date.today()))
+    feste = _feste_menu(oggi or datetime.date.today())
     quando = [("/eventi/oggi.html", "Oggi"), ("/eventi/weekend.html", "Questo weekend")]
-    quando += [(h, n) for _a, h, n in feste[:1]]
+    quando += feste[:1]
     prov = [(href_eventi_prov(c), PROVINCE_NOMI.get(c, c)) for c in PROVINCE_PUBBLICATE]
     luoghi = [(f"/luoghi-provincia-{slugify(PROVINCE_NOMI.get(c, c))}.html",
                PROVINCE_NOMI.get(c, c)) for c in PROVINCE_PUBBLICATE]

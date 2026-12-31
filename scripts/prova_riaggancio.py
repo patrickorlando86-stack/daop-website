@@ -341,6 +341,8 @@ ok(0 <= b_.find('stag-poi--befana') < b_.find(g.CARNEVALI_HREF) and "9 feste" in
    "a Capodanno sotto c'e' la Befana, prima del Carnevale")
 ok("stag--befana" in con_befana(D(2027, 1, 1)) and "stag--befana" not in b_,
    "dal 1° gennaio il riquadro grande e' della Befana")
+ok([g._voci_menu(oggi=D(*q))[1][2][1] for q in ((2026, 12, 31), (2027, 1, 1), (2027, 1, 6), (2027, 1, 7))]
+   == ["Capodanno", "Befana", "Befana", "Carnevale"], "e il menu dice la stessa festa del riquadro")
 ok("stag-poi--befana" not in con_befana(D(2027, 1, 1)) + con_befana(D(2026, 12, 20))
    + con_befana(D(2026, 12, 31), 0), "la porta non c'e' dal 1° gennaio, prima di Natale o senza feste")
 ok("stag--carnevale" in riquadro(D(2027, 1, 7)) and "stag-poi" not in riquadro(D(2027, 1, 7))
