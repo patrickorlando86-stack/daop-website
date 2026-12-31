@@ -753,7 +753,7 @@ def render_tappe(v, volumi, oggi, ctx=None):
 </header>
 <article class="ev-wrap ev-wrap--hero gn-wrap">
   {_saluto(v)}
-  <p>Nel libro <i>{e(v.get("titolo"))}</i> {chi_lungo} {'attraversano' if c_e_briciola else 'attraversa'} {e(paese)} tappa dopo tappa. Sono posti e storie veri del paese, da scoprire in un pomeriggio: per ognuno, quello che vale la pena di cercare.</p>
+  <p>Nel libro <i>{e(v.get("titolo"))}</i> {chi_lungo} {'attraversano' if c_e_briciola else 'attraversa'} {e(paese)} tappa dopo tappa. Sono tutti posti veri, da girare in un pomeriggio: qui sotto trovi cosa cercare in ognuno.</p>
   <h2>Le {n} scoperte</h2>
   <ol class="gn-tappe">
 {lis}
