@@ -13697,6 +13697,17 @@
     "pagina": true,
     "ultima": "2027-01-06"
    },
+   "belle-e-la-bestia-il-musical-cuneo": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Teatro Toselli",
+    "manifest": "",
+    "nome": "Belle e la Bestia - Il Musical",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-06"
+   },
    "ben-essere-in-movimento-seven-stars-moovement-free-cuneo": {
     "anni": [
      2026
@@ -13729,6 +13740,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-10-20"
+   },
+   "c-e-un-cavallo-nell-armadio-e-non-e-mia-sorella-cuneo": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Officina Santachiara",
+    "manifest": "Domeniche a teatro",
+    "nome": "C'è un cavallo nell'armadio... e non è mia sorella",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-24"
    },
    "caccia-al-tesoro-dei-3-re-magi-cuneo": {
     "anni": [
@@ -13786,6 +13808,17 @@
     "pagina": true,
     "ultima": "2026-12-31"
    },
+   "cappuccetto-rosso-cuneo": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Officina Santachiara",
+    "manifest": "Con i nonni a teatro",
+    "nome": "Cappuccetto Rosso",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-19"
+   },
    "cena-di-natale-con-dj-set-cuneo": {
     "anni": [
      2026
@@ -13832,14 +13865,15 @@
    },
    "contakids-movimento-e-gioco-per-genitori-e-bambini-cuneo": {
     "anni": [
-     2026
+     2026,
+     2027
     ],
     "luogo": "Officina Santachiara",
-    "manifest": "",
+    "manifest": "Teatro a quattro gambe",
     "nome": "ContaKids - Movimento e gioco per genitori e bambini",
     "organizza": "",
     "pagina": true,
-    "ultima": "2026-12-30"
+    "ultima": "2027-01-23"
    },
    "corone-di-natura-parco-fluviale-gesso-e-stura-cuneo": {
     "anni": [
@@ -14116,6 +14150,17 @@
     "pagina": true,
     "ultima": "2026-10-01"
    },
+   "il-barocco-raccontato-ai-bambini-cuneo": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Complesso Monumentale di San Francesco",
+    "manifest": "Il Secolo del Barocco",
+    "nome": "Il Barocco raccontato ai bambini",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-02-13"
+   },
    "il-chiostro-suonato-concerto-per-famiglie-cuneo": {
     "anni": [
      2026
@@ -14215,6 +14260,17 @@
     "pagina": true,
     "ultima": "2026-10-13"
    },
+   "k-pop-il-musical-the-warriors-of-light-cuneo": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Palazzetto dello Sport",
+    "manifest": "",
+    "nome": "K-Pop il Musical - The Warriors of Light",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-02-14"
+   },
    "l-agora-delle-farfalle-parco-fluviale-gesso-e-stur-cuneo": {
     "anni": [
      2026
@@ -14248,6 +14304,17 @@
     "pagina": true,
     "ultima": "2026-12-19"
    },
+   "la-mossa-del-cardinale-giochi-in-scatola-tra-i-cap-cuneo": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Complesso Monumentale di San Francesco",
+    "manifest": "Il Secolo del Barocco",
+    "nome": "La mossa del Cardinale - Giochi in scatola tra i capolavori barocchi",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-31"
+   },
    "la-prima-neve-e-altre-storie-d-inverno-cuneo": {
     "anni": [
      2027
@@ -14270,6 +14337,17 @@
     "pagina": true,
     "ultima": "2026-08-29"
    },
+   "laboratori-non-stop-il-secolo-del-barocco-cuneo": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Complesso Monumentale di San Francesco",
+    "manifest": "Il Secolo del Barocco",
+    "nome": "Laboratori non stop - Il Secolo del Barocco",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-02-13"
+   },
    "laboratorio-creativo-di-halloween-ritratti-di-fami-cuneo": {
     "anni": [
      2026
@@ -14280,6 +14358,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-10-31"
+   },
+   "laboratorio-di-cioccolato-con-davide-comaschi-cuneo": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Rondò dei Talenti",
+    "manifest": "Roald Dahl & Quentin Blake. Una Splenderrima Collaborazione",
+    "nome": "Laboratorio di cioccolato con Davide Comaschi",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-16"
    },
    "laboratorio-halloween-il-melograno-cuneo": {
     "anni": [
@@ -14292,6 +14381,17 @@
     "pagina": true,
     "ultima": "2026-10-30"
    },
+   "lamostrachevorrei-cuneo": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Complesso Monumentale di San Francesco",
+    "manifest": "Il Secolo del Barocco",
+    "nome": "#Lamostrachevorrei",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-30"
+   },
    "lanterna-che-brilli-lanterna-che-vai-parco-fluvial-cuneo": {
     "anni": [
      2026
@@ -14303,6 +14403,28 @@
     "pagina": true,
     "ultima": "2026-11-07"
    },
+   "le-streghe-cinema-per-famiglie-cuneo": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Spazio Incontri",
+    "manifest": "Roald Dahl & Quentin Blake. Una Splenderrima Collaborazione",
+    "nome": "Le streghe - Cinema per famiglie",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-24"
+   },
+   "le-streghe-lettura-per-famiglie-cuneo": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Spazio Incontri",
+    "manifest": "Roald Dahl & Quentin Blake. Una Splenderrima Collaborazione",
+    "nome": "Le streghe - Lettura per famiglie",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-23"
+   },
    "library-crime-cena-con-delitto-in-biblioteca-cuneo": {
     "anni": [
      2027
@@ -14313,6 +14435,28 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2027-01-08"
+   },
+   "matilda-6-mitica-cinema-per-famiglie-cuneo": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Spazio Incontri",
+    "manifest": "Roald Dahl & Quentin Blake. Una Splenderrima Collaborazione",
+    "nome": "Matilda 6 mitica - Cinema per famiglie",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-02-21"
+   },
+   "matilde-lettura-per-famiglie-cuneo": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Spazio Incontri",
+    "manifest": "Roald Dahl & Quentin Blake. Una Splenderrima Collaborazione",
+    "nome": "Matilde - Lettura per famiglie",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-02-20"
    },
    "mio-tuo-nostro-pandemonium-teatro-cuneo": {
     "anni": [
@@ -14413,6 +14557,17 @@
     "pagina": true,
     "ultima": "2026-11-17"
    },
+   "oh-gli-straordinari-racconti-di-un-grande-libro-bi-cuneo": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Officina Santachiara",
+    "manifest": "Teatro a quattro gambe",
+    "nome": "Oh! - Gli straordinari racconti di un grande libro bianco",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-09"
+   },
    "oltre-la-collina-geografie-dell-incontro-incontro-cuneo": {
     "anni": [
      2026
@@ -14502,6 +14657,17 @@
     "pagina": false,
     "ultima": "2026-09-18"
    },
+   "pigiami-cuneo": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Officina Santachiara",
+    "manifest": "Domeniche a teatro",
+    "nome": "Pigiami",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-10"
+   },
    "pinocchio-fuori-dalle-righe-lipani-di-francesca-re-cuneo": {
     "anni": [
      2026
@@ -14567,6 +14733,17 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-09-05"
+   },
+   "roald-dahl-quentin-blake-una-splenderrima-collabor-cuneo": {
+    "anni": [
+     2026
+    ],
+    "luogo": "Spazio Innovazione",
+    "manifest": "Roald Dahl & Quentin Blake. Una Splenderrima Collaborazione",
+    "nome": "Roald Dahl & Quentin Blake - Una Splenderrima Collaborazione",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2026-10-02"
    },
    "scopri-gli-amici-alpaca-cuneo": {
     "anni": [
@@ -14645,6 +14822,17 @@
     "pagina": true,
     "ultima": "2026-10-04"
    },
+   "tuono-il-mio-vicino-gigante-cuneo": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Officina Santachiara",
+    "manifest": "Domeniche a teatro",
+    "nome": "Tuono - Il mio vicino gigante",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-17"
+   },
    "ulf-stark-day-libreria-storie-cuneo": {
     "anni": [
      2026
@@ -14721,6 +14909,28 @@
     "organizza": "",
     "pagina": true,
     "ultima": "2026-10-21"
+   },
+   "viola-e-il-bosco-cuneo": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Officina Santachiara",
+    "manifest": "Domeniche a teatro",
+    "nome": "Viola e il bosco",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-01-31"
+   },
+   "vista-e-svista-e-tutta-una-festa-cuneo": {
+    "anni": [
+     2027
+    ],
+    "luogo": "Complesso Monumentale di San Francesco",
+    "manifest": "Il Secolo del Barocco",
+    "nome": "Vista e svista: è tutta una festa!",
+    "organizza": "",
+    "pagina": true,
+    "ultima": "2027-02-13"
    },
    "vita-da-api-parco-fluviale-gesso-e-stura-cuneo": {
     "anni": [
