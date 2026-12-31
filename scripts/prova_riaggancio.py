@@ -339,8 +339,10 @@ def con_befana(q, n=9):
 b_ = con_befana(D(2026, 12, 31))
 ok(0 <= b_.find('stag-poi--befana') < b_.find(g.CARNEVALI_HREF) and "9 feste" in b_,
    "a Capodanno sotto c'e' la Befana, prima del Carnevale")
-ok("stag-poi--befana" not in con_befana(D(2027, 1, 2)) + con_befana(D(2026, 12, 20))
-   + con_befana(D(2026, 12, 31), 0), "la porta non c'e' dal 2 gennaio, prima di Natale o senza feste")
+ok("stag--befana" in con_befana(D(2027, 1, 1)) and "stag--befana" not in b_,
+   "dal 1° gennaio il riquadro grande e' della Befana")
+ok("stag-poi--befana" not in con_befana(D(2027, 1, 1)) + con_befana(D(2026, 12, 20))
+   + con_befana(D(2026, 12, 31), 0), "la porta non c'e' dal 1° gennaio, prima di Natale o senza feste")
 ok("stag--carnevale" in riquadro(D(2027, 1, 7)) and "stag-poi" not in riquadro(D(2027, 1, 7))
    and g.CARNEVALI_HREF in riquadro(D(2027, 1, 7)), "dal 7 gennaio c'e' il riquadro del Carnevale")
 ok(g.CARNEVALI_HREF not in riquadro(D(2027, 6, 1)) + riquadro(D(2026, 12, 20)),
