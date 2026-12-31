@@ -274,7 +274,7 @@ jobs:
                 befana.html capodanno.html carnevale.html ferragosto.html \
                 halloween.html natale.html pasqua.html \
                 centri-estivi.html centri-invernali.html centri-carnevale.html centri-pasquali.html centri-*-provincia-*.html \
-                rubriche.html luoghi.html luoghi-provincia-*.html corsi.html corsi-provincia-*.html                 servizi-provincia-*.html                 $(grep -l 'NAV-CENTRI:START' *.html) \
+                rubriche.html luoghi.html luoghi-provincia-*.html corsi.html corsi-provincia-*.html                 servizi-provincia-*.html                 $(grep -l 'NAV-MENU:START' *.html) \
                 esploratore.html libri.html family-card.html data/sconti.json \
                 data/eventi.json data/pagine-evento.json data/pagine-comune.json \
                 data/pagine-landing.json data/storico-comuni.json \
@@ -291,7 +291,7 @@ jobs:
           # esiste, quindi fino a quel giorno l'elenco ne conterrebbe uno
           # inesistente. La stessa protezione vale per tutto il resto.
           # Le pagine con la nav scritta a mano (404, bollino, privacy...) le
-          # riscrive aggiorna_nav() dove trova il marker NAV-CENTRI: si prendono
+          # riscrive aggiorna_nav() dove trova il marker NAV-MENU: si prendono
           # dal marker e non da un elenco, cosi' una pagina nuova col marker entra
           # da sola. Dal 20/11/2026, quando la nav ha cominciato a dire
           # «Centri invernali», la run e' rimasta rossa otto giorni. Lo stesso
