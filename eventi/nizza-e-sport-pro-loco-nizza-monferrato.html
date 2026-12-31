@@ -981,7 +981,7 @@
         "@id": "https://www.daop.it/#organization"
       },
       "datePublished": "2026-08-10",
-      "dateModified": "2026-12-30",
+      "dateModified": "2026-12-31",
       "lastReviewed": "2026-09-12"
     },
     {
@@ -1040,17 +1040,17 @@
       <img src="/assets/images/logodaop.webp" alt="Logo DAOP" style="height:36px;width:auto;border-radius:8px;" width="500" height="500">
       <span class="nav-logo-text">DA<span>OP</span></span>
     </a>
+    
     <ul class="nav-links">
-      <li><a href="/index.html">Home</a></li>
-      <li><a href="/eventi.html" >Eventi</a></li>
-      <li><a href="/luoghi.html">Luoghi</a></li>
-      <li><a href="/centri-invernali.html">Centri invernali</a></li>
-      <li><a href="/corsi.html">Corsi</a></li><li><a href="/servizi/">Servizi</a></li>
+      <li class="nav-g"><a href="/eventi.html" >Eventi</a><button type="button" aria-expanded="false" aria-controls="nav-eventi" aria-label="Apri il menu Eventi"><i class="nav-chev" aria-hidden="true"></i></button><ul class="nav-sub" id="nav-eventi"><li><a href="/eventi/oggi.html">Oggi</a></li><li><a href="/eventi/weekend.html">Questo weekend</a></li><li><a href="/capodanno.html">Capodanno</a></li><li><a href="/eventi-provincia-alessandria.html">Alessandria</a></li><li><a href="/eventi-provincia-asti.html">Asti</a></li><li><a href="/eventi-provincia-cuneo.html">Cuneo</a></li></ul></li>
+      <li class="nav-g"><a href="/luoghi.html">Luoghi</a><button type="button" aria-expanded="false" aria-controls="nav-luoghi" aria-label="Apri il menu Luoghi"><i class="nav-chev" aria-hidden="true"></i></button><ul class="nav-sub" id="nav-luoghi"><li><a href="/luoghi-provincia-alessandria.html">Alessandria</a></li><li><a href="/luoghi-provincia-asti.html">Asti</a></li><li><a href="/luoghi-provincia-cuneo.html">Cuneo</a></li></ul></li>
+      <li class="nav-g"><button type="button" class="nav-b" aria-expanded="false" aria-controls="nav-corsi">Corsi e centri<i class="nav-chev" aria-hidden="true"></i></button><ul class="nav-sub" id="nav-corsi"><li><a href="/centri-invernali.html">Centri invernali</a></li><li><a href="/corsi.html">Corsi</a></li><li><a href="/servizi/">Servizi</a></li></ul></li>
+      <li class="nav-g"><a href="/eventi/storie-e-leggende.html">Storie e libri</a><button type="button" aria-expanded="false" aria-controls="nav-storie" aria-label="Apri il menu Storie e libri"><i class="nav-chev" aria-hidden="true"></i></button><ul class="nav-sub" id="nav-storie"><li><a href="/eventi/storie-e-leggende.html">Storie e leggende</a></li><li><a href="/eventi/carnevali-storici.html">Carnevali storici</a></li><li><a href="/libri.html">Libri di Ginetto</a></li><li><a href="/rubriche.html">Rubriche</a></li></ul></li>
       <li><a href="/ginetto.html">Ginetto AI</a></li>
-      <li><a href="/eventi/storie-e-leggende.html">Storie</a></li>
-      <li><a href="/libri.html">Libri</a></li>
-      <li><a href="/index.html#social">Contatti</a></li>
+      <li class="nav-g"><button type="button" class="nav-b" aria-expanded="false" aria-controls="nav-daop">DAOP<i class="nav-chev" aria-hidden="true"></i></button><ul class="nav-sub" id="nav-daop"><li><a href="/index.html#chi-siamo">Chi siamo</a></li><li><a href="/family-card.html">Family Card</a></li><li><a href="/piattosano.html">Il Piatto Sano</a></li><li><a href="/media.html">Media</a></li><li><a href="/index.html#social">Contatti</a></li></ul></li>
     </ul>
+    <script src="/assets/js/daop-menu.js" defer></script>
+    
     <button type="button" class="hamburger" onclick="toggleMobile()" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
       <span></span><span></span><span></span>
     </button>
