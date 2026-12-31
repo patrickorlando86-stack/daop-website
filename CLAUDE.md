@@ -1361,6 +1361,8 @@ si guadagna su una.
 `/esploratore/<id>.html`, una per volume della collana, scritte da
 `genera_ginetto.py` accanto a `esploratore.html`. Al 30/10 i volumi sono sei:
 Casale Monferrato, Castelnuovo Scrivia, Garbagna, Ovada, Novi Ligure, Valenza.
+Al 31/12 sono dieci: Fresonara, Basaluzzo, Serravalle Scrivia (9) e Gavi (10).
+La pagina non svela cosa vuol dire «Chieketè» né come finisce Gavi.
 
 - **La pagina parla del paese, non del libro.** Nessuno cerca «Ginetto alla
   scoperta di Garbagna», si cerca «Garbagna con i bambini». Title e H1 sono
