@@ -13004,21 +13004,44 @@ def _controlla_stagioni():
 _controlla_stagioni()
 
 
+def _porta_poi(href, icona, titolo, riga, classe=''):
+    """Una porta sotto il riquadro della festa: quello che arriva dopo."""
+    return (f'<aside class="stag-poi{classe}" aria-label="{esc(titolo)}"><a href="{href}">'
+            f'<span class="stag-poi-i" aria-hidden="true">{icona}</span><span><b>{esc(titolo)}'
+            f'</b><span>{esc(riga)}</span></span><span aria-hidden="true">→</span></a></aside>')
+
+
+def _porta_befana(events, oggi):
+    """La Befana sotto Capodanno (31/12/2026, Patrick: «secondo me manca»): il riquadro
+    grande mostra una festa sola, e dal 27 dicembre sotto si saltava dritti al
+    Carnevale. Dal 2 gennaio la Befana ha il riquadro suo e la porta sparisce. Il
+    numero e la soglia sono quelli di quel riquadro."""
+    st = next(x for x in STAGIONI if x.chiave == 'befana')
+    da = prossima_finestra(st.finestra, oggi)[0]
+    if not datetime.date(da.year - 1, 12, 27) <= oggi < da:
+        return ''
+    n = len(feste_vere(_stagione_dati(st, events, oggi)[3], 'befana'))
+    if n < MIN_LANDING:
+        return ''
+    return _porta_poi(st.href, '🧹', "Poi arriva la Befana",
+                      f"{n} feste per bambini fino al 6 gennaio", ' stag-poi--befana')
+
+
 def blocco_stagione(events, oggi):
-    """Il riquadro della festa del momento, e fra Natale e l'Epifania la porta sui
-    carnevali storici sotto (29/12/2026, Patrick: «nella pagina eventi dopo l'epifania o
-    anche durante un riquadro dicendo i carnevali storici»)."""
+    """Il riquadro della festa del momento e sotto le porte su quello che viene dopo,
+    in ordine: la Befana, poi, fra Natale e l'Epifania, i carnevali storici (29/12/2026,
+    Patrick: «nella pagina eventi dopo l'epifania o anche durante un riquadro dicendo i
+    carnevali storici»)."""
     stag = _blocco_stagione(events, oggi)
-    if 'stag--carnevale' in stag or not carnevale_in_arrivo(oggi) or not voci_carnevali():
-        return stag
-    n = len(voci_carnevali())
-    if stag and '<aside' not in stag:
+    sotto = _porta_befana(events, oggi)
+    if 'stag--carnevale' not in stag and carnevale_in_arrivo(oggi) and voci_carnevali():
+        sotto += _porta_poi(CARNEVALI_HREF, '🎭',
+                            "E a seguire il Carnevale" if sotto else "E poi arriva il Carnevale",
+                            f"{len(voci_carnevali())} carnevali storici, con le maschere e le "
+                            "leggende da raccontare")
+    if sotto and stag and '<aside' not in stag:
         stag = f'<p>{stag}</p>'
-    return stag + (
-        f'<aside class="stag-poi" aria-label="Carnevali storici"><a href="{CARNEVALI_HREF}">'
-        '<span class="stag-poi-i" aria-hidden="true">🎭</span><span><b>E poi arriva il '
-        f'Carnevale</b><span>{n} carnevali storici, con le maschere e le leggende da '
-        'raccontare</span></span><span aria-hidden="true">→</span></a></aside>')
+    return stag + sotto
 
 
 def _blocco_stagione(events, oggi):

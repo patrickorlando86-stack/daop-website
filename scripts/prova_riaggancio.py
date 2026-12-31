@@ -331,6 +331,16 @@ def riquadro(q):   # tanti eventi finti di Carnevale: la soglia del riquadro non
     return g.blocco_stagione(finti, q)
 ok("stag-poi" in riquadro(D(2026, 12, 29)) and "stag-poi" in riquadro(D(2027, 1, 6)),
    "da Natale alla Befana sotto il riquadro c'e' la porta sui carnevali storici")
+# La Befana fra Capodanno e Carnevale (31/12/2026): solo finche' non ha il riquadro suo.
+def con_befana(q, n=9):
+    return g.blocco_stagione([dict(ev(f"Festa della Befana {i}", "Mondovì", "06/01/2027"),
+                                   d_end=D(2027, 1, 6), prov="CN", categoria="Sagra & Festa")
+                              for i in range(n)], q)
+b_ = con_befana(D(2026, 12, 31))
+ok(0 <= b_.find('stag-poi--befana') < b_.find(g.CARNEVALI_HREF) and "9 feste" in b_,
+   "a Capodanno sotto c'e' la Befana, prima del Carnevale")
+ok("stag-poi--befana" not in con_befana(D(2027, 1, 2)) + con_befana(D(2026, 12, 20))
+   + con_befana(D(2026, 12, 31), 0), "la porta non c'e' dal 2 gennaio, prima di Natale o senza feste")
 ok("stag--carnevale" in riquadro(D(2027, 1, 7)) and "stag-poi" not in riquadro(D(2027, 1, 7))
    and g.CARNEVALI_HREF in riquadro(D(2027, 1, 7)), "dal 7 gennaio c'e' il riquadro del Carnevale")
 ok(g.CARNEVALI_HREF not in riquadro(D(2027, 6, 1)) + riquadro(D(2026, 12, 20)),
