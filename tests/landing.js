@@ -512,10 +512,18 @@ module.exports = async function landing(browser) {
         while (n && n.tagName === 'P') n = n.nextElementSibling;
         return !n || !n.classList.contains('com-grp') || !n.hidden;
       })), 'nessun titolo resta orfano sopra un gruppo nascosto');
+    // I filtri non lo toccano. Sparisce in un caso solo, voluto: nomina un
+    // giorno gia' passato (`data-scade`), cioe' la pagina di ieri letta prima
+    // della run di stanotte. Senza questa riga era rosso ogni mattina
+    // (31/12/2026); che allora DEBBA sparire lo prova giorno_dopo.js.
     r.ok(await page.evaluate(() => {
       const p = document.querySelector('.ev-wrap > p');
-      return p && !p.hidden;
-    }), 'il paragrafo di apertura non viene mai nascosto');
+      if (!p) return false;
+      const d = new Date();
+      const oggi = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') +
+        '-' + String(d.getDate()).padStart(2, '0');
+      return p.hidden === !!(p.dataset.scade && p.dataset.scade < oggi);
+    }), 'il paragrafo di apertura non lo nascondono i filtri');
 
     if (await page.locator('#lan-dove').count()) {
       const pr = await page.$eval('#lan-dove', (s) => s.options[1].value);

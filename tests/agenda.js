@@ -5,7 +5,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { apri, esito, RADICE } = require('./_aiuto');
+const { apri, esito, RADICE, piuGiorni } = require('./_aiuto');
 
 module.exports = async function agenda(browser) {
   const r = esito();
@@ -39,12 +39,18 @@ module.exports = async function agenda(browser) {
   // candidati non si stampa - e allora non si pretende niente: nessun minimo.
   // Se c'e': solo eventi lontani (i vicini sono gia' in cima per data), ognuno
   // con la data scritta, l'ancora che esiste in agenda, e la corsia misurata.
-  const nuovi = await page.evaluate(() => {
+  //
+  // "Lontani" si conta dal giorno in cui la pagina e' NATA, non da oggi
+  // (31/12/2026): la soglia e' di 8 giorni e la corsia non si rifiltra dopo,
+  // quindi lanciando le prove la mattina prima della run un evento esattamente
+  // sulla soglia era "entro la settimana" ed era rosso senza un guasto. Il
+  // giorno lo dice eventi/oggi.html, scritta dalla stessa run.
+  const generata = (fs.readFileSync(path.join(RADICE, 'eventi/oggi.html'), 'utf8')
+    .match(/<main id="contenuto" data-generata="(\d{4}-\d{2}-\d{2})"/) || [])[1];
+  r.ok(!!generata, `la run dice in che giorno ha girato (${generata || 'manca data-generata'})`);
+  const nuovi = await page.evaluate((soglia) => {
     const b = document.querySelector('[data-rail="nuovi"]');
     if (!b) return null;
-    const d = new Date(); d.setDate(d.getDate() + 7);
-    const soglia = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') +
-                   '-' + String(d.getDate()).padStart(2, '0');
     const cards = [...b.querySelectorAll('.ev-hl-card')];
     return {
       cta: b.dataset.cta,
@@ -54,7 +60,7 @@ module.exports = async function agenda(browser) {
       orfane: cards.filter((c) => !document.getElementById(c.getAttribute('href').slice(1))).length,
       ordine: cards.every((c, i) => !i || cards[i - 1].dataset.start <= c.dataset.start),
     };
-  });
+  }, piuGiorni(generata || new Date().toISOString().slice(0, 10), 7));
   if (nuovi) {
     r.ok(nuovi.cta === 'nuovi', 'appena aggiunti: la corsia porta data-cta="nuovi"');
     r.ok(nuovi.visibili, 'appena aggiunti: il JS delle corsie non la nasconde');
@@ -650,7 +656,7 @@ module.exports = async function agenda(browser) {
   // fine piu' vicina, cioe' il primo giorno in cui qualche riga e' finita.
   // Nessun conteggio: si controllano rapporti fra il file e la pagina.
   r.titolo('eventi.html — letta il giorno dopo');
-  const { orologio, piuGiorni } = require('./_aiuto');
+  const { orologio } = require('./_aiuto');
   const html = fs.readFileSync(path.join(RADICE, 'eventi.html'), 'utf8');
   const nelFile = [...html.matchAll(
     // La classe puo' portare altro dietro: "event-card is-ongoing" sono proprio
