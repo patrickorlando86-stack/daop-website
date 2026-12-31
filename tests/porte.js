@@ -316,16 +316,17 @@ module.exports = async function porte(browser) {
   const mob = eventi.match(/<div class="mobile-menu"[\s\S]*?\n<\/div>/);
   r.ok(!!mob, mob ? 'eventi.html: il cassetto c\'è' : 'cassetto del telefono non trovato');
   if (mob) {
-    const sep = mob[0].indexOf('class="mm-sep"');
-    r.ok(sep > 0, 'il cassetto separa le porte dal resto');
-    // Con HUB fisso questa riga passava per il motivo sbagliato: cercando
-    // "centri-estivi.html" in un cassetto che d'inverno dice invernali,
-    // indexOf tornava -1 e -1 > sep e' falso, cioe' verde senza aver
-    // controllato niente.
-    const dopo = attese.filter((f) => mob[0].indexOf(`href="${f}"`) > sep);
-    r.ok(dopo.length === 0, dopo.length
-      ? `nel cassetto ${dopo.length} porte stanno sotto il separatore`
-      : 'le quattro porte stanno tutte prima del separatore');
+    // Le porte stanno insieme nel primo gruppo, nell'ordine di sempre: sotto
+    // «DAOP» sarebbero il resto.
+    const primo = (mob[0].match(/<div class="mm-g">[\s\S]*?<\/div>/) || [''])[0];
+    const dove = attese.map((f) => primo.indexOf(`href="${f}"`));
+    r.ok(dove.every((v, k) => v >= 0 && (k === 0 || v > dove[k - 1])),
+      `il primo gruppo del cassetto porta le ${attese.length} porte in ordine`);
+    const rotte = [...mob[0].matchAll(/href="\/?([^"#:]+?)(?:#[^"]*)?"/g)].map((m) => m[1])
+      .filter((f) => !fs.existsSync(path.join(RADICE, f)));
+    r.ok(rotte.length === 0, rotte.length
+      ? `il cassetto porta a pagine che non ci sono: ${rotte.join(', ')}`
+      : 'ogni voce del cassetto porta a una pagina che esiste');
   }
 
   r.titolo('La voce dei centri — dodici pagine che nessuno rigenera');
@@ -409,6 +410,40 @@ module.exports = async function porte(browser) {
     'la 404 porta alla home (dal marchio) e a Contatti, non fuori dominio');
 
   await ctx.close();
+
+  r.titolo('Il cassetto del telefono');
+
+  for (const [file, largo] of [['eventi.html', 320], ['index.html', 360],
+    ['ginetto.html', 390], ['404.html', 412]]) {
+    const { ctx: c3, page: p3 } = await apri(browser, file, largo);
+    const h = p3.locator('.hamburger');
+    await h.click();
+    const m = await p3.evaluate(() => {
+      const c = document.getElementById('mobile-menu');
+      const box = (e) => e.getBoundingClientRect();
+      const link = [...c.querySelectorAll('a')];
+      const inRiga = (q) => new Set([...c.querySelectorAll(q)]
+        .map((e) => Math.round(box(e).top))).size === 1;
+      // Un testo piu' largo del suo riquadro esce o si taglia.
+      const stretti = link.filter((e) => e.scrollWidth > e.clientWidth + 1
+        || box(e).right > innerWidth || box(e).height < 40).map((e) => e.textContent);
+      return { alto: Math.round(c.scrollHeight), stretti,
+        righe: inRiga('.mm-top a') && inRiga('.mm-prov a'),
+        fondo: box(c).bottom <= innerHeight, scorre: getComputedStyle(c).overflowY };
+    });
+    r.ok(m.righe && !m.stretti.length, m.stretti.length
+      ? `${file} a ${largo}px: voci strette o tagliate: ${m.stretti.join(', ')}`
+      : `${file} a ${largo}px: bottoni e province su una riga, nessuna voce tagliata`);
+    r.ok(m.alto <= 620 && m.fondo && m.scorre === 'auto',
+      `${file} a ${largo}px: cassetto alto ${m.alto}px, e se non ci sta scorre`);
+    const su = await h.getAttribute('aria-expanded');
+    await p3.keyboard.press('Escape');
+    await p3.waitForTimeout(50);
+    r.ok(su === 'true' && await h.getAttribute('aria-expanded') === 'false'
+      && !(await p3.locator('#mobile-menu').isVisible()),
+      `${file} a ${largo}px: si apre e si chiude, e aria-expanded lo dice`);
+    await c3.close();
+  }
 
   r.titolo('Il menu a tendina su computer');
 

@@ -1731,8 +1731,13 @@ Le decisioni da non rifare al contrario:
   nuova entra in una tendina, al massimo sei righe l'una, e delle feste ne entra
   una sola. «Home» non c'è: ci porta il marchio. Il CSS sta in `daop-system.css`,
   tastiera e tocco in `assets/js/daop-menu.js`, che viaggia dentro il marker.
-  Il cassetto del telefono è a parte (`MM-*`): le quattro porte davanti, poi
-  `.mm-sep` e sotto tutto il resto. `tests/porte.js` misura le tendine nel reso.
+  **Sul telefono niente tendine**: `menu_telefono()` (marker `MM-MENU`), con le
+  stesse voci da `_voci_menu()`. Oggi, weekend e la festa in cima, poi le tre
+  province, poi tre gruppi su due colonne; le porte stanno in «Cosa fare».
+  `tests/porte.js` misura tutti e due nel reso.
+  ⚠️ L'elenco dei file del workflow trova le pagine a mano dal marker
+  `NAV-MENU:START`: rinominandolo il `grep` a vuoto ferma il commit notturno
+  (successo il 31/12 con `NAV-CENTRI`).
 - **`blocco_ecosistema()` in `genera_eventi.py`** stampa la riga con le altre
   tre famiglie, **col numero e non l'etichetta** (lezione di `link_luoghi()`),
   **in coda al corpo** (regola dell'invito al canale) e **non sulle ~300 schede

@@ -5507,23 +5507,6 @@ def stagione_centri():
     return vive[0]
 
 
-def voce_centri(mobile=False, assoluto=False):
-    """La voce di nav, vuota se nessuna stagione ha centri.
-
-    Vuota vuol dire una voce in meno in nav, non un buco: e' il comportamento
-    giusto, perche' .nav-links e' una flex row senza wrap. Dal 30/10/2026 le
-    voci sono sette (c'e' Libri) e otto in stagione: misurate, a 901px stanno
-    in riga con ~130px liberi accanto al logo. Una nona va rimisurata."""
-    v = stagione_centri()
-    if not v:
-        return ''
-    href, voce = v['file'], esc(v['voce'])
-    if assoluto:
-        href = '/' + href
-    if mobile:
-        return f'<a href="{href}" onclick="closeMobile()">{voce}</a>'
-    return f'<li><a href="{href}">{voce}</a></li>'
-
 
 def riga_centri_hero():
     """La riga di rimando in fondo all'hero dell'agenda.
@@ -5542,70 +5525,21 @@ def riga_centri_hero():
             f'{esc(v["voce"].lower())} in provincia di {PROVINCE_TESTO}</a>.</p>')
 
 
-def voce_corsi(mobile=False, assoluto=False):
-    """La voce Corsi in nav, vuota finche' la pagina sta fuori dall'indice.
-
-    Stesso meccanismo di voce_centri() e per la stessa ragione: la nav dice
-    cosa c'e' adesso, non cosa esiste. La differenza e' la fonte — li' e' il
-    foglio (una stagione ha centri o non ne ha), qui e' una decisione nostra
-    scritta in CORSI_IN_INDICE."""
-    if not CORSI_IN_INDICE:
-        return ''
-    href = '/corsi.html' if assoluto else 'corsi.html'
-    if mobile:
-        return f'<a href="{href}" onclick="closeMobile()">Corsi</a>'
-    return f'<li><a href="{href}">Corsi</a></li>'
 
 
-def voce_servizi(mobile=False):
-    """La voce Servizi in nav (13/11/2026, Patrick: «metti servizi nel menu»),
-    vuota finche' /servizi/ non e' pubblico.
+def _voci_menu(assoluto=False, pagina=''):
+    """Le voci del menu, una volta sola per computer e telefono.
 
-    La fonte e' il conteggio che genera_corsi scrive quando l'indice dei
-    servizi ha almeno una societa' confermata (data/conteggi.json, chiave
-    `servizi`): zero = nessuna voce, come per i centri fuori stagione.
-
-    NON HA UN MARKER SUO: viaggia dentro quello dei corsi (MM-CORSI; su computer c'e' menu_tendine()),
-    subito dopo «Corsi». Un marker nuovo andrebbe scritto a mano nelle dodici
-    pagine che nessun generatore scrive (vedi aggiorna_nav), e finche' una non
-    ce l'ha quella pagina resta senza la voce: cosi' ci arriva dappertutto al
-    primo giro. L'indirizzo e' sempre dalla radice, perche' /servizi/ e' una
-    cartella e un href relativo da 404.html o da una scheda non la trova.
-
-    LA MISURA: con questa le voci sono otto, nove in stagione di centri. La
-    nota di voce_centri() dice che la nona va rimisurata a 901px: fatto il
-    13/11 con otto (vedi il TODO del downloader), con nove no - d'estate."""
-    if not (conteggi_leggi().get('servizi') or 0):
-        return ''
-    if mobile:
-        return '<a href="/servizi/" onclick="closeMobile()">Servizi</a>'
-    return '<li><a href="/servizi/">Servizi</a></li>'
-
-
-def menu_tendine(assoluto=False, pagina=''):
-    """Il menu su computer: sei voci, quattro con la tendina (31/12/2026, chiesto
-    da Patrick: le voci erano dieci e un'undicesima non ci stava).
-
-    Sta in un posto solo e aggiorna_nav() lo scrive fra i marker NAV-MENU, che
-    contengono tutta la lista: _guscio() la copia poi nelle pagine generate.
-
-    - Una voce che ha una pagina resta un LINK, e la tendina e' un di piu'.
-      «Corsi e centri» e «DAOP» una pagina non ce l'hanno: sono bottoni.
-    - Al massimo sei righe per tendina. Delle feste ne entra una sola, quella
-      che finisce prima fra quelle in stagione.
-    - Centri, corsi e servizi seguono le regole di voce_centri(), voce_corsi() e
-      voce_servizi(): se non ne resta nessuno il gruppo non si stampa.
-    - Il <script> viaggia qui dentro, cosi' arriva in ogni pagina che ha il menu
-      senza toccare i template degli altri generatori.
-
-    `pagina` e' il nome del file, per accendere la voce giusta. Il cassetto del
-    telefono e' un'altra cosa e resta coi suoi marker (MM-*)."""
+    Tre dipendono dallo stato del sito, e se non c'e' niente dietro non si stampano:
+    i centri dalla stagione viva (stagione_centri(), cioe' dal foglio), i corsi da
+    CORSI_IN_INDICE, i servizi dal conteggio che scrive genera_corsi.py. Delle feste
+    ne entra una sola, quella che finisce prima fra quelle in stagione."""
     r = '/' if assoluto else ''
     feste = sorted((prossima_finestra(st.finestra, datetime.date.today())[2], st.href, st.nome)
                    for st in STAGIONI if in_stagione(st, datetime.date.today()))
-    eventi = [("/eventi/oggi.html", "Oggi"), ("/eventi/weekend.html", "Questo weekend")]
-    eventi += [(h, n) for _a, h, n in feste[:1]]
-    eventi += [(href_eventi_prov(c), PROVINCE_NOMI.get(c, c)) for c in PROVINCE_PUBBLICATE]
+    quando = [("/eventi/oggi.html", "Oggi"), ("/eventi/weekend.html", "Questo weekend")]
+    quando += [(h, n) for _a, h, n in feste[:1]]
+    prov = [(href_eventi_prov(c), PROVINCE_NOMI.get(c, c)) for c in PROVINCE_PUBBLICATE]
     luoghi = [(f"/luoghi-provincia-{slugify(PROVINCE_NOMI.get(c, c))}.html",
                PROVINCE_NOMI.get(c, c)) for c in PROVINCE_PUBBLICATE]
     v = stagione_centri()
@@ -5621,6 +5555,63 @@ def menu_tendine(assoluto=False, pagina=''):
     daop = [(casa + "#chi-siamo", "Chi siamo"), ("/family-card.html", "Family Card"),
             (r + "piattosano.html", "Il Piatto Sano"), (r + "media.html", "Media"),
             (casa + "#social", "Contatti")]
+    return r, quando, prov, luoghi, corsi, storie, daop
+
+
+def menu_telefono(assoluto=False, pagina=''):
+    """Il cassetto del telefono (31/12/2026, Patrick): si vede tutto subito, senza
+    tendine. In cima il quando, poi la provincia, poi il resto in tre gruppi su due
+    colonne. Era un elenco di tredici voci uguali, e per arrivare al weekend o alla
+    propria provincia bisognava passare dall'agenda.
+
+    Sta fra i marker MM-MENU, dentro il <div> del cassetto. Tutto su righe rientrate:
+    _guscio() taglia al primo </div> seguito da una riga che comincia per <!-- o <main."""
+    r, quando, prov, _luoghi, corsi, storie, daop = _voci_menu(assoluto, pagina)
+
+    def link(href, testo):
+        qui = ' class="active"' if pagina and href.lstrip('/') == pagina else ''
+        return f'<a href="{href}" onclick="closeMobile()"{qui}>{esc(testo)}</a>'
+
+    def gruppo(nome, voci, classe=''):
+        righe = ''.join(f'<li>{link(h, t)}</li>' for h, t in voci)
+        return (f'<div class="mm-g{classe}"><span class="mm-sep">{esc(nome)}</span>'
+                f'<ul>{righe}</ul></div>')
+
+    # «Questo weekend» accorciato: i tre bottoni stanno su una riga anche a 320px.
+    corti = [(h, "Weekend" if t == "Questo weekend" else t) for h, t in quando]
+    fare = [(r + "eventi.html", "Tutti gli eventi"), (r + "luoghi.html", "Luoghi")] + corsi
+    daop = [(r + "ginetto.html", "Ginetto AI")] + daop
+    app = ''
+    if pagina == 'ginetto.html':
+        app = ('\n    <a class="mm-app" href="https://ginettoapp.it/?utm_source=daop" '
+               'target="_blank" rel="noopener" onclick="closeMobile()">Apri Ginetto →</a>')
+    return (app + '\n    <div class="mm-top">' + ''.join(link(h, t) for h, t in corti) + '</div>'
+            '\n    <span class="mm-sep">Eventi nella tua provincia</span>'
+            '\n    <div class="mm-prov">' + ''.join(link(h, t) for h, t in prov) + '</div>'
+            '\n    <div class="mm-due">' + gruppo("Cosa fare", fare)
+            + gruppo("Storie e libri", storie) + gruppo("DAOP", daop, ' mm-largo')
+            + '</div>\n  ')
+
+
+def menu_tendine(assoluto=False, pagina=''):
+    """Il menu su computer: sei voci, quattro con la tendina (31/12/2026, chiesto
+    da Patrick: le voci erano dieci e un'undicesima non ci stava).
+
+    Sta in un posto solo e aggiorna_nav() lo scrive fra i marker NAV-MENU, che
+    contengono tutta la lista: _guscio() la copia poi nelle pagine generate.
+
+    - Una voce che ha una pagina resta un LINK, e la tendina e' un di piu'.
+      «Corsi e centri» e «DAOP» una pagina non ce l'hanno: sono bottoni.
+    - Al massimo sei righe per tendina. Delle feste ne entra una sola, quella
+      che finisce prima fra quelle in stagione.
+    - Un gruppo senza voci non si stampa.
+    - Il <script> viaggia qui dentro, cosi' arriva in ogni pagina che ha il menu
+      senza toccare i template degli altri generatori.
+
+    `pagina` e' il nome del file, per accendere la voce giusta. Il cassetto del
+    telefono e' menu_telefono(), con le stesse voci."""
+    r, quando, prov, luoghi, corsi, storie, daop = _voci_menu(assoluto, pagina)
+    eventi = quando + prov
 
     def acceso(href):
         return ' class="active"' if pagina and href.lstrip('/') == pagina else ''
@@ -5674,11 +5665,7 @@ def aggiorna_nav():
     fuori invece di prendere una voce sbagliata."""
     def blocco(assoluto=False, inline=False):
         return {
-            'MM-CENTRI': voce_centri(mobile=True, assoluto=assoluto),
             'HERO-CENTRI': riga_centri_hero(),
-            # I servizi stanno DENTRO il marker dei corsi: vedi voce_servizi().
-            'MM-CORSI': (voce_corsi(mobile=True, assoluto=assoluto)
-                         + voce_servizi(mobile=True)),
             # I profili social: qui 'assoluto' non c'entra - sono URL esterne,
             # quindi la voce e' la stessa in tutte e tre le varianti. Cambia
             # solo la vernice, per index.html che ha gli stili in linea.
@@ -5713,6 +5700,7 @@ def aggiorna_nav():
         voci = (assolute if base == '404.html'
                 else inlinate if base == 'index.html' else normali)
         voci = dict(voci, **{'NAV-MENU': menu_tendine(
+            assoluto=base == '404.html', pagina=base), 'MM-MENU': menu_telefono(
             assoluto=base == '404.html', pagina=base)})
         for nome, val in voci.items():
             s = re.sub(rf'(<!-- {nome}:START -->).*?(<!-- {nome}:END -->)',

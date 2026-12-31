@@ -1,9 +1,27 @@
 /* Le tendine del menu su computer (31/12/2026). Il mouse le apre da solo, col CSS
    (.nav-g:hover in daop-system.css): qui ci sono tastiera e tocco, cioe' la
-   freccina che apre e chiude, Esc, e il clic fuori. Sul telefono non serve:
-   li' c'e' il cassetto (.mobile-menu). */
+   freccina che apre e chiude, Esc, e il clic fuori. In testa il cassetto del
+   telefono: lo aprono toggleMobile()/closeMobile() delle pagine, qui si tiene
+   aria-expanded d'accordo e lo si chiude con Esc o toccando fuori. */
 (function () {
   'use strict';
+  function cassetto() {
+    var m = document.getElementById('mobile-menu');
+    var h = document.querySelector('.hamburger');
+    if (!m || !h) return;
+    new MutationObserver(function () {
+      h.setAttribute('aria-expanded', m.classList.contains('open') ? 'true' : 'false');
+    }).observe(m, { attributes: true, attributeFilter: ['class'] });
+    document.addEventListener('click', function (e) {
+      if (!m.contains(e.target) && !h.contains(e.target)) m.classList.remove('open');
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || !m.classList.contains('open')) return;
+      m.classList.remove('open');
+      h.focus();
+    });
+  }
+  cassetto();
   var gruppi = [].slice.call(document.querySelectorAll('.nav-links .nav-g'));
   if (!gruppi.length) return;
   function metti(g, su) {
