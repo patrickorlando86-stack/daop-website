@@ -779,7 +779,7 @@ def render_tappe(v, volumi, oggi, ctx=None):
   <h2>Gli altri paesi di Ginetto</h2><div class="com-link">{altri_html}</div>
   <p class="ev-firma-nota">Pagina aggiornata il {oggi.day} {G.MESI_LUNGHI[oggi.month - 1]} {oggi.year}.</p>
 </article>
-{G.blocco_ginetto(paese)}</main>
+{G.blocco_ginetto(paese, chiedi=True)}</main>
 {foot}
 <script>
 function toggleMobile(){{var m=document.getElementById('mobile-menu');if(m)m.classList.toggle('open');}}
