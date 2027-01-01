@@ -263,7 +263,12 @@ Ginetto · e iscriviti alla newsletter DAOP**, Instagram e Facebook **DAOP
   nelle pagine provinciali»): eventi, sagre, oggi/weekend, Halloween, Natale,
   mercatini, Befana di una provincia, da `_landing_shell()` quando la spec ha
   `prov`. Dove c'era la riga «Chiedilo a Ginetto» (`ginetto_fascia`) i bottoni
-  la sostituiscono. Le trasversali senza provincia restano come sono.
+  la sostituiscono.
+- **E sulle trasversali senza provincia** (01/01/2027, Patrick: «perché non ci
+  sono i richiami a Ginetto in Oggi?»): oggi, weekend, le feste, le storie, con
+  `blocco_seguici_scelta()`. I social seguono la tendina Provincia; dove non c'è,
+  «scegli la provincia». La riga `ginetto_fascia` non esiste più. Resta fuori
+  solo `eventi.html`: lì in cima ci sono solo i filtri.
 - **E nelle pagine dei luoghi** (12/12, «mettili anche nelle pagine dei luoghi»):
   sotto il sottotitolo delle schede sponsorizzate attive in `luoghi/`, con la
   provincia del posto (le scadute sono rimandi e non li hanno), e in testa a

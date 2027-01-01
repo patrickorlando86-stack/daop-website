@@ -3991,8 +3991,8 @@ GINETTO_CSS = """
 .page-hero .ev-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;
   margin:18px 0 0;max-width:640px}
 .page-hero .ev-seg.ev-seg--1{grid-template-columns:minmax(0,1fr);max-width:300px}
-/* Le testate centrate (schede dei luoghi sponsorizzati) li vogliono al centro. */
-.page-hero:not(.ev-hero) .ev-seg{margin-left:auto;margin-right:auto}
+/* Le testate centrate (luoghi sponsorizzati, Natale e Befana) li vogliono al centro. */
+.page-hero:not(.ev-hero) .ev-seg,.page-hero.hero-fascia .ev-seg{margin-left:auto;margin-right:auto}
 .page-hero .ev-seg a.ev-seg-btn{display:flex;align-items:center;gap:10px;min-height:60px;
   padding:9px 12px;border-radius:16px;color:#fff;text-decoration:none;line-height:1.2;text-align:left;
   box-shadow:0 6px 18px rgba(0,0,0,.28);transition:transform .15s,box-shadow .15s}
@@ -4038,11 +4038,6 @@ PAGINA_CSS = """
 .ev-hero h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,2.9rem);
   font-weight:800;color:#fff;line-height:1.12;margin:0 0 12px;letter-spacing:-.02em}
 .ev-hero .ev-when{font-size:1.08rem;font-weight:600;color:var(--gold,#c9a227);margin:0}
-/* Ginetto nella fascia (05/10/2026, solo /halloween.html per ora): una riga,
-   non un riquadro. Vedi 'ginetto_fascia' in _landing_shell(). */
-.ev-hero .ev-ginetto-fascia{margin:10px 0 0;font-size:1rem;color:#fff}
-.ev-hero .ev-ginetto-fascia a{color:var(--gold,#c9a227);font-weight:700;
-  text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .ev-hero .ev-scelto{background:rgba(255,255,255,.14);color:#f6d9b4;margin:0 0 12px}
 @media(max-width:600px){.ev-hero{padding:120px 20px 44px}}
 /* La fascia illustrata di una stagionale (23/09/2026, prima /halloween.html).
@@ -4485,6 +4480,11 @@ def blocco_seguici_scelta():
     /index.html#social, dove ci sono tutti e tre i profili, e dicono «scegli la
     tua provincia»: un profilo preso a caso sarebbe quello sbagliato per due
     lettori su tre. La mappa arriva da PROVINCE_IG, come sempre.
+
+    Dal 01/01/2027 anche sulle pagine di intenzione trasversali (oggi, weekend,
+    le feste, le storie): vedi _landing_shell(). Li' la tendina si chiama
+    "province" e non "prov", quindi si ascoltano tutte e due; dove la tendina non
+    c'e' (le storie) i due social restano su «scegli la provincia».
     """
     mappa = {c.lower(): {'ig': f"https://www.instagram.com/{PROVINCE_IG[c]['ig']}/",
                          'fb': PROVINCE_IG[c].get('fb', ''),
@@ -4509,11 +4509,12 @@ def blocco_seguici_scelta():
           "if(url){a.href=url;a.target='_blank';a.rel='noopener';s.textContent='DAOP '+nome;}"
           "else{a.href='/index.html#social';a.removeAttribute('target');a.removeAttribute('rel');"
           "s.textContent='DAOP \\u00b7 scegli la provincia';}}"
-          "function agg(){var sel=document.querySelector('select[data-campo=\"prov\"]');"
+          "var q='select[data-campo=\"prov\"],select[data-campo=\"province\"]';"
+          "function agg(){var sel=document.querySelector(q);"
           "var p=m[sel&&sel.value]||null;"
           "metti('ig','ev-seg-ig',p&&p.ig,p&&p.nome);metti('fb','ev-seg-fb',p&&p.fb,p&&p.nome);}"
           "document.addEventListener('change',function(e){if(e.target&&e.target.matches"
-          "&&e.target.matches('select[data-campo=\"prov\"]'))agg();});"
+          "&&e.target.matches(q))agg();});"
           "if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',agg);"
           "else agg();window.addEventListener('load',agg);})();")
     return (f'\n    <div class="ev-seg" data-cta="ginetto-testa" data-prov-social="{dati}" '
@@ -9117,20 +9118,6 @@ def _landing_shell(spec, css, nav, foot, oggi):
                 '  </div>\n'
                 f'  <p class="ev-firma-nota">Pagina rigenerata ogni notte. '
                 f'Ultimo aggiornamento: {data_agg}.</p>')
-    # Ginetto nella fascia (05/10/2026, Patrick: «se vogliamo puntare su
-    # quello»). Una riga sotto il numero, non un riquadro: sulla stagionale la
-    # domanda di chi arriva ("cosa faccio con mio figlio?") e' quella di
-    # Ginetto, e il disegno della fascia e' gia' lui. Il blocco in fondo resta:
-    # e' un'eccezione dichiarata a "una volta sola per pagina", e si misura a
-    # parte col suo cta_id, cosi' si sa quale delle due la gente tocca. Se fra
-    # un mese questa non rende, si toglie; se rende, si allarga alle altre.
-    ginetto_fascia = ''
-    if spec.get('ginetto_fascia'):
-        ginetto_fascia = (
-            '\n    <p class="ev-ginetto-fascia" data-cta="ginetto-fascia">'
-            f'{spec["ginetto_fascia"]} '
-            f'<a href="{GINETTO_URL}" target="_blank" rel="noopener">'
-            'Chiedilo a Ginetto&nbsp;&rarr;</a></p>')
     # I tre bottoni Ginetto/Instagram/Facebook (12/12/2026, Patrick: «mettili
     # anche nelle pagine provinciali»): sulle pagine che hanno una provincia -
     # eventi, sagre, oggi/weekend, Halloween, Natale, mercatini, Befana di UNA
@@ -9138,10 +9125,10 @@ def _landing_shell(spec, css, nav, foot, oggi):
     # pagina aveva la riga «Chiedilo a Ginetto» la prendono loro: Ginetto due
     # volte nello stesso punto sarebbe la stessa richiesta fatta due volte.
     # Le trasversali (/halloween.html, /eventi/oggi.html...) non hanno una
-    # provincia e restano come sono.
-    seguici = blocco_seguici(spec['prov']) if spec.get('prov') else ''
-    if seguici:
-        ginetto_fascia = ''
+    # provincia: dal 01/01/2027 (Patrick: «perche' non ci sono i richiami a
+    # Ginetto in Oggi?») hanno la versione che segue la tendina Provincia. Cosi'
+    # la riga «Chiedilo a Ginetto» non si stampa piu' su nessuna pagina.
+    seguici = blocco_seguici(spec['prov']) if spec.get('prov') else blocco_seguici_scelta()
     fascia = spec.get('fascia')
     img_og = fascia['og'] if fascia else spec.get('og_img') or ANTEPRIMA_IMG
     # Le misure si dichiarano solo per l'anteprima della fascia, che e' sempre
@@ -9200,7 +9187,7 @@ def _landing_shell(spec, css, nav, foot, oggi):
       {briciole}
     </div>
     <h1>{esc(spec['h1'])}</h1>
-    <p class="ev-when"{scade_attr}>{esc(spec['sotto'])}</p>{ginetto_fascia}{seguici}{agg_cima}
+    <p class="ev-when"{scade_attr}>{esc(spec['sotto'])}</p>{seguici}{agg_cima}
   </div>
 </header>
 <article class="ev-wrap ev-wrap--hero">
@@ -10501,9 +10488,6 @@ def spec_halloween(st, events, oggi, altre):
         'eventi': len(finestra),
         'fascia': fascia_stagione('halloween'),
         'ginetto_nel_corpo': poche,
-        # Solo quando c'e' da scegliere: con una o due feste Ginetto sta gia'
-        # nel corpo, e "quale" non avrebbe senso.
-        'ginetto_fascia': None if poche else "Non sai quale sia il più adatto per tuo figlio?",
     }
 
 
