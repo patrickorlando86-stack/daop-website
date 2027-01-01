@@ -267,8 +267,12 @@ Ginetto · e iscriviti alla newsletter DAOP**, Instagram e Facebook **DAOP
 - **E sulle trasversali senza provincia** (01/01/2027, Patrick: «perché non ci
   sono i richiami a Ginetto in Oggi?»): oggi, weekend, le feste, le storie, con
   `blocco_seguici_scelta()`. I social seguono la tendina Provincia; dove non c'è,
-  «scegli la provincia». La riga `ginetto_fascia` non esiste più. Resta fuori
-  solo `eventi.html`: lì in cima ci sono solo i filtri.
+  «scegli la provincia». La riga `ginetto_fascia` non esiste più.
+- **E in `eventi.html`** (stesso giorno, Patrick: «se hai le linguette lì in mezzo
+  non riusciresti a fare i tre pulsanti?»): fra il riquadro della festa e le
+  linguette, in `blocco_hero()`. Costa ~150px sul telefono e 85 da computer prima
+  dei filtri. Lo stile (`SEGUICI_CSS`) lì sta in un `<style data-solo-agenda>`, che
+  `_guscio()` salta: senza quell'attributo finirebbe su tutte le pagine.
 - **E nelle pagine dei luoghi** (12/12, «mettili anche nelle pagine dei luoghi»):
   sotto il sottotitolo delle schede sponsorizzate attive in `luoghi/`, con la
   provincia del posto (le scadute sono rimandi e non li hanno), e in testa a
