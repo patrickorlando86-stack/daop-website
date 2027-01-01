@@ -888,6 +888,71 @@ module.exports = async function landing(browser) {
       : `su tutte e ${pagine.length} le pagine di intenzione la data sta in cima e la coda e' corta`);
   }
 
+  // ── i tre bottoni in cima alle pagine senza una provincia (01/01/2027) ──
+  // Oggi, weekend, le feste e le storie mescolano le tre province: Ginetto c'e'
+  // e i due social seguono la tendina. Scelta una provincia, il profilo deve
+  // essere lo stesso che hanno le pagine di QUELLA provincia; tolta la scelta
+  // tornano su «scegli la provincia». Le pagine senza tendina restano li'.
+  {
+    const fs = require('fs');
+    const path = require('path');
+    const { RADICE } = require('./_aiuto');
+    r.titolo('oggi, weekend, feste e storie — Ginetto e i social in cima');
+    const pagine = ['eventi/oggi.html', 'eventi/weekend.html', 'eventi/storie-e-leggende.html',
+      'eventi/carnevali-storici.html', 'eventi/gelindo.html', 'ferragosto.html', 'halloween.html',
+      'natale.html', 'capodanno.html', 'befana.html', 'carnevale.html', 'pasqua.html']
+      .filter((f) => fs.existsSync(path.join(RADICE, f)));
+    const ig = (html) => (html.match(/class="ev-seg-btn ev-seg-ig" href="([^"]+)"/) || [])[1];
+    const storte = [];
+    for (const f of pagine) {
+      const html = fs.readFileSync(path.join(RADICE, f), 'utf8');
+      const cima = html.slice(html.indexOf('<main'), html.indexOf('</header>', html.indexOf('<main')));
+      if ((html.match(/data-cta="ginetto-testa"/g) || []).length !== 1) storte.push(`${f}: non una volta sola`);
+      else if (!/class="ev-seg-btn ev-seg-gin"/.test(cima)) storte.push(`${f}: non sta in testata`);
+    }
+    r.ok(storte.length === 0, storte.length
+      ? `bottoni in cima: ${storte.length} pagine storte (es. ${storte[0]})`
+      : `i tre bottoni stanno in testata su tutte e ${pagine.length} le pagine senza provincia`);
+
+    // Sulle testate col titolo al centro (Natale, Befana) ci stanno anche loro.
+    for (const f of ['befana.html', 'befana-provincia-asti.html', 'natale.html']) {
+      if (!fs.readFileSync(path.join(RADICE, f), 'utf8').includes('ev-hero hero-fascia"')) continue;
+      const { ctx, page } = await apri(browser, f, 1280);
+      const scarto = await page.evaluate(() => {
+        const c = (s) => { const b = document.querySelector(s).getBoundingClientRect(); return b.left + b.width / 2; };
+        return Math.round(Math.abs(c('.page-hero .ev-seg') - c('.page-hero h1')));
+      });
+      r.ok(scarto <= 2, `${f}: i bottoni sono centrati sotto il titolo (scarto ${scarto}px)`);
+      await ctx.close();
+    }
+
+    const attesi = {};
+    for (const [sigla, nome] of [['al', 'alessandria'], ['at', 'asti'], ['cn', 'cuneo']]) {
+      attesi[sigla] = ig(fs.readFileSync(path.join(RADICE, `eventi/oggi-provincia-${nome}.html`), 'utf8'));
+    }
+    for (const f of ['eventi/oggi.html', 'eventi/weekend.html']) {
+      const { ctx, page } = await apri(browser, f, 360);
+      const href = () => page.getAttribute('.ev-seg-ig', 'href');
+      const prima = await href();
+      const sel = page.locator('select[data-campo="province"]');
+      // Sotto MIN_FILTRI la tendina non c'e': non c'e' niente da seguire.
+      if (!(await sel.count())) { r.ok(/#social$/.test(prima), `${f}: senza tendina si sceglie dai profili`); await ctx.close(); continue; }
+      const male = [];
+      for (const v of await sel.locator('option').evaluateAll((o) => o.map((x) => x.value))) {
+        await sel.selectOption(v);
+        const ora = await href();
+        if (attesi[v] ? ora !== attesi[v] : !/#social$/.test(ora)) male.push(`${v}: ${ora}`);
+      }
+      r.ok(/#social$/.test(prima) && male.length === 0, male.length
+        ? `${f}: i social non seguono la provincia (${male.join(', ')})`
+        : `${f}: i social seguono la provincia scelta nel filtro`);
+      const fuori = await page.evaluate(() =>
+        document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      r.ok(fuori <= 0, `${f}: a 360px i bottoni non fanno scorrere di lato (${fuori}px)`);
+      await ctx.close();
+    }
+  }
+
   // ── Capodanno e Befana: prima il giorno della festa, poi il resto ─────
   // 27/12/2026: in ordine di data il 31 stava sotto 35 righe di presepi, il 6
   // gennaio sotto 49. Nessun conteggio: si guarda solo l'ordine dei blocchi.
