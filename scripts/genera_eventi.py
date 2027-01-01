@@ -4307,7 +4307,7 @@ PAGINA_CSS = """
 PAGINA_CSS += GINETTO_CSS
 
 
-def blocco_ginetto(citta="", alto=False):
+def blocco_ginetto(citta="", alto=False, chiedi=False):
     """Rimando a Ginetto sulle pagine di evento e di comune.
 
     Non e' un avviso e non e' un popup: e' la .info-strip della home eventi,
@@ -4364,7 +4364,12 @@ def blocco_ginetto(citta="", alto=False):
     UNA VOLTA SOLA PER PAGINA, e vale in tutti e due i versi: chi lo riceve in
     cima non lo ritrova in fondo - sarebbe la stessa richiesta fatta due volte
     a chi ha gia' detto di no una volta - e chi ce l'ha in coda non lo ha
-    sopra. E' quello che tests/luoghi.js difende."""
+    sopra. E' quello che tests/luoghi.js difende.
+
+    `chiedi` (01/01/2027, le pagine dei paesi di Ginetto l'Esploratore): il
+    bottone apre l'app con la domanda su quel paese gia' scritta nella casella
+    (`?chiedi=Gavi`, _domandaDaLink in app.js). Si scrive e non parte: la manda
+    chi legge. L'app accetta solo un nome di paese, quindi non metterci una frase."""
     # a_citta() mette la d eufonica: "vicino ad Acqui Terme", non "a Acqui".
     dove = " vicino " + esc(a_citta(citta)) if citta else " con i bambini"
     # IL RIQUADRO (06/11/2026, Patrick: «fai un bel riquadro anche per l'app di
@@ -4375,6 +4380,10 @@ def blocco_ginetto(citta="", alto=False):
     # (prende margini e colonna sul telefono dal guscio), .gin-card la veste:
     # le regole stanno in GINETTO_CSS. ⚠️ apri_ginetto cambia aspetto dal
     # 06/11: un salto nel numero dopo questa data e' il riquadro, non il traffico.
+    url, bottone = GINETTO_URL, "Apri Ginetto"
+    if chiedi and citta:
+        url = GINETTO_URL + "&amp;chiedi=" + urllib.parse.quote(citta)
+        bottone = "Chiedi a Ginetto cosa fare " + esc(a_citta(citta))
     strip = f"""<div class="info-strip gin-card">
       <img class="ginetto-faccia" src="/assets/images/ginetto-esplora.webp" alt="Ginetto, la mascotte di DAOP" width="500" height="500" loading="lazy">
       <div>
@@ -4383,7 +4392,7 @@ def blocco_ginetto(citta="", alto=False):
         <p>Chiedilo a <strong>Ginetto AI</strong>, la prima intelligenza artificiale pensata per le famiglie di {province_in_elenco(PROVINCE_PUBBLICATE)}: gli scrivi come parleresti a un amico</p>
         <p class="gin-bolla"><em>&laquo;dove andiamo domenica con un bimbo di 4 anni?&raquo;</em></p>
         <p>e ti risponde con luoghi ed eventi veri, scelti a mano.</p>
-        <a class="gin-btn" href="{GINETTO_URL}" target="_blank" rel="noopener">Apri Ginetto &rarr;</a>
+        <a class="gin-btn" href="{url}" target="_blank" rel="noopener">{bottone} &rarr;</a>
       </div>
     </div>"""
     # data-cta: la vista del blocco e' il denominatore di `apri_ginetto`, che
