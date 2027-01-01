@@ -7924,6 +7924,8 @@ Sul testo si è deciso così, sempre il 15/08/2026, arrivando a **1.111 px** (da
   famiglie e verificata evento per evento"). Resta la sola frase che l'hero
   **non** dice, cioè come si usano i controlli lì sotto: "Cerca un paese,
   scegli quando e scopri cosa fare con i tuoi figli."
+- **Dal 1/01/2027 la riga dei centri e' una linguetta** (`.stag-poi--centri`, Patrick: «non si
+  vede»), sotto quella del Carnevale; `.hero-nota` non c'e' piu'. Com'era prima:
 - **La riga sui centri estivi si alleggerisce ma non sparisce** (`.hero-nota`,
   0.88rem sul telefono). È un rimando laterale, non il messaggio della pagina —
   ma è anche un link interno che parte dalla pagina più forte del sito, e

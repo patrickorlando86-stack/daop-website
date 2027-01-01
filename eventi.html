@@ -123,9 +123,6 @@
   .page-hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,5vw,3.6rem);font-weight:800;color:white;line-height:1.1;margin-bottom:18px;letter-spacing:-0.02em}
   .page-hero h1 em{color:var(--gold);font-style:italic}
   .page-hero p{font-size:1.1rem;color:rgba(255,255,255,0.72);max-width:520px;margin:0 auto}
-  /* La riga di rimando ai centri estivi: e' un collegamento laterale, non
-     il messaggio della pagina, quindi non pesa come il paragrafo sopra. */
-  .hero-nota{margin-top:14px;font-size:0.95rem;opacity:0.9}
   /* Un <a> nell'hero senza regola esce del BLU di default del browser, su un
      fondo blu notte: si salvava solo chi si ricordava di scrivere color:inherit
      nell'attributo style, come fa la riga dei centri estivi qui sotto. La regola
@@ -492,7 +489,6 @@
     .page-hero{padding:96px 20px 52px}
     .page-hero h1{margin-bottom:12px}
     .page-hero p{font-size:1.02rem}
-    .hero-nota{margin-top:15px;font-size:0.88rem}
     .ev-row{grid-template-columns:52px 1fr 18px;gap:12px}
     .ev-thumb{width:52px;height:52px}
     .ev-name{font-size:1rem}
@@ -558,7 +554,7 @@
   }
 </style>
 <style>:focus-visible{outline:3px solid #1D9E75;outline-offset:2px}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}</style>
-<link rel="stylesheet" href="/assets/css/daop-system.min.css?v=0febba14"></head>
+<link rel="stylesheet" href="/assets/css/daop-system.min.css?v=989c81d7"></head>
 <body>
 <!-- DAOP — sprite icone (set Lucide, stroke 1.75, currentColor).
      Inserito inline in ogni pagina: zero richieste extra, nessun flash.
@@ -643,7 +639,7 @@
     <p>Laboratori, spettacoli e appuntamenti per famiglie di oggi e del weekend nelle province di Alessandria, Asti e Cuneo. Agenda aggiornata ogni notte e verificata evento per evento: fuori stagione le sagre non ci sono, e non le scriviamo.</p>
     <aside class="stag stag--befana" aria-label="Befana 2027"><img class="stag-img" src="/assets/images/stagioni/befana-card.webp" width="560" height="316" alt="" decoding="async"><div class="stag-txt"><p class="stag-k">✦ Befana 2027 ✦</p><p class="stag-t">La Befana arriva fra 5 giorni</p><p class="stag-s">55 eventi per bambini già in programma. Scegli la provincia:</p><div class="stag-pp"><a class="stag-p" href="/befana-provincia-alessandria.html" aria-label="16 eventi della Befana in provincia di Alessandria"><span>Alessandria</span><b>16</b></a><a class="stag-p" href="/befana-provincia-asti.html" aria-label="13 eventi della Befana in provincia di Asti"><span>Asti</span><b>13</b></a><a class="stag-p" href="/befana-provincia-cuneo.html" aria-label="26 eventi della Befana in provincia di Cuneo"><span>Cuneo</span><b>26</b></a></div><a class="stag-cta" href="/befana.html">Tutti gli eventi della Befana →</a></div></aside><aside class="stag-poi" aria-label="E poi arriva il Carnevale"><a href="/eventi/carnevali-storici.html"><span class="stag-poi-i" aria-hidden="true">🎭</span><span><b>E poi arriva il Carnevale</b><span>6 carnevali storici, con le maschere e le leggende da raccontare</span></span><span aria-hidden="true">→</span></a></aside>
     <!-- EVENTI-HERO:END -->
-    <!-- HERO-CENTRI:START --><p class="hero-nota">Cerchi un centro per le vacanze dei tuoi bambini? Vedi i <a href="/centri-invernali.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">centri invernali in provincia di Alessandria, Asti e Cuneo</a>.</p><!-- HERO-CENTRI:END -->
+    <!-- HERO-CENTRI:START --><aside class="stag-poi stag-poi--centri" aria-label="Centri invernali"><a href="/centri-invernali.html"><span class="stag-poi-i" aria-hidden="true">⛄</span><span><b>Centri invernali</b><span>Per le vacanze da scuola, in provincia di Alessandria, Asti e Cuneo</span></span><span aria-hidden="true">→</span></a></aside><!-- HERO-CENTRI:END -->
   </div>
 </header>
 
