@@ -5517,6 +5517,10 @@ def stagione_centri():
 
 
 
+ICONE_CENTRI = {'centri-invernali.html': '⛄', 'centri-estivi.html': '☀️',
+                'centri-pasquali.html': '🐣', 'centri-carnevale.html': '🎉'}
+
+
 def riga_centri_hero():
     """La riga di rimando in fondo all'hero dell'agenda.
 
@@ -5528,10 +5532,12 @@ def riga_centri_hero():
     v = stagione_centri()
     if not v:
         return ''
-    return (f'<p class="hero-nota">Cerchi un centro per le vacanze dei tuoi '
-            f'bambini? Vedi i <a href="/{v["file"]}" style="color:inherit;'
-            f'text-decoration:underline;text-underline-offset:3px;">'
-            f'{esc(v["voce"].lower())} in provincia di {PROVINCE_TESTO}</a>.</p>')
+    # Dal 1/01/2027 e' una linguetta come quella del Carnevale (Patrick: «non si
+    # vede»): sotto i riquadri colorati la riga di testo grigia spariva.
+    icona = ICONE_CENTRI.get(v['file'], '🎒')
+    return _porta_poi('/' + v['file'], icona, v['voce'],
+                      f"Per le vacanze da scuola, in provincia di {PROVINCE_TESTO}",
+                      ' stag-poi--centri')
 
 
 
