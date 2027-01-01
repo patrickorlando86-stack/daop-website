@@ -1,15 +1,79 @@
 {
+ "a-s-d-ippica-saluzzese": {
+  "nome": "A.S.D. Ippica Saluzzese",
+  "url": "/corsi/a-s-d-ippica-saluzzese.html"
+ },
+ "allinea-mente": {
+  "nome": "Allinea-mente",
+  "url": "/corsi/allinea-mente.html"
+ },
+ "asd-atletica-mondovi-acqua-s-bernardo": {
+  "nome": "ASD Atletica Mondovì - Acqua S. Bernardo",
+  "url": "/corsi/asd-atletica-mondovi-acqua-s-bernardo.html"
+ },
+ "asd-bra-multisport-sinergy-team": {
+  "nome": "ASD Bra Multisport Sinergy Team",
+  "url": "/corsi/asd-bra-multisport-sinergy-team.html"
+ },
+ "asd-e-t-f-studio": {
+  "nome": "ASD E.T.F. Studio",
+  "url": "/corsi/asd-e-t-f-studio.html"
+ },
+ "asd-new-twirling-bra": {
+  "nome": "ASD New Twirling Bra",
+  "url": "/corsi/asd-new-twirling-bra.html"
+ },
+ "avis-atletica-bra": {
+  "nome": "Avis Atletica Bra",
+  "url": "/corsi/avis-atletica-bra.html"
+ },
  "carezza": {
   "nome": "CàRezza",
   "url": "/corsi/carezza.html"
+ },
+ "circolo-schermistico-cuneese": {
+  "nome": "Circolo Schermistico Cuneese",
+  "url": "/corsi/circolo-schermistico-cuneese.html"
+ },
+ "crome-in-movimento-aps": {
+  "nome": "Crome in Movimento APS",
+  "url": "/corsi/crome-in-movimento-aps.html"
+ },
+ "deborah-dalmasso": {
+  "nome": "Deborah Dalmasso",
+  "url": "/corsi/deborah-dalmasso.html"
  },
  "english-school-training-consulting": {
   "nome": "English School Training & Consulting",
   "url": "/corsi/english-school-training-consulting.html"
  },
+ "federica-robo-tech-lab": {
+  "nome": "Federica- Robo Tech Lab",
+  "url": "/corsi/federica-robo-tech-lab.html"
+ },
+ "free-minds-asd": {
+  "nome": "Free Minds ASD",
+  "url": "/corsi/free-minds-asd.html"
+ },
+ "helen-doron-saluzzese": {
+  "nome": "Helen Doron Saluzzese",
+  "url": "/corsi/helen-doron-saluzzese.html"
+ },
+ "il-sole-a-mezzanotte-asd": {
+  "nome": "Il Sole a Mezzanotte ASD",
+  "url": "/corsi/il-sole-a-mezzanotte-asd.html"
+ },
  "kids-us-alba": {
   "nome": "Kids&Us Alba",
   "url": "/corsi/kids-us-alba.html"
+ },
+ "l-albero-inverso": {
+  "nome": "L'Albero Inverso",
+  "url": "/corsi/l-albero-inverso.html"
+ },
+ "la-canunia-asd": {
+  "nome": "La Canunia ASD",
+  "url": "/corsi/la-canunia-asd.html"
  },
  "musi-di-lana": {
   "nome": "Musi di Lana",
@@ -27,8 +91,28 @@
   "nome": "Shorinji Kempo Casale Monferrato",
   "url": "/corsi/shorinji-kempo-casale-monferrato.html"
  },
+ "sistyoga": {
+  "nome": "SistYoga",
+  "url": "/corsi/sistyoga.html"
+ },
  "ski-leader-scuola-sci-e-snowboard-prato-nevoso": {
   "nome": "Ski Leader - Scuola Sci e Snowboard Prato Nevoso",
   "url": "/corsi/ski-leader-scuola-sci-e-snowboard-prato-nevoso.html"
+ },
+ "studio-elementi": {
+  "nome": "Studio EleMenti",
+  "url": "/corsi/studio-elementi.html"
+ },
+ "teacher-noemi": {
+  "nome": "Teacher Noemi",
+  "url": "/corsi/teacher-noemi.html"
+ },
+ "teatranza": {
+  "nome": "Teatranza",
+  "url": "/corsi/teatranza.html"
+ },
+ "teatro-di-tela": {
+  "nome": "Teatro di Tela",
+  "url": "/corsi/teatro-di-tela.html"
  }
 }
