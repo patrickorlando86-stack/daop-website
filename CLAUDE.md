@@ -825,6 +825,13 @@ Il workflow `.github/workflows/aggiorna-eventi.yml` li gira **tutti e nove**
 alle 02:00 UTC, committa da solo su `main`, poi passa i controlli (vedi in
 fondo).
 
+**`genera_corsi.py` in CI gira due volte (01/01/2027)**: prima dell'agenda, per
+darle i registri di oggi (società con pagina, corsi per comune, `/servizi/`), e
+dopo, per copiare menu e footer. Con un giro solo, il 1° gennaio 118 corsi
+scaduti insieme hanno lasciato menu, home e schede con link a pagine cancellate.
+Le pagine `.html` che un generatore toglie si pubblicano da sole (`git ls-files
+--deleted` nel passo di commit).
+
 ### Due generatori giravano solo a mano, e non se ne accorgeva nessuno
 
 Fino al 31/08/2026 il workflow ne girava **sette su nove**: `genera_ginetto.py`

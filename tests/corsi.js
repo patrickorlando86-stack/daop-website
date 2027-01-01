@@ -836,8 +836,12 @@ module.exports = async function corsi(browser) {
     const dentro = sv.filter((n) => lista.includes(`>${n}<`));
     r.ok(sv.length > 0 && dentro.length === 0,
       `${sv.length} servizi sulla pagina della societa', in corsi.html ${dentro.length}`);
-    r.ok(/<div class="cr-salta"[^>]*>(?:(?!<\/div>).)*#i-corsi(?:(?!<\/div>).)*#servizi/.test(car),
-      'la pagina con corsi e servizi ha i link alle sezioni');
+    // Solo se le sezioni ci sono tutte e due: il 01/01/2027 i corsi di CaRezza
+    // erano scaduti, e un link a una sezione che non c'e' sarebbe il difetto.
+    if (/id="i-corsi"/.test(car) && /id="servizi"/.test(car)) {
+      r.ok(/<div class="cr-salta"[^>]*>(?:(?!<\/div>).)*#i-corsi(?:(?!<\/div>).)*#servizi/.test(car),
+        'la pagina con corsi e servizi ha i link alle sezioni');
+    }
   }
 
   await ctx.close();
