@@ -2912,8 +2912,7 @@ def pagina_realta(org, corsi_org, info, css, nav, foot):
 {blocco_faq(faq_realta(org, corsi_veri, info), f'Domande frequenti su {org}')}
   <div class="cr-torna" role="navigation" aria-label="Corsi e servizi">
     <a class="btn btn-primary" href="{torna}#co-lista">Tutti i corsi {zona(corsi_org)[0]}</a>
-    <a class="btn btn-teal" href="/{DIR_SERVIZI}/">Tutti i servizi per le famiglie</a>
-  </div>
+{_bottone_servizi()}  </div>
 {G.blocco_ecosistema('corsi')}
 </article>
 {G.blocco_ginetto()}</main>
@@ -3903,6 +3902,16 @@ def indice_realta_path():
     if DIR_REALTA == 'corsi':
         return G.INDICE_REALTA_PATH
     return os.path.join(ROOT, DIR_REALTA, '_realta-pagine.json')
+
+
+def _bottone_servizi():
+    """Il bottone verso /servizi/ in coda alle pagine delle societa', solo se
+    l'indice e' pubblico (01/01/2027: finiti i servizi, portava a una pagina
+    tolta). Il numero lo scrive il primo giro, vedi main()."""
+    if not G.conteggi_leggi().get('servizi'):
+        return ''
+    return (f'    <a class="btn btn-teal" href="/{DIR_SERVIZI}/">'
+            'Tutti i servizi per le famiglie</a>\n')
 
 
 def scrivi_realta(gruppi, realta, css, nav, foot, in_anteprima=()):
