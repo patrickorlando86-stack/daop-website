@@ -844,6 +844,15 @@ module.exports = async function corsi(browser) {
     }
   }
 
+  // Finiti i servizi, /servizi/ si toglie: nessuna pagina di societa' la linka.
+  const dirSoc = path.join(RADICE, 'corsi');
+  const versoServizi = fs.existsSync(path.join(RADICE, 'servizi', 'index.html')) ? []
+    : fs.readdirSync(dirSoc).filter((f) => f.endsWith('.html')
+      && fs.readFileSync(path.join(dirSoc, f), 'utf8').includes('href="/servizi/"'));
+  r.ok(versoServizi.length === 0, versoServizi.length
+    ? `/servizi/ non c'e' e la linkano: ${versoServizi.join(', ')}`
+    : 'nessuna pagina di societa\' porta a un indice servizi che non c\'e\'');
+
   await ctx.close();
 
   // ── 9. le pagine dedicate delle realta' ──────────────────────────────
