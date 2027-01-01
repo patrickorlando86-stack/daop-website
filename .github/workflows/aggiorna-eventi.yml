@@ -66,6 +66,15 @@ jobs:
         # guardando il disegno.
         run: python scripts/genera_icone.py
 
+      - name: Genera corsi, primo giro
+        # I REGISTRI DEI CORSI PRIMA DELL'AGENDA (01/01/2027). genera_eventi.py
+        # legge da li' quali societa' hanno una pagina, quanti corsi ci sono in
+        # un comune e se /servizi/ esiste: con l'elenco della notte prima, il 1°
+        # gennaio (118 corsi scaduti insieme) menu, home e schede evento
+        # portavano a pagine appena cancellate. Il giro vero resta quello sotto,
+        # DOPO l'agenda, perche' copia da eventi.html menu e footer. Dura un secondo.
+        run: python scripts/genera_corsi.py
+
       - name: Genera eventi
         # NON passiamo piu' EVENTI_CSV_URL: quel secret (CSV "Pubblica sul web")
         # veniva servito in cache da Google e faceva rigenerare dati vecchi. Lo
@@ -298,6 +307,11 @@ jobs:
           # per servizi-provincia-*, nate il 13/11 senza entrare qui.
           PRESENTI=""
           for f in $FILE; do [ -e "$f" ] && PRESENTI="$PRESENTI $f"; done
+          # LE PAGINE TOLTE (01/01/2027). Un generatore cancella la pagina che non
+          # ha piu' niente dentro (servizi-provincia-*, il 1° gennaio): sul disco
+          # non c'e' piu', quindi il ciclo qui sopra la salta e online restava la
+          # versione vecchia. Solo .html: un dato sparito deve restare un errore.
+          PRESENTI="$PRESENTI $(git ls-files --deleted -- '*.html' | tr '\n' ' ')"
           if [ -n "$(git status --porcelain $PRESENTI)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "github-actions[bot]@users.noreply.github.com"
