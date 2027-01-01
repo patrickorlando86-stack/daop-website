@@ -66,7 +66,7 @@
    "slug": "cinzano"
   },
   "cn-cuneo": {
-   "n": 4,
+   "n": 2,
    "nome": "Cuneo",
    "slug": "cuneo"
   },
@@ -129,11 +129,6 @@
    "n": 3,
    "nome": "Piozzo",
    "slug": "piozzo"
-  },
-  "cn-racconigi": {
-   "n": 1,
-   "nome": "Racconigi",
-   "slug": "racconigi"
   },
   "cn-roreto": {
    "n": 2,
@@ -200,17 +195,6 @@
    "nome": "Corsi Collettivi di Musica Gioco e per la Prima Infanzia",
    "org": "Crome in Movimento APS",
    "org_slug": "crome-in-movimento-aps",
-   "prov": "CN"
-  },
-  {
-   "ancora": "c-a013",
-   "citta": "Racconigi",
-   "eta": "3-6 anni",
-   "lat": "44.776978",
-   "lon": "7.6612137",
-   "nome": "Percorso di Psicomotricità 3-6 anni",
-   "org": "CàRezza",
-   "org_slug": "carezza",
    "prov": "CN"
   },
   {
@@ -387,28 +371,6 @@
    "nome": "Atletica Cadetti/e (3 Media e 1 Superiore)",
    "org": "ASD Atletica Mondovì - Acqua S. Bernardo",
    "org_slug": "asd-atletica-mondovi-acqua-s-bernardo",
-   "prov": "CN"
-  },
-  {
-   "ancora": "c-a042",
-   "citta": "Cuneo",
-   "eta": "3-6 anni",
-   "lat": "44.389633",
-   "lon": "7.5479007",
-   "nome": "Corsi di Musica Gioco - Inglese",
-   "org": "Deborah Dalmasso",
-   "org_slug": "deborah-dalmasso",
-   "prov": "CN"
-  },
-  {
-   "ancora": "c-a043",
-   "citta": "Cuneo",
-   "eta": "0-3 anni",
-   "lat": "44.389633",
-   "lon": "7.5479007",
-   "nome": "Corsi di Musica Dolce Post Parto",
-   "org": "Deborah Dalmasso",
-   "org_slug": "deborah-dalmasso",
    "prov": "CN"
   },
   {
@@ -1569,6 +1531,6 @@
  ],
  "province": {
   "AL": 11,
-  "CN": 118
+  "CN": 115
  }
 }
