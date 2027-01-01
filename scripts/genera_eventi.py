@@ -3889,7 +3889,9 @@ def _guscio():
     s = open(HTML_PATH, encoding="utf-8").read()
     nav = re.search(r'<!-- NAV -->.*?</div>\s*(?=\n<!--|\n<main)', s, re.S)
     foot = re.search(r'<footer>.*?</footer>', s, re.S)
-    css = re.findall(r'<style[^>]*>(.*?)</style>', s, re.S)
+    # data-solo-agenda: lo stile dei tre bottoni nella testata (blocco_hero). Le
+    # altre pagine ce l'hanno gia' da SEGUICI_CSS, con la loro larghezza.
+    css = re.findall(r'<style(?![^>]*data-solo-agenda)[^>]*>(.*?)</style>', s, re.S)
     if not nav or not foot:
         raise SystemExit("[genera_eventi] nav o footer non trovati in eventi.html")
     if not css:
@@ -3980,7 +3982,10 @@ GINETTO_CSS = """
 .info-strip.gin-card a.gin-btn:hover{background:#f4d58d;text-decoration:none}
 @media(max-width:600px){.info-strip.gin-card{align-items:center;text-align:center}
   .info-strip.gin-card .ginetto-faccia{width:120px;height:120px}}
-/* I tre bottoni sotto il titolo delle schede vive (12/12/2026, Patrick: «Facebook,
+"""
+# A parte perche' lo stampa anche blocco_hero() dentro eventi.html, che non carica
+# GINETTO_CSS: una fonte sola, e niente di nuovo nel <style> che _guscio() copia.
+SEGUICI_CSS = """/* I tre bottoni sotto il titolo delle schede vive (12/12/2026, Patrick: «Facebook,
    Instagram e Ginetto tutte allo stesso livello… falli belli ed evidenti»). Erano
    la pillola di Ginetto del 06/11 (cta_id ginetto-testa, che resta). Pieni, stessa
    misura, ognuno col suo colore: oro Ginetto, sfumatura Instagram, blu Facebook.
@@ -4017,6 +4022,7 @@ GINETTO_CSS = """
   .page-hero .ev-seg small{font-size:.72rem}
 }
 """
+GINETTO_CSS += SEGUICI_CSS
 
 
 PAGINA_CSS = """
@@ -4483,7 +4489,7 @@ def blocco_seguici_scelta():
 
     Dal 01/01/2027 anche sulle pagine di intenzione trasversali (oggi, weekend,
     le feste, le storie): vedi _landing_shell(). Li' la tendina si chiama
-    "province" e non "prov", quindi si ascoltano tutte e due; dove la tendina non
+    "province" e non "prov" (nell'agenda e' #f-dove), quindi si ascoltano tutte; dove la tendina non
     c'e' (le storie) i due social restano su «scegli la provincia».
     """
     mappa = {c.lower(): {'ig': f"https://www.instagram.com/{PROVINCE_IG[c]['ig']}/",
@@ -4509,7 +4515,7 @@ def blocco_seguici_scelta():
           "if(url){a.href=url;a.target='_blank';a.rel='noopener';s.textContent='DAOP '+nome;}"
           "else{a.href='/index.html#social';a.removeAttribute('target');a.removeAttribute('rel');"
           "s.textContent='DAOP \\u00b7 scegli la provincia';}}"
-          "var q='select[data-campo=\"prov\"],select[data-campo=\"province\"]';"
+          "var q='select[data-campo=\"prov\"],select[data-campo=\"province\"],#f-dove';"
           "function agg(){var sel=document.querySelector(q);"
           "var p=m[sel&&sel.value]||null;"
           "metti('ig','ev-seg-ig',p&&p.ig,p&&p.nome);metti('fb','ev-seg-fb',p&&p.fb,p&&p.nome);}"
@@ -13299,9 +13305,20 @@ def blocco_hero(events, oggi):
     # che _guscio() ricopia in ~260 file per una riga stagionale.
     stagione = blocco_stagione(events, oggi)
     # Il riquadro di Natale e' un blocco suo (riga_natale), le altre una riga.
-    coda = (f"\n    {stagione}" if '<aside' in stagione else
-            f"\n    <p>{stagione}</p>" if stagione else "")
-    return f"    <h1>{h1}</h1>\n    <p>{occhiello}</p>{coda}"
+    if stagione and '<aside' not in stagione:
+        stagione = f"<p>{stagione}</p>"
+    # I tre bottoni Ginetto/Instagram/Facebook fra il riquadro della festa e le
+    # linguette (01/01/2027, Patrick: «se hai le linguette li' in mezzo non
+    # riusciresti a fare i tre pulsanti?»). Senza linguette stanno in coda; senza
+    # niente, sotto l'occhiello. Larghi come il riquadro (.stag, 720px).
+    taglio = stagione.find('<aside class="stag-poi')
+    festa, linguette = ((stagione, '') if taglio < 0 else
+                        (stagione[:taglio], stagione[taglio:]))
+    css = re.sub(r'\s*\n\s*', '', re.sub(r'/\*.*?\*/', '', SEGUICI_CSS, flags=re.S))
+    css += '.page-hero .ev-seg{max-width:720px;margin:14px auto}'
+    pezzi = [f"<h1>{h1}</h1>", f"<p>{occhiello}</p>", festa,
+             f"<style data-solo-agenda>{css}</style>{blocco_seguici_scelta()}", linguette]
+    return '\n'.join('    ' + p for p in pezzi if p)
 
 
 def inject(tipo_opts, lista, prov_opts=None, comuni_html=None, hero=None, storie=None):

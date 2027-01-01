@@ -900,13 +900,14 @@ module.exports = async function landing(browser) {
     r.titolo('oggi, weekend, feste e storie — Ginetto e i social in cima');
     const pagine = ['eventi/oggi.html', 'eventi/weekend.html', 'eventi/storie-e-leggende.html',
       'eventi/carnevali-storici.html', 'eventi/gelindo.html', 'ferragosto.html', 'halloween.html',
-      'natale.html', 'capodanno.html', 'befana.html', 'carnevale.html', 'pasqua.html']
+      'natale.html', 'capodanno.html', 'befana.html', 'carnevale.html', 'pasqua.html', 'eventi.html']
       .filter((f) => fs.existsSync(path.join(RADICE, f)));
     const ig = (html) => (html.match(/class="ev-seg-btn ev-seg-ig" href="([^"]+)"/) || [])[1];
     const storte = [];
     for (const f of pagine) {
       const html = fs.readFileSync(path.join(RADICE, f), 'utf8');
-      const cima = html.slice(html.indexOf('<main'), html.indexOf('</header>', html.indexOf('<main')));
+      const cima = html.slice(html.indexOf('<header class="page-hero'),
+        html.indexOf('</header>', html.indexOf('<header class="page-hero')));
       if ((html.match(/data-cta="ginetto-testa"/g) || []).length !== 1) storte.push(`${f}: non una volta sola`);
       else if (!/class="ev-seg-btn ev-seg-gin"/.test(cima)) storte.push(`${f}: non sta in testata`);
     }
@@ -930,11 +931,11 @@ module.exports = async function landing(browser) {
     for (const [sigla, nome] of [['al', 'alessandria'], ['at', 'asti'], ['cn', 'cuneo']]) {
       attesi[sigla] = ig(fs.readFileSync(path.join(RADICE, `eventi/oggi-provincia-${nome}.html`), 'utf8'));
     }
-    for (const f of ['eventi/oggi.html', 'eventi/weekend.html']) {
+    for (const f of ['eventi/oggi.html', 'eventi/weekend.html', 'eventi.html']) {
       const { ctx, page } = await apri(browser, f, 360);
       const href = () => page.getAttribute('.ev-seg-ig', 'href');
       const prima = await href();
-      const sel = page.locator('select[data-campo="province"]');
+      const sel = page.locator('select[data-campo="province"], #f-dove');
       // Sotto MIN_FILTRI la tendina non c'e': non c'e' niente da seguire.
       if (!(await sel.count())) { r.ok(/#social$/.test(prima), `${f}: senza tendina si sceglie dai profili`); await ctx.close(); continue; }
       const male = [];
