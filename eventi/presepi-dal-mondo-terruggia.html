@@ -102,9 +102,6 @@
   .page-hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,5vw,3.6rem);font-weight:800;color:white;line-height:1.1;margin-bottom:18px;letter-spacing:-0.02em}
   .page-hero h1 em{color:var(--gold);font-style:italic}
   .page-hero p{font-size:1.1rem;color:rgba(255,255,255,0.72);max-width:520px;margin:0 auto}
-  /* La riga di rimando ai centri estivi: e' un collegamento laterale, non
-     il messaggio della pagina, quindi non pesa come il paragrafo sopra. */
-  .hero-nota{margin-top:14px;font-size:0.95rem;opacity:0.9}
   /* Un <a> nell'hero senza regola esce del BLU di default del browser, su un
      fondo blu notte: si salvava solo chi si ricordava di scrivere color:inherit
      nell'attributo style, come fa la riga dei centri estivi qui sotto. La regola
@@ -471,7 +468,6 @@
     .page-hero{padding:96px 20px 52px}
     .page-hero h1{margin-bottom:12px}
     .page-hero p{font-size:1.02rem}
-    .hero-nota{margin-top:15px;font-size:0.88rem}
     .ev-row{grid-template-columns:52px 1fr 18px;gap:12px}
     .ev-thumb{width:52px;height:52px}
     .ev-name{font-size:1rem}
@@ -555,11 +551,6 @@
 .ev-hero h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,2.9rem);
   font-weight:800;color:#fff;line-height:1.12;margin:0 0 12px;letter-spacing:-.02em}
 .ev-hero .ev-when{font-size:1.08rem;font-weight:600;color:var(--gold,#c9a227);margin:0}
-/* Ginetto nella fascia (05/10/2026, solo /halloween.html per ora): una riga,
-   non un riquadro. Vedi 'ginetto_fascia' in _landing_shell(). */
-.ev-hero .ev-ginetto-fascia{margin:10px 0 0;font-size:1rem;color:#fff}
-.ev-hero .ev-ginetto-fascia a{color:var(--gold,#c9a227);font-weight:700;
-  text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .ev-hero .ev-scelto{background:rgba(255,255,255,.14);color:#f6d9b4;margin:0 0 12px}
 @media(max-width:600px){.ev-hero{padding:120px 20px 44px}}
 /* La fascia illustrata di una stagionale (23/09/2026, prima /halloween.html).
@@ -878,8 +869,8 @@
 .page-hero .ev-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;
   margin:18px 0 0;max-width:640px}
 .page-hero .ev-seg.ev-seg--1{grid-template-columns:minmax(0,1fr);max-width:300px}
-/* Le testate centrate (schede dei luoghi sponsorizzati) li vogliono al centro. */
-.page-hero:not(.ev-hero) .ev-seg{margin-left:auto;margin-right:auto}
+/* Le testate centrate (luoghi sponsorizzati, Natale e Befana) li vogliono al centro. */
+.page-hero:not(.ev-hero) .ev-seg,.page-hero.hero-fascia .ev-seg{margin-left:auto;margin-right:auto}
 .page-hero .ev-seg a.ev-seg-btn{display:flex;align-items:center;gap:10px;min-height:60px;
   padding:9px 12px;border-radius:16px;color:#fff;text-decoration:none;line-height:1.2;text-align:left;
   box-shadow:0 6px 18px rgba(0,0,0,.28);transition:transform .15s,box-shadow .15s}
@@ -1033,7 +1024,7 @@
   
   
   <div class="ev-actions"><a class="btn btn-navy" href="/eventi/comune/terruggia.html">Vedi gli eventi a Terruggia</a></div>
-  <section class="ev-vicini" aria-labelledby="ev-vicini-t" data-cta="vicini"><h2 id="ev-vicini-t">Altri eventi vicino a Terruggia</h2><ul><li><a href="/eventi/presepi-da-tutto-il-mondo-mostra-itinerante-comune-terruggia.html"><span class="ev-vic-d">domani</span><span class="ev-vic-n">Presepi da Tutto il Mondo - Mostra Itinerante - Comune di Terruggia</span><span class="ev-vic-c">Terruggia</span></a></li><li><a href="/eventi/presepi-da-tutto-il-mondo-mostra-itinerante-comune-terruggia.html"><span class="ev-vic-d">domenica 3 gen</span><span class="ev-vic-n">Presepi da Tutto il Mondo - Mostra Itinerante - Comune di Terruggia</span><span class="ev-vic-c">Terruggia</span></a></li><li><a href="/eventi/presepi-da-tutto-il-mondo-mostra-itinerante-comune-terruggia.html"><span class="ev-vic-d">mercoledì 6 gen</span><span class="ev-vic-n">Presepi da Tutto il Mondo - Mostra Itinerante - Comune di Terruggia</span><span class="ev-vic-c">Terruggia</span></a></li><li><a href="/eventi/open-day-infanzia-terruggia.html"><span class="ev-vic-d">sabato 16 gen</span><span class="ev-vic-n">Open Day - Infanzia Terruggia</span><span class="ev-vic-c">Terruggia</span></a></li><li><a href="/eventi/leonardo-da-vinci-genio-in-movimento-novi-ligure.html"><span class="ev-vic-d">in corso</span><span class="ev-vic-n">Leonardo da Vinci - Genio in Movimento</span><span class="ev-vic-c">Novi Ligure</span></a></li><li><a href="/eventi/giostra-per-bambini-novi-ligure.html"><span class="ev-vic-d">in corso</span><span class="ev-vic-n">Giostra per Bambini</span><span class="ev-vic-c">Novi Ligure</span></a></li></ul><p class="ev-vic-all"><a href="/eventi/comune/terruggia.html">Tutti gli eventi a Terruggia</a> · <a href="/luoghi-provincia-alessandria.html#c-al-terruggia">Un posto per famiglie a Terruggia</a> · <a href="/corsi-provincia-alessandria.html#co-lista">11 corsi per bambini in provincia di Alessandria</a> · <a href="/sagre-provincia-alessandria.html">Le sagre in provincia di Alessandria</a> · <a href="/eventi-provincia-alessandria.html">Eventi per bambini in provincia di Alessandria</a> · <a href="/eventi/oggi.html">Cosa c'è oggi</a> · <a href="/eventi/weekend.html">Questo weekend</a> · <a href="/eventi.html">Tutta l'agenda DAOP</a></p></section>
+  <section class="ev-vicini" aria-labelledby="ev-vicini-t" data-cta="vicini"><h2 id="ev-vicini-t">Altri eventi vicino a Terruggia</h2><ul><li><a href="/eventi/presepi-da-tutto-il-mondo-mostra-itinerante-comune-terruggia.html"><span class="ev-vic-d">oggi</span><span class="ev-vic-n">Presepi da Tutto il Mondo - Mostra Itinerante - Comune di Terruggia</span><span class="ev-vic-c">Terruggia</span></a></li><li><a href="/eventi/presepi-da-tutto-il-mondo-mostra-itinerante-comune-terruggia.html"><span class="ev-vic-d">domani</span><span class="ev-vic-n">Presepi da Tutto il Mondo - Mostra Itinerante - Comune di Terruggia</span><span class="ev-vic-c">Terruggia</span></a></li><li><a href="/eventi/presepi-da-tutto-il-mondo-mostra-itinerante-comune-terruggia.html"><span class="ev-vic-d">mercoledì 6 gen</span><span class="ev-vic-n">Presepi da Tutto il Mondo - Mostra Itinerante - Comune di Terruggia</span><span class="ev-vic-c">Terruggia</span></a></li><li><a href="/eventi/open-day-infanzia-terruggia.html"><span class="ev-vic-d">sabato 16 gen</span><span class="ev-vic-n">Open Day - Infanzia Terruggia</span><span class="ev-vic-c">Terruggia</span></a></li><li><a href="/eventi/leonardo-da-vinci-genio-in-movimento-novi-ligure.html"><span class="ev-vic-d">in corso</span><span class="ev-vic-n">Leonardo da Vinci - Genio in Movimento</span><span class="ev-vic-c">Novi Ligure</span></a></li><li><a href="/eventi/giostra-per-bambini-novi-ligure.html"><span class="ev-vic-d">in corso</span><span class="ev-vic-n">Giostra per Bambini</span><span class="ev-vic-c">Novi Ligure</span></a></li></ul><p class="ev-vic-all"><a href="/eventi/comune/terruggia.html">Tutti gli eventi a Terruggia</a> · <a href="/luoghi-provincia-alessandria.html#c-al-terruggia">Un posto per famiglie a Terruggia</a> · <a href="/corsi-provincia-alessandria.html#co-lista">11 corsi per bambini in provincia di Alessandria</a> · <a href="/sagre-provincia-alessandria.html">Le sagre in provincia di Alessandria</a> · <a href="/eventi-provincia-alessandria.html">Eventi per bambini in provincia di Alessandria</a> · <a href="/eventi/oggi.html">Cosa c'è oggi</a> · <a href="/eventi/weekend.html">Questo weekend</a> · <a href="/eventi.html">Tutta l'agenda DAOP</a></p></section>
   <aside class="ev-firma"><p class="ev-firma-t">Scheda ritirata da DAOP</p><p>Questa scheda non fa piu' parte dell'agenda di <strong>DAOP – Dove Andiamo Oggi Papi</strong>: risultava in programma fino al <time datetime="2026-12-21">21 dicembre 2026</time>, poi l'abbiamo tolta. Non consideriamo confermato quello che c'e' scritto in questa pagina.</p><div class="ev-fonte"><div class="fonte-chi">Segnalato da <a class="ev-ig" href="https://www.instagram.com/daop_alessandria/" target="_blank" rel="noopener">@daop_alessandria</a>, la nostra pagina per la provincia di Alessandria: seguila per gli eventi in arrivo.</div></div><p class="ev-firma-nota"><span class="ev-firma-link"><a href="/eventi.html">Vai all'agenda aggiornata</a> · <a href="/zone.html">Le pagine della tua zona</a> · <a href="mailto:info@daop.it?subject=Correzione%20scheda%3A%20Presepi%20dal%20mondo">Segnala una correzione</a></span></p></aside>
 </article>
 <section class="bg-cream ev-ginetto" data-cta="ginetto">

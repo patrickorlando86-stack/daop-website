@@ -19,7 +19,7 @@
  },
  "c-al-alfiano-natta": {
   "comune": "Alfiano Natta",
-  "n": 3,
+  "n": 2,
   "pagina": "/luoghi-provincia-alessandria.html",
   "prov": "AL"
  },
@@ -31,7 +31,7 @@
  },
  "c-al-alluvioni-piovera": {
   "comune": "Alluvioni Piovera",
-  "n": 2,
+  "n": 1,
   "pagina": "/luoghi-provincia-alessandria.html",
   "prov": "AL"
  },
@@ -109,7 +109,7 @@
  },
  "c-al-camino": {
   "comune": "Camino",
-  "n": 2,
+  "n": 1,
   "pagina": "/luoghi-provincia-alessandria.html",
   "prov": "AL"
  },
@@ -355,7 +355,7 @@
  },
  "c-al-monleale": {
   "comune": "Monleale",
-  "n": 2,
+  "n": 1,
   "pagina": "/luoghi-provincia-alessandria.html",
   "prov": "AL"
  },
@@ -379,7 +379,7 @@
  },
  "c-al-mornese": {
   "comune": "Mornese",
-  "n": 2,
+  "n": 1,
   "pagina": "/luoghi-provincia-alessandria.html",
   "prov": "AL"
  },
@@ -685,6 +685,12 @@
  },
  "c-al-volpedo": {
   "comune": "Volpedo",
+  "n": 1,
+  "pagina": "/luoghi-provincia-alessandria.html",
+  "prov": "AL"
+ },
+ "c-al-volpeglino": {
+  "comune": "Volpeglino",
   "n": 1,
   "pagina": "/luoghi-provincia-alessandria.html",
   "prov": "AL"

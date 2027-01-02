@@ -100,9 +100,6 @@
   .page-hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,5vw,3.6rem);font-weight:800;color:white;line-height:1.1;margin-bottom:18px;letter-spacing:-0.02em}
   .page-hero h1 em{color:var(--gold);font-style:italic}
   .page-hero p{font-size:1.1rem;color:rgba(255,255,255,0.72);max-width:520px;margin:0 auto}
-  /* La riga di rimando ai centri estivi: e' un collegamento laterale, non
-     il messaggio della pagina, quindi non pesa come il paragrafo sopra. */
-  .hero-nota{margin-top:14px;font-size:0.95rem;opacity:0.9}
   /* Un <a> nell'hero senza regola esce del BLU di default del browser, su un
      fondo blu notte: si salvava solo chi si ricordava di scrivere color:inherit
      nell'attributo style, come fa la riga dei centri estivi qui sotto. La regola
@@ -469,7 +466,6 @@
     .page-hero{padding:96px 20px 52px}
     .page-hero h1{margin-bottom:12px}
     .page-hero p{font-size:1.02rem}
-    .hero-nota{margin-top:15px;font-size:0.88rem}
     .ev-row{grid-template-columns:52px 1fr 18px;gap:12px}
     .ev-thumb{width:52px;height:52px}
     .ev-name{font-size:1rem}
@@ -594,8 +590,8 @@
 .page-hero .ev-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;
   margin:18px 0 0;max-width:640px}
 .page-hero .ev-seg.ev-seg--1{grid-template-columns:minmax(0,1fr);max-width:300px}
-/* Le testate centrate (schede dei luoghi sponsorizzati) li vogliono al centro. */
-.page-hero:not(.ev-hero) .ev-seg{margin-left:auto;margin-right:auto}
+/* Le testate centrate (luoghi sponsorizzati, Natale e Befana) li vogliono al centro. */
+.page-hero:not(.ev-hero) .ev-seg,.page-hero.hero-fascia .ev-seg{margin-left:auto;margin-right:auto}
 .page-hero .ev-seg a.ev-seg-btn{display:flex;align-items:center;gap:10px;min-height:60px;
   padding:9px 12px;border-radius:16px;color:#fff;text-decoration:none;line-height:1.2;text-align:left;
   box-shadow:0 6px 18px rgba(0,0,0,.28);transition:transform .15s,box-shadow .15s}
@@ -1013,7 +1009,7 @@ html{scroll-behavior:auto}
   <details class="cr-chi"><summary>Chi è Musi di Lana</summary><p class="cr-descr">La  Fattoria Musi di Lana è improntata all&#x27;avvicinamento del mondo animale, a rispettare l&#x27;animale a 360 gradi. Dal prendersi cura di lui, a pulirlo e pulire il suo recinto, a provvedere a cibo e acqua e a creare un rapporto con lui tramite le coccole e la comunicazione non verbale, per poter sviluppare un rapporto di fiducia con gli animali.</p><p class="cr-descr">Inoltre si organizzano giornate con laboratori creativi sia manuali che di cucina proprio per fare risaltare la propria creatività e fantasia.</p><p class="cr-descr">Si organizzano feste di compleanno o anche solo affitto del salone per le feste. Possibilità di portarsi il cibo e le bevande o provvediamo noi. Decorazioni incluse.</p><p class="cr-descr">Si organizzano cene per qualsiasi occasione o anche solo l affitto del salone con cucina e bagno.</p></details>
   <h2 class="cr-h">Informazioni e contatti</h2>
   <dl class="co-dati"><dt>Dove</dt><dd>Cuneo</dd><dt>Indirizzo</dt><dd>Fraz.Spinetta - Via Bisalta 105</dd><dt>Attività</dt><dd>Fattoria didattica · Compleanno</dd><dt>Contatti</dt><dd><a href="tel:3485569957">348 5569957</a></dd><dt>Email</dt><dd><a href="mailto:bertainatamara@gmail.com">bertainatamara@gmail.com</a></dd><dt>Social</dt><dd><a href="https://www.instagram.com/musi_di_lana/" rel="sponsored noopener" target="_blank">Instagram</a> · <a href="https://www.facebook.com/profile.php?id=100089635432220" rel="sponsored noopener" target="_blank">Facebook</a></dd></dl>
-  <div class="cr-salta" role="navigation" aria-label="Sezioni della pagina"><a href="#servizi">Servizi <small>4</small></a><a href="#centri">Centri <small>1</small></a><a href="#gli-eventi">Eventi <small>2</small></a></div>
+  <div class="cr-salta" role="navigation" aria-label="Sezioni della pagina"><a href="#servizi">Servizi <small>4</small></a><a href="#centri">Centri <small>1</small></a><a href="#gli-eventi">Eventi <small>1</small></a></div>
   <section id="servizi" aria-labelledby="servizi-h">
   <h2 class="cr-h" id="servizi-h">Servizi su prenotazione</h2>
   <div class="sv-lista">
@@ -1031,14 +1027,13 @@ html{scroll-behavior:auto}
   </div>
   </section>
   <h2 class="cr-h" id="gli-eventi">Open day ed eventi di Musi di Lana</h2>
-    <a class="cr-ev" href="/eventi/capodanno-in-fattoria-musi-di-lana-cuneo.html"><img class="cr-ev-loc" src="/assets/miniature/evento_WhatsApp_Image_2026-12-15_at_07_51_47_1_20261215-110318_03.webp" alt="" loading="lazy" decoding="async"><span class="cr-ev-t"><span class="cr-ev-n">Capodanno in Fattoria</span><span class="cr-ev-q">Dal 31 dicembre al 1 gennaio 2027, ore da verificare · Fattoria per Grandi e Piccini</span></span></a>
     <a class="cr-ev" href="/eventi/giornata-aperta-in-fattoria-musi-di-lana-cuneo.html"><img class="cr-ev-loc" src="/assets/miniature/daop_cuneo_4056947172423085254.webp" alt="" loading="lazy" decoding="async"><span class="cr-ev-t"><span class="cr-ev-n">Giornata Aperta in Fattoria</span><span class="cr-ev-q">Sabato 2 gennaio 2027, ore 10:00-12:00 e 14:00-17:00 · Azienda Agricola Spicanto - Musi di Lana</span></span></a>
 
   <div class="cr-torna" role="navigation" aria-label="Corsi e servizi">
     <a class="btn btn-primary" href="/corsi-provincia-cuneo.html#co-lista">Tutti i corsi in provincia di Cuneo</a>
     <a class="btn btn-teal" href="/servizi/">Tutti i servizi per le famiglie</a>
   </div>
-<section class="eco" aria-labelledby="eco-t"><h2 class="eco-t" id="eco-t">Cerchi un&#x27;altra cosa?</h2><div class="eco-g"><a class="eco-c" href="/eventi.html"><span class="eco-n">Eventi e sagre</span><span class="eco-d">356 eventi in agenda, aggiornati ogni notte</span></a><a class="eco-c" href="/luoghi.html"><span class="eco-n">Luoghi per famiglie</span><span class="eco-d">732 posti scelti a mano, dal parco al museo</span></a><a class="eco-c" href="/centri-estivi.html"><span class="eco-n">Centri estivi e vacanze</span><span class="eco-d">5 centri con le date e le iscrizioni</span></a></div></section>
+<section class="eco" aria-labelledby="eco-t"><h2 class="eco-t" id="eco-t">Cerchi un&#x27;altra cosa?</h2><div class="eco-g"><a class="eco-c" href="/eventi.html"><span class="eco-n">Eventi e sagre</span><span class="eco-d">350 eventi in agenda, aggiornati ogni notte</span></a><a class="eco-c" href="/luoghi.html"><span class="eco-n">Luoghi per famiglie</span><span class="eco-d">732 posti scelti a mano, dal parco al museo</span></a><a class="eco-c" href="/centri-estivi.html"><span class="eco-n">Centri estivi e vacanze</span><span class="eco-d">5 centri con le date e le iscrizioni</span></a></div></section>
 </article>
 <section class="bg-cream ev-ginetto" data-cta="ginetto">
   <div class="section-inner">
