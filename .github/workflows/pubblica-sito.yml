@@ -82,6 +82,12 @@ jobs:
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
+          # Un nome per tentativo: con "Re-run jobs" il pacchetto del tentativo
+          # prima resta nella run, e con due omonimi deploy-pages si ferma
+          # ("Multiple artifacts named github-pages", 02/01/2027).
+          name: github-pages-${{ github.run_attempt }}
           path: _site
       - id: deploy
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
