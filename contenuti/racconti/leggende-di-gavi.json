@@ -54,7 +54,63 @@
     "Poi l'uomo si pentì e scappò a cavallo. Il rumore svegliò il sacrestano della **Pieve**, la vecchia chiesa fuori dal paese, che suonò le campane troppo presto. Il diavolo le sentì e pensò che fosse già l'alba. Mancava solo il campanile: patto perso!",
     "Il diavolo fuggì, batté la testa contro una roccia e ci lasciò il segno del **cappello**. Lì sotto restò il tesoro: una **gallina d'oro con sette pulcini**."
    ],
-   "nota": "Le versioni sono tante. Che il sacrestano fosse quello della Pieve, per esempio, non lo dicono tutte. In una è il cavallo a svegliare il sacrestano, grattando con lo zoccolo davanti alla porta; in un'altra al suo posto c'è un gallo. C'è chi al tesoro aggiunge un barile di monete d'oro, e chi racconta che di notte i viandanti le sentivano tintinnare."
+   "nota": "Le versioni sono tante. Che il sacrestano fosse quello della Pieve, per esempio, non lo dicono tutte. In una è il cavallo a svegliare il sacrestano, grattando con lo zoccolo davanti alla porta; in un'altra al suo posto c'è un gallo. C'è chi al tesoro aggiunge un barile di monete d'oro, e chi racconta che di notte i viandanti le sentivano tintinnare.",
+   "tavole": [
+    {
+     "dopo": 1,
+     "img": [
+      {
+       "img": "gavi-diavolo-patto",
+       "w": 720,
+       "h": 900,
+       "alt": "Il signore di Gavi, col cappello piumato, stringe la mano al diavolo sotto la luna piena"
+      },
+      {
+       "img": "gavi-diavolo-chiesa",
+       "w": 720,
+       "h": 900,
+       "alt": "Il diavolo in cima all'impalcatura porta un masso sulla chiesa quasi finita, senza campanile"
+      }
+     ],
+     "testo": "Il patto, e il diavolo al lavoro. Immagini di fantasia."
+    },
+    {
+     "dopo": 2,
+     "img": [
+      {
+       "img": "gavi-diavolo-sacrestano",
+       "w": 720,
+       "h": 900,
+       "alt": "Il sacrestano in camicia da notte sbadiglia e tira la corda della campana"
+      },
+      {
+       "img": "gavi-diavolo-campana",
+       "w": 720,
+       "h": 900,
+       "alt": "La campana suona mentre fuori è ancora notte"
+      }
+     ],
+     "testo": "Il sacrestano suona, ma è ancora notte."
+    },
+    {
+     "dopo": 3,
+     "img": [
+      {
+       "img": "gavi-diavolo-testata",
+       "w": 720,
+       "h": 900,
+       "alt": "Il diavolo scappa e picchia la testa contro una roccia"
+      },
+      {
+       "img": "gavi-diavolo-cappello",
+       "w": 720,
+       "h": 900,
+       "alt": "La roccia con il segno del cappello, e una luce che esce da sotto"
+      }
+     ],
+     "testo": "La botta, e il segno rimasto nella pietra."
+    }
+   ]
   },
   {
    "titolo_piccolo": "La roccia è saltata in aria davvero",
@@ -126,7 +182,15 @@
      "La vecchia Pieve sul Lemme",
      "è la chiesa di fronte alla roccia. È abbandonata, quindi si guarda solo da fuori."
     ]
-   ]
+   ],
+   "foto": {
+    "img": "gavi-san-giacomo",
+    "pos": "50% 0",
+    "w": 1000,
+    "h": 1250,
+    "alt": "La chiesa di San Giacomo a Gavi con la torretta delle campane sopra il tetto",
+    "testo": "La chiesa di San Giacomo: le campane stanno lassù, nella torretta sopra il tetto. Foto DAOP."
+   }
   }
  ],
  "eventi_titolo": "Che cosa c'è a Gavi nei prossimi giorni",

@@ -776,6 +776,9 @@ a.sto-c:hover, a.sto-c:focus-visible { transform: translateY(-2px); box-shadow: 
 .sto-foto img { display: block; width: 100%; height: auto; max-height: 560px; object-fit: cover; border-radius: 16px; }
 .sto-foto figcaption { margin-top: 7px; font-size: .84rem; line-height: 1.45; color: var(--text-mid); }
 .sto-foto .sto-cr { opacity: .9; }
+/* Due disegni affiancati, come in un fumetto (tavole_storia(), 02/01/2027). */
+.sto-due { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sto-due figcaption { grid-column: 1 / -1; margin-top: 0; }
 .sto-foto a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 /* Il menu a tendina su computer (31/12/2026): menu_tendine() in genera_eventi.py,
    tastiera e tocco in daop-menu.js. Sotto i 900px .nav-links non si vede e c'e' il
