@@ -37,7 +37,18 @@
    "paragrafi": [
     "Gavina era la figlia di un re. Il padre voleva sceglierle lo sposo, ma lei voleva scegliere da sola. Così scappò a cavallo, attraverso i boschi.",
     "I soldati del re la cercavano dappertutto. Una sera Gavina si fermò in cima a una collina. Laggiù c'erano poche case e gente gentile, e decise di restare. Da quel giorno il paese prese il suo nome: **Gavi**."
-   ]
+   ],
+   "foto": {
+    "img": "gavi",
+    "w": 1000,
+    "h": 666,
+    "alt": "Gavi visto dall'alto, con il Forte sulla rocca e le Alpi innevate",
+    "testo": "Gavi, il Forte sulla rocca e le Alpi in fondo.",
+    "credito": [
+     "Maurizio Ravera, CC BY-SA 4.0, da Wikimedia Commons",
+     "https://commons.wikimedia.org/wiki/File:Gavi_-_panorama.jpg"
+    ]
+   }
   },
   {
    "titolo_piccolo": "Che cosa c'è di vero?",
@@ -96,10 +107,10 @@
      "dopo": 3,
      "img": [
       {
-       "img": "gavi-diavolo-testata",
+       "img": "gavi-diavolo-fuga",
        "w": 720,
        "h": 900,
-       "alt": "Il diavolo scappa e picchia la testa contro una roccia"
+       "alt": "Il diavolo scappa di corsa verso la roccia, con la chiesa non finita alle spalle"
       },
       {
        "img": "gavi-diavolo-cappello",
@@ -108,7 +119,7 @@
        "alt": "La roccia con il segno del cappello, e una luce che esce da sotto"
       }
      ],
-     "testo": "La botta, e il segno rimasto nella pietra."
+     "testo": "La fuga, e il segno rimasto nella pietra."
     }
    ]
   },
@@ -235,14 +246,10 @@
  "carta_riga": "Una principessa, sette pulcini d'oro e una gran testata",
  "icona": "🎩",
  "foto": {
-  "img": "gavi",
+  "img": "gavi-diavolo",
   "w": 1000,
   "h": 666,
-  "alt": "Gavi visto dall'alto, con il Forte sulla rocca e le Alpi innevate",
-  "testo": "Gavi, il Forte sulla rocca e le Alpi in fondo.",
-  "credito": [
-   "Maurizio Ravera, CC BY-SA 4.0, da Wikimedia Commons",
-   "https://commons.wikimedia.org/wiki/File:Gavi_-_panorama.jpg"
-  ]
+  "alt": "Il diavolo col cappello scappa di notte e picchia la testa contro una roccia",
+  "testo": "Il diavolo di Gavi, nel momento sbagliato. Immagine di fantasia."
  }
 }
