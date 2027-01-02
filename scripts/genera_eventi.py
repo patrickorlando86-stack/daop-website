@@ -3356,8 +3356,20 @@ def foto_storia(f, subito=False):
                                        f'target="_blank" rel="noopener">{esc(nome)}</a></span>')
     return (f'<figure class="sto-foto"><img src="/{FOTO_STORIE}/{esc(f["img"])}.webp" '
             f'alt="{esc(f["alt"])}" width="{f["w"]}" height="{f["h"]}" '
+            + (f'style="object-position:{esc(f["pos"])}" ' if f.get('pos') else '')
             + ('' if subito else 'loading="lazy" ') + 'decoding="async">'
             + (f'<figcaption>{did}</figcaption>' if did else '') + '</figure>')
+
+
+def tavole_storia(t):
+    """Due disegni affiancati, come in un fumetto: "tavole": [{"dopo": n, "img": [{"img",
+    "w", "h", "alt"}, ...], "testo": didascalia}]. '' se manca anche un solo file."""
+    if not all(os.path.isfile(os.path.join(ROOT, FOTO_STORIE, f"{i['img']}.webp")) for i in t['img']):
+        return ''
+    return ('<figure class="sto-foto sto-due">' + "".join(
+        f'<img src="/{FOTO_STORIE}/{esc(i["img"])}.webp" alt="{esc(i["alt"])}" width="{i["w"]}" '
+        f'height="{i["h"]}" loading="lazy" decoding="async">' for i in t['img'])
+        + (f'<figcaption>{esc(t["testo"])}</figcaption>' if t.get('testo') else '') + '</figure>')
 
 
 def _fascia_foto(f):
@@ -12503,6 +12515,8 @@ def spec_racconto(slug, events, oggi):
         for k in ('foto2', 'foto'):   # "dopo": dopo quanti paragrafi (di serie subito sotto il titolo)
             if sez.get(k):
                 pp.insert(sez[k].get('dopo', 0), foto_storia(sez[k]))
+        for tv in sorted(sez.get('tavole') or (), key=lambda x: -x['dopo']):
+            pp.insert(tv['dopo'], tavole_storia(tv))
         corpo += "".join(pp)
         if sez.get('citazione'):   # una lapide, una filastrocca: riga per riga
             corpo += ('<blockquote class="ev-cita">'
